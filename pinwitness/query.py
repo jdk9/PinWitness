@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from .native import BoardError
-from . import intent
+from . import intent, lookup
 
 TOPICS = {"changes": "接口变化", "probes": "双表笔步骤", "log": "测量记录", "coverage": "检查范围"}
 GRAMMAR = r'root ::= " " ("changes" | "probes" | "log" | "coverage" | "other") "\n"'
@@ -161,14 +161,50 @@ def guide(topic, evidence):
     return []
 
 
-def respond(args, result, readings, names, verdict):
+def details(topic, evidence):
+    """Supplement the summary with actual selected names and the scope exclusions."""
+    lines = guide(topic, evidence)
+    if topic == "coverage":
+        for key, heading in (("selected", "计划网名"), ("singles", "不足两点"), ("hidden", "排除或不可达")):
+            values = evidence[key]
+            if values:
+                tail = f" … 其余 {len(values)-20} 个见 --json 的 evidence.{key}" if len(values) > 20 else ""
+                lines.append(heading + "  " + "、".join(values[:20]) + tail)
+    if topic == "log":
+        lines.insert(0, f"填报与预期一致 {evidence['tested'] - len(evidence['failed'])} 步。相符项也可能涉及矛盾读数。")
+    return lines
+
+
+def respond(args, result, readings, names, verdict, recorded=None):
     """Resolve the requested view. A failed external run cannot silently become a local win."""
+    exact = args.step
+    if (args.question and not args.model and not args.runner
+            and lookup.STEP.fullmatch(intent.normalize(intent.validate(args.question)))):
+        exact = [intent.normalize(args.question.strip())]
+    if exact:
+        if args.runner or args.model:
+            raise BoardError("--step 直接按当前计划查询，无需指定模型")
+        rows = lookup.cards(result, (s.strip().upper() for s in exact), readings, recorded)
+        reply = lookup.exact(result, rows)
+        print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
+        return 0
     topic, raw, choice = choose(args.topic, args.question, args.runner, args.model)
     conflict = choice is not None and choice.topic != topic
     blocked = conflict and choice.topic == "other"
     refused = topic == "other" or blocked
-    reply = (dict(topic="other", evidence=None) if refused
-             else answer(topic, result, readings, names, verdict))
+    rows = []
+    if not refused and choice and topic in ("log", "probes"):
+        ids = lookup.requested(args.question, result)
+        if ids:
+            rows = lookup.cards(result, ids, readings, recorded)
+    if refused:
+        reply = dict(topic="other", evidence=None)
+    elif rows and topic == "probes" and not result["plan"].get("diagnosis"):
+        reply = dict(lookup.exact(result, rows), topic=topic)
+    else:
+        reply = answer(topic, result, readings, names, verdict)
+        if rows:
+            reply["detail"] = rows
     if raw is not None:
         reply["raw"] = raw
     if conflict:
@@ -179,9 +215,16 @@ def respond(args, result, readings, names, verdict):
         if args.json:
             print(json.dumps(reply, ensure_ascii=False))
         reason = "本地选题与模型不一致" if conflict else "问题不在可查询范围内或意图不明确"
+        if choice and choice.reason == "powered":
+            raise BoardError("不支持带电情形，不能据此给出表笔指引。仅限断电、未装元件、无外接线的独立裸板。")
+        if choice and choice.reason == "ambiguous" and not conflict:
+            labels = [TOPICS.get(key, "范围外") for _, key in choice.scores[:2]]
+            reason = "请区分" + "与".join(labels)
         raise BoardError(reason + "。可以直接指定 --topic changes / probes / log / coverage")
     if choice or args.explain:
-        lines = guide(topic, reply["evidence"])
+        lines = [] if rows and "detail" not in reply else details(topic, reply["evidence"])
+        if "detail" in reply:
+            lines = [lookup.LIMIT, *map(lookup.describe, rows), *lines]
         if conflict:
             lines.insert(0, f"选题有分歧。模型选择 {topic}，内置分类器建议 {choice.topic}。请核对主题。")
         if args.explain and choice:
@@ -192,7 +235,11 @@ def respond(args, result, readings, names, verdict):
     if args.json:
         print(json.dumps(reply, ensure_ascii=False))
     else:
-        print(reply["text"])
-        for text in reply.get("guide", ()):
-            print(text)
+        if "detail" in reply:
+            print(*reply["guide"], sep="\n")
+            print(reply["text"])
+        else:
+            print(reply["text"])
+            for text in reply.get("guide", ()):
+                print(text)
     return 0

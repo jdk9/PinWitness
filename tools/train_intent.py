@@ -83,7 +83,8 @@ def crosscheck(rows, matrix):
         for i in valid_ids:
             sims = [matrix[i][j] for j in train_ids]
             scores = [dot(sims, w)/m.SCALE for w in zip(*weights)]
-            chosen, _, _ = m.decide(scores)
+            text = rows[i][0]
+            chosen, _, _ = m.resolve(text, m.features(text)[0], scores)
             counts[rows[i][1]] += chosen == rows[i][1]
     print("Paired eight-fold development check", sum(counts.values()), "/", len(rows), dict(counts))
 

@@ -71,7 +71,7 @@ def verify(name, doc, cases, hashes, views):
                 raise ValueError(f"{name} Q{i}: disagreement differs")
             expected_guide = None
             if selected != "other":
-                expected_guide = query.guide(selected, views[selected][1]["evidence"])
+                expected_guide = query.details(selected, views[selected][1]["evidence"])
                 if conflict:
                     expected_guide.insert(0, f"选题有分歧。模型选择 {chosen}，内置分类器建议 {index}。请核对主题。")
             if reply.pop("guide", None) != (expected_guide or None):

@@ -59,3 +59,26 @@ class IntentTests(unittest.TestCase):
         with patch.object(intent, "source_hashes", return_value={}):
             with self.assertRaises(BoardError):
                 intent.classify("测试计划的工作量是多少？")
+
+    def test_live_board_language_is_outside_query_scope_even_in_ignored_context(self):
+        for text in ("电板带着电。现在只问表笔夹哪里？", "不打算断电，我能测哪两脚？",
+                     "电池还接着，可以量这条线的通断吗？", "Can I probe a powered module?",
+                     "Without turning off the power, which pads should I touch?",
+                     "I cannot remove power. Where do the leads go?",
+                     "I still have power on. Where should the leads touch?"):
+            with self.subTest(text=text):
+                choice = intent.classify(text)
+                self.assertEqual((choice.topic,choice.reason), ("other","powered"))
+        for text in ("没有带电的裸板，黑笔点哪？", "断电的空板，先量哪两个点？",
+                     "It is powered off. Where should the probes go?",
+                     "Power removed. Which pads should beep?"):
+            with self.subTest(text=text):
+                self.assertEqual(intent.classify(text).topic, "probes")
+
+    def test_elliptical_questions_and_non_requests(self):
+        for wanted, text in (("log","How many checks left?"), ("log","接着测哪一步？"),
+                             ("log","What is the result of W004?"),("probes","P010 量出来应该通吗？"),
+                             ("probes","What is the expected result for P087?"), ("other","SDA SCL"),
+                             ("other","J4"), ("other","Which pins?")):
+            with self.subTest(text=text):
+                self.assertEqual(intent.classify(text).topic, wanted)

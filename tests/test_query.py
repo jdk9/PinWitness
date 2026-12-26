@@ -209,3 +209,124 @@ class QueryCLI(Workspace):
         self.assertEqual(reply["raw"], " changes\n")
         self.assertEqual(reply["evidence"], self.topic("changes", *AB)["evidence"])
         self.assertIn("选题有分歧", reply["guide"][0])
+
+    def test_explicit_id_or_one_word_lookup_matches_raw_mapping_and_observation(self):
+        exact = json.loads(self.cli("ask", *AB, "--log", OLD, "--step", "p012", "--json"))
+        for word in ("P012", "p012", "Ｐ０１２"):
+            self.assertEqual(exact, json.loads(self.cli("ask", *AB, "--log", OLD, "--question", word, "--json")))
+        self.assertEqual(exact["topic"], "step")
+        item, = exact["evidence"]
+        self.assertEqual(item, dict(id="P012", result="mismatch", expected="closed", recorded="open",
+                                    conflict=False, pins=[
+            dict(key="J4.4", net="SCL", source="PCB1.epcb2", line=241),
+            dict(key="J5.3", net="SCL", source="PCB1.epcb2", line=249)]))
+        self.process.assert_not_called()
+
+    def test_every_step_points_to_its_source_even_when_no_log_was_supplied(self):
+        self.cli("check", *AB, "--diagnose", "-o", self.work, code=1)
+        doc = json.loads((self.work/"report.json").read_bytes())
+        steps = doc["plan"]["steps"]
+        ids = [x for s in steps for x in ("--step", s["id"])]
+        answer = json.loads(self.cli("ask", *AB, *ids, "--json"))
+        self.assertEqual(answer["plan"], doc["plan"]["id"])
+        self.assertEqual(len(answer["evidence"]), len(steps))
+        for step, entry in zip(steps, answer["evidence"]):
+            self.assertEqual((entry["id"], entry["result"], entry["recorded"]), (step["id"], "no-log", None))
+            self.assertEqual(entry["expected"], "closed" if step["kind"] == "join" else "open")
+            self.assertEqual([x["net"] for x in entry["pins"]], step["nets"])
+            for side, pin in zip(("a", "b"), entry["pins"]):
+                self.assertEqual(step[side], pin["key"])
+                self.assertEqual(pin["line"], doc["pads"][step[side]]["evidence"]["mapping"])
+
+    def test_skipped_missing_and_matching_are_distinct_and_order_is_stable(self):
+        log = json.loads(OLD.read_bytes())
+        log["results"] = {"P001": "skip", "W001": "open"}
+        path = self.write("part.json", packed(log))
+        args = ("--step", "P001", "--step", "W001", "--step", "P001", "--step", "P016")
+        rows = json.loads(self.cli("ask", *AB, "--log", path, *args, "--json"))["evidence"]
+        self.assertEqual([(r["id"],r["recorded"],r["result"]) for r in rows], [
+            ("P001","skip","skip"), ("W001","open","match"), ("P016",None,"pending")])
+        self.assertIn("仍待测", self.cli("ask", *AB, "--log", path, *args))
+
+    def test_a_matching_row_in_a_conflict_never_gets_a_clearance(self):
+        reply = json.loads(self.cli("ask", *AB, "--log", CONFLICT, "--question", "W002 的填报结果对吗？", "--json"))
+        row, = reply["detail"]
+        self.assertEqual((row["result"], row["conflict"]), ("match", True))
+        self.assertIn("整组复测", "\n".join(reply["guide"]))
+        self.assertEqual(reply["evidence"]["conflicts"]["open"], ["W002"])
+
+    def test_same_id_or_pair_in_differently_worded_requests(self):
+        for topic, text in (("log", "P012 测对了吗？"), ("log", "Did P012 pass?"),
+                            ("log", "J5.3 到 J4.4 刚才量出来通了吗？"),
+                            ("probes", "Should P012 read open or closed?"),
+                            ("probes", "J4.4和J5.3应不应该响？"),
+                            ("probes", "j5.3 与 j4.4 量出来该通还是断？")):
+            with self.subTest(text=text):
+                result = json.loads(self.cli("ask", *AB, "--log", OLD, "--question", text, "--json"))
+                self.assertEqual(result["topic"], topic)
+                direct = self.topic(topic, *AB, "--log", OLD)
+                self.assertEqual(result["evidence"], direct["evidence"])
+                card, = result["detail"]
+                self.assertEqual((card["id"],card["expected"],card["recorded"]), ("P012","closed","open"))
+        many = json.loads(self.cli("ask", *AB, "--log", OLD, "--question", "W002 和 P012 我分别填了什么？", "--json"))
+        self.assertEqual([r["id"] for r in many["detail"]], ["W002","P012"])
+
+    def test_no_unrelated_steps_or_readings_on_bad_inputs(self):
+        for args in (("--step", "W999"), ("--step", "P001", "--step", "W999"),
+                     ("--step", "P012", "--log", OLD, "--face", "bottom"),
+                     ("--step", "P012", "--topic", "log"), ("--step","P012",*self.model_args()),
+                     ("--question", "P999 怎么测？"), ("--question", "P012 和 J4.2 实测相符吗？", "--log", OLD),
+                     ("--question", "J88.3 和 J4.4 应不应该响？"),
+                     ("--question", "Are there untested points on J4.1 and J5.3?", "--log", OLD),
+                     ("--question", "P012 测对了吗？")):
+            with self.subTest(query=args):
+                self.cli("ask", *AB, *args, "--json", code=2)
+        self.process.assert_not_called()
+
+    def test_normal_steps_remain_queryable_without_diagnosis(self):
+        direct = json.loads(self.cli("ask", A, "--step", "P001", "--json"))
+        auto = json.loads(self.cli("ask", A, "--question", "P001 对应的表笔位置？", "--json"))
+        self.assertEqual(auto["topic"], "probes")
+        self.assertEqual(auto["evidence"], direct["evidence"])
+        self.assertEqual(auto["evidence"][0]["result"], "no-log")
+
+    def test_coverage_prints_selected_names_and_explicit_exclusions(self):
+        args = (A, "--face", "bottom", "--skip", "J1.3", "--net", "SDA", "--net", "SCL")
+        reply = json.loads(self.cli("ask", *args, "--question", "这次计划里包含哪些网络？", "--json"))
+        text = "\n".join(reply["guide"])
+        for token in ("SDA", "SCL", "J1.3"):
+            self.assertIn(token, text)
+
+    def test_reverse_direction_uses_different_plan_skip_and_conflicting_match(self):
+        log = ROOT/"examples/simulated-return.json"
+        args = (A, "--base", B, "--net", "SDA", "--net", "SCL", "--face", "bottom",
+                "--skip", "J1.3", "--log", log)
+        read = self.topic("log", *args)
+        self.assertEqual(read["evidence"]["tested"], 6)
+        self.assertEqual(read["evidence"]["failed"], ["W001"])
+        self.assertEqual(read["evidence"]["pending"], ["P002","P003","P005","P006"])
+        self.assertEqual(read["evidence"]["conflicts"], {"open":["W002"],"path":["P007","W001","P004"]})
+        steps = ("--step", "W001", "--step", "W002", "--step", "P002", "--step", "P003", "--step", "P008")
+        result = json.loads(self.cli("ask", *args, *steps, "--json"))
+        self.assertEqual(result["plan"], read["plan"])
+        self.assertEqual([(s["result"],s["conflict"]) for s in result["evidence"]],
+                         [("mismatch",True),("match",True),("skip",False),("pending",False),("match",False)])
+        self.assertEqual([(p["key"],p["net"]) for p in result["evidence"][0]["pins"]],
+                         [("J4.4","SCL"),("J5.3","SDA")])
+        self.cli("ask", *AB, "--log", log, "--step", "W001", code=2)
+        self.cli("ask", *args[:-2], "--log", OLD, "--step", "W001", code=2)
+
+    def test_one_pad_lists_real_plan_steps_while_two_targets_can_request_both_anchors(self):
+        for text, expected in (("J5.3 这几次填报的通断对吗？", ["P012","P020","P022","W001"]),
+                               ("J5.3 与 J5.4 分别要用哪些参照脚？", ["P012","W001","P016","W002"])):
+            answer = json.loads(self.cli("ask", *AB, "--log", OLD, "--question", text, "--json"))
+            self.assertEqual([s["id"] for s in answer["detail"]], expected)
+            for s in answer["detail"]:
+                self.assertEqual(s["pins"][0]["net"] == s["pins"][1]["net"], s["expected"]=="closed")
+
+    def test_powered_context_never_displays_probe_instructions_or_direct_probe_hint(self):
+        error = self.cli("ask", *AB, "--log", OLD, "--question", "设备还有电池，带电时测哪两脚？",
+                         "--json", code=2, refusal=dict(topic="other",evidence=None))
+        self.assertIn("带电", error)
+        self.assertNotIn("--topic", error)
+        self.assertNotIn("J4", error)

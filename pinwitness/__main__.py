@@ -62,6 +62,7 @@ def parser():
         cmd.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
     route = ask.add_mutually_exclusive_group(required=True)
     route.add_argument("--topic", choices=("changes", "probes", "log", "coverage"), help="直接指定主题，无需模型")
+    route.add_argument("--step", action="append", help="按检查编号查点对、预期和填报，可重复，如 --step P012")
     route.add_argument("--question", help="内置分类器可直接提问，另可同时指定 --runner 和 --model")
     ask.add_argument("--runner", type=Path, help="受信任的本地 llama-completion 可执行文件")
     ask.add_argument("--model", type=Path, help="本地 GGUF 文件")
@@ -128,8 +129,9 @@ def execute(args):
                     skip=args.skip,nets=args.net,diagnose=args.diagnose)
     if args.cmd == "ask":
         from .query import respond
-        readings = audit_readings(result["plan"], jsonfile(args.log), True) if args.log else None
-        return respond(args, result, readings, NAMES, VERDICT)
+        log = jsonfile(args.log) if args.log else None
+        readings = audit_readings(result["plan"], log, True) if args.log else None
+        return respond(args, result, readings, NAMES, VERDICT, log["results"] if args.log else None)
     from .render import html, table
     output = args.out
     if args.lock and args.lock.resolve() in [(output/n).resolve() for n in ("report.json","index.html","probes.csv")]:
