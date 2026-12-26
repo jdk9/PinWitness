@@ -167,6 +167,17 @@ class CommandLine(Workspace):
                 for coord in ("X", "Y"):
                     self.assertEqual(float(row[f"{coord} {col} (mm)"]), p[coord.lower()])
 
+    def test_csv_matches_fixed_probe_and_refers_to_both_diagnostic_partners(self):
+        doc = self.check(1, B, "--base", A, "--diagnose")
+        sheet = csv.DictReader(StringIO(render.table(doc).removeprefix("\ufeff")))
+        rows = {row["步骤"]:row for row in sheet}
+        self.assertEqual([k for k,r in rows.items() if r["配对步骤"]], ["P012","P016","W001","W002"])
+        for key, test in doc["plan"]["diagnosis"].items():
+            x, y = rows[test["current"]], rows[test["previous"]]
+            self.assertEqual((x["线序固定点"],y["线序固定点"]), (key,key))
+            self.assertEqual((x["配对步骤"],y["配对步骤"]), (y["步骤"],x["步骤"]))
+            self.assertEqual((x["参照网络"],y["参照网络"]),("新版","旧版"))
+
     def test_report_round_trips_quoted_text_and_csv_treats_formula_prefixes_as_labels(self):
         hostile = '</script><b>&"板,号"</b>'
         for prefix in ("=", "+", "-", "@", "  +"):

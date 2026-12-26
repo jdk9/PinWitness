@@ -14,13 +14,18 @@ def table(doc):
     f = StringIO(newline="")
     f.write("\ufeff")
     w = csv.writer(f)
-    w.writerow(["步骤","预期","测点 A","网络 A","X A (mm)","Y A (mm)","测点 B","网络 B","X B (mm)","Y B (mm)","间距 (mm)","人工记录","计划指纹"])
+    w.writerow(["步骤","预期","测点 A","网络 A","X A (mm)","Y A (mm)","测点 B","网络 B","X B (mm)","Y B (mm)","间距 (mm)","人工记录","线序固定点","配对步骤","参照网络","计划指纹"])
+    paired = {}
+    for pin, match in doc["plan"].get("diagnosis", {}).items():
+        now, before = match["current"], match["previous"]
+        paired[now] = (pin,before,"新版")
+        paired[before] = (pin,now,"旧版")
     for s in doc["plan"]["steps"]:
         row = [s["id"],"通" if s["kind"]=="join" else "断"]
         for key in (s["a"],s["b"]):
             p = doc["pads"][key]
             row.extend((key,p["net"],p["x"],p["y"]))
-        row.extend((s["distance"],"",doc["plan"]["id"]))
+        row.extend((s["distance"],"",*paired.get(s["id"], ("","","")),doc["plan"]["id"]))
         w.writerow([_literal(v) for v in row])
     return f.getvalue()
 

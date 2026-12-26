@@ -1,6 +1,6 @@
 {
   "eda": "4.1.128",
-  "pcb_sha256_with_uuid": "e10f03a7edee71d7637ee720d77a4aca97fefb82f9c812f1f384645ca0904105",
+  "pcb_sha256_with_uuid": "d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2",
   "units": "mil",
   "editor": {
     "name": "LineCheck-A",
@@ -139,6 +139,24 @@
           150
         ]
       ]
+    }
+  },
+  "format_check": {
+    "epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
     }
   }
 }
