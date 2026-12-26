@@ -1,0 +1,10 @@
+{
+  "schema": "pinwitness/log-1",
+  "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+  "results": {
+    "P012": "closed",
+    "P016": "closed",
+    "W001": "closed",
+    "W002": "open"
+  }
+}

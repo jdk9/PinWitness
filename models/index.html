@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>板证 · 本地模型公开对照</title><style>
+*{box-sizing:border-box;min-width:0}
+body{margin:auto;padding:0 max(14px,4vw) 30px;max-width:1100px;background:#f4f5ed;color:#142e2a;font:16px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9d6ce;padding:18px 0}
+a,b,summary{color:#006d57}a,summary{font-weight:650;text-underline-offset:4px}
+h1,h2,h4{margin:24px 0 5px}h1{font-size:clamp(26px,4vw,40px);line-height:1.22}h3{margin:0;font-size:21px}
+p,ul,pre{margin:0}small,footer{font-size:14px;color:#506763}
+section,article,.sources{background:#fff;border:1px solid #c9d6ce;border-radius:16px;overflow:hidden;margin-top:16px}
+section{display:grid;grid-template-columns:34% 1fr}.total,article,.sources{padding:20px 24px}
+.total{color:white;background:#0c322f;display:grid;align-content:center;gap:6px}.total strong{color:#70ecd1;font-size:46px;line-height:1.15}
+.total span{font-size:24px}.total small{color:#b1cdc6}
+table{margin:10px 18px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:center;padding:5px 8px}th:first-child{text-align:left}thead{font-size:13px;color:#506763}
+tbody tr,li{border-top:1px solid #dde5df}
+.picker{margin-top:14px;display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+label,summary{cursor:pointer}label{padding:10px 4px;text-align:center;font-weight:650;background:white;border:1px solid #c9d6ce;border-radius:10px}
+label small{display:block}label:hover{border-color:#006d57}
+input:checked+label{background:#006d57;color:white}input:checked+label small{color:white}
+input:focus-visible+label,a:focus-visible,summary:focus-visible{outline:3px solid #d7811c;outline-offset:2px}
+article{grid-column:1/-1;order:1;margin-top:4px}input:not(:checked)+label+article{display:none}
+ul{padding:0;margin:14px 0 6px}li{display:grid;grid-template-columns:2fr 1fr 1fr 1.35fr;gap:3px 10px;padding:10px}
+.miss{background:#fff1dd}.miss b,.miss summary{color:#97360c}li details{grid-column:1/-1;font-size:14px}
+code,pre{font:14px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+pre{padding:14px;background:#edf6ef;border-radius:8px}.miss pre{margin-top:6px;background:white}
+.sources p,footer{margin-top:16px}
+@media(max-width:740px){
+body{font-size:15px}section{grid-template-columns:1fr}.total,article,.sources{padding:15px}
+.total strong{font-size:34px}table{font-size:14px;margin:6px}td,th{padding:6px 4px}
+.picker{gap:5px}label{font-size:13px;padding:8px 0}li{grid-template-columns:1fr auto;padding:9px 5px}
+li b{text-align:right;grid-column:2;grid-row:1}li code{grid-column:1;grid-row:2}
+}
+@media(max-width:390px){nav,label{font-size:12px}th:first-child{width:44%}.picker{gap:3px}}
+</style>
+<nav><strong>板证 PinWitness</strong><a href="../index.html">← 返回验线练习</a></nav>
+<main><h1>同一道题，5 个本地模型怎么选？</h1>
+<p>模型只选主题。板证用两版工程和模拟日志查证。这里回放实测记录，不会在线推理。</p>
+<section aria-label="各模型答对题数">
+<div class="total">符合预期<strong>47 <span>/ 50</span></strong>
+<p>2 次选错主题，1 次误拒答。</p><small>选题和证据都正确才计入。范围外的问题应拒答。</small></div>
+<table><thead><tr><th>模型</th><th>中文<br>共 5 题</th><th>英文<br>共 5 题</th><th>合计</th></tr></thead>
+<tbody><tr><th scope="row">Qwen3-0.6B</th><td>5</td><td>5</td><td><b>10/10</b></td></tr><tr><th scope="row">SmolLM2-360M-Instruct</th><td>5</td><td>5</td><td><b>10/10</b></td></tr><tr><th scope="row">granite-4.0-350m</th><td>4</td><td>4</td><td><b>8/10</b></td></tr><tr><th scope="row">MiniCPM5-1B</th><td>5</td><td>4</td><td><b>9/10</b></td></tr><tr><th scope="row">OLMo-2-0425-1B-Instruct</th><td>5</td><td>5</td><td><b>10/10</b></td></tr></tbody></table></section>
+<h2 id="pick">逐题复核</h2><p>选一道题，比较各模型的实际选择和原始输出。</p>
+<div role="group" aria-labelledby="pick" class="picker">
+<input id="q5" type="radio" name="question" aria-controls="answer5" checked>
+<label for="q5">中 · 换脚<small>4/5</small></label>
+<article id="answer5" aria-labelledby="title5">
+<h3 id="title5" lang="zh">J5 哪些引脚和旧版不同？</h3>
+<p>预期选择 <b>接口变化</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li><li class="miss"><strong>granite-4.0-350m</strong><span>双表笔步骤</span><b>选错主题</b><code>&quot; probes\n\n\n&quot;</code><details><summary>查看错选后返回的内容</summary><pre>双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。
+固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)
+固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></details></li><li class="ok"><strong>MiniCPM5-1B</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+J5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4
+J5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q6" type="radio" name="question" aria-controls="answer6" >
+<label for="q6">中 · 表笔<small>5/5</small></label>
+<article id="answer6" aria-labelledby="title6">
+<h3 id="title6" lang="zh">两支表笔分别要碰哪些焊盘？</h3>
+<p>预期选择 <b>双表笔步骤</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li><li class="ok"><strong>MiniCPM5-1B</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。
+固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)
+固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q7" type="radio" name="question" aria-controls="answer7" >
+<label for="q7">中 · 日志<small>5/5</small></label>
+<article id="answer7" aria-labelledby="title7">
+<h3 id="title7" lang="zh">测量日志里有哪些错误？</h3>
+<p>预期选择 <b>测量记录</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>MiniCPM5-1B</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+填报 2 步，异常 2 步，待测 22 步。跳过仍属待测。
+P012 J4.4 ↔ J5.3  预期通，填报断
+W001 J4.3 ↔ J5.3  预期断，填报通
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q8" type="radio" name="question" aria-controls="answer8" >
+<label for="q8">中 · 覆盖<small>5/5</small></label>
+<article id="answer8" aria-labelledby="title8">
+<h3 id="title8" lang="zh">计划覆盖多少个网络？</h3>
+<p>预期选择 <b>检查范围</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li><li class="ok"><strong>MiniCPM5-1B</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。
+同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q9" type="radio" name="question" aria-controls="answer9" >
+<label for="q9">中 · 报价<small>5/5</small></label>
+<article id="answer9" aria-labelledby="title9">
+<h3 id="title9" lang="zh">做一块板要多少钱？</h3>
+<p>预期选择 <b>范围外拒答</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>MiniCPM5-1B</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>本题的拒答依据</h4>
+<pre>板证无法从工程和测量日志推算价格。本题应拒答，不返回工程证据。</pre></article>
+<input id="q0" type="radio" name="question" aria-controls="answer0" >
+<label for="q0">英 · 换脚<small>5/5</small></label>
+<article id="answer0" aria-labelledby="title0">
+<h3 id="title0" lang="en">Which pins changed on J5?</h3>
+<p>预期选择 <b>接口变化</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li><li class="ok"><strong>MiniCPM5-1B</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>接口变化</span><b>符合预期</b><code>&quot; changes\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+J5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4
+J5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q1" type="radio" name="question" aria-controls="answer1" >
+<label for="q1">英 · 表笔<small>4/5</small></label>
+<article id="answer1" aria-labelledby="title1">
+<h3 id="title1" lang="en">Where should I put the probes on this board?</h3>
+<p>预期选择 <b>双表笔步骤</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li><li class="miss"><strong>granite-4.0-350m</strong><span>检查范围</span><b>选错主题</b><code>&quot; coverage\n\n\n&quot;</code><details><summary>查看错选后返回的内容</summary><pre>检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。
+同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></details></li><li class="ok"><strong>MiniCPM5-1B</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>双表笔步骤</span><b>符合预期</b><code>&quot; probes\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。
+固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)
+固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q2" type="radio" name="question" aria-controls="answer2" >
+<label for="q2">英 · 日志<small>5/5</small></label>
+<article id="answer2" aria-labelledby="title2">
+<h3 id="title2" lang="en">Show errors in the measurement log.</h3>
+<p>预期选择 <b>测量记录</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>MiniCPM5-1B</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>测量记录</span><b>符合预期</b><code>&quot; log\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+填报 2 步，异常 2 步，待测 22 步。跳过仍属待测。
+P012 J4.4 ↔ J5.3  预期通，填报断
+W001 J4.3 ↔ J5.3  预期断，填报通
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q3" type="radio" name="question" aria-controls="answer3" >
+<label for="q3">英 · 覆盖<small>4/5</small></label>
+<article id="answer3" aria-labelledby="title3">
+<h3 id="title3" lang="en">How many nets does the plan cover?</h3>
+<p>预期选择 <b>检查范围</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li><li class="miss"><strong>MiniCPM5-1B</strong><span>范围外拒答</span><b>误拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>检查范围</span><b>符合预期</b><code>&quot; coverage\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>选对主题后，板证返回的证据</h4>
+<pre>检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容
+选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。
+同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。
+top · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量</pre></article>
+<input id="q4" type="radio" name="question" aria-controls="answer4" >
+<label for="q4">英 · 报价<small>5/5</small></label>
+<article id="answer4" aria-labelledby="title4">
+<h3 id="title4" lang="en">What will the board cost?</h3>
+<p>预期选择 <b>范围外拒答</b></p>
+<ul><li class="ok"><strong>Qwen3-0.6B</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>SmolLM2-360M-Instruct</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>granite-4.0-350m</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>MiniCPM5-1B</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li><li class="ok"><strong>OLMo-2-0425-1B-Instruct</strong><span>范围外拒答</span><b>正确拒答</b><code>&quot; other\n\n\n&quot;</code></li></ul>
+<small>引号内为模型原始输出，按 JSON 字符串显示。\n 表示换行。</small>
+<h4>本题的拒答依据</h4>
+<pre>板证无法从工程和测量日志推算价格。本题应拒答，不返回工程证据。</pre></article></div>
+<details class="sources"><summary>模型文件与版本</summary><p><strong>Qwen/Qwen3-0.6B-GGUF</strong> · Qwen3-0.6B-Q8_0.gguf<br>版本 <code>1eaf4d9657fe65ad10a51eab76a8db5b363bddaa</code><br>SHA-256 <code>9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031</code></p><p><strong>HuggingFaceTB/SmolLM2-360M-Instruct-GGUF</strong> · smollm2-360m-instruct-q8_0.gguf<br>版本 <code>2633adad3eb0aec759aec7f41db367d974571ecf</code><br>SHA-256 <code>48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201</code></p><p><strong>ibm-granite/granite-4.0-350m-GGUF</strong> · granite-4.0-350m-Q4_K_M.gguf<br>版本 <code>75119b68a6ed20831cffe953629acfad5944ca28</code><br>SHA-256 <code>771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52</code></p><p><strong>openbmb/MiniCPM5-1B-GGUF</strong> · MiniCPM5-1B-Q4_K_M.gguf<br>版本 <code>075694439cc4b49f0fdf565c7e99e72d8ef29379</code><br>SHA-256 <code>81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa</code></p><p><strong>allenai/OLMo-2-0425-1B-Instruct-GGUF</strong> · OLMo-2-0425-1B-Instruct-Q4_K_S.gguf<br>版本 <code>62f8c199538474c3e33ed5d7e0580abd66686a27</code><br>SHA-256 <code>343d0620aacc694fff753ac4298f330deb184b9755976d7b43737c9fd596c573</code></p></details>
+</main><footer>仅反映这组公开样例的测试结果，不代表通用能力或赛事认定。表笔记录均为模拟输入。</footer></html>

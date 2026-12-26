@@ -13,6 +13,17 @@
 @media print{body,html{color:black;background:white;font-size:11pt}.nav,.hero,.dashboard,.foot,#toast{display:none!important}#paper{display:block}table{border-collapse:collapse;width:100%;margin:10px 0;overflow-wrap:anywhere}th,td{border:1px solid #888;padding:6px;font-size:9pt;text-align:left}thead{display:table-header-group}tr{break-inside:avoid}small{font-size:9pt;overflow-wrap:anywhere}@page{margin:14mm}}
 .pairBox{margin-top:12px;border:1px solid #c9e0d5;border-radius:10px;padding:12px;background:#f7faf7}.pairBox h3{font-size:14px;letter-spacing:0}.pairBox button{padding:8px 10px;flex:1;white-space:normal;word-break:break-word}.pairBox .row{margin-top:9px;gap:6px}.pairBox p{margin-top:5px;line-height:1.5}.pairBox .buttons{display:flex;gap:7px}.board .legend{max-width:95%;overflow:hidden}.board .legend span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}#trace[aria-pressed=false]{color:#879994;background:#f1f3f2;text-decoration:line-through}.panelbar{flex-wrap:wrap}.dashboard>*{min-width:0}.hero>div{min-width:0}.hero .sub{overflow-wrap:anywhere}.seg{max-width:100%}.point div{min-width:0}
 @media(max-width:595px){.panelbar{gap:7px}.panelbar h2{font-size:14px}.panelbar button{padding:6px 7px}.panelbar .row{width:100%}.panelbar .row button{flex:1}.board svg{height:218px}.info .mono{font-size:13px}.nav button,.nav .action{gap:4px}.dashboard .inspector{padding-top:14px}.panelbar:has(button) h2{display:none}.board .legend{font-size:11px}.metric .big{font-size:19px}.big span{font-size:14px}}
+.locate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.locate button{flex-direction:column;gap:3px;min-height:48px;padding:6px 2px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.locate .mono{font-size:12px}.locate button:not(:disabled){color:var(--accent);border-color:#b5d6ca}
+.locate button:disabled{opacity:1;color:var(--dim);background:#f4f7f3}
+.locate button.danger{color:var(--warm);border-color:#efc3b5;background:#fff4ee}
+.conflict{margin-top:12px;padding:10px 11px;background:#fff4e6;color:#793821;border-radius:10px;font-size:13px;line-height:1.5}
+.conflict h3{font-size:14px}.conflict .row{margin:6px 0;gap:5px;max-height:110px;overflow:auto}
+.conflict button{font:600 13px/20px var(--mono);padding:5px;border-color:#dfb28f}
+.conflict button[aria-current=step]{background:#8a391c;color:white;border-color:#8a391c}
+.conflict button:focus-visible{outline-offset:-3px}
+@media(max-width:380px){.steps button{padding:9px 5px}.steps{gap:4px}}
 </style></head>
 <body><div style="background:#0c322f;color:#bce0d3;padding:9px max(16px,3vw);font:14px/1.5 system-ui;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap"><a style="color:#fff" href="../../#lab">← 返回验线练习</a><span>公开样板 · 仅模拟，关闭前请导出</span><a style="color:#fff" href="../../demo/">查看演示 ↗</a></div>
 <header class="nav"><div class="wrap">
@@ -178,11 +189,12 @@ map.onpointerup=map.onpointercancel=()=>{drag=null};
 map.onwheel=e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();scale(e.deltaY>0?.85:1.17)}};
 const side=$('detail');
 function jump(i){if(i<0||i>=steps.length)return;mode='measure';cur=i;choice=null;if(!follow)resetView();show()}
-function diagnostics(group,target,links=true){
+function diagnostics(group,target,conflict,links=true){
  const pair=p.diagnosis?.[target];if(!pair)return;
  const section=el('div','pairBox'),[first,second]=[pair.current,pair.previous].map(id=>steps[byId.get(id)]);
  const [a,b]=[results[first.id],results[second.id]];
- const msg=![a,b].every(v=>['open','closed'].includes(v))?'固定 '+target+'，另一支表笔依次接触两个未换网的参照脚。':
+ const msg=conflict?'记录存在通断矛盾，请先复测再判定线序。':
+   ![a,b].every(v=>['open','closed'].includes(v))?'固定 '+target+'，另一支表笔依次接触两个未换网的参照脚。':
    a==='closed'&&b==='open'?'两项与新版线序相符。':a==='open'&&b==='closed'?'两项更接近旧版线序，核对板号和方向。':
    a==='open'?'两项皆断，检查接触和断线。':'两项皆通，复核测点并排查跨网短接。';
  section.append(el('h3','','辨别新旧线序  ·  '+target),el('p','sub',msg));
@@ -193,7 +205,7 @@ function diagnostics(group,target,links=true){
  });
  section.append(row);group.append(section);
 }
-function review(){
+function review(conflict){
  const items=d.issues;
  side.append(heading('改版复核',items.length+' 项'));
  const box=el('div','box '+d.status);
@@ -203,6 +215,7 @@ function review(){
   !d.baseline?'在 check 命令中加上 --base 旧版工程 或 --lock 规格文件，生成版本对比。':gate.length?'先核对旧接口规格与新版原理图，处理完再放行。':
   items.length?'需人工核实物理位置、尺寸或网名变化是否影响装配。':'在所选范围内未发现脚位差异，仍需检查铜层和实物。'));
  side.append(box);
+ if(conflict)conflictNotice(conflict);
  const scope=d.baseline?.refs?.length?d.baseline.refs.join('、'):'全板';
  side.append(el('p','sub','对照范围  '+scope+'    ·    位移阈值 '+d.tolerance+' mm'));
  const list=el('div','list');
@@ -224,7 +237,7 @@ function review(){
   }
   side.append(detail);
   const related=steps.findIndex(x=>x.kind==='join'&&[x.a,x.b].includes(item.key));
-  if(p.diagnosis?.[item.key])diagnostics(side,item.key);
+  if(p.diagnosis?.[item.key])diagnostics(side,item.key,conflict);
   else if(related!==-1)side.append(button('查看关联测点  →',()=>jump(related),'solid fill'));
   else if(steps.length)side.append(button('查看检查计划  →',()=>jump(0),'solid fill'));
  }else if(steps.length)side.append(button('开始检查  →',()=>jump(0),'solid fill'));
@@ -235,13 +248,89 @@ function mark(result){
  if(result)results[id]=result;else delete results[id];
  show();
 }
-function measure(){
- const done=steps.filter(x=>['符合','异常'].includes(ack(x))).length,bad=steps.filter(x=>ack(x)==='异常');
+function queues(){
+ const groups={'异常':[],'待复测':[],'未测':[]};
+ steps.forEach((step,i)=>groups[ack(step)]?.push(i));
+ return groups;
+}
+function shortcuts(groups){
+ const nav=el('div','locate');
+ nav.setAttribute('role','group');nav.setAttribute('aria-label','按状态循环查找下一项');
+ for(const [name,items] of Object.entries(groups)){
+  const target=items.find(i=>i>cur)??items[0];
+  const hint=!items.length?'—':target===cur?'当前项':'→ '+steps[target].id;
+  const btn=button(name+' '+items.length,()=>{
+   jump(target);
+   // The inspector is rebuilt on each jump. Keep keyboard focus on this shortcut.
+   const updated=$(btn.id);
+   (updated.disabled?$('reading'):updated).focus({preventScroll:true});
+  },name==='异常'&&items.length?'danger':'');
+  btn.id='locate-'+name;
+  btn.disabled=!items.length||target===cur;
+  btn.append(el('span','mono',hint));
+  if(!btn.disabled)btn.title='转到下一项'+name+' · '+steps[target].id;
+  nav.append(btn);
+ }
+ side.append(nav);
+}
+// Match analysis.audit: only observed continuity contributes an edge.
+// Preserve plan order to break ties between equally short paths.
+function readoutConflicts(plan,readings){
+ const links=new Map(),component=new Map();
+ for(const {id,a,b} of plan){
+  if(readings[id]!=='closed')continue;
+  if(!links.has(a))links.set(a,[]);
+  if(!links.has(b))links.set(b,[]);
+  links.get(a).push([b,id]);links.get(b).push([a,id]);
+ }
+ for(const root of links.keys()){
+  if(component.has(root))continue;
+  const stack=[root];component.set(root,root);
+  while(stack.length)for(const [other] of links.get(stack.pop())){
+   if(!component.has(other)){component.set(other,root);stack.push(other)}
+  }
+ }
+ const contradicted=plan.filter(({id,a,b})=>readings[id]==='open'&&component.has(a)&&component.get(a)===component.get(b));
+ if(!contradicted.length)return null;
+ // One breadth-first search, even if many opens are contradicted.
+ const {a:start,b:end}=contradicted[0],parent=new Map([[start,null]]),queue=[start];
+ for(let i=0;!parent.has(end);i++){
+  const current=queue[i];
+  for(const [other,id] of links.get(current)){
+   if(!parent.has(other)){parent.set(other,[current,id]);queue.push(other)}
+  }
+ }
+ const path=[];
+ for(let at=end;at!==start;){
+  const [previous,id]=parent.get(at);path.push(id);at=previous;
+ }
+ return {open:contradicted.map(step=>step.id),path:path.reverse()};
+}
+function conflictNotice({open,path}){
+ const box=el('section','conflict'),route=el('div','row');
+ box.setAttribute('role','status');route.id='retest';
+ box.append(el('h3','','通断矛盾 · 断开与最短通路'+(open.length>1?'（首组）':'')));
+ for(const id of [open[0],...path]){
+  const btn=button((id===open[0]?'断 ':'通 ')+id,()=>{
+   const offset=route.scrollTop;
+   jump(byId.get(id));
+   $('retest').scrollTop=offset;
+   $(btn.id).focus({preventScroll:true});
+  });
+  btn.id='retest-'+id;
+  if(mode==='measure'&&steps[cur].id===id)btn.setAttribute('aria-current','step');
+  route.append(btn);
+ }
+ box.append(route,el('p','','仅在稳定导通假设下成立。请先导出原始记录，再整组复测。'));
+ side.append(box);
+}
+function measure(conflict){
+ const groups=queues(),done=steps.length-groups['待复测'].length-groups['未测'].length;
  side.append(heading('双表笔检查',done+' / '+steps.length+' 已测'));
  const bar=el('div','progress'),fill=el('div');fill.style.width=(steps.length?100*done/steps.length:0)+'%';bar.append(fill);side.append(bar);
  if(!steps.length){side.append(el('p','advice','当前选择未形成点对，请扩大网络范围或调整可测面。'));return}
  const st=steps[cur],join=st.kind==='join';
- const when=el('div','when');
+ const when=el('div','when');when.id='reading';when.tabIndex=-1;
  when.append(el('span','count',st.id),el('strong','',join?'预期导通':'预期断开'),el('span','tag '+({'未测':'uncompared','待复测':'warn','异常':'fail'}[ack(st)]||''),ack(st)));
  side.append(when,el('p','sub',(join?'同网连通':'跨网隔离')+'  ·  表笔间距 '+fmt(st.distance)+' mm'));
  const points=el('div','points');
@@ -261,11 +350,16 @@ function measure(){
  const n=el('div','steps'),prev=button('← 上一步',()=>jump(cur-1)),next=button('下一步 →',()=>jump(cur+1),'solid');
  prev.disabled=cur===0;next.disabled=cur===steps.length-1;
  n.append(prev,button('待复测',()=>mark('skip')),button('撤销',()=>mark(null)),next);side.append(n);
- for(const [key,pair] of Object.entries(p.diagnosis||{}))if([pair.current,pair.previous].includes(st.id))diagnostics(side,key,false);
- if(bad.length){
-  const target=bad[0];const alert=button(bad.length+' 项异常 · 返回 '+target.id,()=>jump(byId.get(target.id)),'fill danger');
-  side.append(alert);
- }else if(done===steps.length){side.append(el('div','box','已记录的检查项均符合预期。本次未覆盖的点对仍需另行确认。'))}
+ shortcuts(groups);
+ if(conflict)conflictNotice(conflict);
+ for(const [key,pair] of Object.entries(p.diagnosis||{}))if([pair.current,pair.previous].includes(st.id))diagnostics(side,key,conflict,false);
+ if(done===steps.length){
+  const bad=groups['异常'].length,box=el('div','box'+(bad?' blocked':''));
+  box.append(el('strong','',bad?'已测完，仍有 '+bad+' 项异常':'已记录的检查项均符合预期'),
+   el('p','',bad?'先保存原始记录，再按异常项核对测点、接触和板面方向。':'本次未覆盖的点对仍需另行确认。关闭前请保存记录。'),
+   button('导出测量记录',exportLog,'fill'));
+  side.append(box);
+ }
  const sel=el('select');sel.setAttribute('aria-label','跳转到测量项');
  steps.forEach((x,i)=>{let o=el('option','',x.id+'  '+x.a+' ↔ '+x.b+' · '+ack(x));o.value=i;sel.append(o)});
  sel.value=cur;sel.onchange=()=>jump(Number(sel.value));side.append(sel);
@@ -273,8 +367,10 @@ function measure(){
  side.append(details);
 }
 function show(){
+ feedback('');
  for(let k of ['review','measure'])$(k).setAttribute('aria-pressed',mode===k);
- side.replaceChildren();if(mode==='review')review();else measure();draw();if(follow)focusPair();
+ const conflict=steps.some(step=>ack(step)==='异常')?readoutConflicts(steps,results):null;
+ side.replaceChildren();if(mode==='review')review(conflict);else measure(conflict);draw();if(follow)focusPair();
 }
 $('review').onclick=()=>{mode='review';choice=null;show()};
 $('measure').onclick=()=>{mode='measure';choice=null;show()};
@@ -331,7 +427,14 @@ $('upload').onchange=async e=>{
   if(o.schema!=='pinwitness/log-1'||o.plan!==p.id)throw Error('计划指纹不符，不可跨版本或跨范围导入');
   if(!o.results||typeof o.results!=='object'||Array.isArray(o.results)||!Object.entries(o.results).every(([k,v])=>byId.has(k)&&['open','closed','skip'].includes(v)))throw Error('记录中存在未知步骤或非法值');
   if(Object.keys(results).length&&!confirm('用所选记录替换当前页的测量记录？'))return;
-  results={...o.results};feedback('已导入 '+Object.keys(results).length+' 条记录。');mode='measure';choice=null;show();
+  results={...o.results};
+  const groups=queues(),first=groups['异常'][0]??groups['待复测'][0]??groups['未测'][0];
+  if(steps.length)jump(first??0);
+  else{mode='measure';choice=null;show()}
+  const note=first!==undefined?'已定位 '+steps[first].id+'（'+ack(steps[first])+'）。':
+   steps.length?'全部已测，未见异常。':'计划没有可测点对。';
+  feedback('已导入 '+Object.keys(results).length+' 条记录。'+note);
+  if(steps.length)$('reading').focus({preventScroll:true});
  }catch(error){feedback('导入失败 · '+error.message)}finally{e.target.value=''}
 };
 function paper(){

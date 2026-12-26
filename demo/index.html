@@ -39,7 +39,7 @@ footer{gap:8px 18px;padding:18px 0;margin-top:24px;color:#47615a;font-size:13px;
 <nav><a class="brand" href="../"><img src="../mark.svg" alt="">板证 PinWitness</a>
 <div class="links"><a href="../">验线练习</a><a href="../reports/diagnose/index.html">换脚报告</a><a href="https://github.com/jdk9/PinWitness">GitHub ↗</a></div></nav>
 <header><h1>两块板都通过了检查，旧线束还能用吗？</h1>
-<p>从原生工程找到换脚位置，再用两支表笔复核。全程 1 分 48 秒，静音中文字幕。</p></header>
+<p>从原生工程找到换脚位置，再用两支表笔复核。全程 1 分 48 秒，静音中文字幕。影片演示 1.0 的核心流程，1.1 另有<a href="../models/">本地模型实测对照</a>和读数矛盾演练。</p></header>
 <main>
 <div class="stage">
 <figure><video id="film" controls playsinline preload="metadata" poster="start.png" aria-label="板证 PinWitness 中文演示" aria-describedby="explain">
@@ -57,7 +57,7 @@ footer{gap:8px 18px;padding:18px 0;margin-top:24px;color:#47615a;font-size:13px;
 <button type="button" data-sec="83"><time datetime="PT83S">01:23</time><span>运行三项故障测试</span></button>
 </aside>
 </div>
-<div class="cards"><a class="cta" href="../">亲手试四个点对 →</a><a href="../reports/diagnose/index.html">查看双表笔报告</a><a href="https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip">下载离线检查台</a></div>
+<div class="cards"><a class="cta" href="../">亲手试四个点对 →</a><a href="../reports/diagnose/index.html">查看双表笔报告</a><a href="https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-lab.zip">下载离线检查台</a></div>
 <details><summary>逐段读演示内容</summary><ol>
 <li><time datetime="PT0S">00:00</time><span>两版的原理图和 PCB 都通过了检查，只有末端插座悄悄换了线序。</span></li>
 <li><time datetime="PT6S">00:06</time><span>在嘉立创 EDA 专业版 4.1.128 中分别实开两版，每版有五只四针插座。</span></li>
@@ -75,7 +75,7 @@ footer{gap:8px 18px;padding:18px 0;margin-top:24px;color:#47615a;font-size:13px;
 <li><time datetime="PT101.5S">01:41</time><span>下载仓库执行演示，或解压 PinWitness-lab.zip 直接体验四步复测。</span></li>
 </ol></details>
 </main>
-<footer><span>#嘉立创EDA AI生态热身赛</span><div class="links"><span class="chip">v1.0.0</span><a href="zh.vtt" download>字幕文件</a><a href="https://github.com/jdk9/PinWitness/releases/tag/v1.0.0">版本与校验值</a></div></footer>
+<footer><span>#嘉立创EDA AI生态热身赛</span><div class="links"><span class="chip">v1.1.0</span><a href="zh.vtt" download>字幕文件</a><a href="https://github.com/jdk9/PinWitness/releases/tag/v1.1.0">版本与校验值</a></div></footer>
 <script>
 const film=document.getElementById('film'), cues=Array.from(document.querySelectorAll('button[data-sec]'));
 function selectCue(){

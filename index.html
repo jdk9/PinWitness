@@ -32,7 +32,22 @@ button:disabled{cursor:default}button:not(:disabled):hover{filter:brightness(.94
 .queue [data-active=true]{box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:#f2fbf4}
 .queue b{color:var(--green)}.queue .bad{color:#a43814}.actions{display:flex;gap:8px;margin-top:auto}.actions button:first-child{flex-grow:1;background:var(--green);color:white;padding-inline:8px}
 .actions button:first-child:disabled{background:#dbe5de;color:#45645a}
+#followup:not([hidden]){display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+#followup>*{display:inline-flex;align-items:center;min-height:36px}
+#followup button{background:transparent;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .footnote{margin:12px 0 25px;display:block}.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.replay{margin-top:12px;display:grid;grid-template-columns:1.06fr 1fr;background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.circuit{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:12px;background:#e3f1e8 radial-gradient(#c4dccd 1px,transparent 1px) 0 0/15px 15px}
+.circuit svg{width:100%;max-width:445px;text-anchor:middle;font:650 15px ui-monospace,monospace}.circuit text{fill:currentColor}
+.circuit path{stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round}.circuit circle{fill:#fafcf3;stroke:var(--ink);stroke-width:4}
+.circuit [data-tone=closed]{color:var(--green)}.circuit [data-tone=bad]{color:#ae390f}
+.circuit [data-tone=skip]{color:#5a625d}.circuit [data-tone=skip] path{stroke-dasharray:4 7}
+.trials{min-width:0;padding:17px 20px;display:grid;gap:10px}
+.trials .switch{display:grid;grid-template-columns:auto auto auto}.trials button{font-size:14px;min-height:38px;padding:5px}
+.trials .status{min-height:0;padding:10px 12px}.trials strong{font-size:17px}
+.trials small{font-size:13px}.trials .status[data-tone=skip]{background:#f0f2ef;border-color:#79877f}
+@media(max-width:790px){.replay{grid-template-columns:minmax(0,1fr)}.trials{padding:13px}.circuit{padding:7px}.trials button{font-size:13px;padding:3px}.question{font-size:clamp(16px,4.8vw,21px);text-wrap:balance}}
+@media(max-width:430px){.circuit svg{font-size:16px}.trials .switch{gap:2px}}
 .deck a{display:block;color:var(--ink);background:white;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:18px}
 .deck a:first-child{border-color:var(--green)}.deck a:hover{background:#f5fff8}.deck h3{font-size:18px;color:var(--green);margin:5px 0}
 .deck p{font-size:14px;font-weight:400}.links{gap:9px 19px;margin:17px 0 24px;font-size:14px}summary{cursor:pointer;color:var(--green);font-weight:650}
@@ -41,9 +56,9 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 @media(max-width:790px){.lab{grid-template-columns:1fr}.dark,.controls{padding:18px}.diagram{max-width:365px}.deck{grid-template-columns:1fr}.controls{gap:12px}h1{margin-top:20px}.key,.dark small{font-size:13px}}
 @media(max-width:430px){.queue div{padding:8px;font-size:13px}.dark,.controls{padding:14px}.actions button{font-size:15px}.row h2{font-size:18px}.brand{font-size:16px}.switch button{padding:5px 12px}}
 .navlinks{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}.navlinks a{text-decoration:none}.navlinks a:hover{text-decoration:underline}.watch{display:inline-flex;padding:7px 14px;background:#006d57;border-radius:9px;color:white}
-@media(max-width:530px){nav{padding:14px 0;gap:14px}.navlinks{width:100%;justify-content:space-between;gap:8px}.watch{font-size:14px}.lab{margin-top:15px}.diagram{max-height:245px}.diagram svg{max-height:245px}.footnote{font-size:13px}h1{font-size:26px}}
+@media(max-width:530px){nav{padding:14px 0;gap:14px}.navlinks{width:100%;justify-content:space-between;gap:6px;font-size:13px}.watch{font-size:14px}.lab{margin-top:15px}.diagram{max-height:245px}.diagram svg{max-height:245px}.footnote{font-size:13px}h1{font-size:26px}}
 </style>
-<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="navlinks"><a class="watch" href="demo/">▶ 看演示 1:48</a><a href="https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip">离线包 ↓</a><a href="https://github.com/jdk9/PinWitness">GitHub ↗</a></div></nav>
+<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="navlinks"><a class="watch" href="demo/">▶ 看演示 1:48</a><a href="models/">看模型实测</a><a href="https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-lab.zip">离线包 ↓</a><a href="https://github.com/jdk9/PinWitness">GitHub ↗</a></div></nav>
 <header><h1>接到 J5，旧线束还能用吗？</h1>
 <p>两版都通过了设计检查。先在 A 版做四次模拟接触，再换 B 版重试，看看旧线束哪里需要改。</p></header>
 <section id="lab" class="lab" aria-label="双表笔线序演练">
@@ -58,9 +73,35 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <div class="row"><small>对照 B 版的预期</small><small id="counter" class="mono"></small></div>
  <div class="queue" id="queue"></div>
  <div class="actions"><button id="next" disabled>模拟接触</button><button id="reset">重置</button></div>
- <small>切换样板会清空这四步。这里不写入测量日志。</small>
+ <small id="hint">切换样板会清空这四步。这里不写入测量日志。</small>
+ <div id="followup" hidden><a href="reports/diagnose/index.html">查看 J5 换脚依据 ↗</a><button id="own" aria-controls="guide">复核自己的工程 ↓</button></div>
 </div></section>
 <small class="footnote">图中仅显示 J4、J5 和两者间的逻辑连接，方焊盘为 1 脚。模拟按原生工程的网名判通断，不推断实板是否有开路或短路。</small>
+<section id="replay" hidden aria-labelledby="question">
+<div class="row"><h2 class="question" id="question">为什么有一项异常，却要复测四步？</h2><small>B 版模拟记录 · 每次只改原记录中的一项，不写入日志</small></div>
+<div class="replay">
+ <div class="circuit">
+  <svg viewBox="0 0 360 132" role="img" aria-labelledby="routeTitle">
+   <title id="routeTitle">四步模拟读数</title>
+   <g id="leg0" transform="translate(24 44)"><path d="M0 0H104"/><text id="label0" x="52" y="27"></text></g>
+   <g id="leg1" transform="translate(128 44)"><path id="bridge" d="M0 0H104"/><text id="label1" x="52" y="27"></text></g>
+   <g id="leg2" transform="translate(232 44)"><path d="M0 0H104"/><text id="label2" x="52" y="27"></text></g>
+   <g id="leg3"><path d="M24 44V97H168L189 87M192 97H336V44"/><text id="label3" x="180" y="121"></text></g>
+   <circle cx="24" cy="44" r="6"/><circle cx="128" cy="44" r="6"/><circle cx="232" cy="44" r="6"/><circle cx="336" cy="44" r="6"/>
+   <text id="pin0" x="24" y="21"></text><text id="pin1" x="128" y="21"></text><text id="pin2" x="232" y="21"></text><text id="pin3" x="336" y="21"></text>
+  </svg>
+ </div>
+ <div class="trials">
+  <div class="switch" role="group" aria-label="切换模拟记录">
+   <button id="original">原记录</button><button id="skip">跳过 P012</button><button id="retest">W001 复测为断</button>
+  </div>
+  <div role="status" aria-atomic="true">
+   <div class="status" id="finding"><strong id="outcome"></strong><p id="reason"></p></div>
+   <small id="scope"></small>
+  </div>
+ </div>
+</div>
+</section>
 <section><h2>打开完整报告</h2><p style="font-size:14px;margin-top:6px">这里展示公开样板，点测结果均为模拟。自己的工程和实测记录请留在离线检查台。</p>
 <div class="deck">
 <a href="reports/diagnose/index.html"><small>01 &nbsp; · &nbsp; B 对 A</small><h3>找出换脚位置 ↗</h3><p>选 J5.3，查看源文件行号和配对步骤。下载下方的模拟记录，再用报告的「导入记录」检查两条异常。</p></a>
@@ -70,19 +111,23 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 <div class="links">
  <a href="reports/diagnose/probes.csv" download>双表笔清单 CSV</a>
  <a href="reports/diagnose/report.json" download>证据 JSON</a>
- <a href="examples/simulated-old.json" download>模拟记录</a>
+ <a href="examples/simulated-old.json" download>模拟换版记录</a>
+ <a href="examples/simulated-conflict.json" download>模拟矛盾记录</a>
  <a href="docs/cards/R001.svg">换脚图卡</a>
- <a href="https://github.com/jdk9/PinWitness/blob/v1.0.0/examples/README.md">原生样板说明</a>
+ <a href="https://github.com/jdk9/PinWitness/blob/v1.1.0/examples/README.md">原生样板说明</a>
  <a href="docs/evidence/console.json" download>运行记录</a>
 </div></section>
-<details><summary>在本机复核自己的工程</summary>
-<p>先<a href="https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip">下载检查台</a>，解压后在目录中运行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
+<section><h2>读同一份工程，五个本地模型怎么回答？</h2>
+<p>模型只负责选择查询主题。脚号、图纸行号和通断预期都取自本机计算。<a href="models/index.html">查看十道中英文问题的逐题记录和误答 ↗</a></p></section>
+<details id="guide"><summary id="guideTitle">在本机复核自己的工程</summary>
+<p>先<a href="https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-lab.zip">下载检查台</a>，解压后在目录中运行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 -X utf8 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
 <pre>python3 pinwitness.pyz check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o my-report
 python3 pinwitness.pyz audit my-report/report.json examples/simulated-old.json</pre>
-<p>把两份样板的路径换成自己的新旧工程路径。报告保留设计数据，分享前请核准权限。仅对断电、未装元件、没有外部接线的独立裸板做表笔检查。实测请在完整报告中记录并单独导出。</p>
+<p>复核自己的工程时，把第一条命令中的 <code>examples/LineCheck-B</code> 和 <code>examples/LineCheck-A</code> 分别换成新版和旧版工程路径。运行后打开 <code>my-report/index.html</code>，核对差异和测点。</p>
+<p>仅对断电、未装元件、没有外部接线的独立裸板做表笔检查。实测后点「导出记录」，用导出的文件替换第二条命令中的模拟记录。下次打开同一报告可导入记录，按异常、待复测或未测逐项查找。报告保留设计数据，分享前请核准权限。</p>
 </details>
 <footer><span>#嘉立创EDA AI生态热身赛</span><span><a href="LICENSE">软件 MIT</a> &nbsp; <span class="sep">/</span> &nbsp; <a href="examples/LICENSE-CERN-OHL-P-2.0.txt">样板 CERN-OHL-P-2.0</a></span></footer>
-<script id="fixture" type="application/json">{"boards": {"A": {"J4.1": "GND", "J4.2": "3V3", "J4.3": "SDA", "J4.4": "SCL", "J5.1": "GND", "J5.2": "3V3", "J5.3": "SDA", "J5.4": "SCL"}, "B": {"J4.1": "GND", "J4.2": "3V3", "J4.3": "SDA", "J4.4": "SCL", "J5.1": "GND", "J5.2": "3V3", "J5.3": "SCL", "J5.4": "SDA"}}, "steps": [{"anchor": "J4.4", "expected": true, "id": "P012", "target": "J5.3"}, {"anchor": "J4.3", "expected": false, "id": "W001", "target": "J5.3"}, {"anchor": "J4.3", "expected": true, "id": "P016", "target": "J5.4"}, {"anchor": "J4.4", "expected": false, "id": "W002", "target": "J5.4"}]}</script>
+<script id="fixture" type="application/json">{"boards": {"A": {"J4.1": "GND", "J4.2": "3V3", "J4.3": "SDA", "J4.4": "SCL", "J5.1": "GND", "J5.2": "3V3", "J5.3": "SDA", "J5.4": "SCL"}, "B": {"J4.1": "GND", "J4.2": "3V3", "J4.3": "SDA", "J4.4": "SCL", "J5.1": "GND", "J5.2": "3V3", "J5.3": "SCL", "J5.4": "SDA"}}, "replay": {"cases": {"original": {"audit": {"conflicts": {"open": ["W002"], "path": ["P012", "W001", "P016"]}, "failed": ["W001"], "pending": ["P001", "P002", "P003", "P004", "P005", "P006", "P007", "P008", "P009", "P010", "P011", "P013", "P014", "P015", "P017", "P018", "P019", "P020", "P021", "P022"], "status": "failed", "tested": 4}, "readings": {"P012": "closed", "P016": "closed", "W001": "closed", "W002": "open"}}, "retest": {"audit": {"failed": [], "pending": ["P001", "P002", "P003", "P004", "P005", "P006", "P007", "P008", "P009", "P010", "P011", "P013", "P014", "P015", "P017", "P018", "P019", "P020", "P021", "P022"], "status": "incomplete", "tested": 4}, "readings": {"P012": "closed", "P016": "closed", "W001": "open", "W002": "open"}}, "skip": {"audit": {"failed": ["W001"], "pending": ["P001", "P002", "P003", "P004", "P005", "P006", "P007", "P008", "P009", "P010", "P011", "P012", "P013", "P014", "P015", "P017", "P018", "P019", "P020", "P021", "P022"], "status": "failed", "tested": 3}, "readings": {"P012": "skip", "P016": "closed", "W001": "closed", "W002": "open"}}}, "order": ["P012", "W001", "P016", "W002"], "pins": ["J4.4", "J5.3", "J4.3", "J5.4"]}, "steps": [{"anchor": "J4.4", "expected": true, "id": "P012", "target": "J5.3"}, {"anchor": "J4.3", "expected": false, "id": "W001", "target": "J5.3"}, {"anchor": "J4.3", "expected": true, "id": "P016", "target": "J5.4"}, {"anchor": "J4.4", "expected": false, "id": "W002", "target": "J5.4"}]}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -120,6 +165,7 @@ if(data.steps){
   const next=steps[Math.min(tested,steps.length-1)],done=tested===steps.length;
   $('a').setAttribute('aria-pressed',rev==='A');$('b').setAttribute('aria-pressed',rev==='B');
   $('next').disabled=done;$('next').textContent=done?'已完成四步':'模拟接触 '+next.anchor;
+  $('hint').hidden=done;$('followup').hidden=!done;
   $('counter').textContent=tested+' / '+steps.length+'  ·  '+count+' 项不符';
   $('queue').replaceChildren();
   steps.forEach((s,i)=>{
@@ -139,8 +185,36 @@ if(data.steps){
  }
  $('next').onclick=()=>{if(tested<steps.length)tested++;render()};
  $('reset').onclick=()=>{tested=0;render()};
+ $('own').onclick=()=>{$('guide').open=true;$('guideTitle').focus();$('guide').scrollIntoView({block:'start'})};
  for(const key of ['a','b'])$(key).onclick=()=>{if(rev!==key.toUpperCase()){rev=key.toUpperCase();tested=0;render()}};
  render();
+}
+if(data.replay){
+ const {cases,pins,order}=data.replay;
+ const names={closed:'通',open:'断',skip:'跳过'};
+ pins.forEach((pin,i)=>$('pin'+i).textContent=pin);
+ function replay(key){
+  const {readings,audit}=cases[key], conflict=audit.conflicts;
+  for(const name of Object.keys(cases))$(name).setAttribute('aria-pressed',name===key);
+  const labels=order.map((id,i)=>{
+   const value=readings[id],label=id+' '+names[value];
+   $('leg'+i).dataset.tone=audit.failed.includes(id)?'bad':value;
+   $('label'+i).textContent=label;
+   return label;
+  });
+  $('bridge').setAttribute('d',readings.W001==='open'?'M0 0H40L61 -10M64 0H104':'M0 0H104');
+  $('routeTitle').textContent=pins.join(' 至 ')+'，依次为 '+labels.slice(0,3).join('、')+'。首尾之间 '+labels[3];
+  $('finding').dataset.alert=String(Boolean(conflict));
+  $('finding').dataset.tone=key;
+  $('outcome').textContent=audit.failed.length+' 项异常 · '+(conflict?(conflict.path.length+1)+' 步读数矛盾':
+   audit.failed.length?'缺少一段通路证据':'四步都符合 B 版预期');
+  $('reason').textContent=conflict?'W001 应断却通。上方三段都通，首尾的 W002 却记为断。接触稳定时四步互相矛盾，无法断定哪步有误。请保留原记录，整组复测。':
+   audit.failed.length?'W001 仍应断却通。跳过 P012 后，无法再从上方三段推断首尾导通。跳过不代表断开。':
+   '假设 W001 复测为断，上方通路随之断开，与 W002 的读数不再矛盾。其他测点仍需检查。';
+  $('scope').textContent='完整计划已测 '+audit.tested+' / '+(audit.tested+audit.pending.length)+' 步 · '+audit.pending.length+' 步待测'+(readings.P012==='skip'?'（含跳过的 P012）':'');
+ }
+ for(const key of Object.keys(cases))$(key).onclick=()=>replay(key);
+ replay('original');$('replay').hidden=false;
 }
 </script>
 </html>
