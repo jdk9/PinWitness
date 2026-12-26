@@ -1,0 +1,105 @@
+{
+  "source": "examples/LineCheck-A/pcb/PCB1.epcb2",
+  "sha256": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+  "cases": [
+    {
+      "case": "disconnect",
+      "change": {
+        "line": 249,
+        "field": "padNet",
+        "before": "SDA",
+        "after": ""
+      },
+      "file": "disconnect.epcb2",
+      "sha256": "7936ef59434801da0398c68daf2fa40c2c56f717f6fd2657c0bc92f103067f94",
+      "exit": 1,
+      "result": "blocked",
+      "issues": [
+        {
+          "key": "J5.3",
+          "kind": "disconnected"
+        }
+      ],
+      "stdout": [
+        "disconnect · 20 个焊盘 / 4 个网络 · 接口不兼容",
+        "  漏接  J5.3  SDA → 未接  [disconnect.epcb2:249]",
+        "    基准  LineCheck-A / PCB1.epcb2:249",
+        "    新版  disconnect / disconnect.epcb2:249",
+        "同网检查 36 → 15 次 · 跨网隔离 6/6 对 · 实物未测",
+        "打开 <report>/index.html"
+      ],
+      "stderr": []
+    },
+    {
+      "case": "move",
+      "change": {
+        "line": 251,
+        "field": "x",
+        "before": 1800.0,
+        "after": 1810.0
+      },
+      "file": "move.epcb2",
+      "sha256": "fea5be47b3aa9d7c88f4e37821609bb334e47fb39abd4ef3cc9152942320eaca",
+      "exit": 0,
+      "result": "review",
+      "issues": [
+        {
+          "key": "J5.1",
+          "kind": "moved",
+          "mm": 0.254
+        },
+        {
+          "key": "J5.2",
+          "kind": "moved",
+          "mm": 0.254
+        },
+        {
+          "key": "J5.3",
+          "kind": "moved",
+          "mm": 0.254
+        },
+        {
+          "key": "J5.4",
+          "kind": "moved",
+          "mm": 0.254
+        }
+      ],
+      "stdout": [
+        "move · 20 个焊盘 / 4 个网络 · 请人工复核",
+        "  位置变化  J5.1  GND → GND  Δ 0.254 mm  [move.epcb2:247]",
+        "    基准  LineCheck-A / PCB1.epcb2:247",
+        "    新版  move / move.epcb2:247",
+        "  位置变化  J5.2  3V3 → 3V3  Δ 0.254 mm  [move.epcb2:248]",
+        "    基准  LineCheck-A / PCB1.epcb2:248",
+        "    新版  move / move.epcb2:248",
+        "  位置变化  J5.3  SDA → SDA  Δ 0.254 mm  [move.epcb2:249]",
+        "    基准  LineCheck-A / PCB1.epcb2:249",
+        "    新版  move / move.epcb2:249",
+        "  位置变化  J5.4  SCL → SCL  Δ 0.254 mm  [move.epcb2:250]",
+        "    基准  LineCheck-A / PCB1.epcb2:250",
+        "    新版  move / move.epcb2:250",
+        "同网检查 40 → 16 次 · 跨网隔离 6/6 对 · 实物未测",
+        "打开 <report>/index.html"
+      ],
+      "stderr": []
+    },
+    {
+      "case": "missing",
+      "change": {
+        "line": 255,
+        "field": "value",
+        "before": "12d6f26cd88e938a",
+        "after": "not-in-library"
+      },
+      "file": "missing.epcb2",
+      "sha256": "f1e08562a2917aebe52e068469a3a6861ff99fbd9e965dccd6d09d3c961642af",
+      "exit": 2,
+      "result": "input-error",
+      "issues": [],
+      "stdout": [],
+      "stderr": [
+        "输入或输出错误 · missing.epcb2:251 · J5 缺失封装或无焊盘 not-in-library"
+      ]
+    }
+  ]
+}
