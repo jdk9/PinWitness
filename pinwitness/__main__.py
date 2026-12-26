@@ -52,10 +52,12 @@ def parser():
     scan.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
     scan.add_argument("--strict", action="store_true", help="将需复核项也作为失败处理")
     scan.add_argument("--diagnose", action="store_true", help="找两个未换网参照脚，补充区分新旧线序的对照检查")
+    scan.add_argument("--explain", action="store_true", help="逐条列出基准和新版的 PAD_NET 行号")
     scan.add_argument("-o", "--out", type=Path, default=Path("reports/local"), help="报告目录")
     auditp = sub.add_parser("audit", help="对照原计划复核手工测量记录")
     auditp.add_argument("report", type=Path)
     auditp.add_argument("log", type=Path)
+    auditp.add_argument("--explain", action="store_true", help="附加异常点对、预期通断和实际填报值")
     return ap
 
 
@@ -72,7 +74,15 @@ def execute(args):
         fingerprint = _hash([repro["digest"], {k:v for k,v in plan.items() if k!="id"}])
         if fingerprint != plan["id"]:
             raise BoardError("计划内容与其指纹不一致")
-        r = audit(plan, jsonfile(args.log))
+        log = jsonfile(args.log)
+        r = audit(plan, log)
+        if args.explain:
+            failed = set(r["failed"])
+            r["mismatches"] = [
+                dict(id=s["id"], a=s["a"], b=s["b"],
+                     expected="closed" if s["kind"] == "join" else "open",
+                     recorded=log["results"][s["id"]])
+                for s in plan["steps"] if s["id"] in failed]
         print(json.dumps(r, ensure_ascii=False))
         return dict(observed=0, incomplete=3, failed=4)[r["status"]]
     board = load(args.project, args.board)
@@ -105,6 +115,11 @@ def execute(args):
             extra = "  " + " ".join(["−"+k for k in it["removed"]]+["+"+k for k in it["added"]])
         source = board.source if new else lock.get("source","基准")
         print(f"  {NAMES[it['kind']]}  {it['key']}  {_desc(old)} → {_desc(new)}{extra}  [{source}:{e.get('evidence',{}).get('mapping','?')}]")
+        if args.explain:
+            for label, pin, origin in (("基准", old, lock), ("新版", new, result)):
+                where = (f"{origin['name']} / {origin['source']}:{pin['evidence']['mapping']}"
+                         if pin else "无该物理脚")
+                print(f"    {label}  {where}")
     print(f"同网检查 {summary['naive']} → {summary['joins']} 次 · 跨网隔离 {summary['isolate']}/{summary['possible']} 对 · 实物未测")
     if args.diagnose:
         tests = result["plan"]["diagnosis"]

@@ -50,6 +50,10 @@ class CommandLine(Workspace):
         self.assertIn("J5.3", proc.stdout)
         self.assertIn("J5.4", proc.stdout)
         self.assertIn("PCB1.epcb2:", proc.stdout)
+        lines = self.invoke(1, "check", B, "--base", A, "--explain", "-o", dst)
+        for number in (249,250):
+            for rev, side in (("A", "基准"), ("B", "新版")):
+                self.assertIn(f"{side}  LineCheck-{rev} / PCB1.epcb2:{number}", lines)
         self.assertEqual({p: p.read_bytes() for p in before}, before)
         self.assertEqual(json.loads((dst / "report.json").read_text("utf-8"))["status"], "blocked")
 
@@ -132,9 +136,16 @@ class CommandLine(Workspace):
             recorded = self.write("record.json", packed(log))
             verdict = json.loads(self.invoke(code, "audit", report, recorded))
             self.assertEqual(verdict["status"], status)
+            explained = json.loads(self.invoke(code, "audit", report, recorded, "--explain"))
+            detail = explained.pop("mismatches")
+            self.assertEqual(explained, verdict)
+            step = plan["steps"][0]
+            self.assertEqual(detail, [dict(id=first, a=step["a"], b=step["b"],
+                                          expected="closed", recorded="open")] if code == 4 else [])
         other = self.check(0, B, folder="other")
         self.assertNotEqual(other["plan"]["id"], plan["id"])
         self.invoke(2, "audit", self.work / "other/report.json", recorded)
+        self.invoke(2, "audit", self.work / "other/report.json", recorded, "--explain")
         for change in [dict(schema="pinwitness/report-2"), dict(digest="0" * 64), dict(plan=None)]:
             altered = self.write("altered.json", packed({**doc, **change}))
             self.invoke(2, "audit", altered, recorded)
