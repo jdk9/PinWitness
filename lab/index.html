@@ -27,6 +27,9 @@ button:disabled{cursor:default}button:not(:disabled):hover{filter:brightness(.94
 .queue [data-active=true]{box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:#f2fbf4}
 .queue b{color:var(--green)}.queue .bad{color:#a43814}.actions{display:flex;gap:8px;margin-top:auto}.actions button:first-child{flex-grow:1;background:var(--green);color:white;padding-inline:8px}
 .actions button:first-child:disabled{background:#dbe5de;color:#45645a}
+#followup:not([hidden]){display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+#followup>*{display:inline-flex;align-items:center;min-height:36px}
+#followup button{background:transparent;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .footnote{margin:12px 0 25px;display:block}.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .deck a{display:block;color:var(--ink);background:white;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:18px}
 .deck a:first-child{border-color:var(--green)}.deck a:hover{background:#f5fff8}.deck h3{font-size:18px;color:var(--green);margin:5px 0}
@@ -51,7 +54,8 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <div class="row"><small>对照 B 版的预期</small><small id="counter" class="mono"></small></div>
  <div class="queue" id="queue"></div>
  <div class="actions"><button id="next" disabled>模拟接触</button><button id="reset">重置</button></div>
- <small>切换样板会清空这四步。这里不写入测量日志。</small>
+ <small id="hint">切换样板会清空这四步。这里不写入测量日志。</small>
+ <div id="followup" hidden><a href="reports/diagnose/index.html">查看 J5 换脚依据 ↗</a><button id="own" aria-controls="guide">复核自己的工程 ↓</button></div>
 </div></section>
 <small class="footnote">图中仅显示 J4、J5 和两者间的逻辑连接，方焊盘为 1 脚。模拟按原生工程的网名判通断，不推断实板是否有开路或短路。</small>
 <section><h2>打开完整报告</h2>
@@ -68,11 +72,12 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <a href="examples/README.md">原生样板说明</a>
  <a href="docs/evidence/console.json">运行记录</a>
 </div></section>
-<details><summary>用附带程序复核自己的工程</summary>
+<details id="guide"><summary id="guideTitle">用附带程序复核自己的工程</summary>
 <p>进入解压目录，在终端执行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
 <pre>python3 pinwitness.pyz check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o my-report
 python3 pinwitness.pyz audit my-report/report.json examples/simulated-old.json</pre>
-<p>把两份样板的路径换成自己的新旧工程路径。报告保留设计数据，分享前请核准权限。仅对断电、未装元件、没有外部接线的独立裸板做表笔检查。实测请在完整报告中记录并单独导出。</p>
+<p>复核自己的工程时，把第一条命令中的 <code>examples/LineCheck-B</code> 和 <code>examples/LineCheck-A</code> 分别换成新版和旧版工程路径。运行后打开 <code>my-report/index.html</code>，核对差异和测点。</p>
+<p>仅对断电、未装元件、没有外部接线的独立裸板做表笔检查。实测后点「导出记录」，用导出的文件替换第二条命令中的模拟记录。下次打开同一报告可导入记录，按异常、待复测或未测逐项查找。报告保留设计数据，分享前请核准权限。</p>
 </details>
 <footer><span>#嘉立创EDA AI生态热身赛</span><span><a href="LICENSE">软件 MIT</a> &nbsp; <span class="sep">/</span> &nbsp; <a href="examples/LICENSE-CERN-OHL-P-2.0.txt">样板 CERN-OHL-P-2.0</a></span></footer>
 <script id="fixture" type="application/json">{}</script>
@@ -113,6 +118,7 @@ if(data.steps){
   const next=steps[Math.min(tested,steps.length-1)],done=tested===steps.length;
   $('a').setAttribute('aria-pressed',rev==='A');$('b').setAttribute('aria-pressed',rev==='B');
   $('next').disabled=done;$('next').textContent=done?'已完成四步':'模拟接触 '+next.anchor;
+  $('hint').hidden=done;$('followup').hidden=!done;
   $('counter').textContent=tested+' / '+steps.length+'  ·  '+count+' 项不符';
   $('queue').replaceChildren();
   steps.forEach((s,i)=>{
@@ -132,6 +138,7 @@ if(data.steps){
  }
  $('next').onclick=()=>{if(tested<steps.length)tested++;render()};
  $('reset').onclick=()=>{tested=0;render()};
+ $('own').onclick=()=>{$('guide').open=true;$('guideTitle').focus();$('guide').scrollIntoView({block:'start'})};
  for(const key of ['a','b'])$(key).onclick=()=>{if(rev!==key.toUpperCase()){rev=key.toUpperCase();tested=0;render()}};
  render();
 }
