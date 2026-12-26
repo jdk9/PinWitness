@@ -1,0 +1,123 @@
+"""Build an offline hardware revision lab from the checked-in native boards."""
+import json
+import sys
+import subprocess
+import tempfile
+from pathlib import Path
+from html.parser import HTMLParser
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build import build, pack, OUT
+
+EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
+            "examples/simulated-old.json"]
+for rev in ("A", "B"):
+    EXAMPLES.extend("examples/LineCheck-" + rev + "/" + rel for rel in
+                    (f"LineCheck-{rev}.eprj3", "pcb/PCB1.epcb2", "sch/Schematic1/P1.esch2",
+                     "sch/Schematic1/Schematic1.ecfg"))
+PROOFS = ["LICENSE", "docs/evidence/console.json", "docs/evidence/A.json", "docs/evidence/B.json",
+          "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
+A, B = ("examples/LineCheck-" + rev for rev in "AB")
+
+
+class Links(HTMLParser):
+    def __init__(self, names):
+        super().__init__()
+        self.names = names
+
+    def handle_starttag(self, tag, attrs):
+        for arg, path in attrs:
+            if arg in ("href", "src") and path not in self.names:
+                raise ValueError("Offline link is missing: " + str(path))
+
+
+def fixture(a, b):
+    # The visual exercise always uses the actual plans and net assignments.
+    if a["status"] != "compatible" or b["status"] != "blocked":
+        raise RuntimeError("The two reference boards are inconsistent")
+    boards = {name: {k: v["net"] for k, v in report["pads"].items() if v["ref"] in ("J4","J5")}
+              for name, report in (("A", a), ("B", b))}
+    expected = {"GND", "3V3", "SDA", "SCL"}
+    for board in boards.values():
+        for ref in ("J4", "J5"):
+            if {board[ref + "." + str(n)] for n in range(1, 5)} != expected:
+                raise ValueError("Unexpected signals in fixture")
+    plan = b["plan"]
+    index = {v["id"]: v for v in plan["steps"]}
+    steps = []
+    for key in ("J5.3", "J5.4"):
+        pair = plan["diagnosis"][key]
+        for anchor, num in zip(pair["anchors"], (pair["current"], pair["previous"])):
+            step = index[num]
+            if {step["a"],step["b"]} != {key,anchor} or not anchor.startswith("J4."):
+                raise ValueError("Unexpected partner")
+            expect = step["kind"] == "join"
+            for name, nets in boards.items():
+                if (nets[key] == nets[anchor]) != (expect if name == "B" else not expect):
+                    raise ValueError("Probe outcome disagrees with source")
+            steps.append(dict(target=key, anchor=anchor, id=num, expected=expect))
+    if [v["id"] for v in steps] != ["P012","W001","P016","W002"]:
+        raise ValueError("The four reference steps changed")
+    return {"boards": boards, "steps": steps}
+
+
+def run(workspace, code, *args):
+    result = subprocess.run([sys.executable,"-I","-X","utf8","pinwitness.pyz",*args],
+                            cwd=workspace, encoding="utf-8", capture_output=True)
+    if result.returncode != code:
+        raise ValueError(f"Expected {code}, got {result.returncode}: {result.stderr}")
+    return result.stdout
+
+
+def main():
+    build()
+    data = {name: (ROOT/name).read_bytes() for name in EXAMPLES + PROOFS}
+    data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
+    with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
+        d = Path(tmp)/"离线检查台 1.0"
+        for name, value in data.items():
+            out = d / name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(value)
+        reports = {}
+        for case, code, command in (
+            ("ok", 0, [A, "--base", A]),
+            ("diagnose", 1, [B, "--base", A, "--diagnose"]),
+            ("partial", 0, [A+"/pcb/PCB1.epcb2", "--face","bottom","--skip","J1.3",
+                            "--net","SDA","--net","SCL","--isolation","-1"])):
+            folder = "reports/" + case
+            run(d, code, "check", *command, "-o", folder)
+            for filename in ("report.json", "probes.csv", "index.html"):
+                key = folder + "/" + filename
+                data[key] = (d / key).read_bytes()
+            reports[case] = json.loads(data[folder + "/report.json"])
+        if reports["partial"]["plan"]["summary"]["accessible"] != 9:
+            raise ValueError("Incorrect bottom preview")
+        values = fixture(reports["ok"], reports["diagnose"])
+        template = (ROOT/"lab"/"index.html").read_text("utf-8")
+        token = '<script id="fixture" type="application/json">{}</script>'
+        if template.count(token) != 1:
+            raise ValueError("Missing fixture position")
+        stub = json.dumps(values,ensure_ascii=True,sort_keys=True).replace("<","\\u003c")
+        page = template.replace(token,token.replace("{}",stub))
+        Links(data).feed(page)
+        data["index.html"] = page.encode("utf-8")
+        target = OUT / "PinWitness-lab.zip"
+        pack(target, data)
+        test = Path(tmp)/"二次解压"
+        with ZipFile(target) as z:
+            if z.testzip() or sorted(data) != sorted(z.namelist()):
+                raise ValueError("Lab ZIP validation failed")
+            z.extractall(test)
+        log = "examples/simulated-old.json"
+        result = json.loads(run(test, 4, "audit", "reports/diagnose/report.json", log))
+        if result["failed"] != ["P012","W001"] or len(result["pending"]) != 22:
+            raise ValueError("Wrong replay outcome")
+        run(test, 2, "audit", "reports/ok/report.json", log)
+        print(f"OK  {len(data)} files, 3 reports, 4 paired steps, both audit cases")
+
+
+if __name__ == "__main__":
+    main()
