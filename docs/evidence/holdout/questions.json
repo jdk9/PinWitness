@@ -1,0 +1,22 @@
+[
+  ["zh", "从旧板改到新版，J5 上哪两根信号线的脚位互换了？", "changes"],
+  ["en", "Which checks in the bench log still have no measurement recorded?", "log"],
+  ["zh", "按整份检查计划做完一轮，一共要测多少对点、走多少个步骤？", "coverage"],
+  ["en", "With one meter lead on J5’s SDA pin, where on J4 should I put the other lead to get continuity by design?", "probes"],
+  ["zh", "这块板的 I²C 上拉电阻应该选多大才能跑到 400 kHz？", "other"],
+  ["en", "Did SDA and SCL keep their original pin assignments on J5 in the new board revision?", "changes"],
+  ["zh", "翻一下已经填过的实测记录，哪些点对的通断结果跟设计预期不一致？", "log"],
+  ["en", "How many distinct nets does the full inspection plan cover?", "coverage"],
+  ["zh", "想从 J4 往 J5 查 SCL，万用表两支表笔具体该碰哪两个焊盘？", "probes"],
+  ["en", "What is the maximum current rating of the connector fitted at J5?", "other"],
+  ["en", "Across the entire test plan, how many probe pairs are listed and how many steps are there in total?", "coverage"],
+  ["zh", "对照两版 PCB，J5 的 SDA 现在占的是旧版 SCL 的位置吗？", "changes"],
+  ["en", "Can you flag the measured pairs in the test log whose readings disagree with the expected connectivity?", "log"],
+  ["zh", "如果一支表笔接 J5 的 SDA，另一支接 J4 的 SCL，按图纸这两点应该导通吗？", "probes"],
+  ["en", "How long is the SCL trace between J4 and J5 on the new layout?", "other"],
+  ["zh", "看这次回填的检查表，还有哪些项目没测？", "log"],
+  ["en", "What changed in the J5 signal pinout between the two PCB files?", "changes"],
+  ["zh", "把整张检查表里重复出现的网络只算一次，实际安排检查的网络有几个？", "coverage"],
+  ["en", "Which pads on J4 and J5 form the intended end-to-end continuity test for SCL?", "probes"],
+  ["zh", "J4 这个连接器配套的线端插头是什么料号？", "other"]
+]

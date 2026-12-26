@@ -154,6 +154,8 @@ python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --top
 
 [五个模型逐题对照](https://jdk9.github.io/PinWitness/models/) · [精确版本、十道题、运行命令、预期与失败记录](docs/models.md)。仅核对存档可执行 `python3 -B -I tools/model_check.py --verify` 和 `python3 -B -m unittest tests.test_model_runs`。
 
+开发回归为 47/50。发布后改用 20 道未参与调试的新题，五个模型合计 51/100。遇到“还有哪些没测”之类的问题，请直接选 `--topic log --json` 查看 `evidence.pending`。[逐题查看错例与直接查询命令](https://jdk9.github.io/PinWitness/models/extra.html) · [新题和复现方法](docs/holdout.md)
+
 ### 助手技能
 
 随附 [可选技能](skills/pinwitness-review/SKILL.md) 把自然语言需求转成上述命令，再要求助手引用证据。下载 [技能包](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/pinwitness-review.zip) 后完整解压，可让助手按该目录的 `SKILL.md` 工作。示例请求为「线束按 A 版制作，B 版能否继续用？请给出源行号、两个参照脚和复测顺序。」[独立复核过程与边界](docs/method.md#助手接入)。
