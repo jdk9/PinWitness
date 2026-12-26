@@ -2,52 +2,45 @@
 from __future__ import annotations
 
 import os
+import json
 from pathlib import Path
 import subprocess
 import tempfile
 
 from .native import BoardError
+from . import intent
 
 TOPICS = {"changes": "接口变化", "probes": "双表笔步骤", "log": "测量记录", "coverage": "检查范围"}
-PROMPT = """Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).
-Show me the pin changes. -> changes
-Show me the failed readings. -> log
-How many tests are needed? -> coverage
-Where do the multimeter probes go? -> probes
-What is the price? -> other
-Did the pin assignments change? -> changes
-Which pads should I touch? -> probes
-What errors are in my measurement log? -> log
-How many nets are covered? -> coverage
-{q} ->"""
-BILINGUAL = """Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).
-哪些管脚调整过？ -> changes
-表笔要先接到哪两个测试点？ -> probes
-请检查这份测量记录中的异常项。 -> log
-这份计划检查了多少组连接？ -> coverage
-怎么买元件？ -> other
-What changed on this connector? -> changes
-Which recorded steps failed? -> log
-How many test pairs are planned? -> coverage
-How do I place the probes? -> probes
-What is the price? -> other
-Did the pin assignments change? -> changes
-Which pads should I touch? -> probes
-Show the failed readings from my log. -> log
-How many networks are included? -> coverage
-{q} ->"""
 GRAMMAR = r'root ::= " " ("changes" | "probes" | "log" | "coverage" | "other") "\n"'
 FLAGS = ("--device", "none", "-ngl", "0", "--no-op-offload", "--no-kv-offload",
          "--offline", "--no-warmup", "-t", "2", "-tb", "2", "--temp", "0",
          "--no-display-prompt", "--simple-io", "--no-escape", "--color", "off",
-         "--no-conversation", "-c", "1024", "-n", "7", "-r", "\n", "--grammar", GRAMMAR)
+         "--no-conversation", "-c", "2048", "-n", "7", "-r", "\n", "--grammar", GRAMMAR)
 
 
-def run_model(question, runner, model):
+def examples(choice):
+    """Retrieve local analogues and competing intents, without a test question index."""
+    support = [(x, t) for _, x, t in choice.neighbors if t == choice.topic][:4]
+    rivals = [t for _, t in choice.scores if t != choice.topic][:3]
+    contrast = [next((x, t) for _, x, t in choice.neighbors if t == rival) for rival in rivals]
+    return list(reversed(support + contrast))
+
+
+def prompt(question, choice):
+    pairs = {zh: en for _, zh, en in intent.table("phrases.tsv")}
+    lines = ["Topic classification. Use similar examples."]
+    for text, tag in examples(choice):
+        if text in pairs:
+            lines.append(f"{pairs[text]} -> {tag}")
+        lines.append(f"{text} -> {tag}")
+    request = "\n".join([*lines, f"{question.strip()} ->"])
+    if len(request.encode("utf-8")) > 2020:
+        raise BoardError("问题过长，请缩短或直接指定 --topic")
+    return request
+
+
+def run_model(question, runner, model, choice):
     """Run one trusted local binary with no report, board, log or shell arguments."""
-    if (not question or not question.strip() or not question.isprintable()
-            or len(question.encode("utf-8")) > 512):
-        raise BoardError("请使用一行非空的简短问题，上限 512 字节")
     if not runner or runner.name not in ("llama-completion", "llama-completion.exe") or not runner.is_file():
         raise BoardError("请用 --runner 指定本地 llama-completion 程序")
     if not model or model.suffix.lower() != ".gguf" or not model.is_file():
@@ -56,10 +49,9 @@ def run_model(question, runner, model):
     env = {k: os.environ[k] for k in ("SystemRoot", "WINDIR", "LANG") if k in os.environ}
     with tempfile.TemporaryDirectory(prefix="pw-query-") as folder:
         env.update(HOME=folder, USERPROFILE=folder, TMPDIR=folder, TEMP=folder, TMP=folder)
-        prompt = Path(folder) / "question.txt"
-        template = BILINGUAL if any("\u3400" <= c <= "\u9fff" for c in question) else PROMPT
-        prompt.write_bytes(template.format(q=question.strip()).encode("utf-8"))
-        cmd = [str(runner.resolve()), "-m", str(model.resolve()), *FLAGS, "-f", str(prompt)]
+        request = Path(folder) / "question.txt"
+        request.write_bytes(prompt(question, choice).encode("utf-8"))
+        cmd = [str(runner.resolve()), "-m", str(model.resolve()), *FLAGS, "-f", str(request)]
         try:
             proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True,
                                   cwd=folder, env=env, timeout=90)
@@ -74,12 +66,18 @@ def choose(topic, question, runner, model):
     if topic:
         if runner or model:
             raise BoardError("--topic 无需模型。使用模型时改用 --question")
-        return topic, None
-    raw = run_model(question, runner, model)
+        return topic, None, None
+    question = intent.validate(question)
+    if len(question) < 2:
+        raise BoardError("请用简短问题说明想查询的内容")
+    choice = intent.classify(question)
+    if not runner and not model:
+        return choice.topic, None, choice
+    raw = run_model(question, runner, model, choice)
     label = raw.strip()
     if label != "other" and label not in TOPICS:
         raise BoardError("未识别到可查的主题。请用 --topic 指定 " + " / ".join(TOPICS))
-    return label, raw
+    return label, raw, choice
 
 
 def _source(board, pad):
@@ -147,3 +145,54 @@ def answer(topic, doc, readings, names, verdict):
     lines.append(f"{plan['face']} · 计划 {plan['id'][:12]} · 仅供复核，不能证明实板质量")
     return dict(topic=topic, status=doc["status"], plan=plan["id"], board=doc["digest"],
                 baseline=old, evidence=evidence, text="\n".join(lines))
+
+
+def guide(topic, evidence):
+    """Extra detail for natural questions. Keep the structured evidence unchanged."""
+    if topic == "probes":
+        return [f"{key} 本版 {pair['nets'][0]} · 旧版 {pair['nets'][1]}"
+                for key, pair in evidence.items()]
+    if topic == "log" and evidence["pending"]:
+        pending = evidence["pending"]
+        extra = " … 完整编号见 --json 的 evidence.pending" if len(pending) > 36 else ""
+        return ["待测编号 " + "、".join(pending[:36]) + extra]
+    if topic == "coverage":
+        return ["计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。"]
+    return []
+
+
+def respond(args, result, readings, names, verdict):
+    """Resolve the requested view. A failed external run cannot silently become a local win."""
+    topic, raw, choice = choose(args.topic, args.question, args.runner, args.model)
+    conflict = choice is not None and choice.topic != topic
+    blocked = conflict and choice.topic == "other"
+    refused = topic == "other" or blocked
+    reply = (dict(topic="other", evidence=None) if refused
+             else answer(topic, result, readings, names, verdict))
+    if raw is not None:
+        reply["raw"] = raw
+    if conflict:
+        reply["disagreement"] = dict(index=choice.topic, model=topic)
+    if args.explain and choice:
+        reply["route"] = choice.explanation()
+    if refused:
+        if args.json:
+            print(json.dumps(reply, ensure_ascii=False))
+        reason = "本地选题与模型不一致" if conflict else "问题不在可查询范围内或意图不明确"
+        raise BoardError(reason + "。可以直接指定 --topic changes / probes / log / coverage")
+    if choice or args.explain:
+        lines = guide(topic, reply["evidence"])
+        if conflict:
+            lines.insert(0, f"选题有分歧。模型选择 {topic}，内置分类器建议 {choice.topic}。请核对主题。")
+        if args.explain and choice:
+            sample = choice.neighbors[0][1]
+            lines.append(f"内置模型建议 {choice.topic} · 相近例句「{sample}」")
+        if lines:
+            reply["guide"] = lines
+    if args.json:
+        print(json.dumps(reply, ensure_ascii=False))
+    else:
+        print(reply["text"])
+        for text in reply.get("guide", ()):
+            print(text)
+    return 0

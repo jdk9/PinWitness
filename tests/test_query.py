@@ -172,3 +172,40 @@ class QueryCLI(Workspace):
             with self.subTest(args=args):
                 self.cli("ask", *AB, *args, code=2)
         self.process.assert_not_called()
+
+    def test_built_in_questions_show_usable_evidence_and_do_not_launch_a_runner(self):
+        for text, topic, snippet in (
+                ("还有什么没测？", "log", "待测编号 P001"),
+                ("双表笔下在哪两个点？", "probes", "J5.3 本版 SCL · 旧版 SDA"),
+                ("整份检测计划共几组？", "coverage", "计划步数"),
+                ("线束还兼容吗", "changes", "J5.4")):
+            args = ("ask", *AB, "--question", text, "--log", OLD, "--explain")
+            result = json.loads(self.cli(*args, "--json"))
+            self.assertNotIn("raw", result)
+            self.assertEqual(result["topic"], topic)
+            self.assertEqual(result["evidence"], self.topic(topic, *AB, "--log", OLD)["evidence"])
+            self.assertEqual(result["route"]["choice"], topic)
+            self.assertIn(snippet, self.cli(*args))
+        self.cli("ask", *AB, "--question", "测量记录还有哪些没填", code=2)
+        self.cli("ask", *AB, "--question", "插头额定电流是多少？", "--json", code=2,
+                 refusal=dict(topic="other", evidence=None))
+        self.process.assert_not_called()
+
+    def test_local_out_of_scope_blocks_an_unrelated_positive_from_runner(self):
+        self.process.side_effect = None
+        self.process.return_value = subprocess.CompletedProcess([], 0, b" probes\n")
+        self.cli("ask", *AB, "--question", "Will it be safe to power up?", *self.model_args(), "--json",
+                 code=2, refusal=dict(topic="other", raw=" probes\n", evidence=None,
+                                      disagreement=dict(index="other", model="probes")))
+        self.process.assert_called_once()
+
+    def test_keep_disagreement_visible_and_do_not_replace_the_raw_model_output(self):
+        self.process.side_effect = None
+        self.process.return_value = subprocess.CompletedProcess([], 0, b" changes\n")
+        reply = json.loads(self.cli("ask", *AB, "--log", OLD, "--question", "日志有几处异常？",
+                                    *self.model_args(), "--json", "--explain"))
+        self.assertEqual(reply["disagreement"], dict(index="log", model="changes"))
+        self.assertEqual(reply["topic"], "changes")
+        self.assertEqual(reply["raw"], " changes\n")
+        self.assertEqual(reply["evidence"], self.topic("changes", *AB)["evidence"])
+        self.assertIn("选题有分歧", reply["guide"][0])

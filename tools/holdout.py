@@ -41,6 +41,11 @@ def direct_views():
 
 
 def verify(name, doc, cases, hashes, views):
+    current = "pinwitness/intent.json" in hashes
+    if current:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from pinwitness import intent, query
     rows = doc["results"]
     if doc["inputs"] != hashes or doc["model"] != original.MODELS[name] or len(rows) != len(cases):
         raise ValueError(f"{name}: mismatched source, model or count")
@@ -55,10 +60,26 @@ def verify(name, doc, cases, hashes, views):
         if chosen not in views:
             raise ValueError(f"{name} Q{i}: invalid model selection (exit {row.get('exit')})")
         # Check the actual returned view even when the selection was wrong.
-        if views.get(chosen) != (row["exit"], reply):
+        selected = chosen
+        if current:
+            index = intent.classify(case[1]).topic
+            conflict = index != chosen
+            if index == "other":
+                selected = "other"
+            disagreement = dict(index=index, model=chosen) if conflict else None
+            if reply.pop("disagreement", None) != disagreement:
+                raise ValueError(f"{name} Q{i}: disagreement differs")
+            expected_guide = None
+            if selected != "other":
+                expected_guide = query.guide(selected, views[selected][1]["evidence"])
+                if conflict:
+                    expected_guide.insert(0, f"选题有分歧。模型选择 {chosen}，内置分类器建议 {index}。请核对主题。")
+            if reply.pop("guide", None) != (expected_guide or None):
+                raise ValueError(f"{name} Q{i}: guide differs")
+        if views.get(selected) != (row["exit"], reply):
             raise ValueError(f"{name} Q{i}: answer differs from the selected evidence")
         passed = original.score(case, row)
-        if row["passed"] is not passed or passed != (chosen == expected):
+        if row["passed"] is not passed or passed != (chosen == selected == expected):
             raise ValueError(f"{name} Q{i}: score mismatch")
         if passed:
             counts.update([lang, expected, "total"])
@@ -89,7 +110,7 @@ def main():
     if not (args.runner and args.runner.name in ("llama-completion", "llama-completion.exe")
             and args.model and args.out and args.out.suffix == ".json" and not args.out.exists()):
         p.error("Specify --runner llama-completion, --model GGUF and a new --out *.json")
-    # Keep the released evaluator, prompts and score function byte-for-byte identical.
+    # Only switch the question set for this explicit run.
     previous = original.CASES
     try:
         original.CASES = cases

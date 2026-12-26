@@ -62,10 +62,11 @@ def parser():
         cmd.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
     route = ask.add_mutually_exclusive_group(required=True)
     route.add_argument("--topic", choices=("changes", "probes", "log", "coverage"), help="直接指定主题，无需模型")
-    route.add_argument("--question", help="用本地模型选择证据主题，问题限一行")
+    route.add_argument("--question", help="内置分类器可直接提问，另可同时指定 --runner 和 --model")
     ask.add_argument("--runner", type=Path, help="受信任的本地 llama-completion 可执行文件")
     ask.add_argument("--model", type=Path, help="本地 GGUF 文件")
     ask.add_argument("--log", type=Path, help="同一计划导出的测量记录")
+    ask.add_argument("--explain", action="store_true", help="附加待测编号、网名或内置分类器选择依据")
     ask.add_argument("--json", action="store_true", help="以 JSON 输出主题和证据")
     ask.add_argument("--no-diagnose", dest="diagnose", action="store_false", help="对照未启用双参照的计划")
     scan.add_argument("--strict", action="store_true", help="将需复核项也作为失败处理")
@@ -126,18 +127,9 @@ def execute(args):
     result = report(board,lock,args.tolerance,face=args.face,isolation=args.isolation,
                     skip=args.skip,nets=args.net,diagnose=args.diagnose)
     if args.cmd == "ask":
-        from .query import choose, answer
+        from .query import respond
         readings = audit_readings(result["plan"], jsonfile(args.log), True) if args.log else None
-        topic, raw = choose(args.topic, args.question, args.runner, args.model)
-        if topic == "other":
-            if args.json:
-                print(json.dumps(dict(topic=topic, raw=raw, evidence=None)))
-            raise BoardError("问题不在可查询范围内，请改用 --topic changes / probes / log / coverage")
-        reply = answer(topic, result, readings, NAMES, VERDICT)
-        if raw is not None:
-            reply["raw"] = raw
-        print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
-        return 0
+        return respond(args, result, readings, NAMES, VERDICT)
     from .render import html, table
     output = args.out
     if args.lock and args.lock.resolve() in [(output/n).resolve() for n in ("report.json","index.html","probes.csv")]:

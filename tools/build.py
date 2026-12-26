@@ -8,7 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
-ENGINE = ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py", "render.py", "view.html")
+ENGINE = ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py", "intent.py",
+          "phrases.tsv", "terms.tsv", "intent.json", "render.py", "view.html")
 SKILL = "pinwitness-review"
 
 
