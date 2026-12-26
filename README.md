@@ -2,7 +2,7 @@
 
 **同一根线束，换一版板还能直接用吗？**
 
-[在线试四步验线](https://jdk9.github.io/PinWitness/) · [看 108 秒演示](https://jdk9.github.io/PinWitness/demo/) · [下载离线检查台](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip) · [演示视频 MP4](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4) · [目标验收表](docs/acceptance.md) · [开发记录](docs/log.md)
+[在线试四步验线](https://jdk9.github.io/PinWitness/) · [看 108 秒演示](https://jdk9.github.io/PinWitness/demo/) · [下载离线检查台](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-lab.zip) · [演示视频 MP4](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-demo.mp4) · [五个本地模型逐题对照](https://jdk9.github.io/PinWitness/models/) · [目标验收表](docs/acceptance.md) · [开发记录](docs/log.md)
 
 #嘉立创EDA AI生态热身赛
 
@@ -16,11 +16,13 @@ LineCheck 的 A、B 两版都通过了嘉立创 EDA 专业版的原理图和 PCB
 
 打开[公开样板](https://jdk9.github.io/PinWitness/)。让一支表笔留在 J5.3，按两次「模拟接触」，再换到 J5.4 做另外两次。A 版有 4 项不符，B 版为 0。想追查差异，可直接打开[换脚报告](https://jdk9.github.io/PinWitness/reports/diagnose/)，核对原板和新版的源文件行号。
 
+再试下方的「为什么有一项异常，却要复测四步？」。一条读数不符合设计，另一条看似正确，却与其余三步连成的通路矛盾。切换到「跳过 P012」，看看少一条证据会改变什么。
+
 公开页面只演示随附样板。网页不会要求上传你的工程。要核对自己的设计或记录真实测量，请在本机使用离线程序。
 
 ## 一分钟复现
 
-下载 [Release](https://github.com/jdk9/PinWitness/releases/latest) 中的源码或克隆本仓库。环境为 **Python 3.9 或更高版本**，只用标准库。保留示例工程完整目录。进入仓库根目录，运行以下命令。Windows 可将 `python3` 改为 `py -3`。
+下载 [Release](https://github.com/jdk9/PinWitness/releases/latest) 中的源码或克隆本仓库。环境为 **Python 3.9 或更高版本**，只用标准库。保留示例工程完整目录。进入仓库根目录，运行以下命令。Windows 可将 `python3` 改为 `py -3 -X utf8`。
 
 ```sh
 python3 demo.py
@@ -29,13 +31,15 @@ python3 tools/capture.py --verify
 python3 tools/faults.py
 ```
 
-第一条顺序执行 7 个案例并检查预期退出码，最后显示 `7/7`。第二条运行 88 项回归。第三条重跑演示中的 5 组命令，核对输入摘要、退出码及实际输出。第四条依次在临时副本注入掉网、平移和封装缺失，预期返回码为 1、0、2，最后显示 `3/3`。脚本会更新 `reports/` 下的同名示例报告。测量日志请单独保存。
+第一条顺序执行 7 个案例并检查预期退出码，最后显示 `7/7`。第二条运行 124 项回归。有 Node.js 时包含 7 项网页脚本测试，无 Node.js 时会跳过这 7 项。第三条重跑演示中的 5 组命令，核对输入摘要、退出码及实际输出。第四条依次在临时副本注入掉网、平移和封装缺失，预期返回码为 1、0、2，最后显示 `3/3`。脚本会更新 `reports/` 下的同名示例报告。测量日志请单独保存。
+
+另可运行 `python3 -B -I tools/verify_sources.py`，不打开编辑器，直接从两版原理图追到每根引出线。预期 10 份文件摘要一致，40 个原理图引脚都能与存档网表和 PCB 引脚表对上。只支持随附样板。
 
 双击 `reports/diagnose/index.html`，选中 **J5.3**。在「辨别新旧线序」中先选 **通 J4.4**，再选 **断 J4.3**。报告中的橙色和青色分别表示两支表笔。点「聚焦」可以放大当前一对焊盘。「导出图卡」保存当前视图和计划指纹，「导出记录」保存手工输入。关闭前请导出，页面不向外发送工程或记录。
 
-**不想安装 Python** 时，可以解压 [离线检查台](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip)，打开其中的 `index.html`。选择 A 版按四次「模拟接触」，再切换到 B 版重试。四个点对按实际工程的网名判断通断，预期 A 有 4 处不符、B 有 0 处。模拟结果不会写入检查单。
+**不想安装 Python** 时，可以解压 [离线检查台](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-lab.zip)，打开其中的 `index.html`。选择 A 版按四次「模拟接触」，再切换到 B 版重试。四个点对按实际工程的网名判断通断，预期 A 有 4 处不符、B 有 0 处。模拟结果不会写入检查单。
 
-要读自己的工程，可用源码或检查台内的 [单文件程序](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/pinwitness.pyz)，把下方 `python3 -m pinwitness` 替换为 `python3 pinwitness.pyz`。从源码重建离线包可执行 `python3 -B -I tools/lab.py`。在 `dist` 中找到生成的 ZIP，完整解压后打开。`lab/index.html` 是待填充数据的源模板。
+要读自己的工程，可用源码或检查台内的 [单文件程序](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/pinwitness.pyz)，把下方 `python3 -m pinwitness` 替换为 `python3 pinwitness.pyz`。从源码重建离线包可执行 `python3 -B -I tools/lab.py`。在 `dist` 中找到生成的 ZIP，完整解压后打开。`lab/index.html` 是待填充数据的源模板。
 
 ## 先比设计，再把表笔落到具体脚号
 
@@ -55,6 +59,18 @@ python3 -m pinwitness check examples/LineCheck-B --base examples/LineCheck-A --d
 第一组用于初筛，第二组交叉核对。两点都通、都断或两组结论冲突时，保留原记录，检查方向、表笔接触和板上连接。报告解释线序特征，无法证明实际板号或制造质量。
 
 [导通步骤图卡](docs/cards/P012.svg) · [模拟异常图卡](docs/cards/W001.svg) · [网页导出的两项模拟记录](examples/simulated-old.json)
+
+### 记录有矛盾时，先复测哪几步
+
+生成上方的换版报告后，在网页中导入 [四条模拟读数](examples/simulated-conflict.json)，或者运行下面的命令。
+
+```sh
+python3 -m pinwitness audit reports/diagnose/report.json examples/simulated-conflict.json --explain
+```
+
+预期返回 4。W001 是唯一与设计不符的项。W002 填为断，但 P012 → W001 → P016 连成一条两端相同的导通路径。在接触稳定、导通可传递的假设下，四步无法同时成立。报告中可点四个编号逐项查看。先导出原记录，再整组复测。不能直接把 W001 改成预期值。
+
+导入记录会先定位异常。没有异常则依次查找待复测和未测的项目。三个计数按钮可在对应项目间循环。跳过仍算待测。[为什么抽查会漏掉短接，以及四点穷举如何验证矛盾](docs/method.md#小规模穷举与漏检反例)
 
 ### 七个可运行案例
 
@@ -92,7 +108,7 @@ python3 -m pinwitness check examples/LineCheck-B --lock reports/j5-v1.json --dia
 
 - `check 新版 --base 旧版` 直接比对全板。`lock 旧版 --ref J1 --ref J5 -o 接口.json` 冻结指定接口。`check 新版 --lock 接口.json` 复用规格。先确认哪份设计定义现有线束，基准和新版不要放反。
 - 多板用 `--board 名称或UUID`，基准另用 `--base-board`。脚号先按位号、封装、焊盘号和图元 ID 关联，再做坐标变换。底面装配的器件暂不解析。`--face bottom` 仅改变可用测点和观察方向，显示的毫米数仍是设计坐标。
-- `--tolerance 0.05` 设置位移复核阈值，单位 mm。`--strict` 将复核项也视为检查失败。整体改名需网络成员完整一致。只锁住接口时，同网远端成员变化会提示人工复核。
+- `--tolerance 0.05` 设置位移复核阈值，单位 mm。`--strict` 将复核项也视为检查失败。整体改名需网络成员完整一致，且新网名原先未被占用。1.0 的局部锁无法排除外部原有网名时会保守阻断，可用原工程重新生成锁。只锁住接口时，同网远端成员变化会提示人工复核。
 - `--net 名称` 和 `--skip 位号.脚号` 可重复。隔离默认抽查距离最近的 12 个不同网络对，`--isolation -1` 覆盖选定范围内所有可达网对，`0` 关闭常规隔离。`--diagnose` 明确请求的补测独立计数。查看全部选项可执行 `python3 -m pinwitness check --help`。
 - 输出目录包含 `index.html`、`report.json`、`probes.csv`。CSV 的「线序固定点」与「配对步骤」可在纸面交叉查找。报告会包含网名、坐标和局部线路，分享前请核准工程许可。
 - 给 `check` 增加 `--explain`，同时列出基准和新版的证据行。给 `audit` 增加相同选项，在 `mismatches` 中逐条列出异常点对、预期与填报值。
@@ -113,13 +129,34 @@ python3 -m pinwitness check examples/LineCheck-B --lock reports/j5-v1.json --dia
 
 ## 看一次完整复核
 
-下图为无声节选。[下载完整演示片](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4)（1 分 48 秒，1080p，内嵌中文字幕）或[单独的字幕文本](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.srt)。00:19 换入 B 版，00:44 开始双参照测量演练，01:01 审核两条模拟记录，01:23 临时注入三种故障。
+下图为 1.0 核心流程的无声节选。1.1 增加了读数矛盾演练和模型对照，见上方体验页。[下载完整演示片](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-demo.mp4)（1 分 48 秒，1080p，内嵌中文字幕）或[单独的字幕文本](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-demo.srt)。00:19 换入 B 版，00:44 开始双参照测量演练，01:01 审核两条模拟记录，01:23 临时注入三种故障。
 
-[![同一根线束还能用吗？板证从 J5 的差异到实测计划再到记录复核的演示节选](docs/preview.gif)](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4)
+[![同一根线束还能用吗？板证从 J5 的差异到实测计划再到记录复核的演示节选](docs/preview.gif)](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/PinWitness-demo.mp4)
 
 ## 与 AI 助手协作
 
-参赛主体是工具生态赛道的命令行程序。它独立运行，不调用大模型。随附 [可选技能](skills/pinwitness-review/SKILL.md) 把自然语言需求转成上述命令，再要求助手引用证据。下载 [技能包](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/pinwitness-review.zip) 后完整解压，可让助手按该目录的 `SKILL.md` 工作。示例请求为「线束按 A 版制作，B 版能否继续用？请给出源行号、两个参照脚和复测顺序。」[独立复核过程与边界](docs/method.md#助手接入)。
+### 只读查询
+
+`ask` 从原生工程重新计算，不写报告。可直接指定变化、双参照、计划覆盖或日志四个主题。以下命令均无需模型。
+
+```sh
+python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --topic changes
+python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --topic probes
+python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --topic coverage
+python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --topic log --log examples/simulated-old.json
+```
+
+依次看到两个换脚及源行、四步落点、24 步计划、两项模拟异常与 22 步待测。查询成功返回 0。自动化检查仍用 `check` 和 `audit`。有基准时查询默认启用双参照，复核未启用双参照的旧计划请加 `--no-diagnose`。板面、筛选和隔离参数也须一致。
+
+### 可选本地模型
+
+也可把 `--topic probes` 换成 `--question "两支表笔分别要碰哪些焊盘？" --runner /path/to/llama-completion --model /path/to/model.gguf`。只把问题和公开示例交给本地模型选择主题。脚号、通断预期、源行和异常由程序计算。请先看返回的主题，选错时可直接用 `--topic`。模型和推理程序需另备，默认不下载、不调用。
+
+[五个模型逐题对照](https://jdk9.github.io/PinWitness/models/) · [精确版本、十道题、运行命令、预期与失败记录](docs/models.md)。仅核对存档可执行 `python3 -B -I tools/model_check.py --verify` 和 `python3 -B -m unittest tests.test_model_runs`。
+
+### 助手技能
+
+随附 [可选技能](skills/pinwitness-review/SKILL.md) 把自然语言需求转成上述命令，再要求助手引用证据。下载 [技能包](https://github.com/jdk9/PinWitness/releases/download/v1.1.0/pinwitness-review.zip) 后完整解压，可让助手按该目录的 `SKILL.md` 工作。示例请求为「线束按 A 版制作，B 版能否继续用？请给出源行号、两个参照脚和复测顺序。」[独立复核过程与边界](docs/method.md#助手接入)。
 
 ## 许可与致谢
 

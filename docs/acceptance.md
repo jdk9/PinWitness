@@ -35,3 +35,23 @@
 3. 在换脚报告中导入 `examples/simulated-old.json`，两步应显示异常。再到正常基准报告导入同一文件，检查提示是否为计划指纹不符。用打印预览核对页首版本和两组诊断步骤。实际纸张输出和实板测试不在本次验证范围。
 
 另有三份硬件设计参与对照，详见[方法、数据与局限](method.md)。
+
+## 1.1 增量验收
+
+以上 88 项与演示片对应 1.0 的历史版本。以下验证保留原立项目标及比重。所有命令都从源码根目录运行。
+
+| 目标 | 新增检查 | 可复核结果 |
+|---|---|---|
+| A | `python3 -B -I tools/verify_sources.py` | 10 份文件核对摘要。由两份原理图逐点重建 40 脚，与编辑器存档比对。改错 B 版原理图第 188 行后会定位到 J5.3 |
+| B | `python3 -B -m unittest tests.test_connectivity_accuracy.ScopedNames` | 局部锁复用旧网名会阻断。穷举三脚的 3,969 组换版，逐组与独立判据比对 |
+| C | `python3 -B -m unittest tests.test_connectivity_accuracy.ProbeCoverage` | 五端子两种可达范围，各验证 2,704 组连通划分。六网反例展示默认 12/15 抽查的盲区 |
+| D | `python3 -B -m unittest tests.test_connectivity_accuracy.ContinuityEvidence tests.test_lab_view` | 4,096 种四端子日志对照全部 15 种连通划分。相同日志再核对网页与 Python 的矛盾结果、最短路径和顺序 |
+| 可选查询 | `python3 -B -m unittest tests.test_query tests.test_model_runs tests.test_gallery` | 原始工程重算四类答案，与模型选中的主题逐条对照，包含选错和拒答。[本地模型实测](models.md)单独记分 |
+
+完整运行 `python3 -B -m unittest discover -s tests -q`，包含 124 项。有 Node.js 时运行其中 7 项网页脚本测试，缺少 Node.js 会跳过这 7 项。测试使用模拟 DOM，不需要第三方包。GBK、CP1252 是重定向编码测试，没有在 Windows 真机上运行。
+
+### 不安装软件的复核路径
+
+在[在线演练](https://jdk9.github.io/PinWitness/)或离线检查台选择「原记录」「跳过 P012」「W001 复测为断」。三个状态各自从相同的四条模拟读数开始，应分别出现 1 项异常且存在矛盾、1 项异常但通路证据不足、4 项符合且仍有 20 步未测。导入 [模拟矛盾日志](../examples/simulated-conflict.json) 至换脚报告，还可点选 W002、P012、W001、P016 逐一定位。
+
+打开[五模型对照](https://jdk9.github.io/PinWitness/models/)，切换任意一道问题，先看预期，再核对模型原始输出和程序返回的证据。该页只回放归档。

@@ -11,3 +11,12 @@
 B 版特意改了原理图和布线，末段通过双面交叉实现在 J5 换脚。因此两版各自的原理图和 PCB 都一致。**不可把 B 版按 A 版线序直接投入使用**。验收数据见 [A 版](../docs/evidence/A.json) 与 [B 版](../docs/evidence/B.json)。两份数据是编辑器读取结果，未制作实物。
 
 这两个样板由 eda_zyeedwbt 为 PinWitness 新设计，使用 [CERN-OHL-P-2.0](LICENSE-CERN-OHL-P-2.0.txt)。保留此声明，复制和修改时请随附相应源文件与许可说明。Copyright (c) 2026 eda_zyeedwbt。
+
+## 两份模拟记录
+
+两份文件都对应 B 对 A、默认顶面、启用 `--diagnose` 的 24 步计划。都没有实测。
+
+- [旧线序](simulated-old.json) 在 J5.3 填入与旧版相符的两条读数，P012 与 W001 都不符，22 步待测。
+- [互相矛盾的读数](simulated-conflict.json) 只在 W001 与 B 版预期不同。W002 的断开与其余三步形成的导通路径冲突，请整组复核。20 步待测。
+
+在仓库或离线检查台根目录运行 `python3 -B -I tools/verify_sources.py`，可独立核对两版原理图的引脚与编辑器存档。
