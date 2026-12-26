@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>板证 · @@TITLE@@ · 五款本地模型逐题实测</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#006953;--ink:#122f2b;--muted:#48665e;--bg:#f4f5ed;--line:#cedad3;--red:#992f14}
+body{margin:0 auto;max-width:1250px;padding:0 clamp(15px,4vw,55px) 30px;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+input,select,button{background:white;border:1px solid #bacfc2;border-radius:8px;font:inherit;color:var(--ink);padding:7px 10px;min-width:0;max-width:100%}
+button,select,summary{cursor:pointer}button{font-weight:620}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#def3e6}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c7790d;outline-offset:3px}
+nav,.navlinks,.foot,.between,.legend,.row,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav,.foot,.between{justify-content:space-between}
+nav{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}.navlinks{gap:12px 20px}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}.brand{text-decoration:none;font-weight:750;color:var(--ink);font-size:18px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.8vw,47px);line-height:1.26;letter-spacing:-.04em}
+h2{font-size:23px;line-height:1.36}h3{font-size:17px;margin-bottom:8px}
+header{padding:24px 0 18px}.cap{color:var(--green);font-size:14px;font-weight:700;margin-bottom:7px}.sub{margin-top:9px;max-width:86ch;color:var(--muted)}
+.hero{border-radius:17px;background:#0e3732;color:white;padding:23px 26px;display:grid;grid-template-columns:minmax(128px,.85fr) minmax(128px,.85fr) 1.8fr;gap:12px;align-items:center}
+.hero small{color:#cce5da;font-size:14px}.big{display:block;font-weight:730;line-height:1.25;font-size:clamp(27px,4.5vw,45px);letter-spacing:-.03em}
+.new .big{color:#7ff4cd}.rail{height:7px;border-radius:5px;background:#315852;margin:10px 14px 8px 0}
+.rail span{display:block;border-radius:inherit;height:100%;background:#cfe0d9}.new .rail span{background:#74ebbf}
+.stats{padding-left:22px;border-left:1px solid #446d65;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.stats b{font-size:19px;color:#fff}.stats span{color:#cee6dc;font-size:14px}.stats .bad{color:#ffcb96}
+.box{border:1px solid var(--line);background:white;border-radius:15px;padding:20px;min-width:0}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #e1ebe4;padding:8px 4px}th{font-weight:600}td:nth-child(3){color:var(--green);font-weight:750}
+th:first-child{text-align:left}thead th{font-size:13px;color:var(--muted)}
+details{margin-top:10px}summary{font-size:15px;color:var(--green);font-weight:650}
+.note{color:var(--muted);font-size:14px;margin-top:10px}.hint{background:#edf4ed;padding:10px 13px;margin-top:12px;border-radius:9px;font-size:14px}
+.mono,pre,code,.brand,.digits{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+#replay{margin-top:20px;scroll-margin:16px}.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+label{color:var(--muted);font-size:13px;display:grid;gap:4px}select{font-size:15px}
+.search{margin-top:12px;gap:10px;display:flex;align-items:end}.search label{flex:1;min-width:0}input{font-size:16px;width:100%}
+.deck{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.8fr);gap:17px;margin-top:16px}
+#questions{max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:6px 8px 8px 5px;overscroll-behavior:contain}
+#questions button{font-size:14px;text-align:left;font-weight:500;border-radius:10px;padding:10px 11px;border-color:#d9e6de;flex-shrink:0}
+#questions button .q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+button[aria-current="true"],#questions button[aria-current="true"]:hover{background:#e1f6ea;border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
+#questions small{display:block;color:var(--green);margin-bottom:4px}.meta span{background:#e9f1e9;padding:3px 8px;font-size:13px;border-radius:5px}
+#current,#results{min-width:0}#question{font-size:clamp(19px,2.4vw,25px);margin:13px 0;line-height:1.4}
+#details{margin-top:12px}#details summary{font-weight:500}.legend{font-size:13px;color:var(--muted);margin:14px 0 4px;gap:5px}
+.model{display:grid;grid-template-columns:minmax(104px,1.33fr) minmax(84px,1fr) minmax(84px,1fr) minmax(45px,.7fr);gap:7px;align-items:center;padding:10px 0 0;border-top:1px solid var(--line);font-size:14px}
+.model b{line-height:1.4}.model .ok,.model .wrong{font-weight:650}.ok{color:#006951}.wrong{color:var(--red)}
+.model details{grid-column:1/-1;margin:0 0 8px}.model summary{font-size:13px}.model small{color:var(--muted)}
+pre{white-space:pre-wrap;word-break:break-all;font-size:12px;padding:12px;background:#f4f7f2;border-radius:8px;max-height:290px;overflow:auto}
+[hidden]{display:none!important}.foot{margin-top:17px;padding:15px 0;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:870px){.panel{grid-template-columns:1fr}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.deck{grid-template-columns:1fr}#questions{display:grid;grid-template-columns:1fr 1fr;max-height:170px}.hero{grid-template-columns:1fr 1fr}.stats{grid-column:1/-1;padding:12px 0 0;border-left:0;border-top:1px solid #446d65}}
+@media(max-width:530px){.box,.hero{padding:14px}.navlinks{font-size:13px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.model{font-size:13px;grid-template-columns:1.4fr 1fr 1fr .7fr;gap:5px}.model b{font-size:12px}.model span{line-height:1.35}td,th{padding:8px 2px;font-size:12px}thead th{font-size:11px}.search{flex-wrap:wrap}#questions{grid-template-columns:1fr;max-height:140px}.deck{gap:12px}.stats{gap:5px 12px}.stats span{font-size:13px}.hero small{font-size:13px}.between h2{font-size:21px}.note{font-size:13px}.model details{grid-column:1/-1}.model>*{min-width:0}#questions button .q{-webkit-line-clamp:1}}
+</style>
+<nav><a class="brand" href="../index.html">板证 PinWitness</a><div class="navlinks"><a href="../ask/index.html">自己问一句</a><a href="@@ROUND@@">@@OTHER@@</a><a href="index.html">早期 10 题</a></div></nav>
+<main>
+<header><p class="cap">@@TITLE@@　/　中英文各半</p><h1>换个问法，还能查对吗？</h1>
+<p class="sub">同样的 @@COUNT@@ 道新问题，同样的五款本地模型。每个版本各回答 @@SAMPLES@@ 次。模型要选对主题，程序也要返回正确证据。@@NOTE@@</p></header>
+<div class="hero">
+<div><small>1.1.0 · 旧版</small><strong class="big">@@BEFORE_RATE@@</strong><div class="rail"><span style="width:@@BEFORE_RATE@@"></span></div><small>通过 @@BEFORE@@ / @@SAMPLES@@</small></div>
+<div class="new"><small>@@VERSION@@ · 检索辅助</small><strong class="big">@@AFTER_RATE@@</strong><div class="rail"><span style="width:@@AFTER_RATE@@"></span></div><small>通过 @@AFTER@@ / @@SAMPLES@@</small></div>
+<div class="stats"><span><b>@@FIXED@@</b> 次　错 → 对</span><span><b class="bad">@@LOST@@</b> 次　对 → 错</span><span><b>@@BOTH@@</b> 次　两版都对</span><span><b class="bad">@@NEITHER@@</b> 次　两版都错</span></div>
+</div>
+<div class="panel">
+<section class="box"><h3>按模型查看</h3>
+<table aria-label="按模型统计"><thead><tr><th>本地模型</th><th>1.1.0</th><th>检索版</th><th>错转对</th><th>对转错</th></tr></thead><tbody>@@ROWS@@</tbody></table>
+<p class="hint">只用内置分类器，通过 <b>@@BUILTIN@@ / @@COUNT@@</b>。这一组单独统计。检索版用内置分类器找相似例句，五款模型的权重都没有修改。</p>
+<p class="note">旧版和检索版合计有 @@ERRORS@@ 次运行异常。检索版拦截了 @@BLOCKED@@ 次模型给出的无关选题，仍计为失败。</p>
+<details><summary>评判标准与复核</summary><p class="note">每次使用一份公开设计和模拟记录。外部模型的原始选择、最终选择和预期必须一致。正文、证据、适用的补充信息及退出码均须通过复核。范围外必须拒答且不给证据。新题由独立的 AI 助手编写，测试选题和证据查询，不能推算实际用户满意度或实物质量。</p>
+<p class="note">在对应源码的根目录执行 <code>python3 -B -I tools/@@CHECK@@</code>。复核已有记录不需要模型。推理采用 llama.cpp b13723、双线程 CPU 和温度 0。</p></details>
+</section>
+<section class="box"><h3>按语言、场景和主题查看</h3>
+<table aria-label="按语言场景主题统计"><thead><tr><th>分组</th><th>1.1.0</th><th>检索版</th><th>错转对</th><th>对转错</th></tr></thead><tbody>@@SPLITS@@</tbody></table>
+<p class="note">各行按不同维度统计，不能相加。五款模型共用这 @@COUNT@@ 道题，每题的两版回答一一对应。</p>
+</section></div>
+<section id="replay" class="box">
+<div class="between"><h2>逐题核对首次回答</h2><a href="../ask/index.html">打开问答样板 ↗</a></div>
+<div class="filters">
+<label>模型<select id="model"><option value="">所有模型</option></select></label>
+<label>主题<select id="goal"><option value="">所有主题</option></select></label>
+<label>语言<select id="language"><option value="">中英文</option></select></label>
+<label>工程<select id="scene"><option value="">全部场景</option></select></label>
+<label>变化<select id="transition"><option value="">全部回答</option><option value="fixed">从错到对</option><option value="lost">从对到错</option><option value="neither">两版都错</option><option value="miss">新版有误</option><option value="stopped">被拦截</option><option value="allpass">新版全对</option></select></label>
+</div>
+<div class="search"><label>按题号或关键词搜索<input id="search" type="search" placeholder="例如 W001 或 第 9 题" autocomplete="off" spellcheck="false"></label><button id="reset">重置</button></div>
+<p id="count" role="status" class="note"></p>
+<div class="deck" id="deck">
+<div id="questions" aria-label="问题列表"></div>
+<div id="current"><div class="between"><div class="meta" id="meta"></div><div class="row"><button id="previous">上一题</button><button id="next">下一题</button></div></div>
+<h2 id="question"></h2><p id="grade"></p><div class="note" id="builtin"></div>
+<div id="results"></div><p class="note">点开任一模型可查看它的真实输出及证据。✓ 表示通过，× 表示未通过。被拦截时显示模型原选项和最终去向。</p>
+<p class="line"><a id="try" href="../ask/index.html">把这一题交给当前内置模型 ↗</a></p>
+</div></div>
+</section>
+</main>
+<div class="foot"><span>#嘉立创EDA AI生态热身赛</span><a href="../index.html">返回检查台</a></div>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</html>

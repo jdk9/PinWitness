@@ -12,12 +12,15 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import build, pack, OUT
 from model_gallery import build_gallery
+from ask_lab import build_ask
+from study_gallery import build_study
+from tools import challenge
 from verify_sources import MANIFEST, SOURCES, verify
 from pinwitness.analysis import audit
 
 CONFLICT = "examples/simulated-conflict.json"
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
-            "examples/simulated-old.json", CONFLICT]
+            "examples/simulated-old.json", CONFLICT, challenge.RETURN_LOG]
 PROOFS = ["LICENSE", "docs/evidence/console.json", MANIFEST, *SOURCES, "tools/verify_sources.py",
           "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
 A, B = ("examples/LineCheck-" + rev for rev in "AB")
@@ -106,7 +109,7 @@ def main():
     build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
-        d = Path(tmp)/"离线检查台 1.1"
+        d = Path(tmp)/"离线检查台 1.2"
         for name, value in data.items():
             out = d / name
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -115,6 +118,8 @@ def main():
         for case, code, command in (
             ("ok", 0, [A, "--base", A]),
             ("diagnose", 1, [B, "--base", A, "--diagnose"]),
+            ("return", 1, [A,"--base",B,"--net","SDA","--net","SCL","--skip","J1.3",
+                           "--face","bottom","--diagnose"]),
             ("partial", 0, [A+"/pcb/PCB1.epcb2", "--face","bottom","--skip","J1.3",
                             "--net","SDA","--net","SCL","--isolation","-1"])):
             folder = "reports/" + case
@@ -125,6 +130,8 @@ def main():
             reports[case] = json.loads(data[folder + "/report.json"])
         if reports["partial"]["plan"]["summary"]["accessible"] != 9:
             raise ValueError("Incorrect bottom preview")
+        if reports["return"]["plan"]["id"] != challenge.PLAN:
+            raise ValueError("Wrong replacement board plan")
         for rev, case in (("A", "ok"), ("B", "diagnose")):
             nets = {key: p["net"] for key, p in reports[case]["pads"].items()}
             if nets != {key: net for key, (net, _) in sheets[rev].items()}:
@@ -138,8 +145,15 @@ def main():
         stub = json.dumps(values,ensure_ascii=True,sort_keys=True).replace("<","\\u003c")
         page = template.replace(token,token.replace("{}",stub))
         data["models/index.html"] = build_gallery()
+        data["ask/index.html"] = build_ask()
+        data["models/paired.html"] = build_study(False)
+        data["models/challenge.html"] = build_study(True)
         Links(data).feed(page)
         data["index.html"] = page.encode("utf-8")
+        for path in ("ask/index.html","models/paired.html","models/challenge.html"):
+            links = {"../"+key for key in data}
+            links.update(key.split("/",1)[1] for key in data if key.startswith(path.split("/",1)[0]+"/"))
+            Links(links).feed(data[path].decode("utf-8"))
         target = OUT / "PinWitness-lab.zip"
         pack(target, data)
         test = Path(tmp)/"二次解压"
@@ -164,7 +178,18 @@ def main():
         reply = json.loads(run(test, 0, "ask", B, "--base", A, "--log", CONFLICT, "--topic", "log", "--json"))
         if reply["evidence"]["conflicts"] != values["replay"]["cases"]["original"]["audit"]["conflicts"]:
             raise ValueError("Conflicting readings did not survive packaging")
-        print(f"OK  {len(data)} files, 3 reports, 4 paired steps, mismatches, cross-version rejection and 3 conflict trials")
+        direct = json.loads(run(test,0,"ask",*challenge.RETURN[:-1],challenge.RETURN_LOG,
+                                "--step","P002","--step","W002","--json"))
+        skipped, disputed = direct["evidence"]
+        if (direct["plan"] != challenge.PLAN or skipped["result"] != "skip" or
+                disputed["result"] != "match" or not disputed["conflict"]):
+            raise ValueError("Incorrect skipped or disputed reading")
+        detail = json.loads(run(test,0,"ask",B,"--base",A,"--log",log,
+                                "--question","P012 测对了吗？","--explain","--json"))
+        if (detail["route"]["choice"]!="log" or detail["detail"][0]["result"]!="mismatch"
+                or detail["detail"][0]["id"]!="P012"):
+            raise ValueError("Offline question did not resolve to the correct reading")
+        print(f"OK  {len(data)} files, 4 reports, 4 paired steps, 3 conflict trials, two paired studies and offline lookup")
 
 
 if __name__ == "__main__":
