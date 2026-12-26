@@ -18,6 +18,11 @@
 .locate .mono{font-size:12px}.locate button:not(:disabled){color:var(--accent);border-color:#b5d6ca}
 .locate button:disabled{opacity:1;color:var(--dim);background:#f4f7f3}
 .locate button.danger{color:var(--warm);border-color:#efc3b5;background:#fff4ee}
+.conflict{margin-top:12px;padding:10px 11px;background:#fff4e6;color:#793821;border-radius:10px;font-size:13px;line-height:1.5}
+.conflict h3{font-size:14px}.conflict .row{margin:6px 0;gap:5px;max-height:110px;overflow:auto}
+.conflict button{font:600 13px/20px var(--mono);padding:5px;border-color:#dfb28f}
+.conflict button[aria-current=step]{background:#8a391c;color:white;border-color:#8a391c}
+.conflict button:focus-visible{outline-offset:-3px}
 @media(max-width:380px){.steps button{padding:9px 5px}.steps{gap:4px}}
 </style></head>
 <body>
@@ -184,11 +189,12 @@ map.onpointerup=map.onpointercancel=()=>{drag=null};
 map.onwheel=e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();scale(e.deltaY>0?.85:1.17)}};
 const side=$('detail');
 function jump(i){if(i<0||i>=steps.length)return;mode='measure';cur=i;choice=null;if(!follow)resetView();show()}
-function diagnostics(group,target,links=true){
+function diagnostics(group,target,conflict,links=true){
  const pair=p.diagnosis?.[target];if(!pair)return;
  const section=el('div','pairBox'),[first,second]=[pair.current,pair.previous].map(id=>steps[byId.get(id)]);
  const [a,b]=[results[first.id],results[second.id]];
- const msg=![a,b].every(v=>['open','closed'].includes(v))?'固定 '+target+'，另一支表笔依次接触两个未换网的参照脚。':
+ const msg=conflict?'记录存在通断矛盾，请先复测再判定线序。':
+   ![a,b].every(v=>['open','closed'].includes(v))?'固定 '+target+'，另一支表笔依次接触两个未换网的参照脚。':
    a==='closed'&&b==='open'?'两项与新版线序相符。':a==='open'&&b==='closed'?'两项更接近旧版线序，核对板号和方向。':
    a==='open'?'两项皆断，检查接触和断线。':'两项皆通，复核测点并排查跨网短接。';
  section.append(el('h3','','辨别新旧线序  ·  '+target),el('p','sub',msg));
@@ -199,7 +205,7 @@ function diagnostics(group,target,links=true){
  });
  section.append(row);group.append(section);
 }
-function review(){
+function review(conflict){
  const items=d.issues;
  side.append(heading('改版复核',items.length+' 项'));
  const box=el('div','box '+d.status);
@@ -209,6 +215,7 @@ function review(){
   !d.baseline?'在 check 命令中加上 --base 旧版工程 或 --lock 规格文件，生成版本对比。':gate.length?'先核对旧接口规格与新版原理图，处理完再放行。':
   items.length?'需人工核实物理位置、尺寸或网名变化是否影响装配。':'在所选范围内未发现脚位差异，仍需检查铜层和实物。'));
  side.append(box);
+ if(conflict)conflictNotice(conflict);
  const scope=d.baseline?.refs?.length?d.baseline.refs.join('、'):'全板';
  side.append(el('p','sub','对照范围  '+scope+'    ·    位移阈值 '+d.tolerance+' mm'));
  const list=el('div','list');
@@ -230,7 +237,7 @@ function review(){
   }
   side.append(detail);
   const related=steps.findIndex(x=>x.kind==='join'&&[x.a,x.b].includes(item.key));
-  if(p.diagnosis?.[item.key])diagnostics(side,item.key);
+  if(p.diagnosis?.[item.key])diagnostics(side,item.key,conflict);
   else if(related!==-1)side.append(button('查看关联测点  →',()=>jump(related),'solid fill'));
   else if(steps.length)side.append(button('查看检查计划  →',()=>jump(0),'solid fill'));
  }else if(steps.length)side.append(button('开始检查  →',()=>jump(0),'solid fill'));
@@ -266,7 +273,58 @@ function shortcuts(groups){
  }
  side.append(nav);
 }
-function measure(){
+// Match analysis.audit: only observed continuity contributes an edge.
+// Preserve plan order to break ties between equally short paths.
+function readoutConflicts(plan,readings){
+ const links=new Map(),component=new Map();
+ for(const {id,a,b} of plan){
+  if(readings[id]!=='closed')continue;
+  if(!links.has(a))links.set(a,[]);
+  if(!links.has(b))links.set(b,[]);
+  links.get(a).push([b,id]);links.get(b).push([a,id]);
+ }
+ for(const root of links.keys()){
+  if(component.has(root))continue;
+  const stack=[root];component.set(root,root);
+  while(stack.length)for(const [other] of links.get(stack.pop())){
+   if(!component.has(other)){component.set(other,root);stack.push(other)}
+  }
+ }
+ const contradicted=plan.filter(({id,a,b})=>readings[id]==='open'&&component.has(a)&&component.get(a)===component.get(b));
+ if(!contradicted.length)return null;
+ // One breadth-first search, even if many opens are contradicted.
+ const {a:start,b:end}=contradicted[0],parent=new Map([[start,null]]),queue=[start];
+ for(let i=0;!parent.has(end);i++){
+  const current=queue[i];
+  for(const [other,id] of links.get(current)){
+   if(!parent.has(other)){parent.set(other,[current,id]);queue.push(other)}
+  }
+ }
+ const path=[];
+ for(let at=end;at!==start;){
+  const [previous,id]=parent.get(at);path.push(id);at=previous;
+ }
+ return {open:contradicted.map(step=>step.id),path:path.reverse()};
+}
+function conflictNotice({open,path}){
+ const box=el('section','conflict'),route=el('div','row');
+ box.setAttribute('role','status');route.id='retest';
+ box.append(el('h3','','通断矛盾 · 断开与最短通路'+(open.length>1?'（首组）':'')));
+ for(const id of [open[0],...path]){
+  const btn=button((id===open[0]?'断 ':'通 ')+id,()=>{
+   const offset=route.scrollTop;
+   jump(byId.get(id));
+   $('retest').scrollTop=offset;
+   $(btn.id).focus({preventScroll:true});
+  });
+  btn.id='retest-'+id;
+  if(mode==='measure'&&steps[cur].id===id)btn.setAttribute('aria-current','step');
+  route.append(btn);
+ }
+ box.append(route,el('p','','仅在稳定导通假设下成立。请先导出原始记录，再整组复测。'));
+ side.append(box);
+}
+function measure(conflict){
  const groups=queues(),done=steps.length-groups['待复测'].length-groups['未测'].length;
  side.append(heading('双表笔检查',done+' / '+steps.length+' 已测'));
  const bar=el('div','progress'),fill=el('div');fill.style.width=(steps.length?100*done/steps.length:0)+'%';bar.append(fill);side.append(bar);
@@ -293,7 +351,8 @@ function measure(){
  prev.disabled=cur===0;next.disabled=cur===steps.length-1;
  n.append(prev,button('待复测',()=>mark('skip')),button('撤销',()=>mark(null)),next);side.append(n);
  shortcuts(groups);
- for(const [key,pair] of Object.entries(p.diagnosis||{}))if([pair.current,pair.previous].includes(st.id))diagnostics(side,key,false);
+ if(conflict)conflictNotice(conflict);
+ for(const [key,pair] of Object.entries(p.diagnosis||{}))if([pair.current,pair.previous].includes(st.id))diagnostics(side,key,conflict,false);
  if(done===steps.length){
   const bad=groups['异常'].length,box=el('div','box'+(bad?' blocked':''));
   box.append(el('strong','',bad?'已测完，仍有 '+bad+' 项异常':'已记录的检查项均符合预期'),
@@ -310,7 +369,8 @@ function measure(){
 function show(){
  feedback('');
  for(let k of ['review','measure'])$(k).setAttribute('aria-pressed',mode===k);
- side.replaceChildren();if(mode==='review')review();else measure();draw();if(follow)focusPair();
+ const conflict=steps.some(step=>ack(step)==='异常')?readoutConflicts(steps,results):null;
+ side.replaceChildren();if(mode==='review')review(conflict);else measure(conflict);draw();if(follow)focusPair();
 }
 $('review').onclick=()=>{mode='review';choice=null;show()};
 $('measure').onclick=()=>{mode='measure';choice=null;show()};

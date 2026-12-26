@@ -1,5 +1,6 @@
 """Run the shipped inline scripts with a small DOM stand-in. No browser or npm."""
 import json
+from itertools import product
 import re
 import shutil
 import subprocess
@@ -127,6 +128,54 @@ class InteractiveChecks(unittest.TestCase):
         await upload({});
         assert.match($('toast').textContent, /没有可测点对/);
         assert.equal($('locate-异常'), undefined);
+        """)
+
+    def test_conflict_links_retest_a_whole_group_without_changing_the_log(self):
+        log = json.loads((ROOT / "examples" / "simulated-conflict.json").read_text("utf-8"))
+        audit = analysis.audit(self.swap["plan"], log)
+        self.assertEqual(audit["failed"], ["W001"])
+        self.assertEqual(audit["conflicts"], dict(open=["W002"], path=["P012", "W001", "P016"]))
+        setup = f"const log={json.dumps(log)},expected={json.dumps(audit['conflicts'])};"
+        self.play(render.html(self.swap), setup + r"""
+        const warning = () => side.children.find(item=>item.className==='conflict');
+        assert.equal(warning(), undefined);
+        await upload(log.results, log.plan);
+        assert.deepEqual(readoutConflicts(steps, results), expected);
+        assert.match(warning().children[2].textContent, /稳定导通.*原始记录.*整组复测/);
+        assert.equal($('locate-异常').textContent, '异常 1');
+        assert.equal(ack(steps[byId.get('W002')]), '符合');
+        assert.deepEqual($('retest').children.map(b=>b.textContent), ['断 W002','通 P012','通 W001','通 P016']);
+        $('review').onclick();
+        for (const id of ['W002', ...expected.path]) {
+          $('retest-'+id).onclick();
+          assert.equal(steps[cur].id, id);
+          assert.equal(mode, 'measure');
+          assert.equal($('retest-'+id)['aria-current'], 'step');
+          assert.deepEqual(results, log.results);
+          mark('skip');
+          assert.equal(warning(), undefined);
+          mark(null);
+          assert.equal(warning(), undefined);
+          mark(log.results[id]);
+          assert.ok(warning());
+        }
+        assert.deepEqual(results, log.results);
+        """)
+
+    def test_all_four_pad_conflicts_match_python_including_shortest_path_ties(self):
+        board = artificial(*(point(f"J{i}.1", f"N{i}", (i, 0)) for i in range(4)))
+        doc = analysis.report(board, isolation=-1)
+        plan = doc["plan"]
+        cases = []
+        for values in product(("open", "closed", "skip", None), repeat=6):
+            readings = {s["id"]: v for s, v in zip(plan["steps"], values) if v}
+            log = dict(schema=analysis.LOG, plan=plan["id"], results=readings)
+            cases.append((readings, analysis.audit(plan, log).get("conflicts")))
+        self.play(render.html(doc), "const cases=" + json.dumps(cases) + ";" + r"""
+        assert.equal(steps.length, 6);
+        for (const [readings, expected] of cases) {
+          assert.deepEqual(readoutConflicts(steps, readings), expected, JSON.stringify(readings));
+        }
         """)
 
     def test_four_contacts_show_the_next_actions_until_reset_or_switch(self):
