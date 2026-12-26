@@ -1,0 +1,4 @@
+interface:
+  display_name: "板证 · PCB 换版复核"
+  short_description: "核对嘉立创 EDA 新旧接口，生成可追溯的裸板双表笔检查图"
+  default_prompt: "用 $pinwitness-review 比较两版嘉立创 EDA 工程，核对插座线序并列出可复现的检查步骤。"

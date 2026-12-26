@@ -1,0 +1,9 @@
+# The offline plan ID includes the exact PCB stream and selected board UUID.
+*.epcb2 -text
+*.eprj3 -text
+*.esch2 -text
+*.ecfg -text
+*.svg text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.md text eol=lf
