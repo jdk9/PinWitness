@@ -1,64 +1,45 @@
-"""Build a self-contained sample question desk. Nothing is sent to a remote model."""
-import json
+"""Serve the same offline application in the public demo and in private local reports."""
 from pathlib import Path
 import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
 
-from pinwitness import intent, lookup, analysis, query, native
+from pinwitness import analysis, native, desk
 from pinwitness.__main__ import NAMES, VERDICT, audit_readings
 
+selector = desk.selector
 SCENES = (
-    ("forward", "换版 · 两项异常", "B", "A", "simulated-old", {}),
-    ("conflict", "换版 · 读数矛盾", "B", "A", "simulated-conflict", {}),
-    ("return", "备用板 · 跳过与复测", "A", "B", "simulated-return",
-     dict(face="bottom", nets=["SDA","SCL"], skip=["J1.3"])),
+    ("forward", "B 对 A · 旧线序读数", "LineCheck-B", "LineCheck-A",
+     "simulated-old.json", {}, "P012", "diagnose", ["W001","W002","P012","P016"]),
+    ("conflict", "B 对 A · 读数矛盾", "LineCheck-B", "LineCheck-A",
+     "simulated-conflict.json", {}, "W002", "diagnose", ["W001","W002","P012","P016"]),
+    ("return", "A 对 B · 底面两条网", "LineCheck-A", "LineCheck-B",
+     "simulated-return.json", dict(face="bottom", nets=["SDA","SCL"], skip=["J1.3"]),
+     "P002", "return", ["W001","W002","P002","P004","P007","P008"]),
+    ("serial", "串口 · 合成测试数据", "serial-test/S.epcb2", "serial-test/R.epcb2",
+     "serial-test/readings.json", dict(skip=["CN1.1","CN2.4"],isolation=3),
+     "P010", "serial", ["P013","W001","P010","W002","P004","P012"]),
 )
 
 
-def selector():
-    intent.model()
-    doc = json.loads(intent.read("intent.json"))
-    guards = {k: getattr(intent, k) for k in ("UNIT","OFF","ENERGY","CODE","OUTCOME","EXPECTED","OBSERVATION","FUTURE")}
-    return dict(doc, samples=intent.samples(), terms=list(intent.table("terms.tsv")),
-                stop=sorted(intent.STOP), focus=intent.FOCUS, ignore=intent.IGNORE, guards=guards,
-                outside=sorted(intent.OUTSIDE), context=sorted(intent.CONTEXT),
-                minGap=intent.MIN_GAP, minScore=intent.MIN_SCORE)
-
-
-def scene(name, title, current, old, sample, options):
+def scene(name, title, current, old, path, options, start, report_name, shortcuts):
     base = ROOT/"examples"
-    now, prior = (native.load(base/("LineCheck-"+x)) for x in (current, old))
-    report = analysis.report(now, analysis.freeze(prior), diagnose=True, **options)
-    plan = report["plan"]
-    path = sample + ".json"
+    now, prior = native.load(base/current),native.load(base/old)
+    lock = analysis.freeze(prior)
+    report = analysis.report(now, lock, diagnose=True, **options)
     log = json.loads((base/path).read_bytes())
-    checks = audit_readings(plan, log, True)
-    cards = lookup.cards(report, [s["id"] for s in plan["steps"]], checks, log["results"])
-    views = {t:query.answer(t, report, checks, NAMES, VERDICT) for t in query.TOPICS}
-    if not all(v["plan"] == log["plan"] and v["board"] == now.digest for v in views.values()):
-        raise ValueError("Unrelated records or boards")
-    return dict(name=name, title=title, current=current, old=old, file=path, face=plan["face"],
-                plan=plan["id"], cards=cards, topics={t:v["evidence"] for t,v in views.items()},
-                texts={t:v["text"] for t,v in views.items()}, allPads=list(report["pads"]),
-                stepTexts={s["id"]:lookup.exact(report, [s])["text"] for s in cards})
+    checks = audit_readings(report["plan"], log, True)
+    board = desk.snapshot(report, lock, checks, log["results"], NAMES, VERDICT, name=name, start=start)
+    board.update(title=title, file=path, report=report_name, shortcuts=shortcuts)
+    return board
 
 
 def data():
-    return dict(selector=selector(), scenes={x[0]:scene(*x) for x in SCENES},
-                label=dict(query.TOPICS, other="范围外", step="步骤查询"), status=lookup.STATUS,
-                value=lookup.VALUE, limit=lookup.LIMIT)
+    return desk.data([scene(*spec) for spec in SCENES], NAMES, public=True)
 
 
 def build_ask():
-    html = (ROOT/"lab/ask.html").read_text("utf-8")
-    for marker, payload in (
-            ("<!--CONFIG-->", json.dumps(data(), ensure_ascii=False, separators=(",",":")).replace("<","\\u003c")),
-            ("/*SELECTOR*/", (ROOT/"lab/selector.js").read_text("utf-8")),
-            ("/*UI*/", (ROOT/"lab/ask.js").read_text("utf-8"))):
-        if html.count(marker) != 1 or "</script" in payload.lower():
-            raise ValueError("Bad inline data placeholder")
-        html = html.replace(marker, payload)
-    return html.encode("utf-8")
+    return desk.page(data()).encode("utf-8")

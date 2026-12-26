@@ -17,6 +17,8 @@ from pinwitness import intent, lookup, query, analysis, native
 from pinwitness.__main__ import audit_readings
 
 DATA = ROOT / "docs/evidence/challenge"
+RECORDS = "3d2d0d40c39cf263e1cc062cb3f219bb0a6ca7fd2e81cfba78792c6f35ad3f6e"
+SUGGESTIONS = "86db5ceea1f9d2c6b4600464e69eb359624b4a35122ed64376238fffee743468"
 RETURN_LOG = "examples/simulated-return.json"
 FORWARD = (run.B, "--base", run.A, "--log", run.LOG)
 RETURN = (run.A, "--base", run.B, "--net", "SDA", "--net", "SCL", "--skip", "J1.3",
@@ -121,7 +123,7 @@ def contexts(cases):
         report, views, indexed, valid = src[scenario]
         # An unknown ID/pair can only produce an execution failure in a lookup topic.
         try:
-            ids = lookup.requested(q, report)
+            ids = lookup.requested(q, report, aliases=False)
             detail = [indexed[n] for n in ids]
         except (native.BoardError, KeyError):
             detail = None
@@ -131,16 +133,23 @@ def contexts(cases):
 
 def check(folder=DATA):
     manifest, cases = inputs()
-    if sources(ROOT, "after") != manifest["after"]["inputs"]:
-        raise ValueError("Use the tested candidate sources for evidence verification")
-    if folder.resolve() == DATA.resolve():
-        records = json.loads((DATA/"records.json").read_bytes())
-        names = {f"{v}-{m}.json" for v in run.VERSIONS for m in run.MODELS} | {"after-index.json","manifest.json"}
-        if set(records) != names or any(run.digest(DATA/f) != sha for f,sha in records.items()):
-            raise ValueError("Changed first-run archive")
+    if (run.digest(DATA/"records.json") != RECORDS or
+            run.digest(DATA/"suggestions.json") != SUGGESTIONS):
+        raise ValueError("Historical record index changed")
+    records = json.loads((DATA/"records.json").read_bytes())
+    names = {f"{v}-{m}.json" for v in run.VERSIONS for m in run.MODELS} | {"after-index.json","manifest.json"}
+    if set(records) != names or any(run.digest(DATA/f) != sha for f,sha in records.items()):
+        raise ValueError("Changed first-run archive")
     refs = contexts(cases)
     triples = [(lang, q, expected) for _, lang, q, expected in cases]
-    local = [intent.classify(q).topic for _, q, _ in triples]
+    # Two lookups had no stdout. Keep the frozen classifier suggestions for
+    # those as well, without awarding a point for a missing response.
+    local = json.loads((DATA/"suggestions.json").read_bytes())
+    if len(local) != len(cases) or set(local)-set(run.LABELS):
+        raise ValueError("Missing second-round suggestions")
+    if (sources(ROOT, "after") == manifest["after"]["inputs"] and
+            local != [intent.classify(q).topic for _,q,_ in triples]):
+        raise ValueError("Classifier suggestions differ")
     environment, times = set(), {}
     def read(version, name):
         key = f"{version}-{name}"

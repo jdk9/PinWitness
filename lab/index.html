@@ -105,6 +105,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 <a href="reports/ok/index.html"><small>02 &nbsp; · &nbsp; A 对 A</small><h3>验证正常基准 ↗</h3><p>20 个焊盘，4 个网络。尝试导入同一份模拟记录，观察跨版拦截。</p></a>
 <a href="reports/partial/index.html"><small>03 &nbsp; · &nbsp; 底面</small><h3>缩小检查范围 ↗</h3><p>只查 SDA 和 SCL，排除 J1.3。剩余 9 个接点，7 步同网，另有 1 步隔离。</p></a>
 <a href="reports/return/index.html"><small>04 &nbsp; · &nbsp; A 对 B</small><h3>换回备用板 ↗</h3><p>底面两网也加上双参照，合计 10 步。导入 examples/simulated-return.json，找出已跳过的 P002 和一组矛盾记录。</p></a>
+<a href="reports/serial/index.html"><small>05 &nbsp; · &nbsp; 合成串口样例</small><h3>核对收发线 ↗</h3><p>查看 CN4.2 和 CN4.5，再导入 examples/serial-test/readings.json。13 个读数全部相符，为什么还剩 5 步？</p></a>
 </div>
 <div class="links">
  <a href="reports/diagnose/probes.csv">双表笔清单 CSV</a>
@@ -112,6 +113,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <a href="examples/simulated-old.json">模拟换版记录</a>
  <a href="examples/simulated-conflict.json">模拟矛盾记录</a>
  <a href="examples/simulated-return.json">模拟备用板记录</a>
+ <a href="examples/serial-test/readings.json">模拟串口记录</a>
  <a href="docs/cards/R001.svg">换脚图卡</a>
  <a href="examples/README.md">原生样板说明</a>
  <a href="docs/evidence/console.json">运行记录</a>
@@ -125,7 +127,10 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 python3 pinwitness.pyz audit my-report/report.json examples/simulated-old.json</pre>
 <p>以下两条命令分别按问题和编号定位，使用同一份记录。查询本身成功的退出码为 0，即使填报有异常。</p>
 <pre>python3 pinwitness.pyz ask examples/LineCheck-B --base examples/LineCheck-A --log examples/simulated-old.json --question "P012 测对了吗？" --explain
-python3 pinwitness.pyz ask examples/LineCheck-B --base examples/LineCheck-A --log examples/simulated-old.json --step P012 --step W001</pre>
+python3 pinwitness.pyz ask examples/LineCheck-B --base examples/LineCheck-A --log examples/simulated-old.json --step P012 --step W001
+python3 pinwitness.pyz ask examples/LineCheck-B --base examples/LineCheck-A --pin J5.3
+python3 pinwitness.pyz desk examples/LineCheck-B --base examples/LineCheck-A --log examples/simulated-old.json -o my-board.html</pre>
+<p>把示例路径换成自己的设计与记录，就可在本机生成单文件问答页。页面包含工程信息，请妥善保管。设计或记录变化后请使用新文件名重新生成。</p>
 <p>复核自己的工程时，把第一条命令中的 <code>examples/LineCheck-B</code> 和 <code>examples/LineCheck-A</code> 分别换成新版和旧版工程路径。运行后打开 <code>my-report/index.html</code>，核对差异和测点。</p>
 <p>仅对断电、未装元件、没有外部接线的独立裸板做表笔检查。实测后点「导出记录」，用导出的文件替换第二条命令中的模拟记录。下次打开同一报告可导入记录，按异常、待复测或未测逐项查找。报告保留设计数据，分享前请核准权限。</p>
 </details>

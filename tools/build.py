@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 ENGINE = ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py", "lookup.py", "intent.py",
-          "phrases.tsv", "terms.tsv", "intent.json", "render.py", "view.html")
+          "phrases.tsv", "terms.tsv", "intent.json", "render.py", "view.html", "desk.py", "desk.html", "desk.js", "selector.js")
 SKILL = "pinwitness-review"
 
 

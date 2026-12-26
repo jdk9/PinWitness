@@ -50,7 +50,11 @@ def parser():
     lock.add_argument("-o", "--out", required=True, type=Path)
     scan = takes_project("check","分析设计、与基线比对并生成探针图")
     ask = takes_project("ask", "只读查询换版、表笔、日志或覆盖证据")
-    for cmd in (scan, ask):
+    desk = takes_project("desk", "生成此工程的单文件离线问答快照")
+    desk.add_argument("--log", type=Path, help="同一计划的测量记录，可选")
+    desk.add_argument("--no-diagnose", dest="diagnose", action="store_false", help="计划未启用双参照")
+    desk.add_argument("-o", "--out", required=True, type=Path, help="输出至新的 .html 文件")
+    for cmd in (scan, ask, desk):
         base = cmd.add_mutually_exclusive_group()
         base.add_argument("--base", type=Path, help="上一版工程")
         base.add_argument("--lock", type=Path, help="已审核的 lock JSON")
@@ -62,6 +66,7 @@ def parser():
         cmd.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
     route = ask.add_mutually_exclusive_group(required=True)
     route.add_argument("--topic", choices=("changes", "probes", "log", "coverage"), help="直接指定主题，无需模型")
+    route.add_argument("--pin", action="append", help="按焊盘查基准和当前网名、计划范围、涉及的步骤，如 --pin J5.3")
     route.add_argument("--step", action="append", help="按检查编号查点对、预期和填报，可重复，如 --step P012")
     route.add_argument("--question", help="内置分类器可直接提问，另可同时指定 --runner 和 --model")
     ask.add_argument("--runner", type=Path, help="受信任的本地 llama-completion 可执行文件")
@@ -123,15 +128,22 @@ def execute(args):
     lock = freeze(load(args.base,args.base_board)) if args.base else jsonfile(args.lock) if args.lock else None
     if args.lock and not isinstance(lock, dict):
         raise BoardError("基准文件无效")
-    if args.cmd == "ask" and lock is None:
+    if args.cmd in ("ask", "desk") and lock is None:
         args.diagnose = False
     result = report(board,lock,args.tolerance,face=args.face,isolation=args.isolation,
                     skip=args.skip,nets=args.net,diagnose=args.diagnose)
-    if args.cmd == "ask":
+    if args.cmd in ("ask", "desk"):
         from .query import respond
         log = jsonfile(args.log) if args.log else None
         readings = audit_readings(result["plan"], log, True) if args.log else None
-        return respond(args, result, readings, NAMES, VERDICT, log["results"] if args.log else None)
+        recorded = log["results"] if args.log else None
+        if args.cmd == "desk":
+            from .desk import export
+            size = export(args.out, result, lock, readings, recorded, NAMES, VERDICT)
+            print(f"已写入 {size} 字节 · 计划 {result['plan']['id'][:12]} · {args.out}")
+            print("文件含本版引脚、网名、设计差异及所给读数。请按工程资料保管，分享前核准权限。")
+            return 0
+        return respond(args, result, readings, NAMES, VERDICT, recorded, lock)
     from .render import html, table
     output = args.out
     if args.lock and args.lock.resolve() in [(output/n).resolve() for n in ("report.json","index.html","probes.csv")]:

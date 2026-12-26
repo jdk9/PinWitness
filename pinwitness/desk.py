@@ -1,0 +1,96 @@
+"""Build an offline, searchable snapshot of one verified plan or several public ones."""
+from __future__ import annotations
+
+from html import escape
+import json
+
+from . import intent, lookup, query
+from .native import BoardError
+
+
+def selector():
+    intent.model()
+    model = json.loads(intent.read("intent.json"))
+    patterns = ("UNIT", "ASSEMBLY", "OFF", "ENERGY", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE")
+    return dict(model, samples=intent.samples(), terms=list(intent.table("terms.tsv")),
+                stop=sorted(intent.STOP), focus=intent.FOCUS, ignore=intent.IGNORE,
+                guards={k: getattr(intent,k) for k in patterns}, roles=intent.ROLES,
+                outside=sorted(intent.OUTSIDE), unavailable=sorted(intent.UNAVAILABLE),
+                context=sorted(intent.CONTEXT), minGap=intent.MIN_GAP, minScore=intent.MIN_SCORE)
+
+
+def snapshot(report, baseline, readings, results, names, verdict, *, name="local", start=None):
+    """No CAD parser in the browser. The source, readings and all reference rows are bound here."""
+    plan = report["plan"]
+    cards = lookup.cards(report, [s["id"] for s in plan["steps"]], readings, results)
+    keys = list(dict.fromkeys([*report["pads"], *(baseline["pins"] if baseline else ())]))
+    facts = lookup.points(report, baseline, keys)
+    available = {"coverage": True, "changes": baseline is not None,
+                 "probes": bool(plan.get("diagnosis")), "log": readings is not None}
+    views = {t: query.answer(t, report, readings, names, verdict) for t in query.TOPICS if available[t]}
+    if not all(v["plan"] == plan["id"] and v["board"] == report["digest"] for v in views.values()):
+        raise BoardError("问答数据与规划不一致")
+    if start and start not in {c["id"] for c in cards}:
+        raise BoardError("起始步骤不在计划里")
+    if not start and readings:
+        start = next(iter(readings["failed"] or readings["pending"]), None)
+    if not start and cards:
+        start = cards[0]["id"]
+    scope = lookup.coverage(report)
+    return dict(name=name, title=report["name"], current=report["name"],
+                scope=scope, scopeText=lookup.describe_coverage(scope),
+                old=baseline["name"] if baseline else None, plan=plan["id"], face=plan["face"],
+                notes=report["notes"], cards=cards, start=start,
+                status=verdict[report["status"]], topics={t:v["evidence"] for t,v in views.items()},
+                texts={t:v["text"] for t,v in views.items()},
+                allPads=list(report["pads"]), facts={p["key"]:p for p in facts},
+                pointTexts={p["key"]:lookup.describe_point(p) for p in facts},
+                stepTexts={s["id"]:lookup.describe(s) for s in cards})
+
+
+def data(boards, names, *, public=False):
+    return dict(public=public, selector=selector(), scenes={x["name"]:x for x in boards},
+                label=dict(query.TOPICS, other="范围外", step="步骤查询", pin="焊盘查询"),
+                status=lookup.STATUS, kinds=names, access=lookup.ACCESS,
+                forms=lookup.FORMS, numbers=lookup.NUMBERS, dismiss=lookup.DISMISS,
+                value=lookup.VALUE, limit=lookup.LIMIT)
+
+
+def page(config):
+    # Fill static slots in a single pass. A board name cannot create a new slot or script.
+    import re
+    public = config["public"]
+    boards = config["scenes"]
+    choices = "".join('<option value="'+escape(key, quote=True)+'">'+escape(board["title"])+'</option>'
+                      for key,board in boards.items())
+    html = intent.read("desk.html").decode("utf-8")
+    values = dict(
+        NAV=('<a href="../index.html">四步验线</a><a href="../models/challenge.html">模型实测</a>'
+             if public else "<span>本机生成 · 只读快照</span>"),
+        LABEL="选择样板和模拟记录" if public else "当前工程",
+        OPTIONS=choices,
+        LINKS=('<a id="report" href="../reports/diagnose/index.html">打开同一计划的报告 ↗</a>'
+               '<a id="source" href="../examples/simulated-old.json">查看模拟记录 ↗</a>' if public else ""),
+        NOTE=("模拟读数来自随包样例。公开网页不接收工程文件。用本机程序的 desk 命令可给自己的设计生成同样的离线问答页。"
+              if public else "本页包含引脚、网名、设计差异以及生成时提供的读数。请按工程文件保护，勿随意外发。"
+              "设计或记录变化后请重新生成。本页不读取后续修改，也不回写工程。"),
+        FOOT=('<a href="../examples/README.md">样板与模拟记录</a>' if public else "数据保存在此文件中"),
+        CONFIG=json.dumps(config,ensure_ascii=False,separators=(",",":"),allow_nan=False).replace("<","\\u003c"),
+        SELECTOR=intent.read("selector.js").decode("utf-8"),
+        UI=intent.read("desk.js").decode("utf-8"),
+    )
+    if (sorted(re.findall(r"@@([A-Z]+)@@",html)) != sorted(values) or
+            any("</script" in s.lower() for s in values.values())):
+        raise BoardError("问答模板与程序版本不匹配")
+    return re.sub(r"@@([A-Z]+)@@", lambda match:values[match[1]], html)
+
+
+def export(path, report, baseline, readings, results, names, verdict):
+    if path.suffix.lower() != ".html" or path.exists() or path.is_symlink():
+        raise BoardError("选择新的 .html 文件路径，问答快照不会覆盖已有文件")
+    board = snapshot(report, baseline, readings, results, names, verdict)
+    payload = page(data([board],names)).encode("utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as out:
+        out.write(payload)
+    return len(payload)

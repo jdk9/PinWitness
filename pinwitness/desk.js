@@ -1,4 +1,4 @@
-/* Use only sample evidence produced by the Python auditor. All variable text is literal. */
+/* Inspect only the embedded report. User input and sample labels are always literal text. */
 function openDesk(doc, data, initial) {
   "use strict";
   const model = makeSelector(data.selector);
@@ -46,11 +46,11 @@ function openDesk(doc, data, initial) {
     add(box, "div", "设计预期"+value[card.expected]+"　·　"+note, "ribbon");
   }
   function conflictInfo() {
-    const x = board.topics.log.conflicts;
+    const x = board.topics.log && board.topics.log.conflicts;
     if (!x) return;
     const msg = add(answer, "div", null, "badNote");
     add(msg, "strong", "即使单步相符，也要整组复测。");
-    add(msg, "p", x.open[0]+" 填断，"+x.path.join(" → ")+" 却连成了一条导通路径。在接触稳定的假设下，四条记录不能同时成立。");
+    add(msg, "p", x.open[0]+" 填断，"+x.path.join(" → ")+" 却连成了一条导通路径。在接触稳定的假设下，这组读数不能同时成立。");
     ids(add(msg,"div",null,"actions"),[...x.path,...x.open]);
   }
   function figures(entries) {
@@ -61,12 +61,80 @@ function openDesk(doc, data, initial) {
       add(cell,"small",label);
     }
   }
+  // The page imports the parser patterns from the CLI. Keys are resolved against the
+  // embedded board. An unrecognized pin never becomes a guessed measurement.
+  const forms = data.forms.map(([pattern, reverse])=>[new RegExp(pattern,"gi"), reverse]);
+  const aliases = data.forms.map(([pattern])=>new RegExp("^"+pattern+"$","i"));
+  const isPin = /^[A-Za-z]+[0-9]+\.[A-Za-z0-9]+$/;
+  const isStep = new RegExp("^"+data.selector.guards.CODE+"$");
+  function references(word) {
+    const text = word.normalize("NFKC").replace(/’/g,"'");
+    const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
+      .filter(c=>c.trim() && !data.dismiss.some(p=>c.trim().toLowerCase().startsWith(p)));
+    return keep.join(", ").trim() || text;
+  }
+  function findKey(raw, pool) {
+    if (pool.includes(raw)) return raw;
+    const hits = pool.filter(p=>p.toLowerCase()===raw.toLowerCase());
+    if (hits.length!==1) throw new Error("找不到唯一焊盘 "+raw+"，请核对位号和脚号。");
+    return hits[0];
+  }
+  function namedPads(word, all=false) {
+    const part=references(word);
+    const pool=all?Object.keys(board.facts):board.allPads;
+    const refs=[];
+    for(const m of part.matchAll(/(?<![a-z0-9_])([a-z]+[0-9]+\.[a-z0-9]+)(?![a-z0-9_])/gi)){
+      if(pool.includes(m[1]) || !/^V[0-9]+\.[0-9]+$/i.test(m[1])) refs.push([m.index,m[1]]);
+    }
+    for(const [regex, reverse] of forms) {
+      for(const match of part.matchAll(regex)) {
+        const groups = match.slice(1);
+        if(reverse) groups.reverse();
+        const ref=groups.shift();
+        for(const num of groups) if(num) refs.push([match.index,ref+"."+(data.numbers[num.toLowerCase()]||num)]);
+      }
+    }
+    refs.sort((a,b)=>a[0]-b[0]);
+    return [...new Set(refs.map(([,key])=>findKey(key,pool)))];
+  }
+  function pinBox(key) {
+    const fact=board.facts[key], box=add(answer,"div",null,"pinFact");
+    const line=add(box,"div",null,"bar");
+    add(line,"strong",fact.key,"mono");
+    add(line,"strong",data.access[fact.access]);
+    function pad(p) {return p?(p.net||"未分配")+"　"+p.source+(p.line===null?"":":"+p.line):"无此焊盘";}
+    if (fact.compared) add(box,"p","基准　"+pad(fact.prior),"quiet");
+    else add(box,"p","基准　无对照或不在锁定范围","quiet");
+    add(box,"p","当前　"+pad(fact.current),"quiet");
+    if (fact.changes.length) add(box,"p",fact.changes.map(k=>data.kinds[k]||k).join("、"),"line");
+    if (fact.steps.length) ids(add(box,"div",null,"actions"),fact.steps);
+    else add(box,"p","当前计划没有该焊盘的测量步骤。","quiet");
+  }
+  function pinFilter() {
+    const term = byId("filter").value.normalize("NFKC").trim().toLowerCase();
+    const pool = Object.keys(board.facts).filter(key=>{
+      const pin=board.facts[key].current;
+      return key.toLowerCase().includes(term) || (pin && pin.net && pin.net.toLowerCase().includes(term));
+    });
+    const host=byId("pinOptions");
+    host.replaceChildren();
+    for (const key of pool.slice(0,10)) button(host,key,()=>{input.value=key;run("pin",key);});
+    byId("pinCount").textContent=!pool.length?"未找到匹配的焊盘":
+      (pool.length>10?"显示前 10 个，继续输入可缩小范围。共 ":"共 ")+pool.length+" 个焊盘";
+  }
   function related(text) {
-    const part = model.normalize(text);
-    const names = [...part.matchAll(new RegExp(data.selector.guards.CODE,"g"))].map(m => m[0].toUpperCase());
-    const hits = [...part.matchAll(/(?<![a-z0-9_])([a-z]+[0-9]+\.[a-z0-9]+)(?![a-z0-9_])/g)];
-    const pads = [...new Set(hits.map(m => m[1].toUpperCase()).filter(p => !/^V[0-9]+\.[0-9]+$/.test(p)))];
-    if (pads.some(p=>!board.allPads.includes(p))) throw new Error("当前样板没有这个焊盘，请核对位号和脚号。");
+    const part = model.normalize(references(text));
+    const pads = namedPads(text);
+    const refs = new Set(board.allPads.map(p=>p.split(".")[0].toUpperCase()));
+    const names = [];
+    for (const m of part.matchAll(new RegExp(data.selector.guards.CODE,"g"))) {
+      const token=m[0].toUpperCase();
+      if (refs.has(token)) {
+        if (pads.some(p=>p.split(".")[0].toUpperCase()===token)) continue;
+        throw new Error(token+" 也是元件位号，请用右侧编号查步骤，或输入完整焊盘号。");
+      }
+      names.push(token[0]+token.slice(1).replace(/[ #]/g,"").padStart(3,"0"));
+    }
     if (names.some(n=>!steps.has(n))) throw new Error("当前计划中没有这个步骤。请核对上方样板或改用右侧编号。");
     const selected = [...new Set(names)].map(code);
     if (selected.length) {
@@ -77,8 +145,8 @@ function openDesk(doc, data, initial) {
     if (pads.length > 2) throw new Error("一次请指定一对焊盘，或直接列出步骤号。");
     const cards = board.cards.filter(s=>pads.every(k=>s.pins.some(p=>p.key===k)));
     if (cards.length) return cards;
-    const pairs = board.topics.probes;
-    if (pads.length === 2 && pads.every(k=>Object.hasOwn(pairs,k)) && /各自|分别|参考脚|参照|两组|each|respective|anchors/.test(part)) {
+    const pairs = board.topics.probes || {};
+    if (pads.length === 2 && pads.every(k=>Object.prototype.hasOwnProperty.call(pairs,k)) && /各自|分别|参考脚|参照|两组|each|respective|anchors/.test(part)) {
       return [...new Set(pads.flatMap(k=>[pairs[k].current,pairs[k].previous]))].map(code);
     }
     throw new Error(pads.length === 2 ? "当前计划未单独测这一对，不能用其他点对的记录代替。" : "当前计划没有涉及这一焊盘的步骤。");
@@ -96,16 +164,20 @@ function openDesk(doc, data, initial) {
     const {changes,probes,coverage:s,log:r} = board.topics;
     const head = byId("headline");
     if (t === "changes") {
-      head.textContent = "J5 的数据与时钟换了位置";
-      add(answer, "p", "原线束照接会把两个信号接反。下表按 "+board.old+" 版 → "+board.current+" 版列出变化。","intro");
-      for (const item of changes) {
+      head.textContent = changes.length ? "接口有 "+changes.length+" 项差异" : "比较范围内没有发现变化";
+      add(answer, "p", board.old+" → "+board.current+"　·　"+board.status,"intro");
+      const pin = p=>p?(p.net||"未分配"):"无此焊盘";
+      for(const item of changes) {
         const box = add(answer, "div", null, "line");
-        add(box, "strong", item.key+"　"+item.old.net+"  →  "+item.new.net,"mono");
-        add(box, "p", board.old+" 版 PCB1.epcb2:"+item.old.evidence.mapping+"　·　"+board.current+" 版 PCB1.epcb2:"+item.new.evidence.mapping, "quiet");
+        add(box,"strong",item.key+"　"+data.kinds[item.kind]+"　"+pin(item.old)+" → "+pin(item.new),"mono");
+        if (item.partner) add(box,"p","互换脚 "+item.partner,"quiet");
+        if (item.mm!=null) add(box,"p","位移 "+item.mm+" mm","quiet");
+        if (item.kind==="peers") add(box,"p","远端移除 "+item.removed.join("、")+"　新增 "+item.added.join("、"),"quiet");
+        if (board.facts[item.key]) button(box,"查 "+item.key,()=>{input.value=item.key;run("pin",item.key);});
       }
     } else if (t === "probes") {
       head.textContent = "每支信号脚核对两个参照";
-      add(answer, "p", "按 "+board.current+" 版的设计预期，前一对应通，后一对应断。点编号对照模拟填报。");
+      add(answer, "p", "按 "+board.current+" 版的设计预期，前一对应通，后一对应断。点编号查看点对和可用记录。");
       for (const [key, p] of Object.entries(probes)) {
         const row = add(answer,"div",null,"line");
         add(row,"strong","固定 "+key+"　"+p.nets[0],"mono");
@@ -118,17 +190,22 @@ function openDesk(doc, data, initial) {
       head.textContent = "异常 "+r.failed.length+" 步，待测 "+r.pending.length+" 步";
       figures([[r.tested,"已填通断"],[r.tested-r.failed.length,"与预期一致"],[r.failed.length,"与预期不符"]]);
       const skip = board.cards.filter(x=>x.result==="skip").map(x=>x.id);
+      add(answer,"p","已跳过 "+skip.length+" 步，未填 "+(r.pending.length-skip.length)+" 步。","line");
       add(answer, "p", (skip.length ? skip.join("、")+" 已跳过，仍计入待测。" : "本次没有跳过的步骤。")+"未填写的项目不计为异常。");
       conflictInfo();
       r.failed.map(code).forEach(showRow);
-      add(answer, "h3", "待测编号", "line");
+      if (r.pending.length) add(answer, "h3", "待测编号", "line");
       ids(add(answer,"div",null,"actions"),r.pending);
     } else if (t === "coverage") {
       head.textContent = "整份计划共 "+board.cards.length+" 步";
+      add(answer,"p","检查面为"+(board.face==="bottom"?"底面":"顶面")+"。本次选定的网络如下。","quiet");
       figures([[s.selected.length+"/"+s.totalNets,"选中网络"],[s.accessible,"可达焊盘"],[s.hidden.length,"范围内排除"]]);
       const names = add(answer,"div",null,"nets");
       for (const net of s.selected) add(names,"span",net,"mono");
       add(answer,"p","同网逐对需要 "+s.naive+" 次。采用生成树后，查同网 "+s.joins+" 步，另查 "+s.isolate+"/"+s.possible+" 组隔离，再补 "+(s.extra||0)+" 步辨别线序。","line");
+      for (const line of board.scopeText.split("\n")) add(answer,"p",line,"line");
+      if (s.singles.length) add(answer,"p","不足两个可达点的网络　"+s.singles.join("、")+"。");
+      if (s.unassigned) add(answer,"p","全板未分配网络 "+s.unassigned+" 点。");
       if (s.hidden.length) add(answer,"p","已排除 "+s.hidden.join("、")+"。");
       add(answer,"p","计划包含尚未执行的步骤。查看实际进度，请查测量记录。","warn");
     }
@@ -139,12 +216,13 @@ function openDesk(doc, data, initial) {
     byId("explain").hidden = !route;
     byId("explain").open = false;
     if (!route) {
-      byId("why").textContent = topic==="step" ? "按当前计划直接查编号，不经过选题模型。" : "你指定了主题，已直接调用对应的证据。";
+      byId("why").textContent = topic==="pin" ? "按焊盘号查当前工程和基准，无需选题。" : topic==="step" ? "按当前计划直接查编号，不经过选题模型。" : "你指定了主题，已直接调用对应的证据。";
       return;
     }
     const reasons = {insufficient:"线索不足。可以补充想查的动作，例如换脚、落笔或核对读数。",
       ambiguous:"两个主题太接近。请说明是查设计预期、已经填报的结果，还是整份计划。",
-      powered:"涉及带电情形，板证无法给出表笔指引。",
+      powered:"涉及带电或外接情形，板证无法给出表笔指引。",
+      assembled:"涉及已装元件的板，不能用裸板通断预期给出表笔指引。",
       "out-of-scope":"所给工程和记录无法支持这个结论。"};
     byId("why").textContent = reasons[route.reason] || "本机模型将问题归到「"+data.label[topic]+"」。证据取自当前样板。主题不符合预期时，直接选择上面的分类。";
     for (const [,q,t] of route.nearest) add(byId("nearest"),"li",q+" · "+data.label[t]);
@@ -160,41 +238,55 @@ function openDesk(doc, data, initial) {
     byId("proof").open=false;
     byId("explain").open=false;
   }
-  function run(topic="") {
+  function run(topic="", explicitPin="") {
     clear();
-    manual = topic;
+    manual = explicitPin?"":topic;
     const q=input.value;
     for (const b of choices) b.setAttribute("aria-pressed",String(b.dataset.topic===manual));
     for (const b of byId("quick").children) b.setAttribute("aria-pressed",String(!manual && q === b.textContent));
     try {
-      let route=null, rows=[];
+      let route=null, rows=[], pins=explicitPin?[explicitPin]:[];
       if (!topic) {
         const word=model.validate(q);
-        if (/^[pw][0-9]{3,}$/.test(model.normalize(word))) topic="step";
+        const normalized=word.normalize("NFKC").replace(/’/g,"'");
+        if (isPin.test(normalized)) {
+          pins=[findKey(normalized, Object.keys(board.facts))];topic="pin";
+        } else if (aliases.some(re=>re.test(normalized))) {
+          pins=namedPads(word,true);topic="pin";
+        } else if (isStep.test(model.normalize(word))) topic="step";
         else {
           if ([...word].length < 2) throw new Error("请用简短问题说明想查询的内容。");
           route=model.classify(q); topic=route.choice;
         }
         if (["step","probes","log"].includes(topic)) rows=related(word);
+        if (topic==="changes" || topic==="coverage") pins=namedPads(word,topic==="changes");
       }
       explain(route,topic);
       byId("topic").textContent = manual ? "直接查看 · "+data.label[topic] : data.label[topic];
       if (topic === "other") {
-        byId("headline").textContent=route.reason==="powered" ? "不提供带电测量指引" : "这次没有返回证据";
+        byId("headline").textContent=route.reason==="powered" ? "不提供带电测量指引" : route.reason==="assembled" ? "不提供装配后的测量指引" : "这次没有返回证据";
         add(answer,"p",byId("why").textContent);
-        if (route.reason==="powered") byId("safety").textContent=data.limit;
+        if (["powered","assembled"].includes(route.reason)) byId("safety").textContent=data.limit;
         else add(answer,"p","可以查询接口变化、表笔位置、已填记录和计划范围。输入步骤编号也能直接核对读数。","line quiet");
         return;
       }
-      if (rows.length) stepAnswer(rows);
+      if (topic==="log" && !board.topics.log) throw new Error("未提供配套记录，无法查询填报结果。");
+      if (topic==="changes" && !board.topics.changes) throw new Error("未提供基准，无法判断换版差异。");
+      if (topic==="probes" && !rows.length && !board.topics.probes) throw new Error("没有双参照。请按步骤号或焊盘号直接查询。");
+      for (const pin of pins) pinBox(pin);
+      if (topic==="pin") byId("headline").textContent=pins.join("、")+" · 网名和计划";
+      else if (rows.length) stepAnswer(rows);
       else renderTopic(topic);
       if (topic !== "coverage") byId("safety").textContent=data.limit;
-      const lines=topic==="step" ? [] : ["--topic "+topic,board.texts[topic]];
+      const lines=[];
+      if (board.texts[topic]) lines.push("--topic "+topic,board.texts[topic]);
+      if (topic==="coverage") lines.push(board.scopeText);
+      for (const key of pins) lines.push("--pin "+key,board.pointTexts[key]);
       for (const row of rows) lines.push("--step "+row.id,board.stepTexts[row.id]);
       lines.push("计划指纹",board.plan);
       byId("raw").textContent=lines.join("\n");
       byId("proof").hidden=false;
-      byId("links").hidden=false;
+      byId("links").hidden=!data.public;
     } catch (e) {
       clear();
       byId("topic").textContent="未定位";
@@ -207,19 +299,38 @@ function openDesk(doc, data, initial) {
     const defaultQuery = !board || (!manual && input.value === samples[0]);
     board=data.scenes[byId("scene").value];
     steps=new Map(board.cards.map(s=>[s.id,s]));
-    const back=board.name==="return";
-    byId("scope").textContent=board.old+" → "+board.current+" · "+(back?"底面":"顶面")+" · "+board.plan.slice(0,12);
-    byId("report").href=back?"../reports/return/index.html":"../reports/diagnose/index.html";
-    byId("source").href="../examples/"+board.file;
-    const key=back?"P002":board.name==="conflict"?"W002":"P012";
-    samples=[key+" 测对了吗？",key+" 应该通吗？","还剩几步没测？","整张表要测几步？","旧线束能照用吗？","能带电测吗？"];
+    const face=board.face==="bottom"?"底面":"顶面";
+    byId("scope").textContent=(board.old?board.old+" → ":"")+board.current+" · "+face+" · "+board.plan.slice(0,12);
+    byId("status").textContent=[board.status, board.topics.log?
+      (data.public?"模拟读数":"使用所给记录"):"未提供记录",...board.notes].join("　·　");
+    if (data.public) {
+      byId("report").href="../reports/"+board.report+"/index.html";
+      byId("source").href="../examples/"+board.file;
+    }
+    const key=board.start;
+    samples=[];
+    if (key && board.topics.log) samples.push(key+" 测对了吗？");
+    if (key) samples.push(key+" 应该通吗？");
+    if (board.topics.log) samples.push("还剩几步没测？");
+    samples.push("整张表要测几步？");
+    if (board.old) samples.push("旧线束能照用吗？");
+    samples.push("能带电测吗？");
+    for (const b of choices) {
+      b.disabled=!board.topics[b.dataset.topic];
+      b.title=b.disabled?"该工程未提供此类证据":"";
+    }
+    byId("filter").value="";
+    pinFilter();
     byId("quick").replaceChildren();
     for(const text of samples)button(byId("quick"),text,()=>{input.value=text;run();});
     byId("shortcuts").replaceChildren();
-    ids(byId("shortcuts"),back?["W001","W002","P002","P004","P007","P008"]:["W001","W002","P012","P016"]);
+    const ordered=board.shortcuts || [...new Set([...(board.topics.log?.failed||[]),...steps.keys()])].slice(0,8);
+    ids(byId("shortcuts"),ordered);
     if(defaultQuery)input.value=samples[0];
     run(manual);
   }
+  byId("filter").addEventListener("input",pinFilter);
+  byId("scene").disabled=!data.public;
   byId("scene").addEventListener("change",change);
   byId("go").addEventListener("click",()=>run());
   input.addEventListener("keydown",e=>{
@@ -227,7 +338,7 @@ function openDesk(doc, data, initial) {
   });
   for (const b of choices) b.addEventListener("click",()=>run(b.dataset.topic));
   // Replay links contain public sample questions only. A hash never leaves this page.
-  const match = /^#(forward|conflict|return)\?question=([^#]{1,2400})$/.exec(initial);
+  const match = data.public && /^#(forward|conflict|return|serial)\?question=([^#]{1,2400})$/.exec(initial);
   const seed = match && new URLSearchParams("question="+match[2]).get("question");
   if (seed) byId("scene").value=match[1];
   change();

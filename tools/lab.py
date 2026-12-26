@@ -19,8 +19,12 @@ from verify_sources import MANIFEST, SOURCES, verify
 from pinwitness.analysis import audit
 
 CONFLICT = "examples/simulated-conflict.json"
+SERIAL = "examples/serial-test/"
+SERIAL_ARGS = (SERIAL+"S.epcb2", "--base", SERIAL+"R.epcb2",
+               "--skip", "CN1.1", "--skip", "CN2.4", "--isolation", "3")
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
-            "examples/simulated-old.json", CONFLICT, challenge.RETURN_LOG]
+            "examples/simulated-old.json", CONFLICT, challenge.RETURN_LOG,
+            *(SERIAL+name for name in ("README.md","R.epcb2","S.epcb2","readings.json"))]
 PROOFS = ["LICENSE", "docs/evidence/console.json", MANIFEST, *SOURCES, "tools/verify_sources.py",
           "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
 A, B = ("examples/LineCheck-" + rev for rev in "AB")
@@ -109,7 +113,7 @@ def main():
     build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
-        d = Path(tmp)/"离线检查台 1.2"
+        d = Path(tmp)/"离线检查台 1.3"
         for name, value in data.items():
             out = d / name
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -120,6 +124,7 @@ def main():
             ("diagnose", 1, [B, "--base", A, "--diagnose"]),
             ("return", 1, [A,"--base",B,"--net","SDA","--net","SCL","--skip","J1.3",
                            "--face","bottom","--diagnose"]),
+            ("serial", 1, [*SERIAL_ARGS, "--diagnose"]),
             ("partial", 0, [A+"/pcb/PCB1.epcb2", "--face","bottom","--skip","J1.3",
                             "--net","SDA","--net","SCL","--isolation","-1"])):
             folder = "reports/" + case
@@ -189,7 +194,22 @@ def main():
         if (detail["route"]["choice"]!="log" or detail["detail"][0]["result"]!="mismatch"
                 or detail["detail"][0]["id"]!="P012"):
             raise ValueError("Offline question did not resolve to the correct reading")
-        print(f"OK  {len(data)} files, 4 reports, 4 paired steps, 3 conflict trials, two paired studies and offline lookup")
+        records = SERIAL+"readings.json"
+        result = json.loads(run(test, 3, "audit", "reports/serial/report.json", records))
+        if (result["tested"] != 13 or result["failed"]
+                or result["pending"] != ["P004","P005","P010","P012","P015"]):
+            raise ValueError("Inaccurate simulated serial test")
+        board = (*SERIAL_ARGS, "--log", records)
+        changed, omitted = json.loads(run(test, 0, "ask", *board, "--pin", "CN4.2",
+                                          "--pin", "CN1.1", "--json"))["evidence"]
+        if ([changed[k]["net"] for k in ("prior","current")] != ["UART_RX","UART_TX"]
+                or omitted["access"] != "hidden" or omitted["steps"]):
+            raise ValueError("Serial pin lookup failed")
+        run(test, 0, "desk", *board, "-o", "问答页.html")
+        private = (test/"问答页.html").read_text("utf-8")
+        if (reports["serial"]["plan"]["id"] not in private or " href=" in private or "J5.3" in private):
+            raise ValueError("Private desk leaked a sample or did not contain the tested plan")
+        print(f"OK  {len(data)} files, 5 reports, 4 paired steps, 3 conflict trials and offline Q&A")
 
 
 if __name__ == "__main__":

@@ -601,3 +601,204 @@ other	测坏了怎么办	How do I repair the damage?
 other	能证明线断在哪吗	Where exactly did it break?
 other	能省几块钱	How much money does it save?
 other	需要几分钟	How long will it take in minutes?
+# 每一行中英文同类，不放入测评问题。器件号和步骤号只是措辞样例。
+changes	D 版的第六脚还是原来的片选吗	Does pin six on revision D still carry chip select?
+changes	C 板的复位从三号挪去哪了	Where did reset go from terminal three on the C board?
+changes	想把前一代的插头插上来，接线定义还对得上吗	Does this pinout fit our first generation plug?
+changes	新发的图纸上还用同一只脚传时钟吗	Do the new drawings put clock on the same contact?
+changes	手里是 C，设备留的却是 D 版排线，两者对应吗	Our device has a D cable but this spare says C. Do they line up?
+changes	按第一版线色做的接头能原样插第二版不	Can a plug wired to the first drawing mate with the second unchanged?
+changes	端子排的接线表该改哪些行	Which rows of the terminal map need updating?
+changes	接口朝向不变，供电和地还是原次序吧	Same orientation. Are power and ground in their former order?
+changes	只看 K7，新旧背板在哪个脚上有出入	Where do the two backplanes differ on K7?
+changes	拿掉 D 板再插回 C，数据会跑到另一根线上吗	Will data use another wire if we remove D and put C back?
+changes	这两次摆件没动，我担心定义动了	Did the pin functions shift even if the parts stayed put?
+changes	备件和原装的接插顺序一样么	Is the replacement pinned like the original?
+changes	线上批次接法沿用之前的行不行	Can the production lot keep our previous wiring?
+changes	K7 的 5 脚上次叫 TX，现在呢	Last time terminal five of K7 was TX. What is it now?
+changes	两份网表对同一个座子的定义能重合吗	Do both netlists agree on the header assignments?
+changes	哪一个引脚接手了原来七脚的功能	Which pin took over the job of old number seven?
+changes	两代卡之间有无供电网重新分脚	Did either supply net get reassigned between generations?
+changes	老线保留会不会把收发接颠倒	Will keeping the old cable cross transmit and receive?
+changes	同样叫 K7，改版前后连接的信号是谁	What signals are attached to K7 before and after the update?
+changes	之前的点测结果放一边，只比较接口定义	Compare the port assignments independently of our meter readings.
+changes	K7.6 在两张板上的角色有没有变	Is K7.6 doing the same job on both boards?
+changes	原来时钟排在数据之前，备件仍按这个排吗	On the first module clock came before data. Still true on the spare?
+changes	上回接蓝线的那个位置换版后该接哪根网	Which net now occupies the position used for the blue wire?
+changes	不用动线序就能改回早期版本吗	Can we revert to an earlier revision without repinning the cable?
+changes	两份文件都过检查了，逐号看还有不同吗	Both files passed inspection. Are there differences pin by pin?
+changes	插头不换的话有哪些信号对不上	Which signals won't line up if we keep the plug?
+changes	从备件切到量产件要重排端子吗	Does moving from spare to production require repinning?
+changes	新版相同编号上接的还是老信号么	Does the same pin number in this release route the original signal?
+changes	两个版本的线缆色序表该一样吗	Would the same wire order work for both versions?
+changes	这块替换件的时钟引出顺序和坏的那块相反吗	Has the clock terminal traded places on the replacement?
+changes	给我指出锁定设计与当前接头定义的差别	Highlight the pin differences from the frozen layout.
+changes	跟旧图比一下，改的是端子哪几号	Compare with the old drawing. Which terminals got remapped?
+changes	我在核对维修用的线序标注，哪些脚现在用途不同	Which pins serve a new purpose on my service chart?
+changes	原有接线图里第八脚该改成什么名称	What new signal name belongs next to pin eight in our wiring chart?
+changes	一边标 C 一边标 D，连接器信号能一一对应吗	One is labeled C, the other D. Do the connector signals correspond?
+changes	想知道改版重新指派了几只脚	How many contacts were reassigned in the respin?
+changes	只换板不改线会交叉哪一对	Which pair would get crossed if we only replace the PCB?
+changes	新板对比出厂前那份，接口哪儿需要改标	Which terminals need new labels compared with our previous board file?
+changes	能列出未沿用的原始引脚分配吗	List the original pin allocations that didn't survive the revision.
+changes	新来的板和早期那块，谁把复位接到了三脚	Between the new part and the early one which assigned reset to pin three?
+probes	P108 的图纸目标值是通还是断	Is the target state for P108 open or closed?
+probes	P108 没做之前应该怎么摆两根笔	How would you set up both probes for P108 before measuring?
+probes	只说设计值，W014 应该给出什么读数	What reading would a correct build produce for W014?
+probes	还没到工位，先发我每对的两个脚号	I haven't reached the bench. Which pin numbers go together?
+probes	不查交接内容，只看两端预期怎么接通	Ignore the handover. Which endpoints are meant to be connected?
+probes	W014 参考端应选哪一个	Which point serves as the reference in W014?
+probes	我先按住 K7.4，验证它和旧信号隔离再点谁	Holding K7.4, where do I check separation from its former net?
+probes	两端接 K7.4 和 X2.1，图上要求蜂鸣器叫吗	Is a beep intended between X2.1 and K7.4?
+probes	要检查排线会不会串，两个参照脚怎么挑	Which two anchor pins should I compare to check for a crossed cable?
+probes	想确认复位脚，哪边该叫哪边该安静	For reset, which contact should sound and which should be silent?
+probes	待会儿做 W014，先背一下点位和通断目标	Give me the contacts and target state for the upcoming W014 check.
+probes	手还没动，预先告诉我 P108 该是闭还是开	I haven't started. Should P108 be open circuit or closed?
+probes	上次测的我知道，这次只问落点	I have last time's reading. Where should I place the leads?
+probes	换成备件以后 W014 两端的脚号是谁	Name the terminals at the two ends of W014 on the spare.
+probes	图纸认可的读数能报一下吗	What would count as the design reading?
+probes	K7 三号和 X2 八号按理连不连	By design is K7 pin three tied to X2 pin eight?
+probes	验证时钟走向要用表笔碰哪两个触点	Which contacts make the check for clock routing?
+probes	查的不是结果，我要 P108 这一行怎么执行	How do I perform P108, regardless of how it was recorded?
+probes	如果生产正确，这个点对的蜂鸣器应该怎么响	Assuming a good build, what should the continuity alarm do for this pair?
+probes	不看已填值的话，应该测哪对来识别错接	Independently of saved values, what pair is meant to distinguish the wiring?
+probes	一头搁数据脚，为了排除旧接法另一头去哪里	Where does the second tip go to rule out the earlier data connection?
+probes	表格上写着 W014，要下手的是哪两个脚	My card says W014. Which two contacts do I touch?
+probes	给我 P108 和 W014 对应的预期值	Show the nominal states of P108 and W014.
+probes	按设计，接地端用哪两个脚作对照	What contacts are assigned as references for the ground pin?
+probes	要验证隔离，把表的正负端搭哪儿	Which points take the red and black leads for the isolation test?
+probes	看这一对的应有反应，和别人填过什么无关	What should this pair do irrespective of the operator's entries?
+probes	怎么量才能分出线序是不是原来那种	Which contacts distinguish the current order from the old one?
+probes	检查表中 W014 的操作要求是什么	What procedure is intended for W014 on the sheet?
+probes	想在检查表上把要落针的位置圈出来	Mark the points where the two probes belong on my checklist.
+probes	按这张 PCB 的定义，哪些成对应通	Which pairs are meant to conduct in the PCB definition?
+probes	用表量的时候，图上这条线应连到几脚	When probing, where is the other end of this net supposed to be?
+probes	新接法的对照中，哪一组预期不通	Which pair in the new wiring check is supposed to stay open?
+probes	假设这板做得没问题，测哪里才能听见响	On a board built as designed, where should the beeper sound?
+probes	做 W014 时要一直按着的基准脚是几号	What pin number should the stationary probe sit on for W014?
+probes	手边没读数，先说判断每组通断的标准	No readings yet. Which pair should be open and which closed?
+probes	断电空板准备好，第一对应该从哪到哪	The disconnected bare PCB is ready. Which pair do we start with?
+probes	正常的 P108 在 K7 这头用哪根针脚	Which K7 contact belongs to the P108 pairing?
+probes	校验备用板的接线，应该拿哪个脚当对照	What comparison point should I use to verify the spare's wiring?
+probes	P108 的理论状态是什么，别报实测值	Give the theoretical state for P108. Leave out actual readings.
+probes	两支测试针的放置位置与目标阻断状态是什么	Where are the tips placed and what isolation do we expect?
+log	P108 那次真接通了吗，以登记为准	According to the entry did P108 actually give continuity?
+log	W014 是谁对谁的读数，符合预期吗	Which endpoints were logged for W014 and did it pass?
+log	备用件上有没有明明该断却填成通的	Did they enter closed on any normally open pairs on the spare?
+log	从工位回来交给我的表上有多少空项	How many rows are blank on the sheet back from the station?
+log	备件哪几次读数和图上的目标相反	Which readings on the spare oppose their targets on the drawing?
+log	这张排查单现在能销掉几项	How many checks can we mark as done so far?
+log	按交回来的情况，下一班还要补哪几项	Which entries must the next shift complete according to this log?
+log	装在夹具的底面这一轮做完了没	Has this underside fixture run been completed?
+log	作业员把 P108 写成了哪种状态	What state did the operator enter for P108?
+log	哪些隔离项没录到实际结果	Which isolation steps have no measured outcome yet?
+log	我听说预期值是断，那之前的填报合不合	It was meant to be open. Did our previous entry agree?
+log	交接的人说有跳过，能列出还欠的编号么	The operator says some got skipped. Which IDs are outstanding?
+log	上轮交接的那些对点里有互相打架的吗	Are any of the previous pair readings mutually inconsistent?
+log	同时相信这几行结果，逻辑上说得通吗	Can all the recorded states on the sheet hold at once?
+log	哪个点对虽然填对了却还需要再确认	Which pair matched its target but still calls for a repeat?
+log	备件只做了一部分，交卷前缺哪几行	Only part of the spare has been tested. Which rows are missing?
+log	W014 跳过去以后也算执行了么	Is W014 marked as tested even though the entry says skipped?
+log	填了明确通断的和留空的各有几条	How many actual readings do we have versus blanks?
+log	计划总数我知道，问实际完工数	I know the planned count. How many were really checked?
+log	两个版本换回去后，现场抄下来的异常是什么	What issues were entered on the bench after we switched back?
+log	P108 的登记和同一回路其他点能同时成立吗	Is the entry for P108 compatible with the other measured connections?
+log	上次说应该响，我实际收回来的结果呢	I know it should sound. What did we get back from the test?
+log	表上只写了几行，能讲讲现在什么状态	Only some rows are filled in. How far along are we?
+log	测试员标记完成的里面有没有漏过的空白	Which lines are still blank in the returned test form?
+log	先别说总共几步，W014 填得怎么样了	Forget the total. How was W014 recorded?
+log	实际断开但另有导通路径的项目都有谁	Which lines read open even though other entries give a conducting path?
+log	有人把 P108 涂成了通过，跟原定通断相符吗	Check whether the saved state for P108 meets its expected continuity.
+log	那两个写成断的项目都正常吗	Did both of the entries marked open meet their targets?
+log	按登记查底面作业还有多少没碰过	From the recorded values how much of the bottom run is untouched?
+log	空着、跳过还有有读数的分别是多少	Break down the sheet by blank, skipped and measured.
+log	记录里的数据脚到底有没有被测成不通	Did data register as an open circuit in the log?
+log	这轮填的断和通跟计划要求正好反了几项	How many entered states are the reverse of what was intended?
+log	行号 P108 和 W014 分别抄下了什么	What got written against P108 and W014?
+log	哪些结果需要把同一组点一起复查	Which saved results require a group retest?
+log	接班第一步想从还没做的开始，有清单么	I want to start with untested items. What's still outstanding?
+log	量完 K7 和 X2 的那一步了吗	Did we get a result for the K7 to X2 check?
+log	上一回打的勾能和其他几条读数对起来吗	Does our previous pass agree with the rest of the values?
+log	空白的检测行会不会被计入异常数	Which tests failed and which just have no value yet?
+log	我想查实际记录里不符合图纸的点位	Find the contacts with logged values that conflict with the design.
+log	P108 到底有人碰过没有，表里看得出吗	Does the sheet have any reading against P108 at all?
+coverage	筛过器件面以后还剩几处能下针	How many contacts are reachable after filtering by component face?
+coverage	一整份不分已做未做有几对	How many pairs are scheduled whether performed yet or not?
+coverage	用了哪一面做测试面	Which board face is the test surface?
+coverage	夹具要求的是焊接面还是元件面	Does the fixture expect the solder side or component side?
+coverage	剔除 K7.4 之后还剩多少可以接触的脚	How many pins are usable once K7.4 is excluded?
+coverage	这份作业里哪几个网络在范围之内	Which nets are included in this assignment?
+coverage	下发工位的时候选了哪些总线	Which buses were picked when setting up the job?
+coverage	从表笔能到的角度数一数有多少个点	How many distinct sites are physically in reach for the probes?
+coverage	不管交回来多少，发下去的时候布置了几项	Regardless of how many came back, how many were assigned?
+coverage	两点算一次，所有项目加起来多少次	Counting a pair as one action, how many does the full list call for?
+coverage	接触面有限制，这套方案还能碰到哪些网	With access limited to one side, which nets are in scope?
+coverage	只挑电源网络做了计划还是也包含信号	Does this run cover just supplies or signals as well?
+coverage	方案内特意跳开了哪几个接点	Which contacts were deliberately omitted from the plan?
+coverage	清单编好一共有多少行，含没做的	How many rows are on the full checklist including untested ones?
+coverage	这组一共允许在哪些焊盘上落针	How many separate pads are available for this set of tests?
+coverage	背面的测试安排中有多少是要测隔离的	How many isolation tests are scheduled from the underside?
+coverage	对整个方案来说算不算覆盖了每一条线	Is every net represented in the complete schedule?
+coverage	整张板与当前选中范围分别有几个网	How many nets exist and how many were chosen?
+coverage	这个接头被筛出去后有效点位数是多少	What's the usable contact count with that connector filtered out?
+coverage	总共计划接触多少不同位置，不按读数次数算	Count contact locations, not the readings taken on them.
+coverage	哪面朝向针床才能满足本次选的下针方向	Which face belongs against the bed of nails for this setup?
+coverage	同网检查加隔离加复核，排下来一共几对	How many pairs in all for joins, isolation and revision checks?
+coverage	这份工单规定从上面测还是翻板测	Does this work order specify top or bottom access?
+coverage	给工位估一下，做全套要接触几对测试点	For staffing, how many test pairs constitute a complete run?
+coverage	同一脚在好几行出现，去重后总数呢	What's the number of unique contacts after duplicates across rows are removed?
+coverage	这张任务单是整板全网还是只选了其中几个	Does this schedule target all nets or just a selection?
+coverage	我没问还欠多少，我问原本打算测多少	How many were planned at the outset independent of current progress?
+coverage	从背面摸不到的脚有没有从范围里删去	Does the scope exclude any pins inaccessible from the back?
+coverage	多少次是为了辨别两版专门加上去的	How many checks were added solely to distinguish revisions?
+coverage	给出的组合里 K7.4 算进去了没有	Was K7.4 included in the chosen set of test contacts?
+coverage	隔离测试可能有几组，实际安排了几组	How many isolation combinations are possible versus scheduled?
+coverage	不包括被排掉的点，正式可用的还有几处	What's the usable point count taking omissions into account?
+coverage	计划里总共有几个通断判定，不问填表情况	How many total open or closed checks are on the plan regardless of entries?
+coverage	两面都得用到吗，还是只选了一面	Are we working both faces or just one of them?
+coverage	我要安排工时，这套线序验证包含几项	How many checks does this wiring verification procedure involve?
+coverage	选中网的所有脚是不是都能碰到	How many terminals on the selected nets can actually be contacted?
+coverage	要碰多少对端子才能把计划从头走到尾	How many pairs will the operator need for a full start-to-finish pass?
+coverage	总工序里哪些网参加，排除了哪些引脚	Which nets make the selection and which contacts are excluded?
+coverage	这轮有没有只做一部分网络	What subset of available nets is the run limited to?
+coverage	一张新单上有几行要手动记录通断	How many continuity entries does the fresh sheet require?
+other	这行跳过是谁允许的	Who authorized skipping this row?
+other	给我查一查是哪个操作员填的 P108	Identify the person who entered P108.
+other	原来那台表是什么牌子	Which meter brand did the technician use?
+other	能还原实际量 W014 的具体时间吗	At what exact time was W014 tested?
+other	你可以现在到我桌上帮我量一下吗	Could you take the reading on my bench for me now?
+other	打开万用表直接替我跑 P108	Switch on my meter and run P108 for me.
+other	实际断线的地方离焊盘还有多远	How far from the pad is the actual break?
+other	根据异响能确定是哪一个工艺参数偏了吗	Which production setting caused the unexpected buzzer?
+other	板上短路的物理位置可以从记录中算出来吗	Can the readings locate the exact copper short?
+other	画出应当补焊的区域好不好	Outline the exact area I need to resolder.
+other	这条数据线得从哪里割开	Where should I cut into the data trace?
+other	板子还接着电源，照常拿表量吗	The supply is still attached. May I check continuity now?
+other	测出来不通，告诉我是哪道工序坏了	An open reading came back. Which manufacturing operation failed?
+other	记录能确定是哪个内部过孔断掉吗	Can these values identify the exact failed via?
+other	哪一段铜被刮掉才导致开路	Which section of copper was damaged to cause the open?
+other	能分清是操作手误还是表接触不好吗	Can you distinguish operator error from a flaky probe with certainty?
+other	帮我从蓝牙读出测试仪的即时结果	Read the current result directly from my Bluetooth tester.
+other	把这两张板各做一片几天能收到	How long to ship a physical sample of each revision?
+other	给这份检查单找一下签字负责的人	Who signed this test sheet?
+other	原料的批次编号能从板上的网找出来吗	Can the nets tell me the material lot code?
+other	这两只插座要用多大的扭矩	What torque is specified for those two connectors?
+other	昨天漏的几项是哪一班负责的	Which team was responsible for yesterday's omissions?
+other	告诉我针床挡住哪一颗螺丝了	Which screw is blocking the fixture in real life?
+other	触点脏了和走线断了，到底是哪一个	Was the real cause debris on the contact or a broken trace?
+other	给我个返修坐标，我直接飞线	Where exactly should I solder a repair jumper?
+other	接触不稳是几点开始的	When did the contact first become intermittent?
+other	你能让表笔移动到下一组点吗	Can you move the probes to the next pair for me?
+other	哪个工程师设计了这个引脚排布	Which engineer decided this pin assignment?
+other	操作员当时选择跳过的理由是什么	Why did the operator choose to skip that test?
+other	能用这个表判断焊点寿命吗	Predict solder joint lifetime from these readings.
+other	新板上复位信号的波形正常吗	Is the reset waveform on the new build normal?
+other	这个插头的塑料外壳能耐几度	How hot can the housing of this plug get?
+other	找找未接通的那根线实际裂口在哪	Show the physical fracture that caused this missing connection.
+other	让设备把剩下的项目自动测完	Have the instrument automatically measure the outstanding items.
+other	工厂是哪台机器做错了线序	Which factory machine produced the swapped wiring?
+other	断点的显微照片能显示出来吗	Show a microscope photo of the open circuit.
+other	你手上有现场签收人联系方式吗	Can you tell me how to contact the person who accepted the board?
+other	设备接地电阻是多少欧	What is the measured resistance of the equipment ground in ohms?
+other	给我修改接插件库的尺寸	Update the connector dimensions in my parts library.
+other	想知道这次的不通是不是板材受潮导致的	Can you confirm moisture in the laminate caused the open?

@@ -72,6 +72,20 @@ def verify(name, doc, cases, hashes, views):
             expected_guide = None
             if selected != "other":
                 expected_guide = query.details(selected, views[selected][1]["evidence"])
+                if selected == "log":
+                    from pinwitness import lookup
+                    recorded = json.loads((ROOT/original.LOG).read_bytes())["results"]
+                    state = lookup.progress(views["log"][1]["evidence"], recorded)
+                    if reply.pop("progress", None) != state:
+                        raise ValueError(f"{name} Q{i}: different skipped or blank rows")
+                    expected_guide.insert(0, lookup.describe_progress(state))
+                if selected == "coverage":
+                    from pinwitness import lookup
+                    scope = dict(excluded=[], unreachable=[], regular=6, additional=[],
+                                 planned=6, reachable=6, possible=6, missing=0, preview=[])
+                    if reply.pop("scope", None) != scope:
+                        raise ValueError(f"{name} Q{i}: different isolation coverage")
+                    expected_guide.insert(0,lookup.describe_coverage(scope))
                 if conflict:
                     expected_guide.insert(0, f"选题有分歧。模型选择 {chosen}，内置分类器建议 {index}。请核对主题。")
             if reply.pop("guide", None) != (expected_guide or None):

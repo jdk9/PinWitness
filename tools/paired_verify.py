@@ -53,7 +53,7 @@ def inputs():
 
 
 def verify_answer(who, expected, row, output, views, local=None, builtin=False, *,
-                  validate=fixtures.valid, guide_fn=query.guide, details=None):
+                  validate=fixtures.valid, guide_fn=query.guide, details=None, progress=None, pins=(), scope=None):
     """Grade the literal selection. Never credit a wrong raw answer caught by the guard."""
     error = row["error"]
     if error:
@@ -85,6 +85,21 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
             raise ValueError(f"{who}: incorrect disagreement")
         if selected != "other":
             guide = guide_fn(selected, views[selected][1]["evidence"])
+            if progress is not None and selected == "log":
+                from pinwitness import lookup
+                if reply.pop("progress", None) != progress:
+                    raise ValueError(f"{who}: wrong progress or blanks")
+                guide.insert(0,lookup.describe_progress(progress))
+            if scope is not None and selected == "coverage":
+                from pinwitness import lookup
+                if reply.pop("scope", None) != scope:
+                    raise ValueError(f"{who}: wrong isolation scope or missing pairs")
+                guide.insert(0,lookup.describe_coverage(scope))
+            if selected in ("changes", "coverage") and pins:
+                from pinwitness import lookup
+                if reply.pop("pins", None) != pins:
+                    raise ValueError(f"{who}: wrong old or new pin facts")
+                guide = [*map(lookup.describe_point,pins), *guide]
             if details and selected in ("probes", "log"):
                 if reply.pop("detail", None) != details:
                     raise ValueError(f"{who}: wrong point pair or reading")

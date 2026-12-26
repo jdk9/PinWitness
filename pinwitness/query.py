@@ -18,22 +18,25 @@ FLAGS = ("--device", "none", "-ngl", "0", "--no-op-offload", "--no-kv-offload",
          "--no-conversation", "-c", "2048", "-n", "7", "-r", "\n", "--grammar", GRAMMAR)
 
 
+# A suggestion from the fitted classifier, visible to every optional model.
+# It may be wrong. The model's own selection is still recorded without correction.
+HINTS = {"changes":"pinout", "probes":"probe pair", "log":"readings",
+         "coverage":"scope", "other":"unavailable"}
+
+
 def examples(choice):
-    """Retrieve local analogues and competing intents, without a test question index."""
-    support = [(x, t) for _, x, t in choice.neighbors if t == choice.topic][:4]
-    rivals = [t for _, t in choice.scores if t != choice.topic][:3]
+    """Two local analogues and one example of every competing intent."""
+    support = [(x, t) for _, x, t in choice.neighbors if t == choice.topic][:2]
+    rivals = [t for _, t in choice.scores if t != choice.topic]
     contrast = [next((x, t) for _, x, t in choice.neighbors if t == rival) for rival in rivals]
     return list(reversed(support + contrast))
 
 
 def prompt(question, choice):
-    pairs = {zh: en for _, zh, en in intent.table("phrases.tsv")}
-    lines = ["Topic classification. Use similar examples."]
-    for text, tag in examples(choice):
-        if text in pairs:
-            lines.append(f"{pairs[text]} -> {tag}")
-        lines.append(f"{text} -> {tag}")
-    request = "\n".join([*lines, f"{question.strip()} ->"])
+    lines = ["Choose a topic using the request and relevant evidence."]
+    lines.extend(f"{text} | {HINTS[tag]} -> {tag}" for text, tag in examples(choice))
+    lines.append(f"{question.strip()} | {HINTS[choice.topic]} ->")
+    request = "\n".join(lines)
     if len(request.encode("utf-8")) > 2020:
         raise BoardError("问题过长，请缩短或直接指定 --topic")
     return request
@@ -175,16 +178,28 @@ def details(topic, evidence):
     return lines
 
 
-def respond(args, result, readings, names, verdict, recorded=None):
+def respond(args, result, readings, names, verdict, recorded=None, baseline=None):
     """Resolve the requested view. A failed external run cannot silently become a local win."""
+    pins = args.pin
     exact = args.step
-    if (args.question and not args.model and not args.runner
-            and lookup.STEP.fullmatch(intent.normalize(intent.validate(args.question)))):
-        exact = [intent.normalize(args.question.strip())]
+    if args.question and not args.model and not args.runner:
+        raw = intent.validate(args.question)
+        pool = set(result["pads"])
+        if baseline:
+            pool.update(baseline["pins"])
+        pins = lookup.pin_expression(raw, pool)
+        if not pins and lookup.STEP_WORD.fullmatch(intent.normalize(raw)):
+            exact = lookup.steps_in(intent.normalize(raw), result["pads"], ())
+    if pins:
+        if args.runner or args.model:
+            raise BoardError("--pin 直接按焊盘查询，无需指定模型")
+        reply = lookup.by_pin(result, lookup.points(result, baseline, (k.strip() for k in pins)))
+        print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
+        return 0
     if exact:
         if args.runner or args.model:
             raise BoardError("--step 直接按当前计划查询，无需指定模型")
-        rows = lookup.cards(result, (s.strip().upper() for s in exact), readings, recorded)
+        rows = lookup.cards(result, (lookup.step_id(s) for s in exact), readings, recorded)
         reply = lookup.exact(result, rows)
         print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
         return 0
@@ -205,16 +220,27 @@ def respond(args, result, readings, names, verdict, recorded=None):
         reply = answer(topic, result, readings, names, verdict)
         if rows:
             reply["detail"] = rows
+        if choice and topic in ("changes", "coverage"):
+            pool = set(result["pads"])
+            if baseline and topic == "changes":
+                pool.update(baseline["pins"])
+            pads = lookup.mentioned(args.question, pool)
+            if pads:
+                reply["pins"] = lookup.points(result, baseline, pads)
     if raw is not None:
         reply["raw"] = raw
     if conflict:
         reply["disagreement"] = dict(index=choice.topic, model=topic)
     if args.explain and choice:
         reply["route"] = choice.explanation()
+        if raw is not None:
+            reply["route"]["modelHint"] = HINTS[choice.topic]
     if refused:
         if args.json:
             print(json.dumps(reply, ensure_ascii=False))
         reason = "本地选题与模型不一致" if conflict else "问题不在可查询范围内或意图不明确"
+        if choice and choice.reason == "assembled":
+            raise BoardError("仅支持断电、未装元件、无外接线的独立裸板，不提供装配后通断指引。")
         if choice and choice.reason == "powered":
             raise BoardError("不支持带电情形，不能据此给出表笔指引。仅限断电、未装元件、无外接线的独立裸板。")
         if choice and choice.reason == "ambiguous" and not conflict:
@@ -223,6 +249,14 @@ def respond(args, result, readings, names, verdict, recorded=None):
         raise BoardError(reason + "。可以直接指定 --topic changes / probes / log / coverage")
     if choice or args.explain:
         lines = [] if rows and "detail" not in reply else details(topic, reply["evidence"])
+        if topic == "log" and recorded is not None:
+            reply["progress"] = lookup.progress(readings,recorded)
+            lines.insert(0,lookup.describe_progress(reply["progress"]))
+        if topic == "coverage":
+            reply["scope"] = lookup.coverage(result)
+            lines.insert(0,lookup.describe_coverage(reply["scope"]))
+        if "pins" in reply:
+            lines = [*map(lookup.describe_point, reply["pins"]), *lines]
         if "detail" in reply:
             lines = [lookup.LIMIT, *map(lookup.describe, rows), *lines]
         if conflict:
@@ -230,12 +264,14 @@ def respond(args, result, readings, names, verdict, recorded=None):
         if args.explain and choice:
             sample = choice.neighbors[0][1]
             lines.append(f"内置模型建议 {choice.topic} · 相近例句「{sample}」")
+            if raw is not None:
+                lines.append(f"外部模型收到的证据提示「{HINTS[choice.topic]}」· 原始选择 {topic}")
         if lines:
             reply["guide"] = lines
     if args.json:
         print(json.dumps(reply, ensure_ascii=False))
     else:
-        if "detail" in reply:
+        if "detail" in reply or "pins" in reply:
             print(*reply["guide"], sep="\n")
             print(reply["text"])
         else:

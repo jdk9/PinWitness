@@ -1,0 +1,68 @@
+"""Regrade the original 10 and 20 questions. These are regression cases, never new trials."""
+import argparse
+from collections import Counter
+from pathlib import Path
+import json
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from tools import holdout, model_check, paired_verify
+
+DATA = ROOT / "docs/evidence/regression"
+
+
+def check(folder=DATA):
+    cases, current = holdout.inputs(archived=False)
+    _, historic = holdout.inputs()
+    views = holdout.direct_views()
+    tables = {}
+    env = set()
+    for key, records, old in (("twenty",cases,"holdout"), ("ten",model_check.CASES,"models")):
+        tally = {}
+        for model in model_check.MODELS:
+            docs = [json.loads((path / (model+".json")).read_bytes())
+                    for path in (DATA.parent / old,folder / key)]
+            for doc, hashes in zip(docs, (historic, current)):
+                if doc["runtime"] != paired_verify.RUNTIME:
+                    raise ValueError(f"{model}: different runtime")
+                env.add(tuple(doc[s] for s in ("system","machine","python")))
+                expect = hashes.copy()
+                if key == "ten":
+                    del expect["questions.json"]
+                holdout.verify(model, doc, records, expect, views)
+            counts = Counter()
+            for i, (before,after) in enumerate(zip(*(d["results"] for d in docs))):
+                a,b = before["passed"],after["passed"]
+                counts.update(n=1,before=a,after=b,fixed=b and not a,lost=a and not b)
+                lang, _, topic = records[i]
+                for group in (lang,topic):
+                    counts["before_"+group] += a
+                    counts["after_"+group] += b
+            tally[model] = counts
+        total = Counter()
+        for value in tally.values():
+            total.update(value)
+        tally["all"] = total
+        tables[key] = tally
+    if len(env) != 1:
+        raise ValueError("Host or Python version changed")
+    return tables
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--folder",type=Path,default=DATA)
+    args = parser.parse_args()
+    for label,counts in check(args.folder).items():
+        print(label, "   n   old   new   fixed   lost")
+        for name,c in counts.items():
+            print(f"{name:8} {c['n']:3} {c['before']:4} {c['after']:5} {c['fixed']:6} {c['lost']:5}")
+        print("New (ZH / EN)",counts["all"]["after_zh"],counts["all"]["after_en"])
+    print("Verified records on known questions. No inference.")
+
+
+if __name__ == "__main__":
+    main()

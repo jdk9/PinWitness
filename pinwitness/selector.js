@@ -14,6 +14,7 @@ function makeSelector(spec) {
   ]));
   const pattern = Object.fromEntries(Object.entries(guards).map(([k, v]) =>
     [k, new RegExp(v, k === "OFF" ? "g" : "")]));
+  const roles = Object.entries(spec.roles).map(([key, re]) => [key, new RegExp(re)]);
   function normalize(q) {
     return q.normalize("NFKC").toLowerCase().replace(/’/g, "'");
   }
@@ -48,6 +49,21 @@ function makeSelector(spec) {
       for (const key of ["place", "position", "verification"]) found.delete(key);
     }
     if (pattern.UNIT.test(text)) found.add("units");
+    for (const [key, re] of roles) if (re.test(text)) found.add(key);
+    if (found.has("versions") && !matches(found,["registered","setup","target","physical","continuity"])) {
+      found.add("revision"); found.add("compare");
+    }
+    if (found.has("setup") && !found.has("registered")) found.add("place");
+    if ((found.has("access") || found.has("inventory") || (found.has("inclusion") && found.has("volume"))) &&
+        !found.has("registered")) {
+      for (const key of ["remaining","unfinished","finished","progress"]) found.delete(key);
+      found.add("scope");
+    }
+    if (found.has("registered")) found.add("record");
+    if (found.has("target") && !found.has("registered")) {
+      for (const key of ["fault","discrepancy","observed","record","remaining","unfinished","progress"]) found.delete(key);
+      found.add("expect");
+    }
     if (matches(found, spec.outside)) found.add("outside");
     return found;
   }
@@ -95,6 +111,8 @@ function makeSelector(spec) {
     if (keys.size && Array.from(keys).every(key => spec.context.includes(key))) {
       choice = "other"; reason = "insufficient";
     }
+    if (matches(keys,spec.unavailable)) { choice = "other"; reason = "out-of-scope"; }
+    if (pattern.ASSEMBLY.test(normalize(q))) { choice = "other"; reason = "assembled"; }
     if (powered(normalize(q))) { choice = "other"; reason = "powered"; }
     near.sort(descending);
     return {choice, reason, ranked, nearest:near.slice(0,3)};

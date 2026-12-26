@@ -64,46 +64,53 @@ pre{white-space:pre-wrap;word-break:break-word;color:#243c35;font-size:13px;marg
 footer{font-size:13px;color:var(--muted);gap:7px}noscript{display:block;padding:25px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.sample{width:100%}.top{margin:18px 0 13px;gap:12px}.desk{padding:16px}.lead{font-size:15px}.toplinks{gap:12px}.box{padding:17px}}
 @media(max-width:560px){aside{grid-template-columns:1fr}.search{gap:6px}input{font-size:16px;padding:9px}#go{padding:9px 13px}.desk{border-radius:13px;padding:13px}.box{padding:15px}.step>.bar,.ribbon{padding:8px 10px}#quick button{font-size:13px;padding:6px 8px}.pair{padding:15px 6px;gap:3px}.ref{font-size:11px}.toplinks{width:100%;justify-content:space-between}.joint{font-size:13px}.cell{padding:9px}.figures{grid-template-columns:repeat(3,minmax(0,1fr))}.num{font-size:23px}.desk .bar{font-size:13px}.bar{gap:6px}.top h1{font-size:34px}}
+#filter{width:100%;font-size:16px;margin:6px 0;border-radius:9px;border:1px solid var(--line);padding:8px 10px}
+#pinCount{display:block;margin-top:8px}
+#status{margin:6px 0;font-size:13px}
+.pinFact{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:14px 16px}
+.pinFact .mono{font-size:16px}
+.pinFact .quiet{font-size:13px;margin:3px 0}
+.pick button:disabled{opacity:.52;cursor:default}
 </style>
-<nav><a class="brand" href="../index.html"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</a>
-<div class="toplinks"><a href="../index.html">四步验线</a><a href="../models/challenge.html">五款模型实测</a></div></nav>
+<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span>
+<div class="toplinks">@@NAV@@</div></nav>
 <main>
-<div class="top"><div><h1>问板证</h1><p class="lead">用一句话，查换脚、表笔、实测记录或计划。也可以直接输入步骤号。</p></div>
-<label class="sample">选择工程和模拟记录<select id="scene">
-<option value="forward">B 对 A　·　旧线序读数</option>
-<option value="conflict">B 对 A　·　矛盾读数</option>
-<option value="return">A 对 B　·　底面两条网</option>
-</select></label></div>
-<section class="desk" aria-label="问样板">
-<div class="bar"><label for="question">输入中文、英文或步骤号</label><span class="lamp">● 本机选题 · 不上传问题</span></div>
-<div class="search"><input type="text" id="question" value="P012 测对了吗？" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="512" enterkeyhint="search"><button id="go" type="button">查询 ↵</button></div>
+<div class="top"><div><h1>问板证</h1><p class="lead">用一句话，查换脚、表笔、实测记录或计划。也可以直接输入步骤号或焊盘号。</p></div>
+<label class="sample">@@LABEL@@<select id="scene">@@OPTIONS@@</select></label></div>
+<section class="desk" aria-label="问板证">
+<div class="bar"><label for="question">输入中文、英文、步骤号或焊盘号</label><span class="lamp">● 本机选题 · 不上传问题</span></div>
+<div class="search"><input type="text" id="question" value="" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="512" enterkeyhint="search"><button id="go" type="button">查询 ↵</button></div>
 <div id="quick" aria-label="尝试其他问法"></div>
 <p role="alert" id="notice" hidden></p>
 </section>
 <noscript>这个页面需要启用 JavaScript。也可在离线包运行 pinwitness.pyz 的 ask 命令。</noscript>
 <div class="layout">
 <section class="box" id="result" aria-live="polite" aria-atomic="false">
-<div class="bar"><span id="topic" class="tag">样板查询</span><span id="scope"></span></div>
+<div class="bar"><span id="topic" class="tag">样板查询</span><span id="scope"></span></div><p class="quiet" id="status"></p>
 <h2 id="headline"></h2><div id="answer"></div>
 <p id="safety" class="quiet"></p>
 <details id="proof"><summary>核对命令行原文与计划指纹</summary><pre id="raw"></pre></details>
-<div class="flex" id="links"><a id="report" href="../reports/diagnose/index.html">打开同一计划的报告 ↗</a><a id="source" href="../examples/simulated-old.json">查看模拟记录 ↗</a></div>
+<div class="flex" id="links">@@LINKS@@</div>
 </section>
 <aside>
 <section class="box"><h3>按主题直接查</h3><div class="pick" id="topics">
 <button data-topic="changes">接口变化</button><button data-topic="probes">表笔位置</button>
 <button data-topic="log">测量记录</button><button data-topic="coverage">计划范围</button>
-</div><div class="line"><h3>查看某一步</h3><div class="actions" id="shortcuts"></div></div></section>
+</div><div class="line"><h3>查看某一步</h3><div class="actions" id="shortcuts"></div></div>
+<div class="line"><h3>按焊盘查询</h3>
+<label class="quiet" for="filter">找位号、脚号或当前网名</label>
+<input type="search" id="filter" spellcheck="false" autocomplete="off" placeholder="如 J2 或 GND">
+<div id="pinOptions" class="actions"></div><small class="quiet" id="pinCount"></small></div></section>
 <section class="box"><h3 id="whyTitle"><span class="dots"></span>为什么选这个主题</h3>
 <p id="why"></p><details id="explain"><summary>看相近例句与分数</summary><ol id="nearest"></ol><div id="scores"></div><p class="quiet">分数用于比较主题，可能为负值，不能当作正确率。例句只帮助选题。</p></details>
 </section>
 </aside></div>
-<p class="notes">页面只使用 LineCheck 公开样板和模拟读数。内置分类器在此设备运行，步骤、网名和行号来自随包工程。外部大模型的实测记录另列。需要核对自己的工程时，请在本机使用命令行，检查用 check，测量审核用 audit。查询结果不能单独用来放行。</p>
+<p class="notes">@@NOTE@@ 查询结果不能单独用来放行。</p>
 </main>
-<footer><span>#嘉立创EDA AI生态热身赛</span><a href="../examples/README.md">查看工程和三份模拟记录</a></footer>
-<script id="data" type="application/json"><!--CONFIG--></script>
+<footer><span>#嘉立创EDA AI生态热身赛</span>@@FOOT@@</footer>
+<script id="data" type="application/json">@@CONFIG@@</script>
 <script>
-/*SELECTOR*/
-/*UI*/
+@@SELECTOR@@
+@@UI@@
 </script>
 </html>
