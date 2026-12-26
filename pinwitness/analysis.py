@@ -250,12 +250,17 @@ def _diagnose(board, lock, issues, plan):
         if len(chosen) != 2:
             continue
         ids = []
+        # Retain the side of the fixed probe when adding a missing observation
+        # next to an existing normal step. Never renumber the regular checklist.
+        existing = [pairs.get(frozenset((key,anchor.key))) for anchor in chosen]
+        fixed_first = next((s["a"] == key for s in existing if s is not None), True)
         for method, anchor in zip(("join","isolate"), chosen):
             pair = frozenset((target.key,anchor.key))
             if pair not in pairs:
                 extra += 1
-                step = dict(id=f"W{extra:03d}", kind=method, a=target.key, b=anchor.key,
-                            nets=[new,anchor.net], distance=round(math.sqrt(_d2(target,anchor)),3),
+                first, second = (target,anchor) if fixed_first else (anchor,target)
+                step = dict(id=f"W{extra:03d}", kind=method, a=first.key, b=second.key,
+                            nets=[first.net,second.net], distance=round(math.sqrt(_d2(target,anchor)),3),
                             supplemental=True)
                 pairs[pair] = step
                 steps.append(step)

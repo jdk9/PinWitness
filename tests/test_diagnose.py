@@ -38,6 +38,8 @@ class PublishedDiagnosis(unittest.TestCase):
             self.assertEqual(set(plan["diagnosis"]), {"J5.3", "J5.4"})
             for key, test in plan["diagnosis"].items():
                 self.assertEqual(test["nets"], [new.pads[key].net, old.pads[key].net])
+                self.assertEqual(steps[test["current"]]["a"] == key,
+                                 steps[test["previous"]]["a"] == key)
                 for which, method, anchor, name in zip(("current", "previous"), ("join", "isolate"),
                                                        test["anchors"], test["nets"]):
                     step = steps[test[which]]

@@ -143,7 +143,7 @@ function transform(){
   const text=(i?'B ':'A ')+(q.key.length>13?q.key.slice(0,6)+'…'+q.key.slice(-5):q.key);
   const w=Math.max(narrow?110:88,text.length*font*.66+20),gap=r+22;
   const other=pos.find(z=>z.i!==i);
-  const right=other&&Math.abs(x-other.x)>12?x>other.x:x<450;
+  const right=other&&Math.abs(x-other.x)>1?x>other.x:x>=450;
   const up=other?y===other.y?!i:y<other.y:y>210;
   const spaced=n=>Math.max(h/2+32,Math.min(382-h/2,n));
   const candidates=[];
@@ -245,9 +245,12 @@ function measure(){
  when.append(el('span','count',st.id),el('strong','',join?'预期导通':'预期断开'),el('span','tag '+({'未测':'uncompared','待复测':'warn','异常':'fail'}[ack(st)]||''),ack(st)));
  side.append(when,el('p','sub',(join?'同网连通':'跨网隔离')+'  ·  表笔间距 '+fmt(st.distance)+' mm'));
  const points=el('div','points');
+ const fixed=Object.entries(p.diagnosis||{}).find(([key,v])=>[v.current,v.previous].includes(st.id))?.[0];
  for(const [i,q] of [pin(st.a),pin(st.b)].entries()){
   const row=el('div','point'),text=el('div');
-  text.append(el('b','',q.key+'  ·  '+q.net),el('small','',coords(q)));row.append(el('span','letter',i?'B':'A'),text);points.append(row);
+  text.append(el('b','',q.key+'  ·  '+q.net),el('small','',coords(q)));row.append(el('span','letter',i?'B':'A'),text);
+  if(fixed===q.key){const flag=el('span','tag','固定');flag.style.marginLeft='auto';flag.style.flexShrink='0';row.append(flag)}
+  points.append(row);
  }
  side.append(points,el('p','advice','表笔实测结果，切换步骤前可更正。'));
  const m=el('div','answers');
