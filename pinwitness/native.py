@@ -87,6 +87,8 @@ def _text(value, where, empty=False):
 
 
 def _float(d, key, loc):
+    if not isinstance(d, dict):
+        raise BoardError(f"{loc} · {key} 缺少对应图元对象")
     n = d.get(key)
     if type(n) not in (int, float) or not -1e8 <= n <= 1e8:
         raise BoardError(f"{loc} · {key} 缺失或非有限坐标")
@@ -228,9 +230,12 @@ def _drawing(doc, notes):
         outlines.append([[_mm(x), _mm(y)] for x, y in zip(xy[::2], xy[1::2])])
     for a in _atoms(doc, "PAD"):
         v = a.data
-        if v.get("netName") or v.get("plated") or not v.get("hole"):
+        if v.get("netName") or v.get("plated") is not False or not v.get("hole"):
             raise BoardError(f"第 {a.line} 行 · 存在游离电气焊盘，请先归入封装")
-        holes.append(_pair(v, "centerX", "centerY", a.line) + [_mm(_float(v["hole"], "width", a.line))])
+        width = _mm(_float(v["hole"], "width", a.line))
+        if width <= 0:
+            raise BoardError(f"第 {a.line} 行 · 非金属化孔径无效")
+        holes.append(_pair(v, "centerX", "centerY", a.line) + [width])
     if not outlines:
         notes.append("未识别折线板框，仅显示焊盘定位图")
     return outlines, traces, holes
@@ -238,13 +243,15 @@ def _drawing(doc, notes):
 
 def load(path, board=None):
     """Map component attributes and PAD_NET tuples irrespective of record order."""
-    blob, filename, selector, project = _source(Path(path), board)
+    path = Path(path)
+    from_index = path.is_dir() or path.suffix.lower() == ".eprj3"
+    blob, filename, selector, project = _source(path, board)
     docs = documents(blob, filename)
     choices = []
     for (kind, uid), doc in docs.items():
         if kind == "PCB":
             title = next((a.data.get("title") for a in _atoms(doc, "META")), None)
-            if selector is None or selector in (title, uid):
+            if selector is None or selector == uid or (not from_index and selector == title):
                 choices.append((uid, doc))
     if len(choices) != 1:
         raise BoardError(f"{filename} · 找到 {len(choices)} 个匹配的 PCB，请核对索引或 --board")
@@ -284,7 +291,7 @@ def load(path, board=None):
         fp = docs.get(("FOOTPRINT", fp_id))
         if not fp or not _atoms(fp, "PAD"):
             raise BoardError(f"{loc} · {ref} 缺失封装或无焊盘 {fp_id}")
-        if c.data.get("layerId") != 1 or c.data.get("layerIdReplacements"):
+        if type(c.data.get("layerId")) is not int or c.data["layerId"] != 1 or c.data.get("layerIdReplacements"):
             raise BoardError(f"{loc} · {ref} 位于底面或有层替换，当前版本不猜测镜像")
         cx, cy = [_float(c.data, s, loc) for s in ("x", "y")]
         angle = math.radians(_float(c.data, "angle", loc))
@@ -292,7 +299,12 @@ def load(path, board=None):
         for p in _atoms(fp, "PAD"):
             v = p.data
             ploc = f"{filename}:{p.line}"
-            if v.get("hole") and v.get("plated") is False and not v.get("num"):
+            if type(v.get("layerId")) is not int or ("plated" in v and type(v["plated"]) is not bool):
+                raise BoardError(f"{ploc} · 焊盘层或金属化字段无效")
+            hole = _float(v["hole"], "width", ploc) if v.get("hole") is not None else 0
+            if hole > 0 and v.get("plated") is False and not v.get("num"):
+                if _mm(hole) <= 0:
+                    raise BoardError(f"{ploc} · 非金属化孔径无效")
                 continue
             num = _text(v.get("num"), ploc)
             name = f"{ref}.{num}"
@@ -306,15 +318,15 @@ def load(path, board=None):
                 raise BoardError(f"{filename}:{a.line} · {name} 网络名称仅含空格")
             x, y = [_float(v, s, ploc) for s in ("centerX", "centerY")]
             face = {1:"top", 2:"bottom", 12:"both"}.get(v.get("layerId"))
-            if not face or (v.get("hole") and not v.get("plated")):
+            if not face or (hole and v.get("plated") is not True):
                 raise BoardError(f"{ploc} · {name} 层或孔类型不支持")
             shape = v.get("defaultPad")
             if not isinstance(shape, dict):
                 raise BoardError(f"{ploc} · {name} 无可判定铜面")
             diameter = min(_float(shape, "width", ploc), _float(shape, "height", ploc))
-            hole = _float(v["hole"], "width", ploc) if v.get("hole") else 0
             # Native single-layer SMD pads can carry a ROUND placeholder of width 0.
-            if diameter <= 0 or hole < 0 or (face == "both" and hole == 0):
+            if (_mm(diameter) <= 0 or hole < 0 or (face == "both" and _mm(hole) <= 0)
+                    or (face != "both" and hole > 0)):
                 raise BoardError(f"{ploc} · {name} 焊盘尺寸或孔径无效")
             evidence = dict(component=c.line, designator=props["Designator"].line,
                             footprint=props["Footprint"].line, pad=p.line, mapping=a.line)
