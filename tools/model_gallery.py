@@ -20,7 +20,7 @@ LANG = {"zh": "中", "en": "英"}
 
 
 def _records():
-    hashes = {f: checks.sha(checks.ROOT / f) for f in checks.FILES}
+    hashes = checks.archive_inputs()
     views = {"other": {"topic": "other", "evidence": None}}
     for topic in TOPICS:
         with redirect_stdout(StringIO()) as out:

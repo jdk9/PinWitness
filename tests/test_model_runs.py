@@ -11,7 +11,7 @@ from tools import model_check as checks
 
 class RecordedRuns(unittest.TestCase):
     def test_archive_matches_public_files_and_every_returned_answer(self):
-        hashes = {f: checks.sha(checks.ROOT / f) for f in checks.FILES}
+        hashes = checks.archive_inputs()
         direct = {}
         for topic in TOPICS:
             with redirect_stdout(StringIO()) as out:

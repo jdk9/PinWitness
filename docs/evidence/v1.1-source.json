@@ -1,0 +1,30 @@
+{
+  "commit": "ed409f8d900a3fdfa96a63532db03efa91d3c5c7",
+  "inputs": {
+    "tools/models.json": "b336aba3d76b7c500a33a53d230d9319d87bf0f3d7b07acbd9b29342e7b1eb02",
+    "tools/model_check.py": "8a00c7528ef76915dd23df086cbb1a2e3fe69921d125ebbc30e72bf54bd5e6ce",
+    "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047",
+    "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+    "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+    "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+    "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+    "pinwitness/__init__.py": "c0394449c306d18e31aec04db062be554490f0ed0938889ce67e33a6564348c2",
+    "pinwitness/__main__.py": "8bae69ab1ce71ce8c3022230048453a7fa521a6a7ea37d358d938b836fdfd632",
+    "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
+    "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
+    "pinwitness/query.py": "e28c4fa00e264afeec7376c89d3676ecd53d4eeb1e617aed1dbff4bd24b10f25"
+  },
+  "archives": {
+    "models/granite.json": "01db979526d5bc3401c4f1d4129a8e5c8c21ab5c53b76d5f8ef6f3f58c971f86",
+    "models/mini.json": "97e6d0045d06a26093ee5ae02b4aaeca41da75dc55dc1901f44bd5ecb57cf58b",
+    "models/olmo.json": "9054ba52aea270fb4220d62f4183ec3d9689e1d0df1c8758d00cc5b6da47c437",
+    "models/qwen3.json": "a410ef9e11997a99c8f4a352afc6077e6b58834a512ca018e78c567917c276e1",
+    "models/smol.json": "fd5b28022bd74260c5156a4e058d9dd69ca0a8d0342410091aabd821315a0b7c",
+    "holdout/granite.json": "64feff87bdc03174c22e2ebccf343107eda6de91a1a5efb4232bbcfa99b66b62",
+    "holdout/mini.json": "038c22c5b2a33e8e130db8ff51cb421d6ebc97f4ae6974cf12634b0af7a9709c",
+    "holdout/olmo.json": "d2f5779808f3183d3d39982850074bf1c4f92f74ee5c7fc0881a75075d869431",
+    "holdout/questions.json": "fb713f3b891858bc99917c86b8f0265b6606382664ff741f4f9f7e2ef1bfe10a",
+    "holdout/qwen3.json": "e194af20a51d0c7a0cd56bf5481eaa8e51a90357c6e4885de985baccbbb5bdac",
+    "holdout/smol.json": "ae1565a29a8889e70d8e68893d2296b8bc577b0a7e283915def0cc4b48d61898"
+  }
+}

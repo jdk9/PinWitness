@@ -1,4 +1,4 @@
-"""Repeat or verify the separate 20-question evaluation of the published 1.1.0 CLI."""
+"""Verify 1.1 archives or run the active CLI on the former 20-question holdout."""
 from collections import Counter
 import argparse
 import json
@@ -18,17 +18,14 @@ QUESTIONS = DATA / "questions.json"
 FROZEN = "fb713f3b891858bc99917c86b8f0265b6606382664ff741f4f9f7e2ef1bfe10a"
 
 
-def inputs():
+def inputs(archived=True):
     cases = [tuple(row) for row in json.loads(QUESTIONS.read_bytes())]
     if (original.sha(QUESTIONS) != FROZEN or len({q for _, q, _ in cases}) != 20
             or {q for _, q, _ in cases} & {q for _, q, _ in original.CASES}
             or Counter((lang, kind) for lang, _, kind in cases)
             != {(lang, kind): 2 for lang, _, kind in original.CASES}):
         raise ValueError("Expected the frozen 20 new questions, two per language and topic")
-    hashes = {f: original.sha(ROOT / f) for f in original.FILES}
-    for name in original.MODELS:
-        if hashes != json.loads((DATA.parent / "models" / f"{name}.json").read_bytes())["inputs"]:
-            raise ValueError("Evaluation requires the same code, inputs and model list as v1.1.0")
+    hashes = original.archive_inputs() if archived else {f: original.sha(ROOT / f) for f in original.FILES}
     return cases, {**hashes, "questions.json": FROZEN}
 
 
@@ -76,7 +73,7 @@ def main():
     for arg in ("runner", "model", "out"):
         p.add_argument("--" + arg, type=Path)
     args = p.parse_args()
-    cases, hashes = inputs()
+    cases, hashes = inputs(args.verify)
     views = direct_views()
     if args.verify:
         if any((args.runner, args.model, args.out)):

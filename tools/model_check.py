@@ -27,7 +27,8 @@ CASES = [
 FILES = ["tools/models.json", "tools/model_check.py", LOG,
          *[f"{rev}/pcb/PCB1.epcb2" for rev in (A, B)],
          *[f"{rev}/LineCheck-{rev[-1]}.eprj3" for rev in (A, B)],
-         *["pinwitness/" + f for f in ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py")]]
+         *["pinwitness/" + f for f in ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py",
+                                       "intent.py", "terms.tsv", "phrases.tsv", "intent.json")]]
 
 
 def sha(path):
@@ -36,6 +37,20 @@ def sha(path):
         for block in iter(lambda: f.read(1024 * 1024), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def archive_inputs():
+    """Verify 1.1 source identities without calling the current selector the old one."""
+    root = ROOT / "docs/evidence"
+    manifest = json.loads((root / "v1.1-source.json").read_bytes())
+    for path, digest in manifest["archives"].items():
+        if sha(root / path) != digest:
+            raise ValueError(f"Changed historical archive: {path}")
+    for path, digest in manifest["inputs"].items():
+        if path.startswith("examples/") or path in ("tools/models.json", "pinwitness/native.py", "pinwitness/analysis.py"):
+            if sha(ROOT / path) != digest:
+                raise ValueError(f"Historical input differs: {path}")
+    return manifest["inputs"]
 
 
 def valid(topic, code, reply):
@@ -104,7 +119,8 @@ def verify(name, hashes, doc):
         if row["passed"] is not passed:
             raise ValueError(f"{name}: score mismatch")
         count[case[0]] += passed
-    print(name, "EN", count["en"], "/ 5  ZH", count["zh"], "/ 5")
+    print(name, "EN", count["en"], "/", sum(lang == "en" for lang, _, _ in CASES),
+          " ZH", count["zh"], "/", sum(lang == "zh" for lang, _, _ in CASES))
     return sum(count.values()) == len(CASES)
 
 
@@ -119,9 +135,10 @@ def main():
     args = p.parse_args()
     hashes = {f: sha(ROOT / f) for f in FILES}
     if args.verify:
+        hashes = archive_inputs()
         for name in MODELS:
             verify(name, hashes, json.loads((ROOT / f"docs/evidence/models/{name}.json").read_bytes()))
-        print("Archived scores match. No inference was run.")
+        print("v1.1.0 archived scores match. No inference was run.")
         return 0
     if not all((args.runner, args.model, args.out)) or args.out.exists() or args.out.suffix != ".json":
         p.error("Provide --runner, --model and a fresh --out *.json path")
