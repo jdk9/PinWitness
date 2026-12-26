@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>板证 PinWitness · 从换脚到验线的 108 秒</title>
+<meta name="description" content="#嘉立创EDA AI生态热身赛　板证从两版 EDA 原生工程中定位换脚，自动选择参照点，将设计差异转为可逐项复核的双表笔检查单。">
+<meta property="og:title" content="板证 · 两块板都通过检查，旧线束还能用吗？">
+<meta property="og:image" content="https://jdk9.github.io/PinWitness/demo/start.png">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html{background:#f4f5ed;color:#142e2a;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{max-width:1360px;padding:0 clamp(17px,4.4vw,60px) 25px;margin:auto}
+a{color:#006d57;text-underline-offset:4px;font-weight:620}a:hover{text-decoration-thickness:2px}
+nav,.links,.brand,footer,.cards,.caption{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav,footer,.caption{justify-content:space-between}nav{padding:19px 0;border-bottom:1px solid #c9d6ce}
+nav a,.cards a{text-decoration:none}nav a:hover,.cards a:hover{text-decoration:underline}
+.brand, time, .chip{font-family:ui-monospace,Consolas,monospace}.brand{color:#142e2a;font-size:18px;gap:10px;font-weight:750}
+.brand img{width:30px;height:30px}nav .links{font-size:14px;gap:12px 22px}
+header{padding:clamp(20px,3vw,38px) 0 21px}h1,h2,p{margin:0}h1{font-size:clamp(27px,3.2vw,43px);line-height:1.28;letter-spacing:-.02em}
+header p{margin-top:8px;color:#4d635f}.chip{display:inline-block;font-size:13px;border:1px solid #b8d1c5;padding:3px 10px;border-radius:50px;color:#006d57}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(238px,26%);background:#fff;border:1px solid #c9d6ce;border-radius:18px;overflow:hidden;align-items:stretch}
+figure{margin:0;display:flex;flex-direction:column;background:#0c322f;min-width:0}video{width:100%;height:auto;aspect-ratio:16/9;display:block;margin:auto;outline-offset:-5px}
+.caption{font-size:13px;color:#bcd6d0;padding:12px 18px;gap:4px 12px}.caption a{color:#8df4d8}
+aside{padding:clamp(15px,1.6vw,24px);display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}h2{font-size:20px;margin-bottom:5px}
+button{display:flex;align-items:center;text-align:left;color:#20433b;padding:11px 9px;background:transparent;border:1px solid transparent;border-radius:8px;font-weight:600;font-family:inherit;font-size:15px;gap:11px;cursor:pointer;line-height:1.45}
+button:hover{background:#edf6ef}time{font-variant-numeric:tabular-nums;color:#487369;font-size:13px}button[aria-current="true"]{background:#056957;color:#fff}button[aria-current="true"] time{color:#a9f3d6}button[aria-current="true"]::after{content:'▶';color:#a9f3d6;font-size:11px;margin-left:auto}
+a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid #ce7524;outline-offset:2px}
+.cards{padding:22px 0;gap:11px 18px}.cta{display:inline-block;background:#006d57;color:white;font-weight:660;padding:11px 19px;border-radius:9px}
+details{padding:16px 20px;background:white;border:1px solid #c9d6ce;border-radius:12px}summary{font-weight:700;color:#006d57;cursor:pointer}ol{padding:0;margin:14px 0 0;list-style:none}li{display:flex;gap:15px;padding:7px 2px}li time{padding-top:3px}
+footer{gap:8px 18px;padding:18px 0;margin-top:24px;color:#47615a;font-size:13px;border-top:1px solid #c9d6ce}footer .links{gap:13px}
+@media(max-width:980px){.stage{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}h2{grid-column:1/-1}button{padding:8px;font-size:15px}}
+@media(max-width:580px){nav{gap:10px}nav .links{gap:14px;font-size:13px}.brand{font-size:17px}.stage{border-radius:12px}header p{font-size:14px}.caption{padding:10px 14px}aside{padding:12px;gap:3px}button{font-size:14px;gap:5px;padding:8px 5px;display:grid}button[aria-current=true]::after{display:none}time{font-size:12px}h2{font-size:16px;margin-bottom:2px}details{padding:12px 14px}li{font-size:14px;gap:10px}.cards{font-size:14px}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="../"><img src="../mark.svg" alt="">板证 PinWitness</a>
+<div class="links"><a href="../">验线练习</a><a href="../reports/diagnose/index.html">换脚报告</a><a href="https://github.com/jdk9/PinWitness">GitHub ↗</a></div></nav>
+<header><h1>两块板都通过了检查，旧线束还能用吗？</h1>
+<p>从原生工程找到换脚位置，再用两支表笔复核。全程 1 分 48 秒，静音中文字幕。</p></header>
+<main>
+<div class="stage">
+<figure><video id="film" controls playsinline preload="metadata" poster="start.png" aria-label="板证 PinWitness 中文演示" aria-describedby="explain">
+<source src="PinWitness-demo.mp4" type="video/mp4">
+<track kind="captions" src="zh.vtt" srclang="zh" label="简体中文">
+<a href="PinWitness-demo.mp4">打开 MP4</a></video>
+<figcaption class="caption" id="explain"><span>工程与软件输出真实，表笔测量为模拟输入。</span><a download href="PinWitness-demo.mp4">下载 MP4 ↓</a></figcaption></figure>
+<aside aria-label="演示章节"><h2>跳到某一步</h2>
+<button type="button" data-sec="0"><time datetime="PT0S">00:00</time><span>旧线束还能用吗</span></button>
+<button type="button" data-sec="13"><time datetime="PT13S">00:13</time><span>先查同版基准</span></button>
+<button type="button" data-sec="19.5"><time datetime="PT19.5S">00:19</time><span>定位两个换脚</span></button>
+<button type="button" data-sec="36.5"><time datetime="PT36.5S">00:36</time><span>把 40 对减到 16 步</span></button>
+<button type="button" data-sec="44.5"><time datetime="PT44.5S">00:44</time><span>模拟表笔点测</span></button>
+<button type="button" data-sec="61"><time datetime="PT61S">01:01</time><span>核对记录与版本</span></button>
+<button type="button" data-sec="83"><time datetime="PT83S">01:23</time><span>运行三项故障测试</span></button>
+</aside>
+</div>
+<div class="cards"><a class="cta" href="../">亲手试四个点对 →</a><a href="../reports/diagnose/index.html">查看双表笔报告</a><a href="https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip">下载离线检查台</a></div>
+<details><summary>逐段读演示内容</summary><ol>
+<li><time datetime="PT0S">00:00</time><span>两版的原理图和 PCB 都通过了检查，只有末端插座悄悄换了线序。</span></li>
+<li><time datetime="PT6S">00:06</time><span>在嘉立创 EDA 专业版 4.1.128 中分别实开两版，每版有五只四针插座。</span></li>
+<li><time datetime="PT13S">00:13</time><span>相同输入应当通过。从基准开始，确认工具确实读到了 20 个物理焊盘。</span></li>
+<li><time datetime="PT19.5S">00:19</time><span>命令返回 1，两个换脚都能定位到新版 PCB 文件里的具体行号。</span></li>
+<li><time datetime="PT29S">00:29</time><span>原来的线束不能直接插到 B 版 J5 上。先核对插座方向，再检查线序。</span></li>
+<li><time datetime="PT36.5S">00:36</time><span>同网只需测一棵连通树。隔离抽查和线序补测分别计数。</span></li>
+<li><time datetime="PT44.5S">00:44</time><span>只测断电、未装元件、没有外接线的裸板。以下使用模拟记录。</span></li>
+<li><time datetime="PT52.5S">00:52</time><span>两次模拟输入都与 B 版相反。先复核板号、朝向和接触情况。</span></li>
+<li><time datetime="PT61S">01:01</time><span>把网页导出的 JSON 交给 audit。两条模拟记录不能代替整板实测。</span></li>
+<li><time datetime="PT68.5S">01:08</time><span>报告与日志的计划指纹不同，工具拒绝跨版回填。</span></li>
+<li><time datetime="PT74.5S">01:14</time><span>筛选两条信号网并排除 J1.3。剩下 9 个接点，需要 7 次同网检查。</span></li>
+<li><time datetime="PT83S">01:23</time><span>漏接会阻断，纯位移只提示复核。找不到封装时，工具不会生成报告。</span></li>
+<li><time datetime="PT93.5S">01:33</time><span>图中走线只作定位参考。工具不判断铜皮连通性，不能替代实测。</span></li>
+<li><time datetime="PT101.5S">01:41</time><span>下载仓库执行演示，或解压 PinWitness-lab.zip 直接体验四步复测。</span></li>
+</ol></details>
+</main>
+<footer><span>#嘉立创EDA AI生态热身赛</span><div class="links"><span class="chip">v1.0.0</span><a href="zh.vtt" download>字幕文件</a><a href="https://github.com/jdk9/PinWitness/releases/tag/v1.0.0">版本与校验值</a></div></footer>
+<script>
+const film=document.getElementById('film'), cues=Array.from(document.querySelectorAll('button[data-sec]'));
+function selectCue(){
+ let current=cues[0];
+ for (const b of cues) if(+b.dataset.sec <= film.currentTime+.01)current=b;
+ for(const b of cues)b.setAttribute('aria-current',String(b===current));
+}
+for(const b of cues)b.addEventListener('click',()=>{
+ film.currentTime=Number(b.dataset.sec);selectCue();
+ film.play().catch(()=>{film.focus()});
+});
+for (const event of ['timeupdate','loadedmetadata','seeked'])film.addEventListener(event,selectCue);
+selectCue();
+</script>
+</body></html>

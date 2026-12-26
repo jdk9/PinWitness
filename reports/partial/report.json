@@ -1,0 +1,740 @@
+{
+  "schema": "pinwitness/report-1",
+  "name": "PCB1",
+  "source": "PCB1.epcb2",
+  "digest": "d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2",
+  "baseline": null,
+  "status": "uncompared",
+  "tolerance": 0.05,
+  "issues": [],
+  "notes": [],
+  "pads": {
+    "J1.1": {
+      "key": "J1.1",
+      "ref": "J1",
+      "num": "1",
+      "net": "GND",
+      "x": 5.08,
+      "y": 11.43,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 215,
+        "designator": 218,
+        "footprint": 219,
+        "pad": 52,
+        "mapping": 211
+      }
+    },
+    "J1.2": {
+      "key": "J1.2",
+      "ref": "J1",
+      "num": "2",
+      "net": "3V3",
+      "x": 5.08,
+      "y": 8.89,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 215,
+        "designator": 218,
+        "footprint": 219,
+        "pad": 53,
+        "mapping": 212
+      }
+    },
+    "J1.3": {
+      "key": "J1.3",
+      "ref": "J1",
+      "num": "3",
+      "net": "SDA",
+      "x": 5.08,
+      "y": 6.35,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 215,
+        "designator": 218,
+        "footprint": 219,
+        "pad": 54,
+        "mapping": 213
+      }
+    },
+    "J1.4": {
+      "key": "J1.4",
+      "ref": "J1",
+      "num": "4",
+      "net": "SCL",
+      "x": 5.08,
+      "y": 3.81,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 215,
+        "designator": 218,
+        "footprint": 219,
+        "pad": 55,
+        "mapping": 214
+      }
+    },
+    "J2.1": {
+      "key": "J2.1",
+      "ref": "J2",
+      "num": "1",
+      "net": "GND",
+      "x": 15.24,
+      "y": 11.43,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 224,
+        "designator": 227,
+        "footprint": 228,
+        "pad": 52,
+        "mapping": 220
+      }
+    },
+    "J2.2": {
+      "key": "J2.2",
+      "ref": "J2",
+      "num": "2",
+      "net": "3V3",
+      "x": 15.24,
+      "y": 8.89,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 224,
+        "designator": 227,
+        "footprint": 228,
+        "pad": 53,
+        "mapping": 221
+      }
+    },
+    "J2.3": {
+      "key": "J2.3",
+      "ref": "J2",
+      "num": "3",
+      "net": "SDA",
+      "x": 15.24,
+      "y": 6.35,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 224,
+        "designator": 227,
+        "footprint": 228,
+        "pad": 54,
+        "mapping": 222
+      }
+    },
+    "J2.4": {
+      "key": "J2.4",
+      "ref": "J2",
+      "num": "4",
+      "net": "SCL",
+      "x": 15.24,
+      "y": 3.81,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 224,
+        "designator": 227,
+        "footprint": 228,
+        "pad": 55,
+        "mapping": 223
+      }
+    },
+    "J3.1": {
+      "key": "J3.1",
+      "ref": "J3",
+      "num": "1",
+      "net": "GND",
+      "x": 25.4,
+      "y": 11.43,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 233,
+        "designator": 236,
+        "footprint": 237,
+        "pad": 52,
+        "mapping": 229
+      }
+    },
+    "J3.2": {
+      "key": "J3.2",
+      "ref": "J3",
+      "num": "2",
+      "net": "3V3",
+      "x": 25.4,
+      "y": 8.89,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 233,
+        "designator": 236,
+        "footprint": 237,
+        "pad": 53,
+        "mapping": 230
+      }
+    },
+    "J3.3": {
+      "key": "J3.3",
+      "ref": "J3",
+      "num": "3",
+      "net": "SDA",
+      "x": 25.4,
+      "y": 6.35,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 233,
+        "designator": 236,
+        "footprint": 237,
+        "pad": 54,
+        "mapping": 231
+      }
+    },
+    "J3.4": {
+      "key": "J3.4",
+      "ref": "J3",
+      "num": "4",
+      "net": "SCL",
+      "x": 25.4,
+      "y": 3.81,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 233,
+        "designator": 236,
+        "footprint": 237,
+        "pad": 55,
+        "mapping": 232
+      }
+    },
+    "J4.1": {
+      "key": "J4.1",
+      "ref": "J4",
+      "num": "1",
+      "net": "GND",
+      "x": 35.56,
+      "y": 11.43,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 242,
+        "designator": 245,
+        "footprint": 246,
+        "pad": 52,
+        "mapping": 238
+      }
+    },
+    "J4.2": {
+      "key": "J4.2",
+      "ref": "J4",
+      "num": "2",
+      "net": "3V3",
+      "x": 35.56,
+      "y": 8.89,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 242,
+        "designator": 245,
+        "footprint": 246,
+        "pad": 53,
+        "mapping": 239
+      }
+    },
+    "J4.3": {
+      "key": "J4.3",
+      "ref": "J4",
+      "num": "3",
+      "net": "SDA",
+      "x": 35.56,
+      "y": 6.35,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 242,
+        "designator": 245,
+        "footprint": 246,
+        "pad": 54,
+        "mapping": 240
+      }
+    },
+    "J4.4": {
+      "key": "J4.4",
+      "ref": "J4",
+      "num": "4",
+      "net": "SCL",
+      "x": 35.56,
+      "y": 3.81,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 242,
+        "designator": 245,
+        "footprint": 246,
+        "pad": 55,
+        "mapping": 241
+      }
+    },
+    "J5.1": {
+      "key": "J5.1",
+      "ref": "J5",
+      "num": "1",
+      "net": "GND",
+      "x": 45.72,
+      "y": 11.43,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 251,
+        "designator": 254,
+        "footprint": 255,
+        "pad": 52,
+        "mapping": 247
+      }
+    },
+    "J5.2": {
+      "key": "J5.2",
+      "ref": "J5",
+      "num": "2",
+      "net": "3V3",
+      "x": 45.72,
+      "y": 8.89,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 251,
+        "designator": 254,
+        "footprint": 255,
+        "pad": 53,
+        "mapping": 248
+      }
+    },
+    "J5.3": {
+      "key": "J5.3",
+      "ref": "J5",
+      "num": "3",
+      "net": "SDA",
+      "x": 45.72,
+      "y": 6.35,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 251,
+        "designator": 254,
+        "footprint": 255,
+        "pad": 54,
+        "mapping": 249
+      }
+    },
+    "J5.4": {
+      "key": "J5.4",
+      "ref": "J5",
+      "num": "4",
+      "net": "SCL",
+      "x": 45.72,
+      "y": 3.81,
+      "face": "both",
+      "diameter": 1.75,
+      "hole": 1.0,
+      "evidence": {
+        "component": 251,
+        "designator": 254,
+        "footprint": 255,
+        "pad": 55,
+        "mapping": 250
+      }
+    }
+  },
+  "outlines": [
+    [
+      [
+        0.0,
+        13.24
+      ],
+      [
+        2.0,
+        15.24
+      ],
+      [
+        50.8,
+        15.24
+      ],
+      [
+        50.8,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        13.24
+      ]
+    ]
+  ],
+  "traces": [
+    {
+      "pts": [
+        [
+          5.08,
+          11.43
+        ],
+        [
+          15.24,
+          11.43
+        ]
+      ],
+      "layer": 1,
+      "net": "GND"
+    },
+    {
+      "pts": [
+        [
+          5.08,
+          8.89
+        ],
+        [
+          15.24,
+          8.89
+        ]
+      ],
+      "layer": 1,
+      "net": "3V3"
+    },
+    {
+      "pts": [
+        [
+          5.08,
+          6.35
+        ],
+        [
+          15.24,
+          6.35
+        ]
+      ],
+      "layer": 1,
+      "net": "SDA"
+    },
+    {
+      "pts": [
+        [
+          5.08,
+          3.81
+        ],
+        [
+          15.24,
+          3.81
+        ]
+      ],
+      "layer": 1,
+      "net": "SCL"
+    },
+    {
+      "pts": [
+        [
+          15.24,
+          11.43
+        ],
+        [
+          25.4,
+          11.43
+        ]
+      ],
+      "layer": 1,
+      "net": "GND"
+    },
+    {
+      "pts": [
+        [
+          15.24,
+          8.89
+        ],
+        [
+          25.4,
+          8.89
+        ]
+      ],
+      "layer": 1,
+      "net": "3V3"
+    },
+    {
+      "pts": [
+        [
+          15.24,
+          6.35
+        ],
+        [
+          25.4,
+          6.35
+        ]
+      ],
+      "layer": 1,
+      "net": "SDA"
+    },
+    {
+      "pts": [
+        [
+          15.24,
+          3.81
+        ],
+        [
+          25.4,
+          3.81
+        ]
+      ],
+      "layer": 1,
+      "net": "SCL"
+    },
+    {
+      "pts": [
+        [
+          25.4,
+          11.43
+        ],
+        [
+          35.56,
+          11.43
+        ]
+      ],
+      "layer": 1,
+      "net": "GND"
+    },
+    {
+      "pts": [
+        [
+          25.4,
+          8.89
+        ],
+        [
+          35.56,
+          8.89
+        ]
+      ],
+      "layer": 1,
+      "net": "3V3"
+    },
+    {
+      "pts": [
+        [
+          25.4,
+          6.35
+        ],
+        [
+          35.56,
+          6.35
+        ]
+      ],
+      "layer": 1,
+      "net": "SDA"
+    },
+    {
+      "pts": [
+        [
+          25.4,
+          3.81
+        ],
+        [
+          35.56,
+          3.81
+        ]
+      ],
+      "layer": 1,
+      "net": "SCL"
+    },
+    {
+      "pts": [
+        [
+          35.56,
+          11.43
+        ],
+        [
+          45.72,
+          11.43
+        ]
+      ],
+      "layer": 1,
+      "net": "GND"
+    },
+    {
+      "pts": [
+        [
+          35.56,
+          8.89
+        ],
+        [
+          45.72,
+          8.89
+        ]
+      ],
+      "layer": 1,
+      "net": "3V3"
+    },
+    {
+      "pts": [
+        [
+          35.56,
+          6.35
+        ],
+        [
+          45.72,
+          6.35
+        ]
+      ],
+      "layer": 1,
+      "net": "SDA"
+    },
+    {
+      "pts": [
+        [
+          35.56,
+          3.81
+        ],
+        [
+          45.72,
+          3.81
+        ]
+      ],
+      "layer": 1,
+      "net": "SCL"
+    }
+  ],
+  "holes": [],
+  "plan": {
+    "face": "bottom",
+    "summary": {
+      "total": 20,
+      "unassigned": 0,
+      "accessible": 9,
+      "hidden": [
+        "J1.3"
+      ],
+      "singles": [],
+      "selected": [
+        "SCL",
+        "SDA"
+      ],
+      "joins": 7,
+      "naive": 16,
+      "isolate": 1,
+      "possible": 1,
+      "totalNets": 4
+    },
+    "steps": [
+      {
+        "id": "P001",
+        "kind": "join",
+        "a": "J1.4",
+        "b": "J2.4",
+        "nets": [
+          "SCL",
+          "SCL"
+        ],
+        "distance": 10.16
+      },
+      {
+        "id": "P002",
+        "kind": "join",
+        "a": "J2.4",
+        "b": "J3.4",
+        "nets": [
+          "SCL",
+          "SCL"
+        ],
+        "distance": 10.16
+      },
+      {
+        "id": "P003",
+        "kind": "join",
+        "a": "J3.4",
+        "b": "J4.4",
+        "nets": [
+          "SCL",
+          "SCL"
+        ],
+        "distance": 10.16
+      },
+      {
+        "id": "P004",
+        "kind": "join",
+        "a": "J4.4",
+        "b": "J5.4",
+        "nets": [
+          "SCL",
+          "SCL"
+        ],
+        "distance": 10.16
+      },
+      {
+        "id": "P005",
+        "kind": "join",
+        "a": "J2.3",
+        "b": "J3.3",
+        "nets": [
+          "SDA",
+          "SDA"
+        ],
+        "distance": 10.16
+      },
+      {
+        "id": "P006",
+        "kind": "join",
+        "a": "J3.3",
+        "b": "J4.3",
+        "nets": [
+          "SDA",
+          "SDA"
+        ],
+        "distance": 10.16
+      },
+      {
+        "id": "P007",
+        "kind": "join",
+        "a": "J4.3",
+        "b": "J5.3",
+        "nets": [
+          "SDA",
+          "SDA"
+        ],
+        "distance": 10.16
+      },
+      {
+        "id": "P008",
+        "kind": "isolate",
+        "a": "J2.4",
+        "b": "J2.3",
+        "nets": [
+          "SCL",
+          "SDA"
+        ],
+        "distance": 2.54
+      }
+    ],
+    "id": "c3d1331478ad94be02e20448a28cbda832eaaad72bef33525db26c7adc5160c7"
+  }
+}

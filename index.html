@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>板证 PinWitness · 双表笔换版验线</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="两块板都通过了设计检查，旧线束还能用吗？切换原生工程的 A 版和 B 版，点测 J5 的四个参照点。">
+<meta property="og:title" content="板证 PinWitness · 试四步验线">
+<meta property="og:image" content="https://jdk9.github.io/PinWitness/demo/start.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142e2a;--green:#006d57;--line:#c9d6ce;--mint:#70ecd1;--yellow:#ffc467;--bg:#f4f5ed}
+body{margin:0 auto;padding:0 max(18px,4vw) 32px;max-width:1250px;color:var(--ink);background:var(--bg);font:16px/1.58 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+a{color:var(--green);text-underline-offset:4px;font-weight:600}a:hover{text-decoration-thickness:2px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.1vw,48px);line-height:1.25;letter-spacing:-.035em;margin:28px 0 8px}h2{font-size:21px;line-height:1.4}small,footer{color:#506763;font-size:14px}strong{font-weight:750}
+nav,.row,.switch,.key,.links,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,.row,footer{justify-content:space-between}
+nav{padding:19px 0;border-bottom:1px solid var(--line);font-size:14px}.brand{display:flex;align-items:center;gap:10px;font:700 18px/1.2 ui-monospace,monospace}
+.brand svg{width:30px;height:30px}
+section{margin-top:22px}.lab{display:grid;grid-template-columns:1.06fr 1fr;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+fieldset{min-width:0;margin:0;padding:0;border:0}button{cursor:pointer;color:inherit;font:inherit;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 16px;font-weight:650}
+button:focus-visible,a:focus-visible{outline:3px solid #d7811c;outline-offset:4px}
+button:disabled{cursor:default}button:not(:disabled):hover{filter:brightness(.94)}.switch{background:#e8efe9;padding:4px;border-radius:10px;gap:3px}
+.switch button{padding:6px 15px;background:transparent;border:none}.switch button[aria-pressed=true]{color:white;background:var(--green)}
+.dark{padding:24px 26px;background:#0c322f;color:white}.dark small{color:#b1cdc6}.mono,code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.diagram{max-width:470px;margin:3px auto}.diagram svg{display:block;width:100%;height:auto}.key{font-size:14px;gap:8px 20px;justify-content:center}
+.mint{color:var(--mint)}.yellow{color:var(--yellow)}.dot{display:inline-block;width:9px;height:9px;background:currentColor;border-radius:50%;margin-right:6px}
+.controls{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}.status{padding:14px 16px 14px 18px;border-left:4px solid var(--green);background:#edf6ef;border-radius:0 10px 10px 0;min-height:99px}
+.status strong{font-size:19px}.status p{font-size:14px;margin-top:4px}.status[data-alert="true"]{border-color:#a84317;background:#fff1dd}
+.queue{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.queue div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.queue [data-active=true]{box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:#f2fbf4}
+.queue b{color:var(--green)}.queue .bad{color:#a43814}.actions{display:flex;gap:8px;margin-top:auto}.actions button:first-child{flex-grow:1;background:var(--green);color:white;padding-inline:8px}
+.actions button:first-child:disabled{background:#dbe5de;color:#45645a}
+.footnote{margin:12px 0 25px;display:block}.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.deck a{display:block;color:var(--ink);background:white;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:18px}
+.deck a:first-child{border-color:var(--green)}.deck a:hover{background:#f5fff8}.deck h3{font-size:18px;color:var(--green);margin:5px 0}
+.deck p{font-size:14px;font-weight:400}.links{gap:9px 19px;margin:17px 0 24px;font-size:14px}summary{cursor:pointer;color:var(--green);font-weight:650}
+details{padding:15px 18px;background:white;border-radius:12px;border:1px solid var(--line)}details p{margin-top:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3ed;border-radius:6px;padding:13px;font-size:14px}
+footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{color:#a1b4ac}
+@media(max-width:790px){.lab{grid-template-columns:1fr}.dark,.controls{padding:18px}.diagram{max-width:365px}.deck{grid-template-columns:1fr}.controls{gap:12px}h1{margin-top:20px}.key,.dark small{font-size:13px}}
+@media(max-width:430px){.queue div{padding:8px;font-size:13px}.dark,.controls{padding:14px}.actions button{font-size:15px}.row h2{font-size:18px}.brand{font-size:16px}.switch button{padding:5px 12px}}
+.navlinks{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}.navlinks a{text-decoration:none}.navlinks a:hover{text-decoration:underline}.watch{display:inline-flex;padding:7px 14px;background:#006d57;border-radius:9px;color:white}
+@media(max-width:530px){nav{padding:14px 0;gap:14px}.navlinks{width:100%;justify-content:space-between;gap:8px}.watch{font-size:14px}.lab{margin-top:15px}.diagram{max-height:245px}.diagram svg{max-height:245px}.footnote{font-size:13px}h1{font-size:26px}}
+</style>
+<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="navlinks"><a class="watch" href="demo/">▶ 看演示 1:48</a><a href="https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip">离线包 ↓</a><a href="https://github.com/jdk9/PinWitness">GitHub ↗</a></div></nav>
+<header><h1>接到 J5，旧线束还能用吗？</h1>
+<p>两版都通过了设计检查。先在 A 版做四次模拟接触，再换 B 版重试，看看旧线束哪里需要改。</p></header>
+<section id="lab" class="lab" aria-label="双表笔线序演练">
+<div class="dark">
+ <div class="row"><strong id="rev">LineCheck</strong><small>顶面局部 &nbsp;·&nbsp; 软件模拟</small></div>
+ <div class="diagram" id="diagram"></div>
+ <div class="key"><span class="mint"><i class="dot"></i>固定在 <b id="fixed">J5</b></span><span class="yellow"><i class="dot"></i>点测 <b id="touch">J4</b></span></div>
+</div>
+<div class="controls" id="exercise">
+ <div class="row"><h2>选择待测样板</h2><div class="switch" role="group" aria-label="模拟样板"><button id="a" aria-pressed="true">A 版</button><button id="b" aria-pressed="false">B 版</button></div></div>
+ <div class="status" role="status" id="status"><strong id="head">载入四个参照点</strong><p id="detail">请启用 JavaScript，或下载离线检查台。</p></div>
+ <div class="row"><small>对照 B 版的预期</small><small id="counter" class="mono"></small></div>
+ <div class="queue" id="queue"></div>
+ <div class="actions"><button id="next" disabled>模拟接触</button><button id="reset">重置</button></div>
+ <small>切换样板会清空这四步。这里不写入测量日志。</small>
+</div></section>
+<small class="footnote">图中仅显示 J4、J5 和两者间的逻辑连接，方焊盘为 1 脚。模拟按原生工程的网名判通断，不推断实板是否有开路或短路。</small>
+<section><h2>打开完整报告</h2><p style="font-size:14px;margin-top:6px">这里展示公开样板，点测结果均为模拟。自己的工程和实测记录请留在离线检查台。</p>
+<div class="deck">
+<a href="reports/diagnose/index.html"><small>01 &nbsp; · &nbsp; B 对 A</small><h3>找出换脚位置 ↗</h3><p>选 J5.3，查看源文件行号和配对步骤。下载下方的模拟记录，再用报告的「导入记录」检查两条异常。</p></a>
+<a href="reports/ok/index.html"><small>02 &nbsp; · &nbsp; A 对 A</small><h3>验证正常基准 ↗</h3><p>20 个焊盘，4 个网络。尝试导入同一份模拟记录，观察跨版拦截。</p></a>
+<a href="reports/partial/index.html"><small>03 &nbsp; · &nbsp; 底面</small><h3>缩小检查范围 ↗</h3><p>只查 SDA 和 SCL，排除 J1.3。剩余 9 个接点，7 步同网，另有 1 步隔离。</p></a>
+</div>
+<div class="links">
+ <a href="reports/diagnose/probes.csv" download>双表笔清单 CSV</a>
+ <a href="reports/diagnose/report.json" download>证据 JSON</a>
+ <a href="examples/simulated-old.json" download>模拟记录</a>
+ <a href="docs/cards/R001.svg">换脚图卡</a>
+ <a href="https://github.com/jdk9/PinWitness/blob/v1.0.0/examples/README.md">原生样板说明</a>
+ <a href="docs/evidence/console.json" download>运行记录</a>
+</div></section>
+<details><summary>在本机复核自己的工程</summary>
+<p>先<a href="https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip">下载检查台</a>，解压后在目录中运行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
+<pre>python3 pinwitness.pyz check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o my-report
+python3 pinwitness.pyz audit my-report/report.json examples/simulated-old.json</pre>
+<p>把两份样板的路径换成自己的新旧工程路径。报告保留设计数据，分享前请核准权限。仅对断电、未装元件、没有外部接线的独立裸板做表笔检查。实测请在完整报告中记录并单独导出。</p>
+</details>
+<footer><span>#嘉立创EDA AI生态热身赛</span><span><a href="LICENSE">软件 MIT</a> &nbsp; <span class="sep">/</span> &nbsp; <a href="examples/LICENSE-CERN-OHL-P-2.0.txt">样板 CERN-OHL-P-2.0</a></span></footer>
+<script id="fixture" type="application/json">{"boards": {"A": {"J4.1": "GND", "J4.2": "3V3", "J4.3": "SDA", "J4.4": "SCL", "J5.1": "GND", "J5.2": "3V3", "J5.3": "SDA", "J5.4": "SCL"}, "B": {"J4.1": "GND", "J4.2": "3V3", "J4.3": "SDA", "J4.4": "SCL", "J5.1": "GND", "J5.2": "3V3", "J5.3": "SCL", "J5.4": "SDA"}}, "steps": [{"anchor": "J4.4", "expected": true, "id": "P012", "target": "J5.3"}, {"anchor": "J4.3", "expected": false, "id": "W001", "target": "J5.3"}, {"anchor": "J4.3", "expected": true, "id": "P016", "target": "J5.4"}, {"anchor": "J4.4", "expected": false, "id": "W002", "target": "J5.4"}]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('fixture').textContent);
+if(data.steps){
+ const {steps,boards}=data;
+ let rev='A',tested=0;
+ function draw(i){
+  const net=boards[rev], step=steps[i], rows=[1,2,3,4], y=n=>61+(n-1)*56;
+  $('rev').textContent='LineCheck  /  '+rev;
+  $('fixed').textContent=step.target;$('touch').textContent=step.anchor;
+  const parts=['<svg viewBox="0 0 432 273" role="img" aria-label="J4 和 J5 正视，方焊盘为第一脚"><rect x="8" y="10" width="416" height="254" rx="18" fill="#0c4039" stroke="#438476"/>'];
+  for(const [x,ref] of [[116,'J4'],[316,'J5']]){
+   parts.push(`<text x="${x}" y="38" text-anchor="middle" fill="#c0dbd3" font-size="17" font-weight="700">${ref}</text>`);
+  }
+  for(const num of rows){
+   const other=rows.find(n=>net['J4.'+num]===net['J5.'+n]);
+   const hot='J5.'+other===step.target||'J4.'+num===step.anchor;
+   const path=`M116 ${y(num)} H174 L258 ${y(other)} H316`;
+   parts.push(`<path d="${path}" fill="none" stroke="#0c4039" stroke-width="9"/><path d="${path}" stroke="${hot?'#81bdb1':'#497970'}" stroke-width="3" ${other<num?'stroke-dasharray="6 5"':''} fill="none"/>`);
+  }
+  for(const [x,ref] of [[116,'J4'],[316,'J5']]){
+   for(const num of rows){
+    const key=ref+'.'+num, fixed=step.target===key,active=fixed||step.anchor===key;
+    const tone=active?(fixed?'#70ecd1':'#ffc467'):'#c4c3a1';
+    if(active)parts.push(`<circle cx="${x}" cy="${y(num)}" r="22" fill="#0c4039" stroke="${tone}" stroke-width="2"/>`);
+    parts.push(`<rect x="${x-12}" y="${y(num)-12}" width="24" height="24" rx="${num===1?2:12}" fill="${tone}"/><circle cx="${x}" cy="${y(num)}" r="6" fill="#102f29"/><text x="${ref==='J4'?25:348}" y="${y(num)+6}" fill="${active?tone:'#ccdfd9'}" font-family="monospace" font-size="17">${num} ${net[key]}</text>`);
+   }
+  }
+  $('diagram').innerHTML=parts.join('')+'</svg>';
+ }
+ function render(){
+  const net=boards[rev], pairs=steps.map(s=>net[s.anchor]===net[s.target]);
+  const count=pairs.slice(0,tested).filter((mode,i)=>mode!==steps[i].expected).length;
+  const next=steps[Math.min(tested,steps.length-1)],done=tested===steps.length;
+  $('a').setAttribute('aria-pressed',rev==='A');$('b').setAttribute('aria-pressed',rev==='B');
+  $('next').disabled=done;$('next').textContent=done?'已完成四步':'模拟接触 '+next.anchor;
+  $('counter').textContent=tested+' / '+steps.length+'  ·  '+count+' 项不符';
+  $('queue').replaceChildren();
+  steps.forEach((s,i)=>{
+   const box=document.createElement('div'), name=document.createElement('span'),val=document.createElement('b');
+   name.textContent=s.id+' 应'+(s.expected?'通':'断');
+   val.textContent=i<tested?(pairs[i]?'通':'断'):'—';
+   if(i<tested&&pairs[i]!==s.expected)val.className='bad';
+   box.dataset.active=String(i===tested);box.append(name,val);$('queue').append(box);
+  });
+  $('status').dataset.alert=String(count>0);
+  const last=tested?steps[tested-1].id+' 模拟'+(pairs[tested-1]?'导通':'断开'):'固定 J5.3，先看 J4.4';
+  $('head').textContent=done?(count?'旧线束不能直接接 B 版 J5':'四步符合 B 版线序'):last;
+  $('detail').textContent=done?(count?'A 与 B 的数据和时钟相反。换到 B 时需让 SDA 对应 4 脚、SCL 对应 3 脚。':'B 的 3 脚接 SCL，4 脚接 SDA。换到 A 版再对比。'):
+   tested===2?(count?'前两步符合旧线序。':'前两步符合新线序。')+'改固定 J5.4，交叉核对。':
+   '下一步 '+next.id+'，固定 '+next.target+'，点测 '+next.anchor+'。按 B 版预期应'+(next.expected?'导通':'断开')+'。';
+  draw(Math.min(tested,steps.length-1));
+ }
+ $('next').onclick=()=>{if(tested<steps.length)tested++;render()};
+ $('reset').onclick=()=>{tested=0;render()};
+ for(const key of ['a','b'])$(key).onclick=()=>{if(rev!==key.toUpperCase()){rev=key.toUpperCase();tested=0;render()}};
+ render();
+}
+</script>
+</html>

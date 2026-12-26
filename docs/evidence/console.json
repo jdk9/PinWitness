@@ -1,0 +1,114 @@
+{
+  "inputs": {
+    "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+    "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+    "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047"
+  },
+  "note": "网页记录来自手工注入的两条模拟输入。命令按通用 python3 名称记录。",
+  "cases": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "pinwitness",
+        "check",
+        "examples/LineCheck-A",
+        "--base",
+        "examples/LineCheck-A",
+        "-o",
+        "reports/ok"
+      ],
+      "exit": 0,
+      "stdout": [
+        "LineCheck-A · 20 个焊盘 / 4 个网络 · 锁定项一致",
+        "同网检查 40 → 16 次 · 跨网隔离 6/6 对 · 实物未测",
+        "打开 reports/ok/index.html"
+      ],
+      "stderr": []
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "pinwitness",
+        "check",
+        "examples/LineCheck-B",
+        "--base",
+        "examples/LineCheck-A",
+        "--diagnose",
+        "-o",
+        "reports/diagnose"
+      ],
+      "exit": 1,
+      "stdout": [
+        "LineCheck-B · 20 个焊盘 / 4 个网络 · 接口不兼容",
+        "  换脚  J5.3  SDA → SCL  ↔ J5.4  [PCB1.epcb2:249]",
+        "  换脚  J5.4  SCL → SDA  ↔ J5.3  [PCB1.epcb2:250]",
+        "同网检查 40 → 16 次 · 跨网隔离 6/6 对 · 实物未测",
+        "可辨别线序 2 脚 · 复用已有步骤后追加 2 次",
+        "  固定 J5.3   对 J4.4 应通 (P012)   对 J4.3 应断 (W001)",
+        "  固定 J5.4   对 J4.3 应通 (P016)   对 J4.4 应断 (W002)",
+        "打开 reports/diagnose/index.html"
+      ],
+      "stderr": []
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "pinwitness",
+        "check",
+        "examples/LineCheck-A/pcb/PCB1.epcb2",
+        "--face",
+        "bottom",
+        "--skip",
+        "J1.3",
+        "--net",
+        "SDA",
+        "--net",
+        "SCL",
+        "--isolation",
+        "-1",
+        "-o",
+        "reports/partial"
+      ],
+      "exit": 0,
+      "stdout": [
+        "PCB1 · 20 个焊盘 / 4 个网络 · 未指定基线",
+        "同网检查 16 → 7 次 · 跨网隔离 1/1 对 · 实物未测",
+        "打开 reports/partial/index.html"
+      ],
+      "stderr": []
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "pinwitness",
+        "audit",
+        "reports/diagnose/report.json",
+        "examples/simulated-old.json"
+      ],
+      "exit": 4,
+      "stdout": [
+        "{\"status\": \"failed\", \"failed\": [\"P012\", \"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P016\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\", \"W002\"], \"tested\": 2}"
+      ],
+      "stderr": []
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "pinwitness",
+        "audit",
+        "reports/ok/report.json",
+        "examples/simulated-old.json"
+      ],
+      "exit": 2,
+      "stdout": [],
+      "stderr": [
+        "输入或输出错误 · 记录版本或计划指纹不匹配，不能跨版回填"
+      ]
+    }
+  ]
+}
