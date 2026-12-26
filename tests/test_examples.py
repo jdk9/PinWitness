@@ -2,23 +2,47 @@
 import hashlib
 import json
 import math
-import re
 import unittest
 
 from pinwitness import analysis, native
 from tests.support import A, B, ROOT, Workspace, pcb
+from tools.verify_sources import MANIFEST, SOURCES, schematic_groups, verify
 
 
-def schematic_groups(protel):
-    """Read only net blocks, independent of the application's PCB parser."""
-    groups = {}
-    for block in re.findall(r"^\(\n(.*?)\n\)$", protel.replace("\r\n", "\n"), re.M | re.S):
-        title, *rows = block.splitlines()
-        groups[title.strip()] = {r.split()[0].replace("-", ".") for r in rows}
-    return groups
+def snapshot():
+    return {name: (ROOT / name).read_bytes() for name in [MANIFEST, *SOURCES]}
 
 
 class PublishedBoards(unittest.TestCase):
+    def test_original_sheet_wires_are_bound_to_the_archived_pcb_sources(self):
+        sheets = verify(snapshot())
+        for rev, folder in (("A", A), ("B", B)):
+            nets = {key: p.net for key, p in native.load(folder).pads.items()}
+            self.assertEqual({key: net for key, (net, _) in sheets[rev].items()}, nets)
+            self.assertEqual(sheets[rev]["J5.3"], ("SDA" if rev == "A" else "SCL", 188))
+            self.assertEqual(sheets[rev]["J5.4"], ("SCL" if rev == "A" else "SDA", 191))
+
+    def test_changed_schematic_net_is_reported_at_its_source(self):
+        data = snapshot()
+        name = "examples/LineCheck-B/sch/Schematic1/P1.esch2"
+        rows = data[name].splitlines(keepends=True)
+        rows[187] = rows[187].replace(b'"value":"SCL"', b'"value":"SDA"')
+        data[name] = b"".join(rows)
+        with self.assertRaisesRegex(ValueError, r"P1\.esch2:188.*J5\.3.*SDA.*SCL"):
+            verify(data)
+
+    def test_snapshot_rejects_unrelated_file_drift_and_missing_manifest_entry(self):
+        data = snapshot()
+        name = "examples/LineCheck-A/sch/Schematic1/Schematic1.ecfg"
+        data[name] += b"\n"
+        with self.assertRaisesRegex(ValueError, r"Schematic1\.ecfg.*SHA-256"):
+            verify(data)
+        manifest = json.loads(data[MANIFEST])
+        del manifest["sha256"][name]
+        data[MANIFEST] = json.dumps(manifest).encode()
+        with self.assertRaisesRegex(ValueError, "样板清单"):
+            verify(data)
+
     def test_editor_pad_table_netlist_and_source_agree(self):
         for rev, folder in (("A", A), ("B", B)):
             with self.subTest(revision=rev):

@@ -10,14 +10,11 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import build, pack, OUT
+from verify_sources import MANIFEST, SOURCES, verify
 
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
             "examples/simulated-old.json"]
-for rev in ("A", "B"):
-    EXAMPLES.extend("examples/LineCheck-" + rev + "/" + rel for rel in
-                    (f"LineCheck-{rev}.eprj3", "pcb/PCB1.epcb2", "sch/Schematic1/P1.esch2",
-                     "sch/Schematic1/Schematic1.ecfg"))
-PROOFS = ["LICENSE", "docs/evidence/console.json", "docs/evidence/A.json", "docs/evidence/B.json",
+PROOFS = ["LICENSE", "docs/evidence/console.json", MANIFEST, *SOURCES, "tools/verify_sources.py",
           "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
 A, B = ("examples/LineCheck-" + rev for rev in "AB")
 
@@ -72,8 +69,9 @@ def run(workspace, code, *args):
 
 
 def main():
-    build()
     data = {name: (ROOT/name).read_bytes() for name in EXAMPLES + PROOFS}
+    sheets = verify(data)
+    build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
         d = Path(tmp)/"离线检查台 1.0"
@@ -95,6 +93,10 @@ def main():
             reports[case] = json.loads(data[folder + "/report.json"])
         if reports["partial"]["plan"]["summary"]["accessible"] != 9:
             raise ValueError("Incorrect bottom preview")
+        for rev, case in (("A", "ok"), ("B", "diagnose")):
+            nets = {key: p["net"] for key, p in reports[case]["pads"].items()}
+            if nets != {key: net for key, (net, _) in sheets[rev].items()}:
+                raise ValueError(f"LineCheck-{rev} · 程序生成的 PCB 引脚表与原理图不一致")
         values = fixture(reports["ok"], reports["diagnose"])
         template = (ROOT/"lab"/"index.html").read_text("utf-8")
         token = '<script id="fixture" type="application/json">{}</script>'

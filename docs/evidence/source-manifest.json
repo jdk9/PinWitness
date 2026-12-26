@@ -1,0 +1,17 @@
+{
+  "source_commit": "73edd443d2359e1869f85f128c7f60c449623ce2",
+  "source_url": "https://github.com/jdk9/PinWitness/tree/73edd443d2359e1869f85f128c7f60c449623ce2",
+  "note": "按 v1.0.0 已发布快照补录两版原生工程和编辑器存档的逐文件 SHA-256。摘要按原始字节计算，供离线核对文件是否变动。本次未重新调用 EDA，也未进行实物测量。",
+  "sha256": {
+    "docs/evidence/A.json": "fd5ed65d4c28f6ce0d55765d66af2328572bc0530335a9ed17248389603b8f85",
+    "docs/evidence/B.json": "c2bb8b5b4222d730d486c9edd2737bdedc47c8d498c94b44a77a464b73e21958",
+    "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+    "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+    "examples/LineCheck-A/sch/Schematic1/P1.esch2": "5800a512cef1d99e173aafee19e233d8df59031c79cedbeb2009d45440f50c25",
+    "examples/LineCheck-A/sch/Schematic1/Schematic1.ecfg": "c225a2afaec53543ce028ee073791673f060c3fe55a46fee5de18f5d975d76aa",
+    "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+    "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+    "examples/LineCheck-B/sch/Schematic1/P1.esch2": "9f0851982deeb204922a449e7f2427b922448d0a7bbf78b830adf3e1ff54e935",
+    "examples/LineCheck-B/sch/Schematic1/Schematic1.ecfg": "c225a2afaec53543ce028ee073791673f060c3fe55a46fee5de18f5d975d76aa"
+  }
+}
