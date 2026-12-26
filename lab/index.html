@@ -110,6 +110,8 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <a href="examples/README.md">原生样板说明</a>
  <a href="docs/evidence/console.json">运行记录</a>
 </div></section>
+<section><h2>读同一份工程，五个本地模型怎么回答？</h2>
+<p>模型只负责选择查询主题。脚号、图纸行号和通断预期都取自本机计算。<a href="models/index.html">查看十道中英文问题的逐题记录和误答 ↗</a></p></section>
 <details id="guide"><summary id="guideTitle">用附带程序复核自己的工程</summary>
 <p>进入解压目录，在终端执行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 -X utf8 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
 <pre>python3 pinwitness.pyz check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o my-report

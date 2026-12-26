@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import build, pack, OUT
+from model_gallery import build_gallery
 from verify_sources import MANIFEST, SOURCES, verify
 from pinwitness.analysis import audit
 
@@ -136,6 +137,7 @@ def main():
             raise ValueError("Missing fixture position")
         stub = json.dumps(values,ensure_ascii=True,sort_keys=True).replace("<","\\u003c")
         page = template.replace(token,token.replace("{}",stub))
+        data["models/index.html"] = build_gallery()
         Links(data).feed(page)
         data["index.html"] = page.encode("utf-8")
         target = OUT / "PinWitness-lab.zip"
