@@ -1,0 +1,17 @@
+{
+  "hints/granite.json": "7af97aba9bb9204f6957d7dda33aff294b5175468dd50234b998400eba2f7cda",
+  "hints/mini.json": "c72b9b9ede59644bd07e497a51c778f47347054df305000837c3483385bccf80",
+  "hints/olmo.json": "c91bdbf953f0ac4de726f3d5655139a52ac54c4f27303e7fb300dc57aae1adab",
+  "hints/qwen3.json": "ddae29ef4ba844ff268a085662cf3be2bce766d3d948106d7cfc44be6cbb4cbc",
+  "hints/smol.json": "9b4313154f27389f383ea1d1b8bbd297355333295eabc5aa2af3b886ff19f247",
+  "regression/ten/granite.json": "a43b09dfa11b28a0a29a9fa1f0b40a2237f93c1ca9a3a699f21442e3a0ebd7b6",
+  "regression/ten/mini.json": "772d0b6eb154c54fb53c06ba2a30172461d6ac9fbcc1f5cc5479d74489a79b91",
+  "regression/ten/olmo.json": "3eaeeaacd4d6dffa829a75bfd184b1a2efa8f58fb63058b8270a8d47c4938adf",
+  "regression/ten/qwen3.json": "ee98f02426184311a86b2ec28a1ed1d9d3868cd3a1a06ccab466d3c909633ca6",
+  "regression/ten/smol.json": "dc2e408f7a0bcdebf1886af51988f8ba0cc7fd44599c070dd31723fa11330e8a",
+  "regression/twenty/granite.json": "3f480e13772c8427913cfff338180e4eac174d19b11d475635bc6be60a7b36d0",
+  "regression/twenty/mini.json": "6d124e93998f2a237e80949bd2fa9aa9a1cf463179224fc89d349e0d0770f788",
+  "regression/twenty/olmo.json": "0c5a18390993eb09b947e8f6206ff61198a8a00ae77310a9b6fdca1a19032b8d",
+  "regression/twenty/qwen3.json": "eafea128bff6e7ef5d115c8f90f439495eacac71022cd6f15d7eff77472f6e79",
+  "regression/twenty/smol.json": "f859ae89d4387796eaeb63e9560fa7284902f264371d1009df8f9747801c7854"
+}

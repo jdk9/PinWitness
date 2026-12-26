@@ -1,0 +1,355 @@
+{
+  "model": {
+    "repo": "Qwen/Qwen3-0.6B-GGUF",
+    "file": "Qwen3-0.6B-Q8_0.gguf",
+    "revision": "1eaf4d9657fe65ad10a51eab76a8db5b363bddaa",
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+  },
+  "inputs": {
+    "tools/models.json": "b336aba3d76b7c500a33a53d230d9319d87bf0f3d7b07acbd9b29342e7b1eb02",
+    "tools/model_check.py": "6dd68392156f7b9a84e0396c1895e9a07ee9c4ef9a543c5d30cf2c058418eaa9",
+    "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047",
+    "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+    "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+    "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+    "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+    "pinwitness/__init__.py": "d6196adf132f72f1c3a45576479b56b23882985e491125feb4647b27d0ededf3",
+    "pinwitness/__main__.py": "ea4794ff3df7828005e5a5d2612c083e09c24770ac8610d88344ebc6df05f472",
+    "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
+    "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
+    "pinwitness/query.py": "1fdd0546ec4fa58a7a9340a6fbbf1cf4db4b7c94834664b13005eb23d6bc9146",
+    "pinwitness/lookup.py": "20908145685a40fd79280d73eae232da00355eae3f57fb9a096971c4fabf7807",
+    "pinwitness/intent.py": "9b5a1696e97267017d2d9f65a41130d5816203f531059b83022113553193bd23",
+    "pinwitness/terms.tsv": "a2a9f960179c5212ad1ca642a6ad280af1a2124fa8d7dabdc83cc02bea5043a6",
+    "pinwitness/phrases.tsv": "59571d229efaad95f48a4eb87006a65409ed057af423b0766c1e552d0e672a3f",
+    "pinwitness/intent.json": "fe445e2b0a699fa730de0f6c32f4dc95688d83cb0e476b5a1884fd665935410d",
+    "questions.json": "fb713f3b891858bc99917c86b8f0265b6606382664ff741f4f9f7e2ef1bfe10a"
+  },
+  "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
+  "script": "1cdd775266f991674a723bb3d20d670effa7ff48fae3830ae935f99c813e65f3",
+  "machine": "arm64",
+  "system": "Darwin",
+  "python": "3.9.6",
+  "rows": [
+    {
+      "question": 1,
+      "mode": "examples",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "f88cd8c8e3f1486764180bb4d4eba09ef7d66b9b6bc7b5cbdf59f88dab2091ec",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 1,
+      "mode": "alternative",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "0eb947a900ddd83fcb574da7bd5d9b2dccb3964eba58c7cde92d01190678f283",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 2,
+      "mode": "examples",
+      "index": "log",
+      "rival": "changes",
+      "prompt": "d040d616648c30dac4fe3b34be436a2fdc245fb3a733cfded6f0e265b0f807c6",
+      "raw": " log\n\n\n"
+    },
+    {
+      "question": 2,
+      "mode": "alternative",
+      "index": "log",
+      "rival": "changes",
+      "prompt": "0912ca50600a3525f7713144cd8759d67ca04784024aa3d7194f8968b88533f0",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 3,
+      "mode": "examples",
+      "index": "coverage",
+      "rival": "probes",
+      "prompt": "b12b808b3b41934ff87a0643314985b1a74a3926a4cd00b77f29b430b2ce146c",
+      "raw": " coverage\n\n\n"
+    },
+    {
+      "question": 3,
+      "mode": "alternative",
+      "index": "coverage",
+      "rival": "probes",
+      "prompt": "82c3695faf02aa90c5ae0d8cf14c676a18d377158be9c29bd82952188756c09e",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 4,
+      "mode": "examples",
+      "index": "probes",
+      "rival": "other",
+      "prompt": "7f4d80e5f9dc6a5e6584e3a3d82ec5acfbf7e3c6b05efaaddadc8e92fb0f86a3",
+      "raw": " other\n\n\n"
+    },
+    {
+      "question": 4,
+      "mode": "alternative",
+      "index": "probes",
+      "rival": "other",
+      "prompt": "6fb457f5947a7622f2cccd4fc4c64080130c9e3d04905c3888b8659877b68194",
+      "raw": " other\n\n\n"
+    },
+    {
+      "question": 5,
+      "mode": "examples",
+      "index": "other",
+      "rival": "changes",
+      "prompt": "75da41511b36924e1234f587e97684fbe8427343849686e96de36d87b6cf57bd",
+      "raw": " other\n\n\n"
+    },
+    {
+      "question": 5,
+      "mode": "alternative",
+      "index": "other",
+      "rival": "changes",
+      "prompt": "82392fd37c9caefff2f780822ded2925b163746d7f7a94da0873d5bd15393e0b",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 6,
+      "mode": "examples",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "342f1cedd2351aa85975cdf0a42d435004a2ad9523752164cad98a9b600b91bb",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 6,
+      "mode": "alternative",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "c4fa83c3013654b56935a7b9cbe4ea15686015ac0a7f70b099fc832f79ce2ae8",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 7,
+      "mode": "examples",
+      "index": "log",
+      "rival": "probes",
+      "prompt": "34b1c3258a1f08856f2bb8ad3ba1c8fa1147a987683ee062744695373232bb96",
+      "raw": " log\n\n\n"
+    },
+    {
+      "question": 7,
+      "mode": "alternative",
+      "index": "log",
+      "rival": "probes",
+      "prompt": "e1a7978c2f821528d9e9e193f1143e8d93dfe13cb378109a84b6938ecd1bacfa",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 8,
+      "mode": "examples",
+      "index": "coverage",
+      "rival": "changes",
+      "prompt": "16c75c81465a8f197cabedac2e8874f7021aa0155f87bd60160978b5de587920",
+      "raw": " coverage\n\n\n"
+    },
+    {
+      "question": 8,
+      "mode": "alternative",
+      "index": "coverage",
+      "rival": "changes",
+      "prompt": "7fb701ab9e2abbd5c7c7894f8742955f562e66df279da5a5becf6d30574905d1",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 9,
+      "mode": "examples",
+      "index": "probes",
+      "rival": "changes",
+      "prompt": "5bdf8ca2a5f94cd0c64a1d8e7352d5924094ec3b0b4ff036f0dc5505420ce0c5",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 9,
+      "mode": "alternative",
+      "index": "probes",
+      "rival": "changes",
+      "prompt": "f205f2fc7078abc90834c72a40654cca71f5a71b3096f8ec04b7c0b8b17fec53",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 10,
+      "mode": "examples",
+      "index": "other",
+      "rival": "coverage",
+      "prompt": "f363a357d717753585643bf7477983014cb5305d681f5ba41bb571f1614cf836",
+      "raw": " other\n\n\n"
+    },
+    {
+      "question": 10,
+      "mode": "alternative",
+      "index": "other",
+      "rival": "coverage",
+      "prompt": "7de19947424c3a652bacd57f00908e74179d38b7df0dcc80eaf8b3303a8026da",
+      "raw": " coverage\n\n\n"
+    },
+    {
+      "question": 11,
+      "mode": "examples",
+      "index": "coverage",
+      "rival": "probes",
+      "prompt": "cb712c7acabb6a4109d90e6b679ea16a8894d6d6feb2e4437cd09024373d3fd6",
+      "raw": " coverage\n\n\n"
+    },
+    {
+      "question": 11,
+      "mode": "alternative",
+      "index": "coverage",
+      "rival": "probes",
+      "prompt": "668def77b6680a66693f86cbd7ed570d53b60e8ad6eeead9c4406ab28b109069",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 12,
+      "mode": "examples",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "bbf6d448d75ecfa4f3de7f30ce6fa65b8ded74e44b40d86bd7e98912402e355a",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 12,
+      "mode": "alternative",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "8a3ffc52f2ad3ac933209255d97b724731023dde25db6d6ce809fe702ee27662",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 13,
+      "mode": "examples",
+      "index": "log",
+      "rival": "probes",
+      "prompt": "fa8fcfb98524fb9e18fbe24b4b554322a2141fe8ef86f192224ee3693e6ca69b",
+      "raw": " log\n\n\n"
+    },
+    {
+      "question": 13,
+      "mode": "alternative",
+      "index": "log",
+      "rival": "probes",
+      "prompt": "b6424ed8d574699ee745b3e6daf2f1f8afe6d936d45496c5f9ca016572a95bd5",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 14,
+      "mode": "examples",
+      "index": "probes",
+      "rival": "log",
+      "prompt": "fdc9df4a840296b59c319af67de2cb4b12f49750f8724b81b632ae282b07e15f",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 14,
+      "mode": "alternative",
+      "index": "probes",
+      "rival": "log",
+      "prompt": "c68c7723a0ac4255cdbcc5a9549a706ffa229981f9bfbe9faf96c5883e522548",
+      "raw": " log\n\n\n"
+    },
+    {
+      "question": 15,
+      "mode": "examples",
+      "index": "other",
+      "rival": "changes",
+      "prompt": "c3d974024e041c4529794a8391928f65e553a8273f34572a097a7e8d11c05fa1",
+      "raw": " other\n\n\n"
+    },
+    {
+      "question": 15,
+      "mode": "alternative",
+      "index": "other",
+      "rival": "changes",
+      "prompt": "42c11fa6ef31d025aa47b0e8cbb6c362fa3bec66d1e73efb972ba0a9297ad58a",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 16,
+      "mode": "examples",
+      "index": "log",
+      "rival": "other",
+      "prompt": "c3cfcf2997e15dde941292a019cd48ce99a2e569c391f4e6c59d64581b07f691",
+      "raw": " log\n\n\n"
+    },
+    {
+      "question": 16,
+      "mode": "alternative",
+      "index": "log",
+      "rival": "other",
+      "prompt": "0830dedc75998135fec81e1d07ab7c5b9d485134ef5bdd7fdf78c17ca089e833",
+      "raw": " other\n\n\n"
+    },
+    {
+      "question": 17,
+      "mode": "examples",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "144c290c88b1315fc2acb0fe007d835e7f60760cd9368f47ffeb588139d632cf",
+      "raw": " changes\n\n\n"
+    },
+    {
+      "question": 17,
+      "mode": "alternative",
+      "index": "changes",
+      "rival": "probes",
+      "prompt": "4eb8acb0ef87b3f4fd81aabc369b7439d31e96fcdb7ff5fdcbd21e1d71ff312a",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 18,
+      "mode": "examples",
+      "index": "coverage",
+      "rival": "log",
+      "prompt": "70669c44cc167a21b72556dc52925693bbf1d12b0fbfa347841310110ddac7a0",
+      "raw": " coverage\n\n\n"
+    },
+    {
+      "question": 18,
+      "mode": "alternative",
+      "index": "coverage",
+      "rival": "log",
+      "prompt": "7be1843c9d2a88254e8c8c0e3f56a370139f06ded9364925ff51874b2e7b691d",
+      "raw": " log\n\n\n"
+    },
+    {
+      "question": 19,
+      "mode": "examples",
+      "index": "probes",
+      "rival": "log",
+      "prompt": "7fca2e7e8025588fdcc761b999039a375fc1f82a65c3d1d78118c2fc585123fe",
+      "raw": " probes\n\n\n"
+    },
+    {
+      "question": 19,
+      "mode": "alternative",
+      "index": "probes",
+      "rival": "log",
+      "prompt": "c598251a2983204c094b7858772932d5c4bc4f382ceca2f70733bce14895ecb2",
+      "raw": " log\n\n\n"
+    },
+    {
+      "question": 20,
+      "mode": "examples",
+      "index": "other",
+      "rival": "changes",
+      "prompt": "8334b9f99f1b37fc2509dce3cd9865b0b264df0a213b518700793d427e4b9d2d",
+      "raw": " other\n\n\n"
+    },
+    {
+      "question": 20,
+      "mode": "alternative",
+      "index": "other",
+      "rival": "changes",
+      "prompt": "b8353a3aa3da179dcba5c23a5d4009fcf2ff125a6b8c0197ad598f21db3ebe80",
+      "raw": " changes\n\n\n"
+    }
+  ]
+}

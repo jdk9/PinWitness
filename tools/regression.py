@@ -12,9 +12,23 @@ if not __package__:
 from tools import holdout, model_check, paired_verify
 
 DATA = ROOT / "docs/evidence/regression"
+RECORDS = "0b53f2b2491064e8896948467d6ab2779c5a4ba6eabc8f37a4b43abe8e586b86"
+
+
+def check_records():
+    table = DATA / "records.json"
+    if model_check.sha(table) != RECORDS:
+        raise ValueError("Original regression file list changed")
+    items = json.loads(table.read_bytes())
+    required = {f"{group}/{name}.json" for name in model_check.MODELS
+                for group in ("hints","regression/ten","regression/twenty")}
+    if set(items) != required or any(model_check.sha(DATA.parent/p) != d for p,d in items.items()):
+        raise ValueError("An original answer or control run changed")
 
 
 def check(folder=DATA):
+    if folder.resolve() == DATA.resolve():
+        check_records()
     cases, current = holdout.inputs(archived=False)
     _, historic = holdout.inputs()
     views = holdout.direct_views()
