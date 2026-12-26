@@ -1,0 +1,144 @@
+{
+  "eda": "4.1.128",
+  "pcb_sha256_with_uuid": "e10f03a7edee71d7637ee720d77a4aca97fefb82f9c812f1f384645ca0904105",
+  "units": "mil",
+  "editor": {
+    "name": "LineCheck-A",
+    "sch": true,
+    "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nJ1\r\nFOOTPRINT\r\nPW-4P-P2.54\r\nPARTTYPE\r\nLineCheck-H4\r\nDESCRIPTION\r\nundefined\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nLineCheck-H4\r\nPCB Layer\r\nDefault\r\nSymbol\r\nLineCheck-H4\r\nDesignator\r\nJ1\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nValue\r\nHDR 1x4\r\nName\r\nHDR 1x4\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ2\r\nFOOTPRINT\r\nPW-4P-P2.54\r\nPARTTYPE\r\nLineCheck-H4\r\nDESCRIPTION\r\nundefined\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nLineCheck-H4\r\nPCB Layer\r\nDefault\r\nSymbol\r\nLineCheck-H4\r\nDesignator\r\nJ2\r\nUnique ID\r\ngge2\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nValue\r\nHDR 1x4\r\nName\r\nHDR 1x4\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ3\r\nFOOTPRINT\r\nPW-4P-P2.54\r\nPARTTYPE\r\nLineCheck-H4\r\nDESCRIPTION\r\nundefined\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nLineCheck-H4\r\nPCB Layer\r\nDefault\r\nSymbol\r\nLineCheck-H4\r\nDesignator\r\nJ3\r\nUnique ID\r\ngge3\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nValue\r\nHDR 1x4\r\nName\r\nHDR 1x4\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ4\r\nFOOTPRINT\r\nPW-4P-P2.54\r\nPARTTYPE\r\nLineCheck-H4\r\nDESCRIPTION\r\nundefined\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nLineCheck-H4\r\nPCB Layer\r\nDefault\r\nSymbol\r\nLineCheck-H4\r\nDesignator\r\nJ4\r\nUnique ID\r\ngge4\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nValue\r\nHDR 1x4\r\nName\r\nHDR 1x4\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ5\r\nFOOTPRINT\r\nPW-4P-P2.54\r\nPARTTYPE\r\nLineCheck-H4\r\nDESCRIPTION\r\nundefined\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nLineCheck-H4\r\nPCB Layer\r\nDefault\r\nSymbol\r\nLineCheck-H4\r\nDesignator\r\nJ5\r\nUnique ID\r\ngge5\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nValue\r\nHDR 1x4\r\nName\r\nHDR 1x4\r\n\r\n*\r\n]\r\n(\r\nGND \r\nJ1-1 LineCheck-H4-1 Input   \r\nJ2-1 LineCheck-H4-1 Input   \r\nJ3-1 LineCheck-H4-1 Input   \r\nJ4-1 LineCheck-H4-1 Input   \r\nJ5-1 LineCheck-H4-1 Input   \r\n)\r\n(\r\n3V3 \r\nJ1-2 LineCheck-H4-2 Input   \r\nJ2-2 LineCheck-H4-2 Input   \r\nJ3-2 LineCheck-H4-2 Input   \r\nJ4-2 LineCheck-H4-2 Input   \r\nJ5-2 LineCheck-H4-2 Input   \r\n)\r\n(\r\nSDA \r\nJ1-3 LineCheck-H4-3 Input   \r\nJ2-3 LineCheck-H4-3 Input   \r\nJ3-3 LineCheck-H4-3 Input   \r\nJ4-3 LineCheck-H4-3 Input   \r\nJ5-3 LineCheck-H4-3 Input   \r\n)\r\n(\r\nSCL \r\nJ1-4 LineCheck-H4-4 Input   \r\nJ2-4 LineCheck-H4-4 Input   \r\nJ3-4 LineCheck-H4-4 Input   \r\nJ4-4 LineCheck-H4-4 Input   \r\nJ5-4 LineCheck-H4-4 Input   \r\n)\r\n",
+    "pcb": true,
+    "airs": 0,
+    "pads": {
+      "J1": [
+        [
+          "1",
+          "GND",
+          200,
+          450
+        ],
+        [
+          "2",
+          "3V3",
+          200,
+          350
+        ],
+        [
+          "3",
+          "SDA",
+          200,
+          250
+        ],
+        [
+          "4",
+          "SCL",
+          200,
+          150
+        ]
+      ],
+      "J2": [
+        [
+          "1",
+          "GND",
+          600,
+          450
+        ],
+        [
+          "2",
+          "3V3",
+          600,
+          350
+        ],
+        [
+          "3",
+          "SDA",
+          600,
+          250
+        ],
+        [
+          "4",
+          "SCL",
+          600,
+          150
+        ]
+      ],
+      "J3": [
+        [
+          "1",
+          "GND",
+          1000,
+          450
+        ],
+        [
+          "2",
+          "3V3",
+          1000,
+          350
+        ],
+        [
+          "3",
+          "SDA",
+          1000,
+          250
+        ],
+        [
+          "4",
+          "SCL",
+          1000,
+          150
+        ]
+      ],
+      "J4": [
+        [
+          "1",
+          "GND",
+          1400,
+          450
+        ],
+        [
+          "2",
+          "3V3",
+          1400,
+          350
+        ],
+        [
+          "3",
+          "SDA",
+          1400,
+          250
+        ],
+        [
+          "4",
+          "SCL",
+          1400,
+          150
+        ]
+      ],
+      "J5": [
+        [
+          "1",
+          "GND",
+          1800,
+          450
+        ],
+        [
+          "2",
+          "3V3",
+          1800,
+          350
+        ],
+        [
+          "3",
+          "SDA",
+          1800,
+          250
+        ],
+        [
+          "4",
+          "SCL",
+          1800,
+          150
+        ]
+      ]
+    }
+  }
+}
