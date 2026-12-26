@@ -2,7 +2,7 @@
 
 **同一根线束，换一版板还能直接用吗？**
 
-[下载可直接打开的检查台](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip) · [演示视频 MP4](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4) · [目标验收表](docs/acceptance.md) · [开发记录](docs/log.md)
+[在线试四步验线](https://jdk9.github.io/PinWitness/) · [看 108 秒演示](https://jdk9.github.io/PinWitness/demo/) · [下载离线检查台](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip) · [演示视频 MP4](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4) · [目标验收表](docs/acceptance.md) · [开发记录](docs/log.md)
 
 #嘉立创EDA AI生态热身赛
 
@@ -11,6 +11,12 @@ LineCheck 的 A、B 两版都通过了嘉立创 EDA 专业版的原理图和 PCB
 ![板证生成的 LineCheck B 换脚图。J5.3 从 SDA 改成 SCL，J5.4 从 SCL 改成 SDA。](docs/cards/R001.svg)
 
 这是给改版工程师、线束装配人员和开源硬件复刻者用的离线命令行工具。输入是嘉立创 EDA 专业版的工程目录、`.eprj3`、带嵌入封装的 `.epcb2`，或含单个 `.epru` 的 `.epro2` 归档。运行不需要账号、浏览器插件、网络或模型密钥。工具不改写原生工程。
+
+## 先试两种线序
+
+打开[公开样板](https://jdk9.github.io/PinWitness/)。让一支表笔留在 J5.3，按两次「模拟接触」，再换到 J5.4 做另外两次。A 版有 4 项不符，B 版为 0。想追查差异，可直接打开[换脚报告](https://jdk9.github.io/PinWitness/reports/diagnose/)，核对原板和新版的源文件行号。
+
+公开页面只演示随附样板。网页不会要求上传你的工程。要核对自己的设计或记录真实测量，请在本机使用离线程序。
 
 ## 一分钟复现
 
