@@ -34,11 +34,11 @@ body{font-size:15px}section{grid-template-columns:1fr}.total,article,.sources{pa
 li b{text-align:right;grid-column:2;grid-row:1}li code{grid-column:1;grid-row:2}
 }
 @media(max-width:390px){nav,label{font-size:12px}th:first-child{width:44%}.picker{gap:3px}}
-</style>
+.tabs{display:flex;margin:14px 0 8px;gap:8px;flex-wrap:wrap}.tabs a{padding:7px 13px;border-radius:9px;text-decoration:none;border:1px solid #9ebcb0;font-size:14px}.tabs a[aria-current]{background:#0c322f;color:white}.tabs a:hover{text-decoration:underline}pre{overflow-wrap:anywhere}@media(max-width:480px){.tabs a{font-size:12px;padding:6px 8px}}</style>
 <nav><strong>板证 PinWitness</strong><a href="../index.html">← 返回验线练习</a></nav>
 <main><h1>同一道题，5 个本地模型怎么选？</h1>
 <p>模型只选主题。板证用两版工程和模拟日志查证。这里回放实测记录，不会在线推理。</p>
-<section aria-label="各模型答对题数">
+<div class="tabs"><a href="index.html" aria-current="page">开发回归 · 47/50</a><a href="extra.html">换问法 · 51/100</a></div><p>以下 10 题参与过提示词调整。换成新问题后，错选主题会更常见。</p><section aria-label="各模型答对题数">
 <div class="total">符合预期<strong>47 <span>/ 50</span></strong>
 <p>2 次选错主题，1 次误拒答。</p><small>选题和证据都正确才计入。范围外的问题应拒答。</small></div>
 <table><thead><tr><th>模型</th><th>中文<br>共 5 题</th><th>英文<br>共 5 题</th><th>合计</th></tr></thead>
