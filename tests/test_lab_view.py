@@ -178,13 +178,43 @@ class InteractiveChecks(unittest.TestCase):
         }
         """)
 
-    def test_four_contacts_show_the_next_actions_until_reset_or_switch(self):
+    def lab_page(self):
         # lab imports its sibling builder when run from an isolated interpreter.
         with patch.object(sys, "path", sys.path.copy()):
-            from tools.lab import fixture
-            data = fixture(self.normal, self.swap)
+            from tools.lab import CONFLICT, fixture
+            sample = json.loads((ROOT / CONFLICT).read_bytes())
+            data = fixture(self.normal, self.swap, sample)
         html = (ROOT / "lab" / "index.html").read_text("utf-8")
-        self.play(html.replace('json">{}</script>', 'json">' + json.dumps(data) + '</script>'), r"""
+        return html.replace('json">{}</script>', 'json">' + json.dumps(data, sort_keys=True) + '</script>')
+
+    def test_sample_trials_show_audit_results_without_mutating_the_contact_exercise(self):
+        self.play(self.lab_page(), r"""
+        assert.equal($('replay').hidden, false);
+        assert.equal($('original')['aria-pressed'], 'true');
+        assert.deepEqual(data.replay.pins, ['J4.4','J5.3','J4.3','J5.4']);
+        assert.deepEqual(data.replay.order, ['P012','W001','P016','W002']);
+        assert.equal($('outcome').textContent, '1 项异常 · 4 步读数矛盾');
+        const sample = JSON.stringify(data.replay);
+        $('next').onclick();
+        const counter = $('counter').textContent;
+        for (const id of ['skip','retest','original']) {
+          $(id).onclick();
+          assert.equal($(id)['aria-pressed'], 'true');
+          assert.equal(Object.keys(data.replay.cases).filter(k=>$(k)['aria-pressed']==='true').length, 1);
+          assert.equal($('counter').textContent, counter);
+          assert.equal($('label0').textContent, id==='skip'?'P012 跳过':'P012 通');
+          assert.equal($('label1').textContent, id==='retest'?'W001 断':'W001 通');
+          assert.equal($('label3').textContent, 'W002 断');
+          assert.equal($('finding').dataset.alert, String(id==='original'));
+          assert.equal($('bridge').d.includes('L'), id==='retest');
+          assert.match($('scope').textContent, id==='skip'?/3 \/ 24.*21 步待测/:/4 \/ 24.*20 步待测/);
+          assert.equal($('outcome').textContent[0], id==='retest'?'0':'1');
+          assert.equal(JSON.stringify(data.replay), sample);
+        }
+        """)
+
+    def test_four_contacts_show_the_next_actions_until_reset_or_switch(self):
+        self.play(self.lab_page(), r"""
         for (const rev of ['a','b']) {
           $(rev).onclick();
           assert.equal($('followup').hidden, true);

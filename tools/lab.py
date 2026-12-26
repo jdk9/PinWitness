@@ -8,12 +8,15 @@ from html.parser import HTMLParser
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import build, pack, OUT
 from verify_sources import MANIFEST, SOURCES, verify
+from pinwitness.analysis import audit
 
+CONFLICT = "examples/simulated-conflict.json"
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
-            "examples/simulated-old.json", "examples/simulated-conflict.json"]
+            "examples/simulated-old.json", CONFLICT]
 PROOFS = ["LICENSE", "docs/evidence/console.json", MANIFEST, *SOURCES, "tools/verify_sources.py",
           "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
 A, B = ("examples/LineCheck-" + rev for rev in "AB")
@@ -30,7 +33,33 @@ class Links(HTMLParser):
                 raise ValueError("Offline link is missing: " + str(path))
 
 
-def fixture(a, b):
+def replay(plan, log):
+    """Precompute independent changes to the published log with the actual auditor."""
+    cases = {}
+    for name, edits in (("original", {}), ("skip", {"P012": "skip"}), ("retest", {"W001": "open"})):
+        readings = {**log["results"], **edits}
+        cases[name] = dict(readings=readings, audit=audit(plan, dict(log, results=readings)))
+    original = cases["original"]["audit"]
+    conflict = original.get("conflicts")
+    if (conflict != {"open": ["W002"], "path": ["P012", "W001", "P016"]}
+            or original["failed"] != ["W001"] or len(log["results"]) != 4
+            or cases["skip"]["audit"]["failed"] != ["W001"]
+            or cases["retest"]["audit"]["failed"]
+            or any("conflicts" in cases[key]["audit"] for key in ("skip", "retest"))):
+        raise ValueError("Audit no longer matches the four-step example")
+    index = {s["id"]: s for s in plan["steps"]}
+    direct = index[conflict["open"][0]]
+    pins = [direct["a"]]
+    for key in conflict["path"]:
+        step = index[key]
+        other, = {step["a"], step["b"]} - {pins[-1]}
+        pins.append(other)
+    if pins[-1] != direct["b"]:
+        raise ValueError("Conflict path does not join the measured endpoints")
+    return dict(pins=pins, order=conflict["path"] + conflict["open"], cases=cases)
+
+
+def fixture(a, b, log=None):
     # The visual exercise always uses the actual plans and net assignments.
     if a["status"] != "compatible" or b["status"] != "blocked":
         raise RuntimeError("The two reference boards are inconsistent")
@@ -57,7 +86,9 @@ def fixture(a, b):
             steps.append(dict(target=key, anchor=anchor, id=num, expected=expect))
     if [v["id"] for v in steps] != ["P012","W001","P016","W002"]:
         raise ValueError("The four reference steps changed")
-    return {"boards": boards, "steps": steps}
+    if log is None:
+        log = json.loads((ROOT / CONFLICT).read_bytes())
+    return {"boards": boards, "steps": steps, "replay": replay(plan, log)}
 
 
 def run(workspace, code, *args):
@@ -97,7 +128,8 @@ def main():
             nets = {key: p["net"] for key, p in reports[case]["pads"].items()}
             if nets != {key: net for key, (net, _) in sheets[rev].items()}:
                 raise ValueError(f"LineCheck-{rev} · 程序生成的 PCB 引脚表与原理图不一致")
-        values = fixture(reports["ok"], reports["diagnose"])
+        sample = json.loads(data[CONFLICT])
+        values = fixture(reports["ok"], reports["diagnose"], sample)
         template = (ROOT/"lab"/"index.html").read_text("utf-8")
         token = '<script id="fixture" type="application/json">{}</script>'
         if template.count(token) != 1:
@@ -118,13 +150,19 @@ def main():
         if result["failed"] != ["P012","W001"] or len(result["pending"]) != 22:
             raise ValueError("Wrong replay outcome")
         run(test, 2, "audit", "reports/ok/report.json", log)
-        conflict = "examples/simulated-conflict.json"
-        expected = {"open": ["W002"], "path": ["P012", "W001", "P016"]}
-        check = json.loads(run(test, 4, "audit", "reports/diagnose/report.json", conflict))
-        reply = json.loads(run(test, 0, "ask", B, "--base", A, "--log", conflict, "--topic", "log", "--json"))
-        if check["conflicts"] != expected or reply["evidence"]["conflicts"] != expected:
+        for name, case in values["replay"]["cases"].items():
+            path = CONFLICT
+            if name != "original":
+                path = name + ".json"
+                (test / path).write_text(json.dumps(dict(sample, results=case["readings"])), "utf-8")
+            code = 3 if name == "retest" else 4
+            check = json.loads(run(test, code, "audit", "reports/diagnose/report.json", path))
+            if check != case["audit"]:
+                raise ValueError("Offline audit differs from interactive example: " + name)
+        reply = json.loads(run(test, 0, "ask", B, "--base", A, "--log", CONFLICT, "--topic", "log", "--json"))
+        if reply["evidence"]["conflicts"] != values["replay"]["cases"]["original"]["audit"]["conflicts"]:
             raise ValueError("Conflicting readings did not survive packaging")
-        print(f"OK  {len(data)} files, 3 reports, 4 paired steps, mismatches, cross-version rejection and conflict path")
+        print(f"OK  {len(data)} files, 3 reports, 4 paired steps, mismatches, cross-version rejection and 3 conflict trials")
 
 
 if __name__ == "__main__":

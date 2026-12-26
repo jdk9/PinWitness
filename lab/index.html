@@ -31,6 +31,18 @@ button:disabled{cursor:default}button:not(:disabled):hover{filter:brightness(.94
 #followup>*{display:inline-flex;align-items:center;min-height:36px}
 #followup button{background:transparent;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .footnote{margin:12px 0 25px;display:block}.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.replay{margin-top:12px;display:grid;grid-template-columns:1.06fr 1fr;background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.circuit{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:12px;background:#e3f1e8 radial-gradient(#c4dccd 1px,transparent 1px) 0 0/15px 15px}
+.circuit svg{width:100%;max-width:445px;text-anchor:middle;font:650 15px ui-monospace,monospace}.circuit text{fill:currentColor}
+.circuit path{stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round}.circuit circle{fill:#fafcf3;stroke:var(--ink);stroke-width:4}
+.circuit [data-tone=closed]{color:var(--green)}.circuit [data-tone=bad]{color:#ae390f}
+.circuit [data-tone=skip]{color:#5a625d}.circuit [data-tone=skip] path{stroke-dasharray:4 7}
+.trials{min-width:0;padding:17px 20px;display:grid;gap:10px}
+.trials .switch{display:grid;grid-template-columns:auto auto auto}.trials button{font-size:14px;min-height:38px;padding:5px}
+.trials .status{min-height:0;padding:10px 12px}.trials strong{font-size:17px}
+.trials small{font-size:13px}.trials .status[data-tone=skip]{background:#f0f2ef;border-color:#79877f}
+@media(max-width:790px){.replay{grid-template-columns:minmax(0,1fr)}.trials{padding:13px}.circuit{padding:7px}.trials button{font-size:13px;padding:3px}.question{font-size:clamp(16px,4.8vw,21px);text-wrap:balance}}
+@media(max-width:430px){.circuit svg{font-size:16px}.trials .switch{gap:2px}}
 .deck a{display:block;color:var(--ink);background:white;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:18px}
 .deck a:first-child{border-color:var(--green)}.deck a:hover{background:#f5fff8}.deck h3{font-size:18px;color:var(--green);margin:5px 0}
 .deck p{font-size:14px;font-weight:400}.links{gap:9px 19px;margin:17px 0 24px;font-size:14px}summary{cursor:pointer;color:var(--green);font-weight:650}
@@ -58,6 +70,31 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <div id="followup" hidden><a href="reports/diagnose/index.html">查看 J5 换脚依据 ↗</a><button id="own" aria-controls="guide">复核自己的工程 ↓</button></div>
 </div></section>
 <small class="footnote">图中仅显示 J4、J5 和两者间的逻辑连接，方焊盘为 1 脚。模拟按原生工程的网名判通断，不推断实板是否有开路或短路。</small>
+<section id="replay" hidden aria-labelledby="question">
+<div class="row"><h2 class="question" id="question">为什么有一项异常，却要复测四步？</h2><small>B 版模拟记录 · 每次只改原记录中的一项，不写入日志</small></div>
+<div class="replay">
+ <div class="circuit">
+  <svg viewBox="0 0 360 132" role="img" aria-labelledby="routeTitle">
+   <title id="routeTitle">四步模拟读数</title>
+   <g id="leg0" transform="translate(24 44)"><path d="M0 0H104"/><text id="label0" x="52" y="27"></text></g>
+   <g id="leg1" transform="translate(128 44)"><path id="bridge" d="M0 0H104"/><text id="label1" x="52" y="27"></text></g>
+   <g id="leg2" transform="translate(232 44)"><path d="M0 0H104"/><text id="label2" x="52" y="27"></text></g>
+   <g id="leg3"><path d="M24 44V97H168L189 87M192 97H336V44"/><text id="label3" x="180" y="121"></text></g>
+   <circle cx="24" cy="44" r="6"/><circle cx="128" cy="44" r="6"/><circle cx="232" cy="44" r="6"/><circle cx="336" cy="44" r="6"/>
+   <text id="pin0" x="24" y="21"></text><text id="pin1" x="128" y="21"></text><text id="pin2" x="232" y="21"></text><text id="pin3" x="336" y="21"></text>
+  </svg>
+ </div>
+ <div class="trials">
+  <div class="switch" role="group" aria-label="切换模拟记录">
+   <button id="original">原记录</button><button id="skip">跳过 P012</button><button id="retest">W001 复测为断</button>
+  </div>
+  <div role="status" aria-atomic="true">
+   <div class="status" id="finding"><strong id="outcome"></strong><p id="reason"></p></div>
+   <small id="scope"></small>
+  </div>
+ </div>
+</div>
+</section>
 <section><h2>打开完整报告</h2>
 <div class="deck">
 <a href="reports/diagnose/index.html"><small>01 &nbsp; · &nbsp; B 对 A</small><h3>找出换脚位置 ↗</h3><p>选 J5.3，查看源文件行号和配对步骤。导入 examples/simulated-old.json，检查两条模拟异常。</p></a>
@@ -73,11 +110,6 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <a href="examples/README.md">原生样板说明</a>
  <a href="docs/evidence/console.json">运行记录</a>
 </div></section>
-<details><summary>为什么有一项异常，却要复测四步？</summary>
-<p>打开「找出换脚位置」，导入上方的模拟矛盾记录。W001 这一项本应断开，却填了通。W002 填的是断，单独看符合设计，沿着另外三条填通的记录，却可以从 W002 的一端走到另一端。</p>
-<pre>J4.4 ── P012 ── J5.3 ── W001 ── J4.3 ── P016 ── J5.4
-  └────────────────── W002 填断 ──────────────────┘</pre>
-<p>如果接触稳定，四条读数无法同时成立。点报告里的步骤编号依次定位。保留原始记录，整组复测。单凭这组矛盾，还不能断定哪一步错了。</p></details>
 <details id="guide"><summary id="guideTitle">用附带程序复核自己的工程</summary>
 <p>进入解压目录，在终端执行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 -X utf8 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
 <pre>python3 pinwitness.pyz check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o my-report
@@ -147,6 +179,33 @@ if(data.steps){
  $('own').onclick=()=>{$('guide').open=true;$('guideTitle').focus();$('guide').scrollIntoView({block:'start'})};
  for(const key of ['a','b'])$(key).onclick=()=>{if(rev!==key.toUpperCase()){rev=key.toUpperCase();tested=0;render()}};
  render();
+}
+if(data.replay){
+ const {cases,pins,order}=data.replay;
+ const names={closed:'通',open:'断',skip:'跳过'};
+ pins.forEach((pin,i)=>$('pin'+i).textContent=pin);
+ function replay(key){
+  const {readings,audit}=cases[key], conflict=audit.conflicts;
+  for(const name of Object.keys(cases))$(name).setAttribute('aria-pressed',name===key);
+  const labels=order.map((id,i)=>{
+   const value=readings[id],label=id+' '+names[value];
+   $('leg'+i).dataset.tone=audit.failed.includes(id)?'bad':value;
+   $('label'+i).textContent=label;
+   return label;
+  });
+  $('bridge').setAttribute('d',readings.W001==='open'?'M0 0H40L61 -10M64 0H104':'M0 0H104');
+  $('routeTitle').textContent=pins.join(' 至 ')+'，依次为 '+labels.slice(0,3).join('、')+'。首尾之间 '+labels[3];
+  $('finding').dataset.alert=String(Boolean(conflict));
+  $('finding').dataset.tone=key;
+  $('outcome').textContent=audit.failed.length+' 项异常 · '+(conflict?(conflict.path.length+1)+' 步读数矛盾':
+   audit.failed.length?'缺少一段通路证据':'四步都符合 B 版预期');
+  $('reason').textContent=conflict?'W001 应断却通。上方三段都通，首尾的 W002 却记为断。接触稳定时四步互相矛盾，无法断定哪步有误。请保留原记录，整组复测。':
+   audit.failed.length?'W001 仍应断却通。跳过 P012 后，无法再从上方三段推断首尾导通。跳过不代表断开。':
+   '假设 W001 复测为断，上方通路随之断开，与 W002 的读数不再矛盾。其他测点仍需检查。';
+  $('scope').textContent='完整计划已测 '+audit.tested+' / '+(audit.tested+audit.pending.length)+' 步 · '+audit.pending.length+' 步待测'+(readings.P012==='skip'?'（含跳过的 P012）':'');
+ }
+ for(const key of Object.keys(cases))$(key).onclick=()=>replay(key);
+ replay('original');$('replay').hidden=false;
 }
 </script>
 </html>
