@@ -52,7 +52,8 @@ def inputs():
     return manifest, cases
 
 
-def verify_answer(who, expected, row, output, views, local=None, builtin=False):
+def verify_answer(who, expected, row, output, views, local=None, builtin=False, *,
+                  validate=fixtures.valid, guide_fn=query.guide, details=None):
     """Grade the literal selection. Never credit a wrong raw answer caught by the guard."""
     error = row["error"]
     if error:
@@ -83,7 +84,12 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False):
         if conflict and reply.pop("disagreement", None) != dict(index=local, model=chosen):
             raise ValueError(f"{who}: incorrect disagreement")
         if selected != "other":
-            guide = query.guide(selected, views[selected][1]["evidence"])
+            guide = guide_fn(selected, views[selected][1]["evidence"])
+            if details and selected in ("probes", "log"):
+                if reply.pop("detail", None) != details:
+                    raise ValueError(f"{who}: wrong point pair or reading")
+                from pinwitness import lookup
+                guide = [lookup.LIMIT, *map(lookup.describe, details), *guide]
             if conflict:
                 guide.insert(0, f"选题有分歧。模型选择 {chosen}，内置分类器建议 {local}。请核对主题。")
             if guide and reply.pop("guide", None) != guide:
@@ -92,13 +98,13 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False):
         raise ValueError(f"{who}: exit code or full evidence differs from direct lookup")
     # The reference validator checks pin mappings, log values and plan independently.
     checked = dict(answer, raw=chosen) if builtin else answer
-    passed = fixtures.valid(expected, row["exit"], checked)
+    passed = validate(expected, row["exit"], checked)
     if passed != (chosen == selected == expected):
         raise ValueError(f"{who}: label and evidence disagree")
     return Result(chosen, selected, passed)
 
 
-def verify_document(name, version, doc, manifest, cases, views, local):
+def verify_document(name, version, doc, manifest, cases, views, local, contexts=None):
     who = f"{version}-{name}"
     rows, outputs = doc["runs"], doc["responses"]
     builtin = name == "index"
@@ -115,8 +121,9 @@ def verify_document(name, version, doc, manifest, cases, views, local):
     results = []
     for i, (row, (_, _, expected)) in enumerate(zip(rows, cases)):
         index = local[i] if version == "after" and local else None
+        ref, options = contexts[i] if contexts else (views, {})
         results.append(verify_answer(f"{who} Q{i+1}", expected, row, outputs[row["sha256"]],
-                                     views, index, builtin))
+                                     ref, index, builtin, **options))
     return results
 
 

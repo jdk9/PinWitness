@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs/evidence/paired"
@@ -48,9 +49,10 @@ def questions():
     return manifest, cases
 
 
-def invoke(root, question, runner, model):
-    command = [sys.executable, "-B", "-X", "utf8", "-m", "pinwitness", "ask", B,
-               "--base", A, "--log", LOG, "--question", question, "--json"]
+def invoke(root, question, runner, model, board=None):
+    context = board if board is not None else [B, "--base", A, "--log", LOG]
+    command = [sys.executable, "-B", "-X", "utf8", "-m", "pinwitness", "ask",
+               *context, "--question", question, "--json"]
     if model:
         command.extend(["--runner", str(runner), "--model", str(model)])
     try:
@@ -72,9 +74,14 @@ def invoke(root, question, runner, model):
 
 def run(root, version, name, runner, model, out):
     manifest, cases = questions()
-    snapshot = manifest[version]
-    if sources(root, version) != snapshot["inputs"]:
+    if sources(root, version) != manifest[version]["inputs"]:
         raise ValueError("Wrong source tree or sample files for " + version)
+    capture(root, version, name, runner, model, out, manifest, [(None,q) for _,q,_ in cases])
+
+
+def capture(root, version, name, runner, model, out, manifest, requests, timed=False):
+    """Record only requests. Reference labels are never arguments to a subprocess."""
+    snapshot = manifest[version]
     runtime = None
     if name == "index":
         if version != "after" or model or runner:
@@ -90,19 +97,23 @@ def run(root, version, name, runner, model, out):
                     machine=platform.machine(), responses={}, runs=[])
     # A new output path is mandatory. Keep partial records on interruption.
     with out.open("x", encoding="utf8", newline="\n") as stream:
-        for i, (_, question, _) in enumerate(cases, 1):
-            code, output, error = invoke(root, question, runner, model)
+        for i, (context, question) in enumerate(requests, 1):
+            start = time.perf_counter_ns()
+            code, output, error = invoke(root, question, runner, model, context)
+            elapsed = round((time.perf_counter_ns()-start) / 1_000_000, 3)
             # Identical CLI responses share a single string. The digest covers all original bytes.
             key = hashlib.sha256(output.encode("utf8")).hexdigest()
             document["responses"][key] = output
             document["runs"].append(dict(id=i, exit=code, sha256=key, error=error))
+            if timed:
+                document["runs"][-1]["elapsed_ms"] = elapsed
             stream.seek(0)
             json.dump(document, stream, ensure_ascii=False, indent=2)
             stream.write("\n")
             stream.truncate()
             stream.flush()
             if i % 10 == 0 or error:
-                print(version, name, i, "/", len(cases), error or "captured", flush=True)
+                print(version, name, i, "/", len(requests), error or "captured", flush=True)
 
 
 def main():
