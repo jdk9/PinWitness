@@ -1,0 +1,322 @@
+{
+  "commit": "ed409f8d900a3fdfa96a63532db03efa91d3c5c7",
+  "questions": "e26c360ca166c984e203c0631174ebbfebcf3abfbca410b7e1474a0c74922e82",
+  "model": {
+    "repo": "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+    "file": "OLMo-2-0425-1B-Instruct-Q4_K_S.gguf",
+    "revision": "62f8c199538474c3e33ed5d7e0580abd66686a27",
+    "sha256": "343d0620aacc694fff753ac4298f330deb184b9755976d7b43737c9fd596c573"
+  },
+  "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
+  "python": "3.9.6",
+  "system": "Darwin",
+  "machine": "arm64",
+  "responses": {
+    "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" changes\\n\\n\\n\"}\n",
+    "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" probes\\n\\n\\n\"}\n",
+    "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949": "{\"topic\": \"other\", \"raw\": \" other\\n\\n\\n\", \"evidence\": null}\n",
+    "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" coverage\\n\\n\\n\"}\n"
+  },
+  "runs": [
+    {
+      "id": 1,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 2,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null
+    },
+    {
+      "id": 3,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 4,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 5,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 6,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 7,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 8,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 9,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null
+    },
+    {
+      "id": 10,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 11,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 12,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 13,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 14,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 15,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 16,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 17,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 18,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 19,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null
+    },
+    {
+      "id": 20,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 21,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 22,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 23,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null
+    },
+    {
+      "id": 24,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 25,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 26,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 27,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 28,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 29,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null
+    },
+    {
+      "id": 30,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 31,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 32,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 33,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 34,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null
+    },
+    {
+      "id": 35,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 36,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 37,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null
+    },
+    {
+      "id": 38,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 39,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 40,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 41,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 42,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 43,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null
+    },
+    {
+      "id": 44,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 45,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 46,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 47,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null
+    },
+    {
+      "id": 48,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null
+    },
+    {
+      "id": 49,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    },
+    {
+      "id": 50,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null
+    }
+  ]
+}

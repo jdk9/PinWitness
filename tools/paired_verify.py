@@ -1,0 +1,201 @@
+"""Rescore the paired experiment against freshly computed board evidence, offline."""
+import argparse
+from collections import Counter
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unicodedata
+
+ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from tools import paired_run as run, model_check as fixtures, holdout
+from pinwitness import intent, query
+
+MANIFEST = "102ddc1eaf6404abf214d13ea6c8e7345ce8d9acf6869c55eada1fd17b947519"
+ARCHIVE = "a5e0682245f1fbbac29ebe935a536a3f305e3a570dd5b761d1c53461e15a8449"
+RUNTIME = "version: 1.2.0-dev (build 13723, commit a08d6ab72)"
+
+
+@dataclass(frozen=True)
+class Result:
+    raw: str
+    selected: str
+    passed: bool
+    error: str = ""
+
+    @property
+    def blocked(self):
+        return not self.error and self.selected != self.raw
+
+
+def normalized(text):
+    return "".join(c for c in unicodedata.normalize("NFKC", text).casefold() if c.isalnum())
+
+
+def inputs():
+    if run.digest(run.DATA / "manifest.json") != MANIFEST:
+        raise ValueError("Frozen manifest changed")
+    manifest, cases = run.questions()
+    old = fixtures.archive_inputs()
+    for f, h in manifest["before"]["inputs"].items():
+        if ((f in old and old[f] != h) or (f.startswith("examples/") and run.digest(ROOT/f) != h)
+                or (f.startswith("pinwitness/") and f not in old)):
+            raise ValueError("Unexpected baseline file " + f)
+    seen = {normalized(s) for s, _, _ in intent.samples()}
+    seen.update(normalized(q) for _, q, _ in fixtures.CASES + holdout.inputs()[0])
+    unique = {normalized(q) for _, q, _ in cases}
+    if len(unique) != len(cases) or seen.intersection(unique):
+        raise ValueError("Duplicate question or overlap with training or earlier runs")
+    return manifest, cases
+
+
+def verify_answer(who, expected, row, output, views, local=None, builtin=False):
+    """Grade the literal selection. Never credit a wrong raw answer caught by the guard."""
+    error = row["error"]
+    if error:
+        if error not in ("timeout", "no output", "invalid json", "missing topic"):
+            raise ValueError(f"{who}: unknown error")
+        if error == "timeout" and (row["exit"] != -1 or output):
+            raise ValueError(f"{who}: inconsistent timeout")
+        if error == "no output" and output.strip():
+            raise ValueError(f"{who}: nonempty output")
+        if error in ("invalid json", "missing topic"):
+            try:
+                bad = json.loads(output)
+            except ValueError:
+                if error != "invalid json":
+                    raise
+            else:
+                if error != "missing topic" or (isinstance(bad, dict) and isinstance(bad.get("topic"), str)):
+                    raise ValueError(f"{who}: spurious error")
+        return Result("", "", False, error)
+    answer = json.loads(output)
+    reply = answer.copy()
+    chosen = reply["topic"] if builtin else reply.pop("raw").strip()
+    if chosen not in views or (builtin and local is not None and chosen != local):
+        raise ValueError(f"{who}: unknown or inconsistent selection")
+    selected = "other" if local == "other" else chosen
+    if local is not None or builtin:
+        conflict = local is not None and chosen != local
+        if conflict and reply.pop("disagreement", None) != dict(index=local, model=chosen):
+            raise ValueError(f"{who}: incorrect disagreement")
+        if selected != "other":
+            guide = query.guide(selected, views[selected][1]["evidence"])
+            if conflict:
+                guide.insert(0, f"选题有分歧。模型选择 {chosen}，内置分类器建议 {local}。请核对主题。")
+            if guide and reply.pop("guide", None) != guide:
+                raise ValueError(f"{who}: incorrect guidance")
+    if (row["exit"], reply) != views[selected]:
+        raise ValueError(f"{who}: exit code or full evidence differs from direct lookup")
+    # The reference validator checks pin mappings, log values and plan independently.
+    checked = dict(answer, raw=chosen) if builtin else answer
+    passed = fixtures.valid(expected, row["exit"], checked)
+    if passed != (chosen == selected == expected):
+        raise ValueError(f"{who}: label and evidence disagree")
+    return Result(chosen, selected, passed)
+
+
+def verify_document(name, version, doc, manifest, cases, views, local):
+    who = f"{version}-{name}"
+    rows, outputs = doc["runs"], doc["responses"]
+    builtin = name == "index"
+    if (name not in run.MODELS and not builtin or builtin and version != "after"
+            or doc["model"] != run.MODELS.get(name) or doc["questions"] != manifest["questions"]
+            or doc["commit"] != manifest[version]["commit"] or len(rows) != len(cases)
+            or doc["runtime"] != (None if builtin else RUNTIME)
+            or [r["id"] for r in rows] != list(range(1, len(cases)+1))
+            or set(outputs) != {r["sha256"] for r in rows}):
+        raise ValueError(f"{who}: wrong model, runtime, source, questions or run order")
+    for key, value in outputs.items():
+        if hashlib.sha256(value.encode("utf-8")).hexdigest() != key:
+            raise ValueError(f"{who}: changed CLI output")
+    results = []
+    for i, (row, (_, _, expected)) in enumerate(zip(rows, cases)):
+        index = local[i] if version == "after" and local else None
+        results.append(verify_answer(f"{who} Q{i+1}", expected, row, outputs[row["sha256"]],
+                                     views, index, builtin))
+    return results
+
+
+def check(folder=run.DATA):
+    manifest, cases = inputs()
+    views = holdout.direct_views()
+    environment = set()
+    def read(version, name, local):
+        doc = json.loads((folder / f"{version}-{name}.json").read_bytes())
+        environment.add(tuple(doc[k] for k in ("python", "system", "machine")))
+        return verify_document(name, version, doc, manifest, cases, views, local)
+
+    # The release can evolve. Historical scores stay tied to the exact first run.
+    baseline = run.DATA / "records.json"
+    if run.digest(baseline) != ARCHIVE:
+        raise ValueError("Historical record list changed")
+    for relative, sha in json.loads(baseline.read_bytes()).items():
+        if run.digest(run.DATA / relative) != sha:
+            raise ValueError("Historical record changed: " + relative)
+    same_engine = run.sources(ROOT, "after") == manifest["after"]["inputs"]
+    local = [intent.classify(q).topic for _, q, _ in cases] if same_engine else None
+    index = read("after", "index", local)
+    if any(item.error for item in index):
+        raise ValueError("Missing built-in choices")
+    if not same_engine:
+        # Validate an independent repeat against the frozen built-in responses.
+        saved = json.loads((run.DATA / "after-index.json").read_bytes())
+        local = [r.raw for r in verify_document("index", "after", saved, manifest, cases, views, None)]
+        if [r.raw for r in index] != local:
+            raise ValueError("Unexpected built-in choices for the historical engine")
+    paired = {name: list(zip(read("before", name, None), read("after", name, local)))
+              for name in run.MODELS}
+    if len(environment) != 1:
+        raise ValueError("Different hosts or Python versions")
+    return cases, index, paired
+
+
+def aggregate(cases, paired):
+    """A paired row is one model on one question, never a new independent question."""
+    groups = {"all": Counter(), **{t: Counter() for t in (*paired, "zh", "en", *run.LABELS)}}
+    for name, pairs in paired.items():
+        if len(pairs) != len(cases):
+            raise ValueError("Incomplete paired records")
+        for (lang, _, goal), (a, b) in zip(cases, pairs):
+            transition = { (False, False): "neither", (False, True): "fixed",
+                           (True, False): "lost", (True, True): "both"}[a.passed, b.passed]
+            for g in ("all", name, lang, goal):
+                tally = groups[g]
+                tally.update(["n", transition])
+                for stage, item in (("before", a), ("after", b)):
+                    tally[stage] += item.passed
+                    tally[stage + "_error"] += bool(item.error)
+                    tally[stage + "_overreach"] += goal == "other" and item.selected not in ("", "other")
+                    tally[stage + "_refused"] += goal != "other" and item.selected == "other"
+                tally["blocked"] += b.blocked
+    return groups
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--folder", type=Path, default=run.DATA, help="Record directory for an independent repeat")
+    p.add_argument("--misses", action="store_true")
+    args = p.parse_args()
+    cases, index, paired = check(args.folder)
+    print("Built-in", sum(i.passed for i in index), "/", len(cases))
+    print("             N  old  new  fixed  lost  both  neither  errors(old/new)  guard")
+    for k, t in aggregate(cases, paired).items():
+        print(f"{k:10} {t['n']:3}  {t['before']:3}  {t['after']:3}   {t['fixed']:3}   {t['lost']:3}"
+              f"  {t['both']:4}    {t['neither']:4}        {t['before_error']}/{t['after_error']}"
+              f"         {t['blocked']:3}")
+    if args.misses:
+        for i, (lang, question, goal) in enumerate(cases):
+            selections = {"index": index[i], **{k: v[i][1] for k, v in paired.items()}}
+            misses = {k: x.error or (x.raw + ("→" + x.selected if x.blocked else ""))
+                      for k, x in selections.items() if not x.passed}
+            if misses:
+                print(i + 1, lang, goal, question, misses)
+    print("Compared complete evidence to the sample boards and log. No external model was run.")
+
+
+if __name__ == "__main__":
+    main()
