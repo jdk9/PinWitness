@@ -15,6 +15,13 @@ NAMES = dict(swap="换脚", disconnect="漏接", disconnected="漏接", connecte
 VERDICT = dict(uncompared="未指定基线", blocked="接口不兼容", review="请人工复核", compatible="锁定项一致")
 
 
+def utf8_output():
+    """Keep redirected CLI output readable even on legacy Windows code pages."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and stream.encoding != "utf-8":
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def jsonfile(path):
     return _decode(_read(Path(path)), Path(path).name)
 
@@ -25,7 +32,8 @@ def save(path, data):
     if path.is_symlink() or path.suffix not in (".json", ".html", ".csv"):
         raise BoardError("请使用独立的 JSON、HTML 或 CSV 输出文件，拒绝符号链接")
     text = data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-    path.write_text(text, encoding="utf-8")
+    # csv.writer has already emitted CRLF. Text mode would add a second CR on Windows.
+    path.write_bytes(text.encode("utf-8"))
 
 
 def parser():
@@ -140,6 +148,8 @@ def execute(args):
 
 
 def main(argv=None):
+    if argv is None:
+        utf8_output()
     args = parser().parse_args(argv)
     try:
         return execute(args)

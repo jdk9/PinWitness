@@ -4,6 +4,7 @@ from copy import deepcopy
 import csv
 from io import StringIO
 import json
+import os
 import re
 import subprocess
 import sys
@@ -72,6 +73,20 @@ class CommandLine(Workspace):
         summary = doc["plan"]["summary"]
         self.assertEqual((set(summary["selected"]), summary["hidden"]), ({"3V3", "GND"}, ["J1.1"]))
         self.assertEqual((summary["joins"], summary["isolate"]), (7, 0))
+
+    def test_redirected_output_is_utf8_even_with_a_legacy_code_page(self):
+        dest = self.work / "换脚报告"
+        for encoding, board, expected, message in (
+                ("gbk", B, 1, "↔ J5.4"),
+                ("cp1252", self.work / "空.epcb2", 2, "文件不存在")):
+            with self.subTest(encoding=encoding):
+                proc = subprocess.run(
+                    [sys.executable, "-B", "-m", "pinwitness", "check", str(board),
+                     "--base", str(A), "--diagnose", "-o", str(dest)],
+                    cwd=ROOT, env={**os.environ, "PYTHONIOENCODING": encoding},
+                    capture_output=True, encoding="utf-8", timeout=20)
+                self.assertEqual(proc.returncode, expected, proc.stderr)
+                self.assertIn(message, proc.stdout if expected == 1 else proc.stderr)
 
     def test_strict_review_changes_only_exit_code(self):
         lock = self.work / "scope.json"
@@ -163,6 +178,8 @@ class CommandLine(Workspace):
         self.assertIn("@media print", html)
         data = (folder / "probes.csv").read_bytes()
         self.assertTrue(data.startswith(b"\xef\xbb\xbf"))
+        self.assertEqual(data, render.table(doc).encode("utf-8"))
+        self.assertNotIn(b"\r\r\n", data)
         rows = list(csv.DictReader(StringIO(data.decode("utf-8-sig"))))
         self.assertEqual(len(rows), 22)
         for row, step in zip(rows, doc["plan"]["steps"]):

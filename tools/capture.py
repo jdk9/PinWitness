@@ -35,6 +35,9 @@ def capture():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
+    from pinwitness.__main__ import utf8_output
+    utf8_output()
     parser=argparse.ArgumentParser()
     parser.add_argument("--verify", action="store_true", help="Compare to archived console evidence")
     args=parser.parse_args()

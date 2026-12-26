@@ -66,4 +66,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
+    from pinwitness.__main__ import utf8_output
+    utf8_output()
     main()

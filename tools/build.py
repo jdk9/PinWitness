@@ -41,12 +41,13 @@ def build():
             z.extractall(d)
         for i, tool in enumerate((target, d/SKILL/"scripts"/"pw.py")):
             out = d / ("测试报告 " + str(i))
-            cmd = [sys.executable, "-I", str(tool), "check", str(ROOT/"examples"/"LineCheck-B"),
+            entry = [sys.executable, "-I", "-X", "utf8", str(tool)]
+            cmd = [*entry, "check", str(ROOT/"examples"/"LineCheck-B"),
                    "--base", str(ROOT/"examples"/"LineCheck-A"), "--diagnose", "-o", str(out)]
             run = subprocess.run(cmd, cwd=d, capture_output=True)
             if run.returncode != 1 or not (out/"index.html").is_file():
                 raise RuntimeError(run.stderr.decode(errors="replace") or "Expected a swap report")
-            audit = subprocess.run([sys.executable, "-I", str(tool), "audit", str(out/"report.json"),
+            audit = subprocess.run([*entry, "audit", str(out/"report.json"),
                                     str(ROOT/"examples"/"simulated-old.json")], cwd=d, capture_output=True)
             if audit.returncode != 4 or b"W001" not in audit.stdout:
                 raise RuntimeError("Bundled audit rejected its matching simulated log")
