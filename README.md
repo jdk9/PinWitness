@@ -1,15 +1,120 @@
-# 板证 PinWitness
+# 板证 · PinWitness
+
+**同一根线束，换一版板还能直接用吗？**
+
+[下载可直接打开的检查台](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip) · [演示视频 MP4](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4) · [目标验收表](docs/acceptance.md) · [开发记录](docs/log.md)
 
 #嘉立创EDA AI生态热身赛
 
-把嘉立创 EDA 专业版工程中的「应该怎样连接」和下一版电路板的「哪些地方需要复测」放在同一张可操作的探针图上。
+LineCheck 的 A、B 两版都通过了嘉立创 EDA 专业版的原理图和 PCB 检查，飞线都是 0。A 版的线束接到 B 版的 J5，数据和时钟却会接反。把两版工程交给板证，它能找到互换的脚，给出源文件行号，还会找出两个位置明确、前后都没换网的参照脚。
 
-## 为什么做
+![板证生成的 LineCheck B 换脚图。J5.3 从 SDA 改成 SCL，J5.4 从 SCL 改成 SDA。](docs/cards/R001.svg)
 
-当接口更换了排针方向，固件没变，线束也没变，新 PCB 仍可能 DRC 全绿。对照两张截图很难回答「同样是 J2 的第 3 脚，现在接什么？原来的表笔应该落在哪里？」。我们想让设计者在打样前看出外部接口的不兼容，让焊接前的裸板检查可按图逐步复现。
+这是给改版工程师、线束装配人员和开源硬件复刻者用的离线命令行工具。输入是嘉立创 EDA 专业版的工程目录、`.eprj3`、带嵌入封装的 `.epcb2`，或含单个 `.epru` 的 `.epro2` 归档。运行不需要账号、浏览器插件、网络或模型密钥。工具不改写原生工程。
 
-## 从哪里开始
+## 一分钟复现
 
-第一版针对带嵌入封装的文件夹化 `.eprj3` 工程，离线只读。复现本项目时请保留完整的工程目录。代码采用 MIT 许可。样例硬件另见所属目录的许可说明。
+下载 [Release](https://github.com/jdk9/PinWitness/releases/latest) 中的源码或克隆本仓库。环境为 **Python 3.9 或更高版本**，只用标准库。保留示例工程完整目录。进入仓库根目录，运行以下命令。Windows 可将 `python3` 改为 `py -3`。
 
-[目标与验收约定](docs/acceptance.md) · [开发记录](docs/log.md)
+```sh
+python3 demo.py
+python3 -B -m unittest discover -s tests -q
+python3 tools/capture.py --verify
+python3 tools/faults.py
+```
+
+第一条顺序执行 7 个案例并检查预期退出码，最后显示 `7/7`。第二条运行 88 项回归。第三条重跑演示中的 5 组命令，核对输入摘要、退出码及实际输出。第四条依次在临时副本注入掉网、平移和封装缺失，预期返回码为 1、0、2，最后显示 `3/3`。脚本会更新 `reports/` 下的同名示例报告。测量日志请单独保存。
+
+双击 `reports/diagnose/index.html`，选中 **J5.3**。在「辨别新旧线序」中先选 **通 J4.4**，再选 **断 J4.3**。报告中的橙色和青色分别表示两支表笔。点「聚焦」可以放大当前一对焊盘。「导出图卡」保存当前视图和计划指纹，「导出记录」保存手工输入。关闭前请导出，页面不向外发送工程或记录。
+
+**不想安装 Python** 时，可以解压 [离线检查台](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-lab.zip)，打开其中的 `index.html`。选择 A 版按四次「模拟接触」，再切换到 B 版重试。四个点对按实际工程的网名判断通断，预期 A 有 4 处不符、B 有 0 处。模拟结果不会写入检查单。
+
+要读自己的工程，可用源码或检查台内的 [单文件程序](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/pinwitness.pyz)，把下方 `python3 -m pinwitness` 替换为 `python3 pinwitness.pyz`。从源码重建离线包可执行 `python3 -B -I tools/lab.py`。在 `dist` 中找到生成的 ZIP，完整解压后打开。`lab/index.html` 是待填充数据的源模板。
+
+## 先比设计，再把表笔落到具体脚号
+
+```sh
+python3 -m pinwitness check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o reports/diagnose
+```
+
+本例**有意返回 1**。打开新报告，设计差异有两条。两版的 `pcb/PCB1.epcb2` 第 249、250 行是 J5 的第 3、4 脚网络记录，第 254 行给出位号。J4 的参照记录在第 240、241 行。软件用命令行返回值提示换版风险，仍然生成完整报告。
+
+只对**断电、未装元件、没有外接线的独立裸板**做下列测量。先看方形焊盘认 1 脚，用铜环接触表笔。表中的通断是按设计推导的预期。
+
+| 固定点 | 另一支表笔依次接触 | A 版预期 | B 版预期 | 报告编号 |
+|---|---|---|---|---|
+| J5.3 | J4.4 → J4.3 | 断、通 | 通、断 | P012、W001 |
+| J5.4 | J4.3 → J4.4 | 断、通 | 通、断 | P016、W002 |
+
+第一组用于初筛，第二组交叉核对。两点都通、都断或两组结论冲突时，保留原记录，检查方向、表笔接触和板上连接。报告解释线序特征，无法证明实际板号或制造质量。
+
+[导通步骤图卡](docs/cards/P012.svg) · [模拟异常图卡](docs/cards/W001.svg) · [网页导出的两项模拟记录](examples/simulated-old.json)
+
+### 七个可运行案例
+
+在仓库根目录依次执行。第 5、6 项分别依赖第 4、1 项的报告。第 7 项使用新的锁文件名，已存在的锁不会被覆盖。
+
+| 案例 | 输入与条件 | 预期 |
+|---|---|---|
+| 1 | A 对照 A | 返回 0，20 焊盘，4 网，锁定项一致 |
+| 2 | B 对照 A | 返回 1，J5.3 与 J5.4 互换，16 次同网、6 次隔离 |
+| 3 | 单读 PCB，底面，限定 SDA、SCL，排除 J1.3 | 返回 0，9 点、7 次同网、1 次隔离，未指定基线 |
+| 4 | B 对照 A，增加线序辨别 | 返回 1，复用 2 步、新增 2 步，总计 24 步 |
+| 5 | 对照第 4 项审核模拟日志 | 返回 4，P012 与 W001 异常，22 步未填 |
+| 6 | 将同一日志交给 A 版报告 | 返回 2，拒绝跨版回填 |
+| 7 | 仅冻结 A 版 J5，再检查 B | 锁定返回 0，检查返回 1。复现两脚换网和同一组诊断测点 |
+
+```sh
+# 1
+python3 -m pinwitness check examples/LineCheck-A --base examples/LineCheck-A -o reports/ok
+# 2
+python3 -m pinwitness check examples/LineCheck-B --base examples/LineCheck-A -o reports/swap
+# 3
+python3 -m pinwitness check examples/LineCheck-A/pcb/PCB1.epcb2 --face bottom --skip J1.3 --net SDA --net SCL --isolation -1 -o reports/partial
+# 4
+python3 -m pinwitness check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o reports/diagnose
+# 5
+python3 -m pinwitness audit reports/diagnose/report.json examples/simulated-old.json
+# 6
+python3 -m pinwitness audit reports/ok/report.json examples/simulated-old.json
+# 7
+python3 -m pinwitness lock examples/LineCheck-A --ref J5 -o reports/j5-v1.json
+python3 -m pinwitness check examples/LineCheck-B --lock reports/j5-v1.json --diagnose -o reports/connector
+```
+
+## 用在自己的项目
+
+- `check 新版 --base 旧版` 直接比对全板。`lock 旧版 --ref J1 --ref J5 -o 接口.json` 冻结指定接口。`check 新版 --lock 接口.json` 复用规格。先确认哪份设计定义现有线束，基准和新版不要放反。
+- 多板用 `--board 名称或UUID`，基准另用 `--base-board`。脚号先按位号、封装、焊盘号和图元 ID 关联，再做坐标变换。底面装配的器件暂不解析。`--face bottom` 仅改变可用测点和观察方向，显示的毫米数仍是设计坐标。
+- `--tolerance 0.05` 设置位移复核阈值，单位 mm。`--strict` 将复核项也视为检查失败。整体改名需网络成员完整一致。只锁住接口时，同网远端成员变化会提示人工复核。
+- `--net 名称` 和 `--skip 位号.脚号` 可重复。隔离默认抽查距离最近的 12 个不同网络对，`--isolation -1` 覆盖选定范围内所有可达网对，`0` 关闭常规隔离。`--diagnose` 明确请求的补测独立计数。查看全部选项可执行 `python3 -m pinwitness check --help`。
+- 输出目录包含 `index.html`、`report.json`、`probes.csv`。CSV 的「线序固定点」与「配对步骤」可在纸面交叉查找。报告会包含网名、坐标和局部线路，分享前请核准工程许可。
+- 给 `check` 增加 `--explain`，同时列出基准和新版的证据行。给 `audit` 增加相同选项，在 `mismatches` 中逐条列出异常点对、预期与填报值。
+
+| 返回码 | 含义 |
+|---|---|
+| 0 | 检查执行完毕且没有被指定规则阻断，或日志已填完且未见异常。没有旧版时仍会显示未指定基线 |
+| 1 | 发现阻断项，或严格模式下有待复核项。仍输出报告 |
+| 2 | 输入、范围、版本或写入有误。不要引用该目录遗留的结果 |
+| 3 | 测量记录未完整，包括跳过、没有形成点对 |
+| 4 | 已有不符合预期的记录。未测项仍单独列出 |
+
+## 能测到哪里
+
+对于同一网络的 n 个可达焊盘，连通具有传递性。无故障且测量可靠时，一棵覆盖这些点的树只需 n−1 次导通判断。工具用 Prim 算法最小化所选点对的直线距离总和，不优化手腕移动路线，也不把次数降幅当成时间降幅。示例每网 5 点、共 4 网，逐对检查 40 次，树检查 16 次。常规隔离另计 6 次，双参照再加 2 次。
+
+可达性按表面和显式排除项估计。没有分配网络的点、不足两点的网和不可达点都要另外核实。走线示意只绘制支持的图元，底面装配、重复物理脚号、缺失或矛盾的映射会停止解析。文件指纹用来防止记录误配，不证明操作者身份、铜层连通、阻抗或生产质量。其他边界见 [复核方法](docs/method.md)。
+
+## 看一次完整复核
+
+下图为无声节选。[下载完整演示片](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4)（1 分 48 秒，1080p，内嵌中文字幕）或[单独的字幕文本](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.srt)。00:19 换入 B 版，00:44 开始双参照测量演练，01:01 审核两条模拟记录，01:23 临时注入三种故障。
+
+[![同一根线束还能用吗？板证从 J5 的差异到实测计划再到记录复核的演示节选](docs/preview.gif)](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/PinWitness-demo.mp4)
+
+## 与 AI 助手协作
+
+参赛主体是工具生态赛道的命令行程序。它独立运行，不调用大模型。随附 [可选技能](skills/pinwitness-review/SKILL.md) 把自然语言需求转成上述命令，再要求助手引用证据。下载 [技能包](https://github.com/jdk9/PinWitness/releases/download/v1.0.0/pinwitness-review.zip) 后完整解压，可让助手按该目录的 `SKILL.md` 工作。示例请求为「线束按 A 版制作，B 版能否继续用？请给出源行号、两个参照脚和复测顺序。」[独立复核过程与边界](docs/method.md#助手接入)。
+
+## 许可与致谢
+
+工具、网页、文档和原创脚本按 [MIT](LICENSE) 发布。两块自制样板的设计源文件按 [CERN-OHL-P-2.0](examples/README.md) 发布。项目使用 AI 辅助编程、测试和文档整理。编辑器证据来自嘉立创 EDA 专业版 4.1.128，详见 [A](docs/evidence/A.json)、[B](docs/evidence/B.json) 与 [控制台运行记录](docs/evidence/console.json)。没有实际制板测量，也未宣称获得认证或奖项。
