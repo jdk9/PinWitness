@@ -313,7 +313,8 @@ def load(path, board=None):
                 raise BoardError(f"{ploc} · {name} 无可判定铜面")
             diameter = min(_float(shape, "width", ploc), _float(shape, "height", ploc))
             hole = _float(v["hole"], "width", ploc) if v.get("hole") else 0
-            if diameter <= 0 or hole < 0 or (v.get("hole") and not hole):
+            # Native single-layer SMD pads can carry a ROUND placeholder of width 0.
+            if diameter <= 0 or hole < 0 or (face == "both" and hole == 0):
                 raise BoardError(f"{ploc} · {name} 焊盘尺寸或孔径无效")
             evidence = dict(component=c.line, designator=props["Designator"].line,
                             footprint=props["Footprint"].line, pad=p.line, mapping=a.line)
