@@ -1,6 +1,6 @@
 """Partition-based change detection, minimum spanning tree tests and risk sampling."""
 from __future__ import annotations
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import asdict
 from itertools import combinations
 import hashlib
@@ -36,8 +36,18 @@ def freeze(board, refs=()):
         raise BoardError("未找到位号 " + ", ".join(sorted(missing)))
     pins = {key: asdict(p) for key, p in board.pads.items() if not refs or p.ref in refs}
     members = partition(board.pads)
-    return dict(schema=LOCK, name=board.name, source=board.source, digest=board.digest,
-                refs=refs, pins=pins, members={p["net"]:members[p["net"]] for p in pins.values() if p["net"]})
+    lock = dict(schema=LOCK, name=board.name, source=board.source, digest=board.digest,
+                refs=refs, pins=pins,
+                members={p["net"]: members[p["net"]] for p in pins.values() if p["net"]})
+    if refs:
+        # Detect reuse of a name outside the scope without copying unrelated pin lists.
+        lock["netNameDigests"] = sorted(_hash(name) for name in members)
+        # "J1.A.1" alone cannot distinguish J1 / A.1 from J1.A / 1.
+        dotted = {k: board.pads[k].ref for group in lock["members"].values() for k in group
+                  if k not in pins and k.count(".") > 1}
+        if dotted:
+            lock["dottedPeerRefs"] = dotted
+    return lock
 
 
 def _valid_lock(lock):
@@ -51,6 +61,9 @@ def _valid_lock(lock):
             or not re.fullmatch("[a-f0-9]{64}", lock["digest"])
             or len(set(refs)) != len(refs)):
         raise BoardError("基准工程名称、来源、指纹或位号范围无效")
+    dotted = lock.get("dottedPeerRefs", {})
+    if not isinstance(dotted, dict):
+        raise BoardError("基准远端焊盘位号无效")
     owner = {}
     for net, group in members.items():
         if (not isinstance(net, str) or not net.strip() or not isinstance(group, list) or not group
@@ -59,7 +72,7 @@ def _valid_lock(lock):
         for key in group:
             if key in owner:
                 raise BoardError(f"基准焊盘 {key} 在网络成员中重复")
-            if "." not in key[1:-1] or (key not in pins and any(
+            if "." not in key[1:-1] or (key not in pins and key not in dotted and any(
                     key.startswith(ref+".") and "." not in key[len(ref)+1:] for ref in refs)):
                 raise BoardError(f"基准网络中的成员 {key} 缺少引脚或名称不完整")
             owner[key] = net
@@ -81,6 +94,19 @@ def _valid_lock(lock):
             or set(members) != {v["net"] for v in pins.values() if v["net"]}
             or (not refs and not set(owner).issubset(pins))):
         raise BoardError("基准所列范围与引脚清单不符")
+    if "netNameDigests" in lock:
+        digests = lock["netNameDigests"]
+        if (not refs or not isinstance(digests, list)
+                or not all(isinstance(d, str) and re.fullmatch("[a-f0-9]{64}", d) for d in digests)
+                or len(set(digests)) != len(digests)
+                or not {_hash(n) for n in members}.issubset(digests)):
+            raise BoardError("基准网络名称摘要无效或缺少已锁定的网络")
+    if "dottedPeerRefs" in lock:
+        if (set(dotted) != {k for k in owner if k not in pins and k.count(".") > 1}
+                or any(not isinstance(ref, str) or not ref.strip() or ref in refs
+                       or not key.startswith(ref + ".") or not key[len(ref)+1:].strip()
+                       for key, ref in dotted.items())):
+            raise BoardError("基准远端焊盘位号与脚号组合无效")
 
 
 def _threshold(tolerance):
@@ -94,8 +120,17 @@ def compare(board, lock, tolerance=0.05):
     _threshold(tolerance)
     refs = set(lock["refs"])
     before = lock["pins"]
+    for key, ref in lock.get("dottedPeerRefs", {}).items():
+        if key in board.pads and board.pads[key].ref != ref:
+            raise BoardError(f"{key} · 远端位号与脚号组合前后有歧义，不能按同一物理脚比较")
     now = {k:asdict(v) for k,v in board.pads.items() if not refs or v.ref in refs}
     groups = partition(board.pads)
+    occupied = set(lock.get("netNameDigests", ()))
+    # A legacy scoped lock cannot rule out an existing destination outside its scope.
+    fresh = {n for n in groups if n not in lock["members"]
+             and (not refs or (occupied and _hash(n) not in occupied))}
+    prior_sets = {n: set(keys) for n, keys in lock["members"].items()}
+    current_sets = {n: set(keys) for n, keys in groups.items()}
     issues = []
     peer_checked = set()
     for k in sorted(set(before) | set(now), key=natural):
@@ -108,22 +143,23 @@ def compare(board, lock, tolerance=0.05):
         if not b:
             emit("missing", "block")
             continue
+        if a["ref"] != b["ref"] or a["num"] != b["num"]:
+            raise BoardError(f"{k} · 位号与脚号组合前后有歧义，不能按同一物理脚比较")
         old, new = a["net"], b["net"]
         if old != new:
             if not new:
                 emit("disconnected", "block")
             elif not old:
                 emit("connected", "block")
-            elif (set(lock["members"][old]) == set(groups[new])
-                  and old not in groups and new not in lock["members"]):
+            elif new in fresh and old not in groups and prior_sets[old] == current_sets[new]:
                 emit("renamed", "review")
             else:
                 emit("rerouted", "block")
         elif refs and old and old not in peer_checked:
             # The connector can keep its pin labels while a remote contact disappears.
             peer_checked.add(old)
-            lost = set(lock["members"][old]) - set(groups[old]) - set(before)
-            gained = set(groups[old]) - set(lock["members"][old]) - set(now)
+            lost = (prior_sets[old] - current_sets[old]).difference(before)
+            gained = (current_sets[old] - prior_sets[old]).difference(now)
             if lost or gained:
                 emit("peers", "review", removed=sorted(lost, key=natural),
                      added=sorted(gained, key=natural))
@@ -290,12 +326,80 @@ def report(board, lock=None, tolerance=.05, diagnose=False, **options):
                 traces=board.traces, holes=board.holes, plan=plan)
 
 
+def _readout_conflicts(steps, results):
+    """Find opens contradicted by measured continuity, independent of the design.
+
+    Tag components once, then give a shortest retest path for the first conflict
+    in plan order. This keeps work and output linear even on a badly mixed log.
+    """
+    links = defaultdict(list)
+    for step in steps:
+        if results.get(step["id"]) == "closed":
+            a, b = step["a"], step["b"]
+            links[a].append((b, step["id"]))
+            links[b].append((a, step["id"]))
+    component = {}
+    for root in links:
+        if root in component:
+            continue
+        component[root] = root
+        stack = [root]
+        while stack:
+            for other, _ in links[stack.pop()]:
+                if other not in component:
+                    component[other] = root
+                    stack.append(other)
+    conflicts = [s for s in steps if results.get(s["id"]) == "open"
+                 and s["a"] in component and component[s["a"]] == component.get(s["b"])]
+    if not conflicts:
+        return None
+    start, end = conflicts[0]["a"], conflicts[0]["b"]
+    parent, queue = {start: None}, deque([start])
+    while end not in parent:
+        current = queue.popleft()
+        for other, ident in links[current]:
+            if other not in parent:
+                parent[other] = (current, ident)
+                queue.append(other)
+    path = []
+    while end != start:
+        end, ident = parent[end]
+        path.append(ident)
+    return dict(open=[s["id"] for s in conflicts], path=path[::-1])
+
+
+def _checked_ids(steps):
+    """One reading must identify one unambiguous point pair and prediction."""
+    if not isinstance(steps, list):
+        raise BoardError("测量步骤须为列表")
+    ids, pairs, assigned = set(), set(), {}
+    for s in steps:
+        if (not isinstance(s, dict) or not all(isinstance(s.get(k), str) and s[k].strip()
+                                               for k in ("id", "a", "b"))
+                or s["id"] in ids or s["a"] == s["b"]
+                or not isinstance(s.get("nets"), list) or len(s["nets"]) != 2
+                or not all(isinstance(n, str) and n.strip() for n in s["nets"])
+                or s.get("kind") != ("join" if s["nets"][0] == s["nets"][1] else "isolate")):
+            raise BoardError("测量步骤的编号、焊盘、网络或通断预期无效")
+        pair = frozenset((s["a"], s["b"]))
+        if pair in pairs:
+            raise BoardError("测量步骤的焊盘对重复")
+        pairs.add(pair)
+        ids.add(s["id"])
+        for pad, net in zip((s["a"], s["b"]), s["nets"]):
+            if assigned.setdefault(pad, net) != net:
+                raise BoardError(f"测量计划中 {pad} 的网络不一致")
+    return ids
+
+
 def audit(plan, log):
     """Never accept unchecked defaults, out-of-range IDs or results from a different plan."""
-    if not isinstance(log,dict) or log.get("schema") != LOG or log.get("plan") != plan["id"]:
+    if (not isinstance(plan, dict) or not isinstance(plan.get("id"), str)
+            or not re.fullmatch("[a-f0-9]{64}", plan["id"])
+            or not isinstance(log,dict) or log.get("schema") != LOG or log.get("plan") != plan["id"]):
         raise BoardError("记录版本或计划指纹不匹配，不能跨版回填")
     results = log.get("results")
-    ids = {x["id"] for x in plan["steps"]}
+    ids = _checked_ids(plan.get("steps"))
     if (not isinstance(results,dict) or not set(results) <= ids or
             any(x not in ("open","closed","skip") for x in results.values())):
         raise BoardError("记录包含未知步骤或非法测量值")
@@ -307,4 +411,9 @@ def audit(plan, log):
         elif (value=="closed") != (step["kind"]=="join"):
             failed.append(step["id"])
     verdict = "failed" if failed else "incomplete" if missing or not ids else "observed"
-    return dict(status=verdict, failed=failed, pending=missing, tested=len(ids)-len(missing))
+    result = dict(status=verdict, failed=failed, pending=missing, tested=len(ids)-len(missing))
+    if failed:
+        conflicts = _readout_conflicts(plan["steps"], results)
+        if conflicts:
+            result["conflicts"] = conflicts
+    return result
