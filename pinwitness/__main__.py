@@ -51,6 +51,7 @@ def parser():
     scan.add_argument("--net", action="append", default=[], help="只规划指定网名，可重复")
     scan.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
     scan.add_argument("--strict", action="store_true", help="将需复核项也作为失败处理")
+    scan.add_argument("--diagnose", action="store_true", help="找两个未换网参照脚，补充区分新旧线序的对照检查")
     scan.add_argument("-o", "--out", type=Path, default=Path("reports/local"), help="报告目录")
     auditp = sub.add_parser("audit", help="对照原计划复核手工测量记录")
     auditp.add_argument("report", type=Path)
@@ -88,7 +89,7 @@ def execute(args):
     if args.lock and not isinstance(lock, dict):
         raise BoardError("基准文件无效")
     result = report(board,lock,args.tolerance,face=args.face,isolation=args.isolation,
-                    skip=args.skip,nets=args.net)
+                    skip=args.skip,nets=args.net,diagnose=args.diagnose)
     from .render import html, table
     output = args.out
     if args.lock and args.lock.resolve() in [(output/n).resolve() for n in ("report.json","index.html","probes.csv")]:
@@ -105,6 +106,12 @@ def execute(args):
         source = board.source if new else lock.get("source","基准")
         print(f"  {NAMES[it['kind']]}  {it['key']}  {_desc(old)} → {_desc(new)}{extra}  [{source}:{e.get('evidence',{}).get('mapping','?')}]")
     print(f"同网检查 {summary['naive']} → {summary['joins']} 次 · 跨网隔离 {summary['isolate']}/{summary['possible']} 对 · 实物未测")
+    if args.diagnose:
+        tests = result["plan"]["diagnosis"]
+        print(f"可辨别线序 {len(tests)} 脚 · 复用已有步骤后追加 {summary['extra']} 次")
+        for target, pair in tests.items():
+            a,b = pair["anchors"]
+            print(f"  固定 {target}   对 {a} 应通 ({pair['current']})   对 {b} 应断 ({pair['previous']})")
     for note in result["notes"]:
         print("  提示  "+note)
     rendered = html(result)

@@ -59,6 +59,9 @@ def _valid_lock(lock):
         for key in group:
             if key in owner:
                 raise BoardError(f"基准焊盘 {key} 在网络成员中重复")
+            if "." not in key[1:-1] or (key not in pins and any(
+                    key.startswith(ref+".") and "." not in key[len(ref)+1:] for ref in refs)):
+                raise BoardError(f"基准网络中的成员 {key} 缺少引脚或名称不完整")
             owner[key] = net
     for k, v in pins.items():
         if (not isinstance(v, dict) or k != v.get("key") or not isinstance(v.get("net"), str)
@@ -218,16 +221,68 @@ def make_plan(board, face="top", isolation=12, skip=(), nets=()):
     return plan
 
 
-def report(board, lock=None, tolerance=.05, **options):
+def _diagnose(board, lock, issues, plan):
+    """Distinguish two revisions using one fixed probe and two stable anchors.
+
+    A reachable anchor must retain both its physical identity and its assigned net.
+    Baseline and regular isolation coverage stay intact. Reuse identical steps.
+    """
+    steps, summary = plan["steps"], plan["summary"]
+    pairs = {frozenset([s["a"], s["b"]]):s for s in steps}
+    nets, hidden = set(summary["selected"]), set(summary["hidden"])
+    current = partition(board.pads)
+    result, extra = {}, 0
+    for item in issues:
+        if item["kind"] not in ("swap", "rerouted"):
+            continue
+        key = item["key"]
+        target = board.pads[key]
+        old, new = item["old"]["net"], target.net
+        if key in hidden or not {old,new} <= nets:
+            continue
+        chosen = []
+        for name in (new,old):
+            stable = (set(lock["members"].get(name, ())) & set(current.get(name, ()))) - hidden
+            if not stable:
+                break
+            chosen.append(min((board.pads[k] for k in sorted(stable)),
+                              key=lambda p: (_d2(target,p), natural(p.key))))
+        if len(chosen) != 2:
+            continue
+        ids = []
+        for method, anchor in zip(("join","isolate"), chosen):
+            pair = frozenset((target.key,anchor.key))
+            if pair not in pairs:
+                extra += 1
+                step = dict(id=f"W{extra:03d}", kind=method, a=target.key, b=anchor.key,
+                            nets=[new,anchor.net], distance=round(math.sqrt(_d2(target,anchor)),3),
+                            supplemental=True)
+                pairs[pair] = step
+                steps.append(step)
+            ids.append(pairs[pair]["id"])
+        result[key] = dict(current=ids[0], previous=ids[1],
+                           anchors=[a.key for a in chosen], nets=[new,old])
+    plan["diagnosis"] = result
+    summary["extra"] = extra
+    plan.pop("id")
+    plan["id"] = _hash([board.digest, plan])
+
+
+def report(board, lock=None, tolerance=.05, diagnose=False, **options):
     _threshold(tolerance)
+    if diagnose and lock is None:
+        raise BoardError("--diagnose 需要 --base 或 --lock 来判定稳定参照点")
     issues = compare(board, lock, tolerance) if lock is not None else []
     status = ("uncompared" if lock is None else "blocked" if any(i["severity"]=="block" for i in issues)
               else "review" if issues else "compatible")
+    plan = make_plan(board, **options)
+    if diagnose:
+        _diagnose(board, lock, issues, plan)
     return dict(schema=REPORT, name=board.name, source=board.source, digest=board.digest,
                 baseline=None if lock is None else {k:lock.get(k) for k in ("name","digest","refs","source")},
                 status=status, tolerance=tolerance, issues=issues, notes=board.notes,
                 pads={k:asdict(v) for k,v in board.pads.items()}, outlines=board.outlines,
-                traces=board.traces, holes=board.holes, plan=make_plan(board, **options))
+                traces=board.traces, holes=board.holes, plan=plan)
 
 
 def audit(plan, log):

@@ -6,9 +6,11 @@ from pathlib import Path
 from typing import NamedTuple
 import hashlib
 import json
+import lzma
 import math
 import re
 import zipfile
+import zlib
 
 MIL = 0.0254
 MAX_BYTES = 64 * 1024 * 1024
@@ -51,8 +53,8 @@ class Board:
 
 
 def natural(s):
-    return tuple((0, int(x)) if x.isdecimal() else (1, x.casefold())
-                 for x in re.split(r"(\d+)", s))
+    return (tuple((0, int(x)) if x.isdecimal() else (1, x.casefold())
+                  for x in re.split(r"(\d+)", s)), s)
 
 
 def _decoder(where):
@@ -142,7 +144,8 @@ def _source(path, selector):
                 if len(blob) > MAX_BYTES:
                     raise BoardError("epru 超过 64 MiB")
                 return blob, Path(items[0].filename).name, selector, path.stem
-        except (RuntimeError, zipfile.BadZipFile, NotImplementedError) as ex:
+        except (RuntimeError, zipfile.BadZipFile, NotImplementedError, EOFError,
+                zlib.error, lzma.LZMAError, OSError) as ex:
             raise BoardError("无法读取 epro2 归档") from ex
     raise BoardError("请选择 .eprj3、工程目录、.epcb2 或 .epro2")
 
