@@ -49,15 +49,25 @@ def parser():
     lock.add_argument("--ref", dest="refs", action="append", default=[], help="可重复，如 --ref J1 --ref J5；默认全板")
     lock.add_argument("-o", "--out", required=True, type=Path)
     scan = takes_project("check","分析设计、与基线比对并生成探针图")
-    base = scan.add_mutually_exclusive_group()
-    base.add_argument("--base", type=Path, help="上一版工程")
-    base.add_argument("--lock", type=Path, help="已审核的 lock JSON")
-    scan.add_argument("--base-board", help="基准多板选择器")
-    scan.add_argument("--tolerance", type=float, default=.05, help="位移复核阈值，单位 mm，默认 0.05")
-    scan.add_argument("--face", choices=["top","bottom"], default="top")
-    scan.add_argument("--skip", action="append", default=[], help="显式排除不可接触点，可重复，如 --skip J1.2")
-    scan.add_argument("--net", action="append", default=[], help="只规划指定网名，可重复")
-    scan.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
+    ask = takes_project("ask", "只读查询换版、表笔、日志或覆盖证据")
+    for cmd in (scan, ask):
+        base = cmd.add_mutually_exclusive_group()
+        base.add_argument("--base", type=Path, help="上一版工程")
+        base.add_argument("--lock", type=Path, help="已审核的 lock JSON")
+        cmd.add_argument("--base-board", help="基准多板选择器")
+        cmd.add_argument("--tolerance", type=float, default=.05, help="位移复核阈值，单位 mm，默认 0.05")
+        cmd.add_argument("--face", choices=["top","bottom"], default="top")
+        cmd.add_argument("--skip", action="append", default=[], help="显式排除不可接触点，可重复，如 --skip J1.2")
+        cmd.add_argument("--net", action="append", default=[], help="只规划指定网名，可重复")
+        cmd.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
+    route = ask.add_mutually_exclusive_group(required=True)
+    route.add_argument("--topic", choices=("changes", "probes", "log", "coverage"), help="直接指定主题，无需模型")
+    route.add_argument("--question", help="用本地模型选择证据主题，问题限一行")
+    ask.add_argument("--runner", type=Path, help="受信任的本地 llama-completion 可执行文件")
+    ask.add_argument("--model", type=Path, help="本地 GGUF 文件")
+    ask.add_argument("--log", type=Path, help="同一计划导出的测量记录")
+    ask.add_argument("--json", action="store_true", help="以 JSON 输出主题和证据")
+    ask.add_argument("--no-diagnose", dest="diagnose", action="store_false", help="对照未启用双参照的计划")
     scan.add_argument("--strict", action="store_true", help="将需复核项也作为失败处理")
     scan.add_argument("--diagnose", action="store_true", help="找两个未换网参照脚，补充区分新旧线序的对照检查")
     scan.add_argument("--explain", action="store_true", help="逐条列出基准和新版的 PAD_NET 行号")
@@ -73,6 +83,18 @@ def _desc(p):
     return ("未接" if not p["net"] else p["net"]) if p else "不存在"
 
 
+def audit_readings(plan, log, explain):
+    result = audit(plan, log)
+    if explain:
+        failed = set(result["failed"])
+        result["mismatches"] = [
+            dict(id=s["id"], a=s["a"], b=s["b"],
+                 expected="closed" if s["kind"] == "join" else "open",
+                 recorded=log["results"][s["id"]])
+            for s in plan["steps"] if s["id"] in failed]
+    return result
+
+
 def execute(args):
     if args.cmd == "audit":
         repro = jsonfile(args.report)
@@ -83,14 +105,7 @@ def execute(args):
         if fingerprint != plan["id"]:
             raise BoardError("计划内容与其指纹不一致")
         log = jsonfile(args.log)
-        r = audit(plan, log)
-        if args.explain:
-            failed = set(r["failed"])
-            r["mismatches"] = [
-                dict(id=s["id"], a=s["a"], b=s["b"],
-                     expected="closed" if s["kind"] == "join" else "open",
-                     recorded=log["results"][s["id"]])
-                for s in plan["steps"] if s["id"] in failed]
+        r = audit_readings(plan, log, args.explain)
         print(json.dumps(r, ensure_ascii=False))
         return dict(observed=0, incomplete=3, failed=4)[r["status"]]
     board = load(args.project, args.board)
@@ -106,8 +121,23 @@ def execute(args):
     lock = freeze(load(args.base,args.base_board)) if args.base else jsonfile(args.lock) if args.lock else None
     if args.lock and not isinstance(lock, dict):
         raise BoardError("基准文件无效")
+    if args.cmd == "ask" and lock is None:
+        args.diagnose = False
     result = report(board,lock,args.tolerance,face=args.face,isolation=args.isolation,
                     skip=args.skip,nets=args.net,diagnose=args.diagnose)
+    if args.cmd == "ask":
+        from .query import choose, answer
+        readings = audit_readings(result["plan"], jsonfile(args.log), True) if args.log else None
+        topic, raw = choose(args.topic, args.question, args.runner, args.model)
+        if topic == "other":
+            if args.json:
+                print(json.dumps(dict(topic=topic, raw=raw, evidence=None)))
+            raise BoardError("问题不在可查询范围内，请改用 --topic changes / probes / log / coverage")
+        reply = answer(topic, result, readings, NAMES, VERDICT)
+        if raw is not None:
+            reply["raw"] = raw
+        print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
+        return 0
     from .render import html, table
     output = args.out
     if args.lock and args.lock.resolve() in [(output/n).resolve() for n in ("report.json","index.html","probes.csv")]:

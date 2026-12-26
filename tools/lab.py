@@ -13,7 +13,7 @@ from build import build, pack, OUT
 from verify_sources import MANIFEST, SOURCES, verify
 
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
-            "examples/simulated-old.json"]
+            "examples/simulated-old.json", "examples/simulated-conflict.json"]
 PROOFS = ["LICENSE", "docs/evidence/console.json", MANIFEST, *SOURCES, "tools/verify_sources.py",
           "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
 A, B = ("examples/LineCheck-" + rev for rev in "AB")
@@ -74,7 +74,7 @@ def main():
     build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
-        d = Path(tmp)/"离线检查台 1.0"
+        d = Path(tmp)/"离线检查台 1.1"
         for name, value in data.items():
             out = d / name
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -118,7 +118,13 @@ def main():
         if result["failed"] != ["P012","W001"] or len(result["pending"]) != 22:
             raise ValueError("Wrong replay outcome")
         run(test, 2, "audit", "reports/ok/report.json", log)
-        print(f"OK  {len(data)} files, 3 reports, 4 paired steps, both audit cases")
+        conflict = "examples/simulated-conflict.json"
+        expected = {"open": ["W002"], "path": ["P012", "W001", "P016"]}
+        check = json.loads(run(test, 4, "audit", "reports/diagnose/report.json", conflict))
+        reply = json.loads(run(test, 0, "ask", B, "--base", A, "--log", conflict, "--topic", "log", "--json"))
+        if check["conflicts"] != expected or reply["evidence"]["conflicts"] != expected:
+            raise ValueError("Conflicting readings did not survive packaging")
+        print(f"OK  {len(data)} files, 3 reports, 4 paired steps, mismatches, cross-version rejection and conflict path")
 
 
 if __name__ == "__main__":
