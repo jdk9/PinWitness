@@ -1,0 +1,361 @@
+# topic	zh	en
+changes	新板和老板哪个针的定义不一样了	Which contact has a different function after the respin?
+changes	原来的排线可以继续用吗	Can we reuse the existing ribbon cable?
+changes	帮忙比一下这两次设计的端口	Compare the connector assignments across the two designs.
+changes	改版之后信号顺序还是原样吗	Is the signal order the same as before the redesign?
+changes	接口有无变更	List changes to the interface.
+changes	看下哪个脚从一条网挪到另一条了	Which pin ended up on a different net?
+changes	原先接时钟的现在接哪里	What does the former clock contact carry now?
+changes	这次把数据跟时钟两个接反了吗	Have the data and clock signals been transposed?
+changes	两张图上端子的号位对应关系	How do the terminal assignments compare between drawings?
+changes	跟锁定规格比有冲突吗	Is anything incompatible with the frozen connector spec?
+changes	基准上有的引脚有没有丢失	Are any pins missing relative to the baseline?
+changes	查新老版本网名差异	Which net labels were renamed since the previous release?
+changes	旧线束插上去会接错哪几路	What would be miswired if I plugged in the original harness?
+changes	看下插座是否换位了	Has the socket been relocated?
+changes	这批图纸为什么不兼容上一批	Why does this revision break compatibility?
+changes	引脚分配前后对照一下	Show the before and after pin mapping.
+changes	哪对管脚对调了	Which two terminals traded places?
+changes	跟上版相比有没有多出来的脚	Any new contacts compared with the prior version?
+changes	线序差异落在哪个连接器上	Where does the new pinout differ from the old one?
+changes	请给出换网的源记录位置	Show the source lines for reassigned connections.
+changes	改板后哪几个焊盘的用途改了	Which pad functions were modified in the update?
+changes	曾经是空脚的地方现在分配了吗	Did a previously unused terminal gain a connection?
+changes	上一版的脚位是否保留了	Are the original pin positions preserved?
+changes	新版把这两路交换了没有	Did the revision swap these two lines?
+changes	哪个插口不符合冻结时的约定	Find any socket that no longer matches the approved map.
+changes	焊盘位置偏移了多少	How far did the pad move between revisions?
+changes	这两份工程的接插件是不是一个接法	Are the connectors wired identically in both files?
+changes	替换电路板要改线吗	If I replace the board, does the cable need rewiring?
+changes	查改动涉及的位号和脚号	Identify affected components and pin numbers in the design diff.
+changes	相较原版哪些引出线被断开了	Which pins lost their net in the latest version?
+changes	现在的脚序和当初一样不	Does the revision keep the old pin order?
+changes	插针分配变动的证据在哪一行	What line documents the pinout change?
+probes	红笔接触哪里，黑笔放何处	Where do the red and black meter leads touch?
+probes	固定一端后另一端先去哪儿	With one tip held still, where should the second one go first?
+probes	哪两个铜环应当是通的	Which two plated rings are supposed to have continuity?
+probes	蜂鸣档要碰哪一对才能响	What pair should make the meter beep?
+probes	万用表怎么落针	Where exactly do I place my multimeter tips?
+probes	如何用两点通断辨别线序	How can I distinguish the wiring by continuity testing?
+probes	先搭哪个点，再把笔移到哪	Which point to start at and where to move the probe next?
+probes	测时钟信号应该找哪个参照脚	Which reference pad goes with the clock signal?
+probes	按设计哪对接点应该断开	Which contact pair should be open by design?
+probes	接触顺序给我列出来	Show the sequence of contacts to touch.
+probes	要验证新旧接法，表要怎么打	How do I probe the two possible pin assignments?
+probes	我把黑表笔按住了，红的点哪个	I'm holding the black lead in place. Where does red go?
+probes	哪一个脚做固定端最合适	Which pin do I keep the probe on?
+probes	要测通断，给个下笔位置	Show the touch points for a continuity check.
+probes	预期一通一断分别对应哪两脚	Which reference should read closed and which should read open?
+probes	这根线在另一排对应哪个测点	Which test point on the opposite header do I touch for this line?
+probes	对照测试具体怎么操作	Walk me through the two reference measurements.
+probes	另一头找哪一脚才对	What pin goes under the other meter lead?
+probes	用蜂鸣器区分这两种线序的步骤	Give me a step-by-step buzzer test to tell the revisions apart.
+probes	测量时两个针尖分别对准哪	Which pads do I aim the two tips at?
+probes	手头有块断电裸板，第一步量哪儿	On an unpowered bare board what should I probe first?
+probes	按图纸这两个焊盘之间是否应导通	Should there be a connection between these pads on the drawing?
+probes	该选哪几只脚当新旧参照	Identify the old and new reference pins for probing.
+probes	用表确认数据脚该点测哪对	Which pair do I meter to verify the data contact?
+probes	保持哪只笔不动才能少换点	Which end of the probe pair stays put between checks?
+probes	固定端到旧版参照的预期是什么	Should the fixed contact have continuity with the previous reference?
+probes	对应的检查编号和落点都给一下	Give the step IDs with the probe landing points.
+probes	对着哪两点测应当没声音	Where do I put the tips to expect no beep?
+probes	两次下针怎么摆能判断插座线序	How do I test this socket with two probe placements?
+probes	先测新参照还是旧参照	Do I touch the old or new reference first?
+probes	想确认通断预期，表笔位置呢	Which pads should be connected and which should be isolated?
+probes	换版后拿表核对，黑红两头搭哪	Where do both leads go to check the revision with a meter?
+log	刚才填进去的结果哪些不符合预期	Which entered results do not match the prediction?
+log	复测前还有几项没填	How many readings are missing from the sheet?
+log	做了一半忘了进度，还差多少	How much is left where I stopped testing?
+log	找出记录里打架的几条	Which readings contradict one another?
+log	哪几个编号要返工	List the steps that need a retest.
+log	上次有人跳过了什么	What did the last operator skip?
+log	实测哪些该通没通	Show recorded opens where a connection was expected.
+log	表里报错的是哪几组	Flag the failed items in the filled checklist.
+log	已经量了几对还有几对没量	How many pairs have we tested and how many are pending?
+log	把没做的点测项目列出来	List all untested pairs so I can resume.
+log	哪些读数有毛病	Can you spot any suspicious meter readings?
+log	回填表还有哪行空白	Which entries on the returned sheet are blank?
+log	我录的通断有没有互相矛盾	Are my recorded opens and shorts consistent?
+log	有没有填反的测量值	Did I record any of the results backwards?
+log	昨天核对到哪一步了	How far did we get in yesterday's run?
+log	这份日志能不能算全部完成	Does the measurement log show a complete run?
+log	导入的文件里哪些项异常	Which checks in the imported results failed?
+log	断路和导通的读数是否符合图纸	Do the measured connections agree with the drawing?
+log	点测完看一下有几处不符	After testing how many results were off?
+log	给我失败项的实测值和应该的值	Show me observed versus expected for each failure.
+log	哪些地方漏了还没查	Did we miss any tests?
+log	从结果里找需要再量的脚	From the results which contacts should I measure again?
+log	跳过的点还算待测吗	How many pending tests include skipped rows?
+log	现在已完成了多少个步骤	How many steps are done so far?
+log	有没有预期断开但是响了的记录	Did anything actually beep when it should have been open?
+log	根据表上的通断读数能同时成立吗	Can all the recorded readings be true at once?
+log	找出还缺结果的编号	Show outstanding IDs without a result yet.
+log	异常那一条在表单第几项	Where in the test record did we get a mismatch?
+log	填写的实测里哪两个焊盘不对	Which pads gave me the wrong reading on the bench?
+log	接着上回的清单还要测哪些	What is still to do after our previous session?
+log	根据日志查漏测和失败情况	Summarize unfinished work and failures from the log.
+log	数数已经录入的行和未录入的行	Count the completed and empty rows on my measurement sheet.
+coverage	计划一共要做几次通断测试	How many continuity checks are scheduled overall?
+coverage	要查的网有几条	How many networks are selected for inspection?
+coverage	可触及的焊盘总数是多少	How many accessible pads are there?
+coverage	从头全部查一遍工作量多大	How much work is a complete run from scratch?
+coverage	整个方案包含多少步	What is the total number of steps in the plan?
+coverage	需要量多少组点对	Count the pairs we have to measure in all.
+coverage	同网要测几下，隔离又有几下	How many same-net and isolation tests are planned?
+coverage	按生成树比两两遍历节省多少次	How many measurements does the tree save over all pairs?
+coverage	有几个网没法凑出两个点	How many nets have fewer than two contact points?
+coverage	这次抽查了多少个跨网组合	How many distinct net pairs are sampled for isolation?
+coverage	待执行清单的规模	What is the size of the proposed checklist?
+coverage	整板检查覆盖面如何	Summarize the coverage of this board test plan.
+coverage	测点去重后有多少	Count the unique test points.
+coverage	连通检查一共安排几组	How many continuity pairs are in the schedule?
+coverage	补充对照增加了多少步骤	How many extra checks does diagnosis add?
+coverage	两种网络之间的隔离都查到了吗	Does the plan cover all possible network pairs?
+coverage	程序挑出来的被测网络数目	How many nets did the planner select?
+coverage	测试计划里的接点都能碰到吗	What is the number of unreachable contacts in the plan?
+coverage	不看结果先估一下总测试量	Before I start how many tests will there be?
+coverage	看看有多少个点被排除在计划外	How many pads are excluded from the scope?
+coverage	这份检查单有多少行	How many rows are on the full test sheet?
+coverage	对照点测复用了几个常规步骤	How many scheduled steps are added for the references?
+coverage	选定范围内一共几个有效点	How many points can be tested within the selected scope?
+coverage	一轮完整的验线要碰多少对	How many pairs are needed for one full pass?
+coverage	全查和抽查分别要量几次	Compare the full pair count against the reduced schedule.
+coverage	多少个网只有一个点能测	Count networks with a single reachable pad.
+coverage	计划里有多少不同的网络名	How many different net labels appear in the plan?
+coverage	多少焊盘没有分配网络	What is the number of unassigned pads?
+coverage	算一下总共要跑多少条测量任务	Give me the total number of planned probe checks.
+coverage	跨网测试的比例有多大	What fraction of inter-net pairs is sampled?
+coverage	不加补测本来要做几步	How many steps are in the base plan before diagnosis?
+coverage	这份安排打算测几个不同的点对	How many different contact pairs will this schedule test?
+other	买端子花多少钱	How much will the terminals cost?
+other	给我推荐插头和座的料号	Which part should I buy to mate with the socket?
+other	能承受多少安培	What is the rated current?
+other	跑这个速率需要用多大的上拉电阻	Which pull-up resistor value should I choose?
+other	这条铜线走了多长	How long is the routed copper track?
+other	走线宽度够用吗	Is the trace wide enough for this load?
+other	如何给单片机刷固件	How do I update the firmware?
+other	时钟频率最高能设多少	What is the maximum clock speed?
+other	排针的间距是多少	What pitch is this header?
+other	厂家还有库存吗	Is the connector in stock?
+other	改版后的生产交期要多久	What is the production lead time for the revision?
+other	过孔打多大合适	What via drill diameter should I specify?
+other	这个板子有几层铜	How many copper layers are on this board?
+other	帮我生成可下单的物料清单	Produce a shopping list for the components.
+other	这款万用表用哪个量程测电压	Which voltage range do I set on my meter?
+other	测量仪器如何校准	How do I calibrate the probes?
+other	连接器有无数据手册链接	Where is the connector datasheet?
+other	这些信号线阻抗是多少	What is the characteristic impedance of these signals?
+other	这块板能带多大负载	What is the power limit of the board?
+other	能不能替我下单打样	Order the prototype for me.
+other	板子的重量和外形尺寸	How big and heavy is the PCB?
+other	通电能不能正常启动	Will the assembled device boot?
+other	把接口原理图重新画一下	Redraw the circuit diagram.
+other	用什么焊接温度	Suggest a soldering temperature.
+other	电缆应该买多长	What length of cable do we need?
+other	元件封装去哪里下载	Where can I download a footprint?
+other	估一下完成测试要几分钟	How many minutes will testing take?
+other	哪个厂家的配套型号比较牢固	What matching plug is the most durable?
+other	电路板需要多少颗电容	How many capacitors do I need?
+other	查一下总线地址和通信协议	Find the device address and protocol.
+other	通过测试就一定没有制造缺陷吗	Can you guarantee the board has no manufacturing defects?
+other	现在天气怎么样	What's the weather today?
+changes	不用量，想知道升级后的脚还能照原样接吗	Will the new run of boards take our existing cable as is?
+changes	原来这条数据线对比现在差在哪一针	Which data pad changed its job this time round?
+changes	查新图引脚定义，和锁里的有无出入	Highlight pin assignments that diverge from our contract.
+changes	原理图没报错，怎么新旧线序却对不上	Find the incompatibility in the wiring despite a clean design check.
+changes	排针从第一稿到定稿有没有改顺序	Was the header rearranged between the draft and final drawings?
+changes	上回的线直接插新板得重压端子吗	Do we need to repin the plug for the latest build?
+changes	信号用途跟上个月相反了没有	Was data where the clock now goes?
+changes	想看差异来自工程里的哪条记录	Show the source record for the pin map differences.
+changes	对照冻结版的触点，说说现在的分配	Compare the released terminal functions with the lock.
+changes	两个修订之间的插头有几处变动	Count the differences in connector pin assignments.
+changes	担心排线接上串线，帮我比比两张图	Which lines would cross with the cable made for the first board?
+changes	最早给数据的那个焊点如今变成什么了	What occupies the old data pad now?
+changes	原配线可以原封不动挪到新板用么	Is this a drop-in replacement as far as wiring goes?
+changes	查下时钟现在占没占以前数据的位置	Did clock take over the former position of data?
+changes	哪个针的去向变了	What used to be tied to this pin and what is it tied to now?
+changes	针位改动对应的行号也要	Include the PCB line numbers in the list of pinout differences.
+changes	板端顺序动没动过，老线会不对吗	Has anyone shuffled the header connections since the last spin?
+changes	新版还有哪个焊盘跟那时不是一条网	Show rerouted contacts relative to the reference board.
+changes	哪几路从原先的位置跑到其他脚上了	Show signals that migrated to other pins in the new design.
+changes	给出变更前后两份网络分配的冲突	Identify conflicts between the locked and current assignments.
+changes	设计改了，之前预制的插线还能照搬吗	Will prewired assemblies need modification for the replacement?
+changes	新旧两版接线图的相同脚各接了啥	What's the net before and after the edit for each affected pin?
+changes	上一块上这只脚做什么用	Which function did this pad have on the original?
+changes	排针第一个和第二个是不是被人换着接了	Have the first two pins been flipped in the schematic revision?
+changes	改版时有没有把插座的网络对换	Does the layout swap the bus signals on the header?
+changes	把我旧线接现在插口会不会错位	Are the plugs interchangeable from a pinout perspective?
+changes	主板升级后，从哪一个端子开始不一样	Where does the pin sequence start to differ after the upgrade?
+changes	线缆接头是给上批做的，新批要不要重排	Is the pin sequence backward compatible with the first batch?
+changes	对着两次设计查串脚	Look for a wiring crossover across revisions.
+changes	谁和谁换了脚，哪条网受影响	Which signal names traded pins?
+changes	跟原版相比这几针信号还是原来的走向不	Does each terminal retain its old assignment in this version?
+changes	不谈怎么测，我想看改图前后接法	Ignore measurements for now. What changed in the pin mapping?
+probes	拿块未装器件的板，用哪两脚打蜂鸣	The board is bare. Where should I clip my meter?
+probes	黑线夹着基准点后，红的下一步搭谁	What's the next pad for red once black is clipped on?
+probes	不用看记录，就说理论上哪两点连通	Which pads are supposed to ring out, regardless of the last run?
+probes	怀疑改过脚位，能用什么办法测一下确认	How would you verify a suspected swap with the meter?
+probes	数据线从这端接到哪端会蜂鸣	What is the matching contact for a data continuity check?
+probes	用哪几根插针测能认出两版区别	Tell me which pins to meter to distinguish these two builds.
+probes	一个点别动还能检查哪两处	Where do the two touches go if the common stays fixed?
+probes	把下针顺序和每次预期列成表	List the probe sequence along with the predicted reading for each.
+probes	固定点到旧参照是不是不应该通	Which pair is meant to stay silent for the prior wiring?
+probes	三脚往外找正常应当响哪根	Starting at pin three which contact should tone out?
+probes	如何拿表分辨哪路是时钟	Can I identify the clock by testing continuity, and where?
+probes	线序改了，双参照的具体测法呢	Which pins do I compare with a meter after a wiring change?
+probes	找未换过网的脚当另一端测试	Which unchanged terminal is the reference for probing?
+probes	检查线束前怎么验裸板的两套接法	Show me how to buzz out the two possible assignments.
+probes	表打蜂鸣档接上去哪两个位置应静音	Which measurement should leave the buzzer quiet?
+probes	按住其中一个管脚后剩下两个点怎么选	Suggest a steady contact and two corresponding test points.
+probes	先点该通的还是该断的，应分别搭几号	In what order do I test the closed and open references?
+probes	根据图纸找预期短接的两点	Which two pins should be electrically common on this bare PCB?
+probes	新旧版对照是去哪儿下笔	For the revision test, give me exact lead positions.
+probes	我想核对线序，先测哪里好	Where should the probes start if I'm verifying the cable map?
+probes	上电前先不插线，双表笔怎么摆	With everything disconnected how do I position my meter leads?
+probes	要把这组信号认出来，针尖各抵哪里	How do I confirm this signal with two tips?
+probes	原来是数据，改版后要测哪两组才知道接法	Which pad pairs would demonstrate that the assignment moved?
+probes	空板用蜂鸣确认线序，你给指个点	I want to buzz out the header. Tell me what to touch.
+probes	红黑两端是要放在同一个插口上吗	Does each lead go on a separate socket? Show their locations.
+probes	给出分辨两种版本的预期读数和接点	Which probe placements and expected readings tell the two apart?
+probes	如果笔不动，另一个换到哪脚应当断	What should the free tip touch to show no continuity?
+probes	想从接口末端往回量，参照选哪个	Test from the far end back. Which reference pad do I use?
+probes	先说测法，暂时别管测量结果	Disregard the log and walk me through the probe placement.
+probes	数据线那个测点跟时钟参照该不该通	Should the data pin read open against the clock reference?
+probes	计划里用来识别换脚的几个点具体在哪里	Where do I touch for the extra checks in the verification plan?
+probes	你说这一步要按哪头，动哪头	Remind me what to hold and what to move on the meter.
+log	手抄结果还空着哪些步骤没填	Which test slots lack readings after transcription?
+log	这一轮现在还有几组没打表	How many probe pairs are left in this run?
+log	看已经做的，不是总计划，差几个没查	Focus on actual progress. How many pairs are still outstanding?
+log	新旧两版比过了，现在哪些实测要补	Which results from the revision test still need filling in?
+log	计划里到底有几组被标成不通过	Count the planned tests marked as failures.
+log	能列一下读到断开但按说要响的地方吗	Which expected connections didn't beep when tested?
+log	记录上填通但预期不通的有几个	How many expected opens came back as closed?
+log	当时填的一个结果能推翻另一个么	Is there a contradiction in what we keyed in?
+log	测试任务还有多少没交	How much work remains after yesterday's measurements?
+log	照目前这组读数，哪里需要补测	What needs a second pass based on these values?
+log	勾选为通的份数跟设计要求有出入吗	Do our recorded results agree with the design?
+log	查一下表格里没给读数的项目	Find unpopulated rows in the measurements.
+log	从上次停止的地方接着做，剩哪几条	Pick up where the last shift stopped. What remains?
+log	操作员跳了几步，我得补上	How many checks did the operator leave out?
+log	只看不合格点和未完成的，别给全部清单	Only show failed and unfinished items from our checklist.
+log	翻一下之前量的那份，找出实际不对的地方	What mismatches do the saved measurements show?
+log	预期断开，结果蜂鸣的编号给我	Which IDs actually sounded but were supposed to stay silent?
+log	测完后有几处和应该的相反	Count the results which came out the opposite way.
+log	这一批按单子量下来通过了吗	Did any items fail in our run?
+log	已做的项目够覆盖整份清单没	Have we tested everything on the list yet?
+log	有哪几组点记录里还是空的	Which scheduled pairs have no readings so far?
+log	操作到一半，下一班要接手多少项	How many steps does the next shift still have to run?
+log	导入结果后有多少个漏检或者误填	Which uploaded readings are missing or unexpected?
+log	这一轮的表笔记录有没有漏掉的	Are there any gaps in this set of meter readings?
+log	数量别按计划，按实测过的算	Count only the pairs actually measured to date.
+log	工位上测得的导通和断开有无矛盾	Do the recorded continuity and open checks conflict?
+log	我把结果录进去了，下一步该复测什么	I've put the values in. What should be tested again?
+log	把实测记录不吻合的两端列给我	Which contact pairs gave readings different from design intent?
+log	哪些检测被我点过跳过	What did I mark as skipped in the test plan?
+log	需要回头再查的项目都有哪些	Which checks should we go back over due to bad readings?
+log	清单里报了异常的还有几个	How many anomalies are there on the completed part of the sheet?
+log	计划总数已经知道，想看没完成数	I know the plan size. How many tests remain?
+coverage	先不算已测多少，只问全测要做几步	Ignore progress and give me the full scheduled test count.
+coverage	不考虑测到哪里了，整轮需要多少次	Including finished items, how many tests are there in the whole plan?
+coverage	算一份空表应该有多少组测点	Starting with an empty sheet, how many checks will be listed?
+coverage	所有表笔落点组合一共几对	How many probe pairs will the entire job involve?
+coverage	统计下需检的网络，别重复计算同一个	Count distinct nets in the scope.
+coverage	两两都打表比只走树会多几组	How many more pairings would exhaustive continuity testing take?
+coverage	只做最少连通要查多少对	How many joins are needed for minimum coverage?
+coverage	还没开始量，先问要做几步	Before the first reading what is our planned number of steps?
+coverage	不管测没测，表单应有多少项目	Regardless of results, how big is the checklist?
+coverage	对照新旧接法需要额外多少次落针	How much does checking both variants add to the total?
+coverage	会用到几个接点，多少个够不到	How many contacts are accessible and how many are out of reach?
+coverage	抽查项能覆盖几种不同网络的组合	How many pairs of distinct signals do the sampled steps cover?
+coverage	要用表量完这些线理论总次数是多少	What's the number of meter checks for the complete plan?
+coverage	比较一下逐点组合和优化后的数量	Compare pair counts before and after test reduction.
+coverage	整板列了几项检查任务	How many individual checks are listed for the board?
+coverage	没有配对对象的网有几条	Count the lone networks with no available partner.
+coverage	多少个焊点能从这个面探到	Count the pads reachable from this side.
+coverage	检查方案是否穷尽所有跨网组合	Are all possible isolation combinations scheduled?
+coverage	工作量是按多少个焊盘排的	How many total pads does the procedure have access to?
+coverage	万用表点测安排了多少次	Count the planned multimeter contacts in pairs.
+coverage	如果从第一项开始做完是几步	How many steps from the start of the plan to the end?
+coverage	列个完整验线数量统计	Can you break down the full workload by check type?
+coverage	不用给具体位置，告诉我有几对点	What's the pair count rather than the locations?
+coverage	总共有几组要预期不通的隔离抽查	How much of the plan consists of isolation sampling?
+coverage	一轮从头到尾要用蜂鸣档打几对	Theoretical number of meter checks for a full run?
+coverage	所有信号都算上有几路要查	What's the count of different signals in scope?
+coverage	一共几处焊盘，够得到的又有多少	How many accessible points does this design give me?
+coverage	跟全组合相比省了几次检查	Count how many tests the spanning tree cuts out.
+coverage	本次排定的检查量给我个数	How many scheduled items are we talking about?
+coverage	看所有焊盘的有效测点数量	What is the total number of usable contacts?
+coverage	计划内能测的点对和网各有多少	What are the scheduled counts for pairs and networks?
+coverage	每组网络取树以后整体少测多少对	What is the reduction in pairs from using the MST?
+other	测过通断能说明装起来就没毛病吗	Can the log prove the assembled device will work?
+other	阻抗不匹配的原因能判断吗	Can you diagnose impedance mismatch from the results?
+other	新板的信号完整性会比旧板好吗	Does the revision improve signal integrity?
+other	量完看读数能不能接电源试机	Do the recorded checks prove it's safe to power up?
+other	升级之后这款插座的尺寸变大了没	Is the new connector housing taller than the old one?
+other	新版本铜皮有多厚	What's the copper thickness in the new revision?
+other	线序如果没问题，能帮我算一下能跑多快吗	Estimate the maximum bus speed from this routing.
+other	万用表触点的接触电阻实际多少	What's the actual contact resistance in ohms?
+other	接头能插拔多少次	What is the mating cycle rating of this header?
+other	这次打样有没有更便宜的替代件	Is there a cheaper substitute for the connector?
+other	用哪种探针头比较适合小焊盘	Recommend probe tips for tiny pads.
+other	电源地之间实际电阻能测到多少	Give the resistance between the supply and ground pins.
+other	测量结果异常的根本原因是哪个焊点虚焊	Which bad solder joint caused that failed reading?
+other	这个脚输出的电压多少才正常	How many volts should I expect on this powered pin?
+other	根据记录能否确定是哪一批出厂的	Can the readings prove the production lot?
+other	接线端子承载能力够电机用么	Can the connector handle a motor load?
+other	接头配哪种规格的线	What cable gauge fits the plug?
+other	改版以后走线绕远了多少	Did the copper route get longer after the change?
+other	检查表全通过能断言没有短路么	Do all passing tests guarantee no shorts anywhere?
+other	每个检查步骤大约需要几秒	How long will each measurement take?
+other	看测试记录可以算合格率么	What's the production yield based on these readings?
+other	哪一个型号的万用表更好用	Suggest a suitable multimeter model.
+other	板子装进外壳后插头会卡住吗	Is there enough enclosure clearance for the plug?
+other	线束要用几平方的电线	How thick should the cable conductors be?
+other	按这两次设计帮我算打样价格差价	Compare fabrication quotes for the two boards.
+other	还能从哪家供货商买到线束	Where can I source this cable assembly?
+other	帮我导出生产用文件	Send the manufacturing files to the supplier.
+other	请算两个焊点之间的传输时延	What is the propagation delay between the two pads?
+other	这类测试能替代耐压检测吗	Can this checklist replace a high-voltage test?
+other	排针用镀金还是镀锡	Should I choose gold or tin plating on the pins?
+other	端子最高能耐多少度	What's the temperature limit for this plug?
+other	如果实测不通，帮我判断是哪段铜断了	Where exactly did the track break to cause the open reading?
+changes	J8 的串口和原来对比还分配在原位吗	Are TX and RX still on the original pins of J8?
+changes	旧的两芯线能直插新版这排吗	Check if the two-wire lead fits the new pinout.
+changes	时钟占了原来数据那针没有	Did the clock pad take the old data connection?
+changes	新版针序哪里和锁定接口打架	Where do the revised assignments conflict with the baseline?
+changes	第五根原先是哪路信号，现在呢	What was on contact five and what is on it now?
+changes	对比两个接头的定义，先不管怎么量	Ignore the meter. Which nets moved between revisions?
+changes	哪些引脚口从原来的空接变成有信号了	Which previously empty pins were assigned a signal this time?
+changes	改板后接线端子上错位的几路给我	Identify the wiring crossover at the terminal after the respin.
+probes	核对是否换脚时，先放表笔在哪	What pads do I meter to catch the switched pins?
+probes	要确认时钟没改错，该怎么下表笔	Where do both tips go to verify a signal assignment?
+probes	引脚对调了，用电表咋验	Which pads should I touch to confirm the pin swap?
+probes	这套接法变没变怎么用蜂鸣档看	How do I check for swapped connections with a meter?
+probes	插座改了一个脚，如何用通断核实	Which two checks on a bare board would verify the new pinout?
+probes	对比新版旧版时表笔搭点给我一下	Show the fixed end and the two references to compare versions.
+probes	要证实线束接法应该量哪一对	Show me the two test points for checking the harness.
+probes	什么时候应该响，什么时候没声音	What readings should I expect when moving between the two pads?
+log	计划里还有多少项没测过	How many of the planned tests are still unmeasured?
+log	总计划中有几个步骤是我已经跳过的	How many have I skipped out of the full schedule?
+log	算一下实际测了多少对，还有几对要补	How many pairs were completed and how many remain?
+log	按这份记录，表笔步骤走完多少了	What proportion of the checklist is done so far?
+log	检查表上的读数有几处对不上	How many recorded pairs disagree with expectations?
+log	还有哪些焊盘被标记为需要复查	Which pairs still need checking again?
+log	接班要补多少项验线	What checks are left for the next operator?
+log	表格里有几处断开的地方是反常的	How many pairs were unexpectedly open when measured?
+coverage	按空白记录开始做要量多少个点对	Starting with a blank log how many pairs do I need to check?
+coverage	实测还没开始我想看清单规模	Before measuring what is the size of the full sheet?
+coverage	对照新版旧版要比通常计划多做几步	How many additional steps are needed to distinguish revisions?
+coverage	计划里涉及多少个实际可达的触点	How many contacts are physically accessible in the test plan?
+coverage	加上两端表笔的补测后共几项	Including extra probe placements how many rows are planned?
+coverage	生成树检查跟全部测量比节省的次数	How many probes does the tree save compared with every pairing?
+coverage	全部工作一共有几组，先不管完成进度	What is the entire count of pairs, ignoring how far we got?
+coverage	哪些数量要计入这一轮测试的工作量	Break down the full planned pass into checks of each type.
+other	这路信号要不要串个 33Ω	Should I add a 33 ohm series part to this signal?
+other	总线拉到 2.2k 合不合适	Can I put a 2.2k on this bus?
+other	这个时钟脚能接 3.3V 吗	Is a 3.3V signal allowed on the clock pad?
+other	额定 2A 的端子带得动吗	Is this two-pin connector good for 2A?
+other	这条排线总长超过 300mm 有问题吗	Will the interface work reliably over a 300mm ribbon?
+other	测了 1.8V 能说明芯片没坏吗	Is a 1.8V reading enough to prove the chip is functional?
+other	计划里量到的焊盘可以换 0.8mm 探针吗	Can I use a 0.8mm pogo pin for each of the planned pads?
+other	两版板子的差价几块	What is the cost difference between revisions?
