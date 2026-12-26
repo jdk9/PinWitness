@@ -1,0 +1,216 @@
+"""Partition-based change detection, minimum spanning tree tests and risk sampling."""
+from __future__ import annotations
+from collections import defaultdict
+from dataclasses import asdict
+from itertools import combinations
+import hashlib
+import json
+import math
+
+from .native import BoardError, natural
+
+LOCK = "pinwitness/lock-1"
+LOG = "pinwitness/log-1"
+REPORT = "pinwitness/report-1"
+
+
+def _hash(v):
+    return hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def partition(pads):
+    groups = defaultdict(list)
+    for key, pad in pads.items():
+        if pad.net:
+            groups[pad.net].append(key)
+    return {k: sorted(v, key=natural) for k, v in sorted(groups.items(), key=lambda kv:natural(kv[0]))}
+
+
+def freeze(board, refs=()):
+    """A reviewed interface specification. Preserve full net membership for rename detection."""
+    refs = sorted(set(refs), key=natural)
+    missing = set(refs) - {p.ref for p in board.pads.values()}
+    if missing:
+        raise BoardError("未找到位号 " + ", ".join(sorted(missing)))
+    pins = {key: asdict(p) for key, p in board.pads.items() if not refs or p.ref in refs}
+    members = partition(board.pads)
+    return dict(schema=LOCK, name=board.name, source=board.source, digest=board.digest,
+                refs=refs, pins=pins, members={p["net"]:members[p["net"]] for p in pins.values() if p["net"]})
+
+
+def _valid_lock(lock):
+    if not isinstance(lock, dict) or lock.get("schema") != LOCK:
+        raise BoardError("基准文件需要 pinwitness/lock-1 格式")
+    pins, refs, members = (lock.get(k) for k in ("pins", "refs", "members"))
+    if not (isinstance(pins, dict) and pins and isinstance(refs, list) and isinstance(members, dict)
+            and all(isinstance(s, str) and s for s in refs)):
+        raise BoardError("基准文件没有有效的引脚范围")
+    for net, group in members.items():
+        if not isinstance(group, list) or not all(isinstance(s, str) and s for s in group):
+            raise BoardError(f"基准网络 {net} 成员无效")
+    for k, v in pins.items():
+        if (not isinstance(v, dict) or k != v.get("key") or not isinstance(v.get("net"), str)
+                or k != str(v.get("ref")) + "." + str(v.get("num"))
+                or v.get("face") not in ("top", "bottom", "both")
+                or (refs and v.get("ref") not in refs)
+                or (v.get("net") and k not in members.get(v["net"], []))
+                or not all(type(v.get(f)) in (int,float) and -1e8 < v[f] < 1e8
+                           for f in ("x", "y", "diameter", "hole"))):
+            raise BoardError(f"基准引脚 {k} 的数据不完整或不一致")
+
+
+def compare(board, lock, tolerance=0.05):
+    """Match physical identity first; consider a rename only with full set equality."""
+    _valid_lock(lock)
+    if not math.isfinite(tolerance) or tolerance < 0:
+        raise BoardError("位移阈值必须是非负有限值")
+    refs = set(lock["refs"])
+    before = lock["pins"]
+    now = {k:asdict(v) for k,v in board.pads.items() if not refs or v.ref in refs}
+    groups = partition(board.pads)
+    issues = []
+    for k in sorted(set(before) | set(now), key=natural):
+        a, b = before.get(k), now.get(k)
+        def emit(kind, severity, **context):
+            issues.append(dict(kind=kind, severity=severity, key=k, old=a, new=b, **context))
+        if not a:
+            emit("added", "review")
+            continue
+        if not b:
+            emit("missing", "block")
+            continue
+        old, new = a["net"], b["net"]
+        if old != new:
+            if not new:
+                emit("disconnected", "block")
+            elif not old:
+                emit("connected", "block")
+            elif (set(lock["members"][old]) == set(groups[new])
+                  and old not in groups and new not in lock["members"]):
+                emit("renamed", "review")
+            else:
+                emit("rerouted", "block")
+        if a["face"] != b["face"]:
+            emit("side", "block")
+        delta = math.hypot(a["x"]-b["x"], a["y"]-b["y"])
+        if delta > tolerance + 1e-8:
+            emit("moved", "review", mm=round(delta, 5))
+        if any(abs(a[f]-b[f]) > .01 + 1e-8 for f in ("diameter", "hole")):
+            emit("size", "review")
+    swaps = defaultdict(list)
+    for x in issues:
+        if x["kind"] == "rerouted":
+            swaps[(x["old"]["ref"], x["old"]["net"], x["new"]["net"])].append(x)
+    for (ref, a, b), rows in swaps.items():
+        back = swaps.get((ref,b,a), [])
+        if len(rows) == len(back) == 1:
+            rows[0].update(kind="swap", partner=back[0]["key"])
+    return issues
+
+
+def _d2(a, b):
+    return (a.x-b.x)**2 + (a.y-b.y)**2
+
+
+def _mst(pts):
+    """Dense Prim: O(n²) comparisons, O(n) extra space, stable ties."""
+    if len(pts) < 2:
+        return
+    best = {i:(_d2(p, pts[0]),0) for i,p in enumerate(pts) if i}
+    while best:
+        j = min(best, key=lambda k: (best[k], k))
+        _, parent = best.pop(j)
+        yield pts[parent], pts[j]
+        for i, prior in best.items():
+            best[i] = min(prior, (_d2(pts[i],pts[j]), j))
+
+
+def make_plan(board, face="top", isolation=12, skip=(), nets=()):
+    """All selected accessible points in each net, then one close pair per net pair."""
+    if face not in ("top","bottom") or type(isolation) is not int or isolation < -1:
+        raise BoardError("表面须为 top 或 bottom，隔离检查数须为非负整数或 -1")
+    skip = set(skip)
+    bad = skip - set(board.pads)
+    if bad:
+        raise BoardError("找不到排除点 " + "、".join(sorted(bad)))
+    grouped = partition(board.pads)
+    unknown = set(nets) - set(grouped)
+    if unknown:
+        raise BoardError("未找到网络 " + "、".join(sorted(unknown)))
+    selected = {n:members for n,members in grouped.items() if not nets or n in nets}
+    accessible, hidden, singles, steps = {}, [], [], []
+    naive = 0
+    def push(method, a, b):
+        steps.append(dict(id=f"P{len(steps)+1:03d}", kind=method, a=a.key, b=b.key,
+                          nets=[a.net,b.net], distance=round(math.sqrt(_d2(a,b)), 3)))
+    for n, keys in selected.items():
+        pts = []
+        for k in keys:
+            p = board.pads[k]
+            if k in skip or p.face not in ("both",face):
+                hidden.append(k)
+            else:
+                pts.append(p)
+        if pts:
+            accessible[n] = pts
+        if len(pts) < 2:
+            singles.append(n)
+        naive += math.comb(len(pts), 2)
+        for a,b in _mst(pts):
+            push("join",a,b)
+    join_count = len(steps)
+    if not accessible:
+        raise BoardError("当前表面与排除条件下没有可用测点")
+    def candidates():
+        for name1,name2 in combinations(accessible, 2):
+            # Stable choice by distance, then the natural order of source pins.
+            a,b = min(((a,b) for a in accessible[name1] for b in accessible[name2]),
+                      key=lambda pair:_d2(*pair))
+            yield (_d2(a,b),a.key,b.key)
+    import heapq
+    size = math.comb(len(accessible), 2)
+    cap = min(size,isolation) if isolation != -1 else size
+    if cap > 20000:
+        raise BoardError("全量隔离超过 20000 组，请选定 --net 或设置 --isolation")
+    if cap:
+        for _,k1,k2 in heapq.nsmallest(cap, candidates()):
+            push("isolate",board.pads[k1],board.pads[k2])
+    summary = dict(total=len(board.pads), unassigned=sum(not p.net for p in board.pads.values()),
+                   accessible=sum(map(len, accessible.values())), hidden=hidden, singles=singles,
+                   selected=list(selected), joins=join_count, naive=naive,
+                   isolate=cap, possible=math.comb(len(selected),2), totalNets=len(grouped))
+    plan = dict(face=face, summary=summary, steps=steps)
+    plan["id"] = _hash([board.digest, plan])
+    return plan
+
+
+def report(board, lock=None, tolerance=.05, **options):
+    issues = compare(board, lock, tolerance) if lock is not None else []
+    status = ("uncompared" if lock is None else "blocked" if any(i["severity"]=="block" for i in issues)
+              else "review" if issues else "compatible")
+    return dict(schema=REPORT, name=board.name, source=board.source, digest=board.digest,
+                baseline=None if lock is None else {k:lock.get(k) for k in ("name","digest","refs","source")},
+                status=status, tolerance=tolerance, issues=issues, notes=board.notes,
+                pads={k:asdict(v) for k,v in board.pads.items()}, outlines=board.outlines,
+                traces=board.traces, holes=board.holes, plan=make_plan(board, **options))
+
+
+def audit(plan, log):
+    """Never accept unchecked defaults, out-of-range IDs or results from a different plan."""
+    if not isinstance(log,dict) or log.get("schema") != LOG or log.get("plan") != plan["id"]:
+        raise BoardError("记录版本或计划指纹不匹配，不能跨版回填")
+    results = log.get("results")
+    ids = {x["id"] for x in plan["steps"]}
+    if (not isinstance(results,dict) or not set(results) <= ids or
+            any(x not in ("open","closed","skip") for x in results.values())):
+        raise BoardError("记录包含未知步骤或非法测量值")
+    failed, missing = [], []
+    for step in plan["steps"]:
+        value = results.get(step["id"])
+        if not value or value == "skip":
+            missing.append(step["id"])
+        elif (value=="closed") != (step["kind"]=="join"):
+            failed.append(step["id"])
+    verdict = "failed" if failed else "incomplete" if missing or not ids else "observed"
+    return dict(status=verdict, failed=failed, pending=missing, tested=len(ids)-len(missing))
