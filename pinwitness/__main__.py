@@ -1,0 +1,130 @@
+"""Command line entry point. Exit status is suitable for a review gate."""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from . import __version__
+from .analysis import audit, freeze, report, _hash
+from .native import BoardError, _read, _decode, load
+
+NAMES = dict(swap="换脚", disconnect="漏接", disconnected="漏接", connected="新增连接",
+             rerouted="换网", moved="位置变化", side="面别变化", size="焊盘尺寸变化",
+             missing="缺脚", added="新增脚", renamed="网络整体改名", peers="远端成员变化")
+VERDICT = dict(uncompared="未指定基线", blocked="接口不兼容", review="请人工复核", compatible="锁定项一致")
+
+
+def jsonfile(path):
+    return _decode(_read(Path(path)), Path(path).name)
+
+
+def save(path, data):
+    path = Path(path)
+    path.parent.mkdir(exist_ok=True, parents=True)
+    if path.is_symlink() or path.suffix not in (".json", ".html", ".csv"):
+        raise BoardError("请使用独立的 JSON、HTML 或 CSV 输出文件，拒绝符号链接")
+    text = data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    path.write_text(text, encoding="utf-8")
+
+
+def parser():
+    ap = argparse.ArgumentParser(prog="pinwitness", description="板证 · 嘉立创 EDA 换版复核与裸板双表笔计划")
+    ap.add_argument("--version", action="version", version=__version__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    def takes_project(cmd, desc):
+        p = sub.add_parser(cmd, help=desc)
+        p.add_argument("project", type=Path, help="工程目录、.eprj3、.epcb2 或 .epro2")
+        p.add_argument("--board", help="多板工程的 PCB 名称或 UUID")
+        return p
+    lock = takes_project("lock","冻结基准脚位")
+    lock.add_argument("--ref", dest="refs", action="append", default=[], help="可重复，如 --ref J1 --ref J5；默认全板")
+    lock.add_argument("-o", "--out", required=True, type=Path)
+    scan = takes_project("check","分析设计、与基线比对并生成探针图")
+    base = scan.add_mutually_exclusive_group()
+    base.add_argument("--base", type=Path, help="上一版工程")
+    base.add_argument("--lock", type=Path, help="已审核的 lock JSON")
+    scan.add_argument("--base-board", help="基准多板选择器")
+    scan.add_argument("--tolerance", type=float, default=.05, help="位移复核阈值，单位 mm，默认 0.05")
+    scan.add_argument("--face", choices=["top","bottom"], default="top")
+    scan.add_argument("--skip", action="append", default=[], help="显式排除不可接触点，可重复，如 --skip J1.2")
+    scan.add_argument("--net", action="append", default=[], help="只规划指定网名，可重复")
+    scan.add_argument("--isolation", type=int, default=12, help="隔离抽查网对数，默认 12，-1 全部，0 跳过")
+    scan.add_argument("--strict", action="store_true", help="将需复核项也作为失败处理")
+    scan.add_argument("-o", "--out", type=Path, default=Path("reports/local"), help="报告目录")
+    auditp = sub.add_parser("audit", help="对照原计划复核手工测量记录")
+    auditp.add_argument("report", type=Path)
+    auditp.add_argument("log", type=Path)
+    return ap
+
+
+def _desc(p):
+    return ("未接" if not p["net"] else p["net"]) if p else "不存在"
+
+
+def execute(args):
+    if args.cmd == "audit":
+        repro = jsonfile(args.report)
+        if not isinstance(repro,dict) or repro.get("schema") != "pinwitness/report-1":
+            raise BoardError("请提供完整的 report.json")
+        plan = repro["plan"]
+        fingerprint = _hash([repro["digest"], {k:v for k,v in plan.items() if k!="id"}])
+        if fingerprint != plan["id"]:
+            raise BoardError("计划内容与其指纹不一致")
+        r = audit(plan, jsonfile(args.log))
+        print(json.dumps(r, ensure_ascii=False))
+        return dict(observed=0, incomplete=3, failed=4)[r["status"]]
+    board = load(args.project, args.board)
+    if args.cmd == "lock":
+        if args.out.suffix != ".json" or args.out.exists():
+            raise BoardError("锁定规格必须写入新的 .json 文件，已有文件不会覆盖")
+        lock = freeze(board,args.refs)
+        save(args.out, lock)
+        print(f"锁定 {len(lock['pins'])} 个引脚 → {args.out}")
+        return 0
+    if args.base_board and not args.base:
+        raise BoardError("--base-board 需配合 --base")
+    lock = freeze(load(args.base,args.base_board)) if args.base else jsonfile(args.lock) if args.lock else None
+    if args.lock and not isinstance(lock, dict):
+        raise BoardError("基准文件无效")
+    result = report(board,lock,args.tolerance,face=args.face,isolation=args.isolation,
+                    skip=args.skip,nets=args.net)
+    from .render import html, table
+    output = args.out
+    if args.lock and args.lock.resolve() in [(output/n).resolve() for n in ("report.json","index.html","probes.csv")]:
+        raise BoardError("输出路径与基准文件冲突")
+    summary = result["plan"]["summary"]
+    print(f"{board.name} · {len(board.pads)} 个焊盘 / {summary['totalNets']} 个网络 · {VERDICT[result['status']]}")
+    for it in result["issues"]:
+        old, new = it["old"], it["new"]
+        e = new or old
+        extra = (f"  Δ {it['mm']:.3f} mm" if "mm" in it else
+                 f"  ↔ {it['partner']}" if "partner" in it else "")
+        if it["kind"] == "peers":
+            extra = "  " + " ".join(["−"+k for k in it["removed"]]+["+"+k for k in it["added"]])
+        source = board.source if new else lock.get("source","基准")
+        print(f"  {NAMES[it['kind']]}  {it['key']}  {_desc(old)} → {_desc(new)}{extra}  [{source}:{e.get('evidence',{}).get('mapping','?')}]")
+    print(f"同网检查 {summary['naive']} → {summary['joins']} 次 · 跨网隔离 {summary['isolate']}/{summary['possible']} 对 · 实物未测")
+    for note in result["notes"]:
+        print("  提示  "+note)
+    rendered = html(result)
+    save(output/"report.json",result)
+    save(output/"probes.csv",table(result))
+    save(output/"index.html",rendered)
+    print(f"打开 {output/'index.html'}")
+    if result["status"] == "blocked" or (args.strict and result["status"]=="review"):
+        return 1
+    return 0
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        return execute(args)
+    except (BoardError,OSError,UnicodeError,KeyError,TypeError,AttributeError,OverflowError,ValueError) as exc:
+        print(f"输入或输出错误 · {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

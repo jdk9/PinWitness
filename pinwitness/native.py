@@ -51,20 +51,27 @@ class Board:
 
 
 def natural(s):
-    return tuple((0, int(x)) if x.isdigit() else (1, x.casefold())
+    return tuple((0, int(x)) if x.isdecimal() else (1, x.casefold())
                  for x in re.split(r"(\d+)", s))
+
+
+def _decoder(where):
+    def unique(pairs):
+        out = {}
+        for k, v in pairs:
+            if k in out:
+                raise BoardError(f"{where} · 重复字段 {k}")
+            out[k] = v
+        return out
+    def not_number(value):
+        raise BoardError(f"{where} · 无效 JSON 数字 {value}")
+    return json.JSONDecoder(object_pairs_hook=unique, parse_constant=not_number)
 
 
 def _decode(blob, where):
     try:
-        def unique(pairs):
-            out = {}
-            for k, v in pairs:
-                if k in out:
-                    raise BoardError(f"{where} · 重复字段 {k}")
-                out[k] = v
-            return out
-        return json.loads(blob, object_pairs_hook=unique)
+        raw = blob.decode("utf-8-sig") if isinstance(blob,bytes) else blob
+        return _decoder(where).decode(raw)
     except (ValueError, RecursionError) as ex:
         if isinstance(ex, BoardError):
             raise
@@ -143,14 +150,19 @@ def documents(blob, filename):
     docs = {}
     current = None
     selected = {"COMPONENT", "ATTR", "PAD", "PAD_NET", "META", "POLY", "LINE", "NET"}
-    decoder = json.JSONDecoder()
-    for line, raw in enumerate(blob.decode("utf-8-sig").split("\n"), 1):
+    try:
+        text = blob.decode("utf-8-sig")
+    except UnicodeError as ex:
+        raise BoardError(f"{filename} · 记录流必须是 UTF-8") from ex
+    for line, raw in enumerate(text.split("\n"), 1):
         raw = raw.strip()
         if not raw:
             continue
         where = f"{filename}:{line}"
         try:
-            header, end = decoder.raw_decode(raw)
+            header, end = _decoder(where).raw_decode(raw)
+        except BoardError:
+            raise
         except (ValueError, RecursionError) as ex:
             raise BoardError(f"{where} · 无法解析记录头") from ex
         if not isinstance(header, dict) or raw[end:end+2] != "||":
@@ -210,7 +222,7 @@ def _drawing(doc, notes):
         if not isinstance(path, list):
             continue
         xy = [v for v in path if v != "L"]
-        if len(xy) % 2 or any(type(v) not in (int, float) or not -1e8 < v < 1e8 for v in xy):
+        if len(xy) < 4 or len(xy) % 2 or any(type(v) not in (int, float) or not -1e8 < v < 1e8 for v in xy):
             notes.append(f"第 {a.line} 行含非折线轮廓，未描绘该段")
             continue
         outlines.append([[_mm(x), _mm(y)] for x, y in zip(xy[::2], xy[1::2])])
@@ -290,6 +302,8 @@ def load(path, board=None):
             if not a:
                 raise BoardError(f"{loc} · {name} 无相符 PAD_NET 记录，不能视作未接")
             net = _text(a.data.get("padNet"), f"{filename}:{a.line} · {name}", empty=True)
+            if net and not net.strip():
+                raise BoardError(f"{filename}:{a.line} · {name} 网络名称仅含空格")
             x, y = [_float(v, s, ploc) for s in ("centerX", "centerY")]
             face = {1:"top", 2:"bottom", 12:"both"}.get(v.get("layerId"))
             if not face or (v.get("hole") and not v.get("plated")):
@@ -299,6 +313,8 @@ def load(path, board=None):
                 raise BoardError(f"{ploc} · {name} 无可判定铜面")
             diameter = min(_float(shape, "width", ploc), _float(shape, "height", ploc))
             hole = _float(v["hole"], "width", ploc) if v.get("hole") else 0
+            if diameter <= 0 or hole < 0 or (v.get("hole") and not hole):
+                raise BoardError(f"{ploc} · {name} 焊盘尺寸或孔径无效")
             evidence = dict(component=c.line, designator=props["Designator"].line,
                             footprint=props["Footprint"].line, pad=p.line, mapping=a.line)
             pads[name] = Pad(name, ref, num, net, _mm(cx + co*x - si*y),

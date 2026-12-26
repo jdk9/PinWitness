@@ -6,6 +6,7 @@ from itertools import combinations
 import hashlib
 import json
 import math
+import re
 
 from .native import BoardError, natural
 
@@ -46,30 +47,54 @@ def _valid_lock(lock):
     if not (isinstance(pins, dict) and pins and isinstance(refs, list) and isinstance(members, dict)
             and all(isinstance(s, str) and s for s in refs)):
         raise BoardError("基准文件没有有效的引脚范围")
+    if (not all(isinstance(lock.get(k), str) and lock[k].strip() for k in ("name", "digest", "source"))
+            or not re.fullmatch("[a-f0-9]{64}", lock["digest"])
+            or len(set(refs)) != len(refs)):
+        raise BoardError("基准工程名称、来源、指纹或位号范围无效")
+    owner = {}
     for net, group in members.items():
-        if not isinstance(group, list) or not all(isinstance(s, str) and s for s in group):
+        if (not isinstance(net, str) or not net.strip() or not isinstance(group, list) or not group
+                or not all(isinstance(s, str) and s.strip() for s in group)):
             raise BoardError(f"基准网络 {net} 成员无效")
+        for key in group:
+            if key in owner:
+                raise BoardError(f"基准焊盘 {key} 在网络成员中重复")
+            owner[key] = net
     for k, v in pins.items():
         if (not isinstance(v, dict) or k != v.get("key") or not isinstance(v.get("net"), str)
-                or k != str(v.get("ref")) + "." + str(v.get("num"))
+                or not all(isinstance(v.get(f), str) and v[f].strip() for f in ("ref","num"))
+                or k != v["ref"] + "." + v["num"]
                 or v.get("face") not in ("top", "bottom", "both")
                 or (refs and v.get("ref") not in refs)
-                or (v.get("net") and k not in members.get(v["net"], []))
+                or owner.get(k, "") != v["net"]
+                or not isinstance(v.get("evidence"), dict)
+                or any(type(v["evidence"].get(f)) is not int or v["evidence"][f] < 1
+                       for f in ("mapping","component","pad","designator","footprint"))
                 or not all(type(v.get(f)) in (int,float) and -1e8 < v[f] < 1e8
-                           for f in ("x", "y", "diameter", "hole"))):
+                           for f in ("x", "y", "diameter", "hole"))
+                or v["diameter"] <= 0 or v["hole"] < 0):
             raise BoardError(f"基准引脚 {k} 的数据不完整或不一致")
+    if ((refs and set(refs) != {v["ref"] for v in pins.values()})
+            or set(members) != {v["net"] for v in pins.values() if v["net"]}
+            or (not refs and not set(owner).issubset(pins))):
+        raise BoardError("基准所列范围与引脚清单不符")
+
+
+def _threshold(tolerance):
+    if type(tolerance) not in (int,float) or not math.isfinite(tolerance) or tolerance < 0:
+        raise BoardError("位移阈值必须是非负有限值")
 
 
 def compare(board, lock, tolerance=0.05):
     """Match physical identity first; consider a rename only with full set equality."""
     _valid_lock(lock)
-    if not math.isfinite(tolerance) or tolerance < 0:
-        raise BoardError("位移阈值必须是非负有限值")
+    _threshold(tolerance)
     refs = set(lock["refs"])
     before = lock["pins"]
     now = {k:asdict(v) for k,v in board.pads.items() if not refs or v.ref in refs}
     groups = partition(board.pads)
     issues = []
+    peer_checked = set()
     for k in sorted(set(before) | set(now), key=natural):
         a, b = before.get(k), now.get(k)
         def emit(kind, severity, **context):
@@ -91,6 +116,14 @@ def compare(board, lock, tolerance=0.05):
                 emit("renamed", "review")
             else:
                 emit("rerouted", "block")
+        elif refs and old and old not in peer_checked:
+            # The connector can keep its pin labels while a remote contact disappears.
+            peer_checked.add(old)
+            lost = set(lock["members"][old]) - set(groups[old]) - set(before)
+            gained = set(groups[old]) - set(lock["members"][old]) - set(now)
+            if lost or gained:
+                emit("peers", "review", removed=sorted(lost, key=natural),
+                     added=sorted(gained, key=natural))
         if a["face"] != b["face"]:
             emit("side", "block")
         delta = math.hypot(a["x"]-b["x"], a["y"]-b["y"])
@@ -186,6 +219,7 @@ def make_plan(board, face="top", isolation=12, skip=(), nets=()):
 
 
 def report(board, lock=None, tolerance=.05, **options):
+    _threshold(tolerance)
     issues = compare(board, lock, tolerance) if lock is not None else []
     status = ("uncompared" if lock is None else "blocked" if any(i["severity"]=="block" for i in issues)
               else "review" if issues else "compatible")

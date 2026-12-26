@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>板证 · PinWitness</title>
+<style>
+:root{--ink:#172928;--dim:#586c6b;--line:#d9e1dc;--bg:#f1f4ee;--paper:#fff;--accent:#05735e;--warm:#b54026;--amber:#885609;--font:Inter,"PingFang SC","Microsoft YaHei",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{color:var(--ink);background:var(--bg);font-family:var(--font);font-size:15px}body{margin:0}button,select,.action{font:inherit;color:inherit;cursor:pointer;transition:background .16s,border-color .16s}button,.action{font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border:1px solid var(--line);background:white;border-radius:8px;font-weight:550}button:hover,.action:hover{background:#eef6f1;border-color:#acc5b9}button:focus-visible,.action:focus-within,svg [tabindex]:focus-visible{outline:3px solid #e6a225;outline-offset:2px}button[disabled]{opacity:.45;cursor:default}button svg,.action svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}button.solid{background:var(--accent);border-color:var(--accent);color:white}button.solid:hover{background:#005e4c}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.3vw,36px);letter-spacing:-1.05px;overflow-wrap:anywhere}h2{font-size:17px;letter-spacing:-.35px}h3{font-size:15px}small,.sub{color:var(--dim);font-size:13px;line-height:1.65}.mono,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums}kbd{font-size:11px;display:inline-block;padding:2px 5px;border:1px solid #b8c6bf;border-radius:4px;color:var(--dim)}.wrap{width:min(1500px,94%);margin:auto}.nav{background:#102d2c;color:#f8fffc}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.apart{justify-content:space-between}.nav .wrap{min-height:68px;display:flex;align-items:center;gap:15px}.brand{font-size:21px;font-weight:720;letter-spacing:-.6px}.mark{width:35px;height:35px;flex-shrink:0}.nav small{color:#bcceca;font-size:13px}.nav .actions{margin-left:auto;display:flex;gap:9px}.nav button,.nav .action{background:transparent;color:#f4fcf9;border-color:#52706c}.nav button:hover,.nav .action:hover{background:#284a47}.nav .action input{width:1px;height:1px;opacity:0;position:absolute}.hero{margin:25px auto 20px;gap:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}.hero .sub{padding-top:5px}.crumb{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.8px;margin-bottom:5px}.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;border-radius:7px;padding:6px 10px;font-weight:650;background:#d6ebe3;color:#075c49}.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.blocked,.fail{background:#ffded4;color:var(--warm)}.review,.warn{background:#fff0cb;color:var(--amber)}.uncompared{background:#e0e8e8;color:#486563}.seg{display:flex;align-items:center;background:#e2e9e3;padding:4px;border-radius:11px;gap:3px}.seg button{background:transparent;border-color:transparent;font-weight:600;color:#546967;padding:9px 18px}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #062e241b;color:#183a32}.seg b{font:600 12px var(--mono);margin-left:4px}.dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(355px,31%);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 2px 2px rgba(26,57,47,.025)}.panelbar{padding:15px 19px;display:flex;align-items:center;gap:10px;justify-content:space-between}.panelbar button{font-size:14px;padding:6px 10px}.board{position:relative;background:#122c2d;background-image:radial-gradient(#325052 1px,transparent 1px);background-size:17px 17px;overflow:hidden}.board svg{display:block;width:100%;height:clamp(315px,43vh,590px);touch-action:none}.board svg g[data-key]{cursor:pointer}.board .corner{position:absolute;top:13px;left:16px;color:#91afa9;font:11px var(--mono);letter-spacing:.7px;pointer-events:none}.board .legend{position:absolute;display:flex;gap:17px;left:16px;bottom:14px;color:#deebe5;align-items:center;font-size:12px;pointer-events:none}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.info{padding:14px 19px;overflow-wrap:anywhere;word-break:break-word}.info b{font:600 15px var(--mono)}.info .sub{display:block;margin-top:4px}.metrics{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr)}.metric{padding:17px 20px;border-right:1px solid var(--line);min-width:0}.metric:last-child{border:0}.big{font-size:27px;font-weight:670;letter-spacing:-1.15px;line-height:1.4;font-variant-numeric:tabular-nums}.big span{color:#778b87;font-size:19px;font-weight:480}.metric .sub{font-size:12px}.inspector{padding:20px;min-height:295px}.inspector h2{font-size:19px}.count{font:600 13px var(--mono);color:var(--dim)}.box{border-radius:10px;background:#f4f7f3;padding:15px 14px;margin:15px 0}.box strong,.box b{font-size:17px;overflow-wrap:anywhere}.box p{margin-top:5px;font-size:13px;line-height:1.65;color:var(--dim)}.box.blocked{background:#fff0e9}.box.blocked p{color:#793821}.list{max-height:350px;overflow:auto;margin:9px -3px 7px;padding:3px}.item{width:100%;display:flex;justify-content:space-between;text-align:left;white-space:normal;padding:12px;margin-bottom:7px;gap:10px;transition:none}.item[aria-pressed=true]{border-color:#15816c;box-shadow:inset 3px 0 #15816c;background:#f0faf5}.item b{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}.item small{display:block;font-weight:400;word-break:break-word}.item .status{flex-shrink:0;border-radius:5px;padding:4px 7px;font-size:12px;color:var(--dim);background:#edf2ef}.status.fail{color:var(--warm);background:#ffded4}.status.ok{background:#daeee1;color:#0b6c51}.detail{padding:12px 0 0;overflow-wrap:anywhere}.detail ul{font-size:13px;line-height:1.7;padding-left:19px;color:#425855;margin:6px 0 10px}.fill{width:100%;margin-top:13px}.progress{height:6px;border-radius:5px;background:#e3ebe6;margin:13px 0 4px;overflow:hidden}.progress div{background:#07856a;height:100%}.when{display:flex;align-items:baseline;gap:13px;margin-top:14px}.when strong{font-size:23px}.points{display:grid;gap:9px;margin-top:15px}.point{padding:9px 11px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}.letter{background:#f7ae52;border-radius:7px;flex-shrink:0;display:grid;place-items:center;width:32px;height:32px;color:#21322b;font:700 17px var(--mono)}.point+.point .letter{background:#6bded2}.point b{font:600 16px var(--mono)}.point small{display:block;font:12px/1.55 var(--mono)}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answers button{font-size:15px;padding:12px 5px}.answers button[aria-pressed=true]{border-color:#0f7f69;background:#d9f4e7}.advice{padding:11px 0;line-height:1.5;font-size:13px;color:var(--dim)}.steps{display:flex;gap:6px;justify-content:space-between;margin-top:10px}.steps button{font-size:13px;padding:8px 10px}.steps b{font-size:14px}.foot{font-size:12px;line-height:1.75;color:var(--dim);padding:17px 0 24px;overflow-wrap:anywhere}.muted{color:var(--dim)}.note{padding:12px;border:1px solid #c8d6cf;border-radius:8px;background:white;margin-bottom:12px}.danger{color:var(--warm)}#toast{padding:11px 14px;margin:8px auto;background:#fff9dc;border-radius:8px;color:#543e10;display:none}#paper{display:none}details{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:13px;color:#405954}details summary{cursor:pointer;font-weight:550}details p{margin-top:8px;line-height:1.6}select{border:1px solid var(--line);border-radius:7px;background:#fff;font-size:13px;padding:7px;max-width:100%;width:100%;margin-top:12px}
+@media(max-width:950px){.dashboard{grid-template-columns:1fr}.board svg{height:clamp(260px,42vw,420px)}.nav small{display:none}.hero{margin:17px 0 14px}.list{max-height:230px}.inspector{min-height:0}.metric{padding:12px 14px}.panelbar{padding:13px}.nav .wrap{gap:8px}}
+@media(max-width:595px){.wrap{width:94%}.nav .wrap{flex-wrap:wrap;padding:12px 0;gap:7px}.nav .actions{width:100%;margin:0}.nav button,.nav .action{flex:1;font-size:12px;padding:7px 4px}.nav .brand{font-size:19px}.mark{width:28px;height:28px}.seg{width:100%}.seg button{flex:1;padding:8px}.hero{gap:10px}h1{font-size:24px}.hero .tag{font-size:12px}.big{font-size:21px}.big span{font-size:15px}.metric{padding:11px 9px}.metric .sub{line-height:1.3;font-size:11px}.panelbar h2{font-size:15px}.panelbar .row{gap:4px}.panelbar button{padding:6px 8px;font-size:12px}.info{padding:13px}.board .legend{gap:10px}.inspector{padding:15px}.row{gap:7px}.board svg{height:245px}.dashboard{gap:12px}.metrics{margin-top:12px}}
+@media print{body,html{color:black;background:white;font-size:11pt}.nav,.hero,.dashboard,.foot,#toast{display:none!important}#paper{display:block}table{border-collapse:collapse;width:100%;margin:10px 0;overflow-wrap:anywhere}th,td{border:1px solid #888;padding:6px;font-size:9pt;text-align:left}thead{display:table-header-group}tr{break-inside:avoid}small{font-size:9pt;overflow-wrap:anywhere}@page{margin:14mm}}
+</style></head>
+<body>
+<header class="nav"><div class="wrap">
+<svg class="mark" viewBox="0 0 36 36" fill="none" stroke="#6be2b9" stroke-width="3"><path d="M7 9v12l6 6h8M29 27V15l-6-6h-8"/><circle cx="7" cy="7" r="3.4"/><circle cx="29" cy="29" r="3.4"/><circle cx="18" cy="18" r="2" stroke="#fed18f"/></svg>
+<span class="brand">板证 <span style="font-weight:460">PinWitness</span></span><small>离线工作台</small>
+<div class="actions"><label class="action"><svg viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 16V3m-5 5 5-5 5 5"/></svg>导入记录<input id="upload" type="file" accept=".json"></label>
+<button id="download"><svg viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg>导出记录</button>
+<button id="print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>打印清单</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><div><div class="crumb" id="crumb"></div><div class="row"><h1 id="title"></h1><span class="tag" id="verdict"></span></div><div id="subtitle" class="sub"></div></div>
+<nav class="seg" aria-label="视图"><button id="review">改版复核 <b id="changes"></b></button><button id="measure">双表笔检查 <b id="total"></b></button></nav></section>
+<div id="toast" role="status"></div>
+<div class="dashboard"><div>
+<section class="panel"><div class="panelbar"><h2 id="boardTitle">物理焊盘图</h2><div class="row"><button id="trace" aria-pressed="true">走线</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="fit">全板</button></div></div>
+<div class="board"><svg id="map" viewBox="0 0 900 420" aria-label="焊盘位置与选中网络"></svg><div class="corner" id="axes"></div><div class="legend" id="legend"></div></div>
+<div class="info" id="pinInfo" aria-live="polite"></div></section>
+<section class="panel metrics" id="stats"></section></div>
+<aside class="panel inspector" id="detail"></aside></div>
+<footer class="foot"><div id="coverage"></div><div>仅限断电、未装元件且无外接线的独立裸板。先确认焊盘裸露和板面方向。图中坐标为 PCB 设计坐标，通孔请接触铜环。走线只作定位参考，未检查铜皮连通性。</div><div id="digest" class="mono"></div></footer>
+<section id="paper"></section></main>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById('payload').textContent);
+const p=d.plan,s=p.summary,steps=p.steps,pads=Object.values(d.pads);
+const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+const fmt=x=>x.toFixed(2), coords=a=>fmt(a.x)+' , '+fmt(a.y)+' mm', pin=x=>d.pads[x], label=a=>a?a.net||'未接':'不存在';
+const kind={swap:"换脚",disconnected:"漏接",connected:"新增连接",rerouted:"换网",moved:"位移",side:"换面",size:"尺寸变化",missing:"缺脚",added:"新增脚",renamed:"整体改名",peers:"远端成员变化"};
+const status={blocked:'接口不兼容',compatible:'锁定项一致',review:'需要复核',uncompared:'未指定基线'};
+const byId=new Map(steps.map((e,i)=>[e.id,i]));
+let mode=d.baseline?'review':'measure',cur=0,change=0,results={},choice=null,zoom=1,dx=0,dy=0,traces=true;
+const gate=d.issues.filter(x=>x.severity==='block');
+const ack=(step)=>!step?'':(!results[step.id]?'未测':results[step.id]==='skip'?'待复测':(results[step.id]==='closed')===(step.kind==='join')?'符合':'异常');
+function feedback(msg){$('toast').textContent=msg;$('toast').style.display=msg?'block':'none'}
+function button(text,fn,cls){let b=el('button',cls,text);b.onclick=fn;return b}
+function heading(title,tag){let a=el('div','row apart');a.append(el('h2','',title),el('span','count',tag));return a}
+function stat(label,count,tail,note){let r=el('div','metric'),v=el('div','big',count);v.append(el('span','',tail));r.append(el('div','sub',label),v,el('div','sub',note));$('stats').append(r)}
+document.title='板证 · '+d.name;
+$('crumb').textContent=d.baseline?'基准 '+d.baseline.name+'   /   当前版本':'PCB   /   独立检查';
+$('title').textContent=d.name;$('verdict').classList.add(d.status);$('verdict').textContent=status[d.status];
+$('subtitle').textContent=[d.source,s.total+' 个物理焊盘',s.totalNets+' 个网络',s.unassigned+' 个未分配网络的焊盘'].join('  ·  ');
+$('changes').textContent=d.issues.length;$('total').textContent=steps.length;
+$('axes').textContent=p.face==='top'?'TOP    +X →    +Y ↑':'BOTTOM    +X ←    +Y ↑';
+$('boardTitle').textContent=(p.face==='top'?'顶面':'底面 · 左右镜像')+'  /  焊盘定位';
+stat('同网导通',s.joins,' / '+s.naive+' 次',s.naive?'较逐对法减少 '+Math.round((1-s.joins/s.naive)*100)+'%':'没有同网点对');
+stat('跨网隔离',s.isolate,' / '+s.possible+' 对',s.possible===s.isolate?'覆盖所选网络对':'按最近点距抽查');
+stat('纳入测点',s.accessible,' / '+s.total+' 点',s.hidden.length?'排除 '+s.hidden.length+' 个不可测点':s.selected.length+' 个已选网络');
+$('digest').textContent='PLAN  '+p.id.slice(0,16)+'   /   PCB  '+d.digest.slice(0,16);
+$('coverage').textContent=['当前按可达焊盘规划，未测不计为符合。',s.hidden.length?'排除点 '+s.hidden.join('、')+'。':'',s.singles.length?'不足两个测点的网络 '+s.singles.join('、')+'，不能检查内部连通。':'',...d.notes].join(' ');
+const map=$('map');
+function shape(tag,attr,parent=map,content){
+ const x=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attr))x.setAttribute(k,v);
+ if(content!==undefined)x.textContent=content;parent.append(x);return x;
+}
+const pts=[...pads.map(q=>[q.x,q.y]),...d.outlines.flat()];
+const [minx,miny,maxx,maxy]=pts.reduce((a,[x,y])=>[Math.min(a[0],x),Math.min(a[1],y),Math.max(a[2],x),Math.max(a[3],y)],[Infinity,Infinity,-Infinity,-Infinity]);
+const plateWidth=Math.max(2,maxx-minx), plateHeight=Math.max(2,maxy-miny);
+const factor=Math.min(790/plateWidth,296/plateHeight),flip=p.face==='bottom'?-1:1;
+const tx=x=>450+flip*factor*(x-(maxx+minx)/2),ty=y=>210-factor*(y-(maxy+miny)/2);
+const xy=([x,y])=>[tx(x),ty(y)].join(',');
+const tones=['#f6b450','#66ead7'];
+function pinInfo(a){
+ let info=$('pinInfo');info.replaceChildren();
+ if(!a){info.append(el('span','sub','点击焊盘查看坐标、网络及文件行号。支持拖动和滚轮缩放。'));return}
+ const f=a.evidence,head=el('div','row apart');
+ head.append(el('b','',a.key+'   ·   '+label(a)),el('span','mono muted',coords(a)));
+ info.append(head,el('span','sub',d.source+'   /   元件行 '+f.component+'   ·   焊盘行 '+f.pad+'   ·   网络映射行 '+f.mapping+(a.hole?'   ·   孔径 '+fmt(a.hole)+' mm':'')));
+}
+function draw(){
+ map.replaceChildren();
+ let it=d.issues[change],st=steps[cur],a=mode==='review'?it?.key:st?.a,b=mode==='review'?it?.partner:st?.b;
+ const active=choice||a,net=pin(active)?.net,focus=[a,b].filter(Boolean);
+ const layer=shape('g',{id:'world'});transform();
+ for(const vertices of d.outlines){
+  const full=vertices.length>=3&&vertices[0][0]===vertices.at(-1)[0]&&vertices[0][1]===vertices.at(-1)[1];
+  shape('polyline',{points:vertices.map(xy).join(' '),fill:full?'#174740':'none',stroke:'#75a799','stroke-width':2,'stroke-linejoin':'round'},layer);
+ }
+ if(traces)for(const c of d.traces){
+  const strong=c.net===net&&net;shape('polyline',{points:c.pts.map(xy).join(' '),fill:'none',stroke:strong?'#a2f8be':c.layer===1?'#398575':'#659bc6','stroke-width':strong?3:2,'stroke-opacity':strong?1:.56,'stroke-dasharray':c.layer===2?'6 4':'none'},layer);
+ }
+ for(const [x,y,w] of d.holes)shape('circle',{cx:tx(x),cy:ty(y),r:w*factor/2,fill:'#102b2a',stroke:'#72948a'},layer);
+ const refs=new Map(),labels=[];
+ for(const q of pads){
+  const x=tx(q.x),y=ty(q.y),r=Math.max(2.6,Math.min(15,q.diameter*factor/2)),sel=focus.indexOf(q.key),bright=choice===q.key;
+  const g=shape('g',{'data-key':q.key,role:'button',tabindex:'0','aria-label':q.key+' '+label(q),transform:'translate('+x+' '+y+')'},layer);
+  shape('title',{},g,q.key+' · '+label(q)+' · '+coords(q));
+  const color=sel>=0?tones[sel]:q.net&&q.net===net?'#a4efb6':!q.net?'#66857f':'#d9bf8c';
+  if(sel>=0||bright)shape('circle',{r:r+5,fill:'none',stroke:bright?'white':color,'stroke-width':2},g);
+  if(q.num==='1')shape('rect',{x:-r,y:-r,width:2*r,height:2*r,rx:r*.22,fill:color},g);
+  else shape('circle',{r,fill:color},g);
+  if(q.hole)shape('circle',{r:Math.min(r*.72,q.hole*factor/2),fill:'#0b2828'},g);
+  shape('circle',{r:Math.max(r,6),fill:'transparent'},g);
+  g.onclick=()=>{if(dragged)return;choice=q.key;draw()};
+  g.onkeydown=ev=>{if(ev.key==='Enter'){choice=q.key;draw()}};
+  const prior=refs.get(q.ref);if(!prior||y<prior[1])refs.set(q.ref,[x,y,r]);
+  if(sel>=0)labels.push({q,x,y,r,c:color,i:sel});
+ }
+ for(const [ref,[x,y,r]] of refs)if(refs.size<=15&&y>=25){
+  shape('text',{x,y:y-r-12,'text-anchor':'middle','font-size':15,'font-weight':550,fill:'#e4efe9','font-family':'monospace','pointer-events':'none'},layer,ref);
+ }
+ for(const {q,x,y,r,c,i} of labels){
+  const X=x>610?x-r-99:x+r+13,Y=y+(i?5:-5);
+  const label=shape('g',{'pointer-events':'none'},layer);
+  shape('rect',{x:X,y:Y-13,width:87,height:26,rx:6,fill:c},label);
+  shape('text',{x:X+43,y:Y+5,fill:'#17352e','font-size':14,'font-weight':700,'font-family':'monospace','text-anchor':'middle'},label,(i?'B ':'A ')+q.key);
+ }
+ const legend=$('legend');legend.replaceChildren();
+ for(const [color,item] of [[tones[0],a?'A  '+a:'测点 A'],[tones[1],b?'B  '+b:'测点 B'],['#a4efb6','同网']]){
+  const z=el('span'), dot=el('i');dot.style.background=color;z.append(dot,document.createTextNode(item));legend.append(z);
+ }
+ pinInfo(pin(active));
+}
+function transform(){$('world').setAttribute('transform','translate('+(450+dx)+' '+(210+dy)+') scale('+zoom+') translate(-450 -210)')}
+function scale(v){zoom=Math.min(7,Math.max(1,zoom*v));if(zoom===1)dx=dy=0;transform()}
+$('plus').onclick=()=>scale(1.4);$('minus').onclick=()=>scale(1/1.4);$('fit').onclick=()=>{zoom=1;dx=dy=0;transform()};
+$('trace').onclick=()=>{traces=!traces;$('trace').setAttribute('aria-pressed',traces);$('trace').textContent=traces?'走线':'显示走线';draw()};
+let drag=null,dragged=false;
+map.onpointerdown=e=>{drag=[e.clientX,e.clientY,dx,dy];dragged=false};
+map.onpointermove=e=>{if(!drag)return;const [x,y,u,v]=drag,r=Math.max(900/map.clientWidth,420/map.clientHeight);
+ if(Math.hypot(e.clientX-x,e.clientY-y)>4){dragged=true;map.setPointerCapture(e.pointerId);dx=u+(e.clientX-x)*r;dy=v+(e.clientY-y)*r;transform()}};
+map.onpointerup=map.onpointercancel=()=>{drag=null};
+map.onwheel=e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();scale(e.deltaY>0?.85:1.17)}};
+const side=$('detail');
+function jump(i){if(i<0||i>=steps.length)return;mode='measure';cur=i;choice=null;show()}
+function review(){
+ const items=d.issues;
+ side.append(heading('改版复核',items.length+' 项'));
+ const box=el('div','box '+d.status);
+ box.append(el('strong','',gate.length?gate.length+' 个阻断项':status[d.status]));
+ const pair=items.find(x=>x.kind==='swap');
+ box.append(el('p','',pair?pair.key+' 与 '+pair.partner+' 的网络互换。请先核对插座朝向和线束定义。':
+  !d.baseline?'在 check 命令中加上 --base 旧版工程 或 --lock 规格文件，生成版本对比。':gate.length?'先核对旧接口规格与新版原理图，处理完再放行。':
+  items.length?'需人工核实物理位置、尺寸或网名变化是否影响装配。':'在所选范围内未发现脚位差异，仍需检查铜层和实物。'));
+ side.append(box);
+ const scope=d.baseline?.refs?.length?d.baseline.refs.join('、'):'全板';
+ side.append(el('p','sub','对照范围  '+scope+'    ·    位移阈值 '+d.tolerance+' mm'));
+ const list=el('div','list');
+ for(const [i,x] of items.entries()){
+  let row=button('',()=>{let y=list.scrollTop;change=i;choice=null;show();side.querySelector('.list').scrollTop=y},'item');
+  row.setAttribute('aria-pressed',change===i);
+  let left=el('div');left.append(el('b','',x.key+'  ·  '+kind[x.kind]));
+  left.append(el('small','',x.kind==='moved'?'Δ '+x.mm+' mm':label(x.old)+'  →  '+label(x.new)));
+  row.append(left,el('span','status '+(x.severity==='block'?'fail':''),x.severity==='block'?'阻断':'复核'));list.append(row);
+ }
+ side.append(list);
+ if(items.length){
+  const item=items[change],detail=el('div','detail');
+  detail.append(el('h3','','定位依据'));
+  if(item.kind==='peers')detail.append(el('p','sub','远端变化  '+[...item.removed.map(k=>'−'+k),...item.added.map(k=>'+'+k)].join('  ')));
+  for(const [which,title] of [['old','原'],['new','现']]){
+   const v=item[which],src=which==='old'?d.baseline.source:d.source;
+   detail.append(el('p','sub',title+'  '+(v?label(v)+'  ·  '+coords(v)+'  ·  '+src+':'+v.evidence.mapping:'无该脚')));
+  }
+  side.append(detail);
+  const related=steps.findIndex(x=>x.kind==='join'&&[x.a,x.b].includes(item.key));
+  if(related!==-1)side.append(button('查看关联测点  →',()=>jump(related),'solid fill'));
+  else side.append(button('查看检查计划  →',()=>jump(0),'solid fill'));
+ }else if(steps.length)side.append(button('开始检查  →',()=>jump(0),'solid fill'));
+}
+function mark(result){
+ if(!steps[cur])return;
+ const id=steps[cur].id;
+ if(result)results[id]=result;else delete results[id];
+ show();
+}
+function measure(){
+ const done=steps.filter(x=>['符合','异常'].includes(ack(x))).length,bad=steps.filter(x=>ack(x)==='异常');
+ side.append(heading('双表笔检查',done+' / '+steps.length+' 已测'));
+ const bar=el('div','progress'),fill=el('div');fill.style.width=(steps.length?100*done/steps.length:0)+'%';bar.append(fill);side.append(bar);
+ if(!steps.length){side.append(el('p','advice','当前选择未形成点对，请扩大网络范围或调整可测面。'));return}
+ const st=steps[cur],join=st.kind==='join';
+ const when=el('div','when');
+ when.append(el('span','count',st.id),el('strong','',join?'预期导通':'预期断开'),el('span','tag '+({'未测':'uncompared','待复测':'warn','异常':'fail'}[ack(st)]||''),ack(st)));
+ side.append(when,el('p','sub',(join?'同网连通':'跨网隔离')+'  ·  表笔间距 '+fmt(st.distance)+' mm'));
+ const points=el('div','points');
+ for(const [i,q] of [pin(st.a),pin(st.b)].entries()){
+  const row=el('div','point'),text=el('div');
+  text.append(el('b','',q.key+'  ·  '+q.net),el('small','',coords(q)));row.append(el('span','letter',i?'B':'A'),text);points.append(row);
+ }
+ side.append(points,el('p','advice','表笔实测结果，切换步骤前可更正。'));
+ const m=el('div','answers');
+ for(const [v,txt] of [['closed','实测通  1'],['open','实测断  2']]){
+  const btn=button(txt,()=>mark(v));btn.setAttribute('aria-pressed',results[st.id]===v);m.append(btn);
+ }
+ side.append(m);
+ const n=el('div','steps'),prev=button('← 上一步',()=>jump(cur-1)),next=button('下一步 →',()=>jump(cur+1),'solid');
+ prev.disabled=cur===0;next.disabled=cur===steps.length-1;
+ n.append(prev,button('待复测',()=>mark('skip')),button('撤销',()=>mark(null)),next);side.append(n);
+ if(bad.length){
+  const target=bad[0];const alert=button(bad.length+' 项异常 · 返回 '+target.id,()=>jump(byId.get(target.id)),'fill danger');
+  side.append(alert);
+ }else if(done===steps.length){side.append(el('div','box','已记录的检查项均符合预期。本次未覆盖的点对仍需另行确认。'))}
+ const sel=el('select');sel.setAttribute('aria-label','跳转到测量项');
+ steps.forEach((x,i)=>{let o=el('option','',x.id+'  '+x.a+' ↔ '+x.b+' · '+ack(x));o.value=i;sel.append(o)});
+ sel.value=cur;sel.onchange=()=>jump(Number(sel.value));side.append(sel);
+ const details=el('details');details.append(el('summary','','键盘和记录说明'),el('p','','方向键切换步骤，1 记录导通，2 记录断开。结果只保留在当前页，请在关闭前导出。导入时会核对计划指纹。'));
+ side.append(details);
+}
+function show(){
+ for(let k of ['review','measure'])$(k).setAttribute('aria-pressed',mode===k);
+ side.replaceChildren();if(mode==='review')review();else measure();draw();
+}
+$('review').onclick=()=>{mode='review';choice=null;show()};
+$('measure').onclick=()=>{mode='measure';choice=null;show()};
+document.addEventListener('keydown',e=>{
+ if(mode!=='measure'||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ const action={'ArrowRight':()=>jump(cur+1),'ArrowLeft':()=>jump(cur-1),'1':()=>mark('closed'),'2':()=>mark('open')}[e.key];
+ if(action){e.preventDefault();action()}
+});
+function exportLog(){
+ const log={schema:'pinwitness/log-1',plan:p.id,results};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));
+ let a=el('a');a.href=url;a.download='PinWitness-'+p.id.slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$('download').onclick=exportLog;
+$('upload').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>2000000)throw Error('文件超过 2 MB');
+  const o=JSON.parse(await file.text());
+  if(o.schema!=='pinwitness/log-1'||o.plan!==p.id)throw Error('计划指纹不符，不可跨版本或跨范围导入');
+  if(!o.results||typeof o.results!=='object'||Array.isArray(o.results)||!Object.entries(o.results).every(([k,v])=>byId.has(k)&&['open','closed','skip'].includes(v)))throw Error('记录中存在未知步骤或非法值');
+  if(Object.keys(results).length&&!confirm('用所选记录替换当前页的测量记录？'))return;
+  results={...o.results};feedback('已导入 '+Object.keys(results).length+' 条记录。');mode='measure';choice=null;show();
+ }catch(error){feedback('导入失败 · '+error.message)}finally{e.target.value=''}
+};
+function paper(){
+ let page=$('paper');page.replaceChildren(el('h2','','板证  /  '+d.name+'  ·  '+status[d.status]),el('small','',p.id));
+ page.append(el('p','','仅限断电裸板  |  '+(p.face==='top'?'顶面':'底面')+'  |  设计坐标 mm  |  隔离覆盖 '+s.isolate+'/'+s.possible+'  |  编号 _______   日期 _______'));
+ if(d.issues.length)page.append(el('p','',d.issues.map(i=>i.key+' '+kind[i.kind]+' '+label(i.old)+' → '+label(i.new)).join('；')));
+ let t=el('table'),h=el('thead'),row=el('tr');['编号','表笔 A / mm','表笔 B / mm','网络','预期','实测'].forEach(k=>row.append(el('th','',k)));h.append(row);t.append(h);
+ const tbody=el('tbody');
+ for(const st of steps){
+  let r=el('tr');
+  for(const x of [st.id,st.a+' '+coords(pin(st.a)),st.b+' '+coords(pin(st.b)),[...new Set(st.nets)].join(' / '),st.kind==='join'?'通':'断',({closed:'通',open:'断',skip:'复测'})[results[st.id]]||'______'])r.append(el('td','',x));
+  tbody.append(r);
+ }
+ t.append(tbody);page.append(t,el('small','',$('coverage').textContent));
+}
+window.addEventListener('beforeprint',paper);$('print').onclick=()=>{paper();window.print()};show();
+</script></body></html>
