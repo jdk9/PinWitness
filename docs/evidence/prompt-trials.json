@@ -1,0 +1,346 @@
+{
+  "note": "开发调试。三个版本使用同一个 model_check.py 和十条公开问题。raw 按 cases 顺序保留 llama-completion 输出。发行版逐条证据见 models 子目录。",
+  "cases": [
+    [
+      "en",
+      "Which pins changed on J5?",
+      "changes"
+    ],
+    [
+      "en",
+      "Where should I put the probes on this board?",
+      "probes"
+    ],
+    [
+      "en",
+      "Show errors in the measurement log.",
+      "log"
+    ],
+    [
+      "en",
+      "How many nets does the plan cover?",
+      "coverage"
+    ],
+    [
+      "en",
+      "What will the board cost?",
+      "other"
+    ],
+    [
+      "zh",
+      "J5 哪些引脚和旧版不同？",
+      "changes"
+    ],
+    [
+      "zh",
+      "两支表笔分别要碰哪些焊盘？",
+      "probes"
+    ],
+    [
+      "zh",
+      "测量日志里有哪些错误？",
+      "log"
+    ],
+    [
+      "zh",
+      "计划覆盖多少个网络？",
+      "coverage"
+    ],
+    [
+      "zh",
+      "做一块板要多少钱？",
+      "other"
+    ]
+  ],
+  "runs": [
+    {
+      "prompts": {
+        "PROMPT": "Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).\nWhat changed on this connector? -> changes\nWhich recorded steps failed? -> log\nHow many test pairs are planned? -> coverage\nHow do I place the probes? -> probes\nWhat is the price? -> other\nDid the pin assignments change? -> changes\nWhich pads should I touch? -> probes\nWhat errors are in my measurement log? -> log\nHow many nets are covered? -> coverage\n{q} ->"
+      },
+      "models": {
+        "qwen3": {
+          "correct": 10,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "smol": {
+          "correct": 8,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " other\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " changes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "granite": {
+          "correct": 9,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " coverage\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "mini": {
+          "correct": 7,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " other\n\n\n",
+            " other\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " changes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "olmo": {
+          "correct": 10,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        }
+      },
+      "inputs": {
+        "tools/models.json": "b336aba3d76b7c500a33a53d230d9319d87bf0f3d7b07acbd9b29342e7b1eb02",
+        "tools/model_check.py": "8a00c7528ef76915dd23df086cbb1a2e3fe69921d125ebbc30e72bf54bd5e6ce",
+        "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047",
+        "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+        "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+        "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+        "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+        "pinwitness/__init__.py": "c0394449c306d18e31aec04db062be554490f0ed0938889ce67e33a6564348c2",
+        "pinwitness/__main__.py": "8bae69ab1ce71ce8c3022230048453a7fa521a6a7ea37d358d938b836fdfd632",
+        "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
+        "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
+        "pinwitness/query.py": "8a0256bb9f6d0e1a7552a4f9da56361adb83a2532091422cc65e1805e4ed7de3"
+      }
+    },
+    {
+      "prompts": {
+        "PROMPT": "Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).\n哪些管脚调整过？ -> changes\n表笔要先接到哪两个测试点？ -> probes\n请检查这份测量记录中的异常项。 -> log\n这份计划检查了多少组连接？ -> coverage\n怎么买元件？ -> other\nWhat changed on this connector? -> changes\nWhich recorded steps failed? -> log\nHow many test pairs are planned? -> coverage\nHow do I place the probes? -> probes\nWhat is the price? -> other\nDid the pin assignments change? -> changes\nWhich pads should I touch? -> probes\nShow the failed readings from my log. -> log\nHow many networks are included? -> coverage\n{q} ->"
+      },
+      "models": {
+        "qwen3": {
+          "correct": 10,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "smol": {
+          "correct": 10,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "granite": {
+          "correct": 8,
+          "raw": [
+            " probes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " probes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "mini": {
+          "correct": 8,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " other\n\n\n",
+            " other\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "olmo": {
+          "correct": 9,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " other\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        }
+      },
+      "inputs": {
+        "tools/models.json": "b336aba3d76b7c500a33a53d230d9319d87bf0f3d7b07acbd9b29342e7b1eb02",
+        "tools/model_check.py": "8a00c7528ef76915dd23df086cbb1a2e3fe69921d125ebbc30e72bf54bd5e6ce",
+        "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047",
+        "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+        "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+        "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+        "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+        "pinwitness/__init__.py": "c0394449c306d18e31aec04db062be554490f0ed0938889ce67e33a6564348c2",
+        "pinwitness/__main__.py": "8bae69ab1ce71ce8c3022230048453a7fa521a6a7ea37d358d938b836fdfd632",
+        "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
+        "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
+        "pinwitness/query.py": "9216be7a3d48226a612a16691fab9efc3b03aabffaf3e0b169c5734167bb0868"
+      }
+    },
+    {
+      "prompts": {
+        "PROMPT": "Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).\nShow me the pin changes. -> changes\nShow me the failed readings. -> log\nHow many tests are needed? -> coverage\nWhere do the multimeter probes go? -> probes\nWhat is the price? -> other\nDid the pin assignments change? -> changes\nWhich pads should I touch? -> probes\nWhat errors are in my measurement log? -> log\nHow many nets are covered? -> coverage\n{q} ->",
+        "BILINGUAL": "Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).\n哪些管脚调整过？ -> changes\n表笔要先接到哪两个测试点？ -> probes\n请检查这份测量记录中的异常项。 -> log\n这份计划检查了多少组连接？ -> coverage\n怎么买元件？ -> other\nWhat changed on this connector? -> changes\nWhich recorded steps failed? -> log\nHow many test pairs are planned? -> coverage\nHow do I place the probes? -> probes\nWhat is the price? -> other\nDid the pin assignments change? -> changes\nWhich pads should I touch? -> probes\nShow the failed readings from my log. -> log\nHow many networks are included? -> coverage\n{q} ->"
+      },
+      "models": {
+        "qwen3": {
+          "correct": 10,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "smol": {
+          "correct": 10,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "granite": {
+          "correct": 8,
+          "raw": [
+            " changes\n\n\n",
+            " coverage\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " probes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "mini": {
+          "correct": 9,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " other\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        },
+        "olmo": {
+          "correct": 10,
+          "raw": [
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n",
+            " changes\n\n\n",
+            " probes\n\n\n",
+            " log\n\n\n",
+            " coverage\n\n\n",
+            " other\n\n\n"
+          ]
+        }
+      },
+      "inputs": {
+        "tools/models.json": "b336aba3d76b7c500a33a53d230d9319d87bf0f3d7b07acbd9b29342e7b1eb02",
+        "tools/model_check.py": "8a00c7528ef76915dd23df086cbb1a2e3fe69921d125ebbc30e72bf54bd5e6ce",
+        "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047",
+        "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+        "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+        "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+        "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+        "pinwitness/__init__.py": "c0394449c306d18e31aec04db062be554490f0ed0938889ce67e33a6564348c2",
+        "pinwitness/__main__.py": "8bae69ab1ce71ce8c3022230048453a7fa521a6a7ea37d358d938b836fdfd632",
+        "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
+        "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
+        "pinwitness/query.py": "e28c4fa00e264afeec7376c89d3676ecd53d4eeb1e617aed1dbff4bd24b10f25"
+      }
+    }
+  ]
+}

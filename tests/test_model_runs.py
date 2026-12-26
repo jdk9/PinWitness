@@ -5,7 +5,7 @@ import json
 import unittest
 
 from pinwitness.__main__ import main
-from pinwitness.query import PROMPT, TOPICS
+from pinwitness.query import PROMPT, BILINGUAL, TOPICS
 from tools import model_check as checks
 
 
@@ -26,7 +26,7 @@ class RecordedRuns(unittest.TestCase):
                 checks.verify(name, hashes, doc)
             for row in doc["results"]:
                 with self.subTest(model=name, question=row["question"]):
-                    self.assertNotIn(row["question"], PROMPT)
+                    self.assertNotIn(row["question"], PROMPT + BILINGUAL)
                     reply = row["reply"].copy()
                     chosen = reply.pop("raw").strip()
                     self.assertEqual(row["exit"], 2 if chosen == "other" else 0)

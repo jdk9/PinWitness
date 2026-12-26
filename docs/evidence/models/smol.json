@@ -17,7 +17,7 @@
     "pinwitness/__main__.py": "8bae69ab1ce71ce8c3022230048453a7fa521a6a7ea37d358d938b836fdfd632",
     "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
     "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
-    "pinwitness/query.py": "8a0256bb9f6d0e1a7552a4f9da56361adb83a2532091422cc65e1805e4ed7de3"
+    "pinwitness/query.py": "e28c4fa00e264afeec7376c89d3676ecd53d4eeb1e617aed1dbff4bd24b10f25"
   },
   "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
   "python": "3.9.6",
@@ -182,13 +182,70 @@
       "language": "en",
       "question": "Show errors in the measurement log.",
       "expected": "log",
-      "exit": 2,
+      "exit": 0,
       "reply": {
-        "topic": "other",
-        "raw": " other\n\n\n",
-        "evidence": null
+        "topic": "log",
+        "status": "blocked",
+        "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+        "board": "b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3",
+        "baseline": {
+          "name": "LineCheck-A",
+          "digest": "d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2",
+          "refs": [],
+          "source": "PCB1.epcb2"
+        },
+        "evidence": {
+          "status": "failed",
+          "failed": [
+            "P012",
+            "W001"
+          ],
+          "pending": [
+            "P001",
+            "P002",
+            "P003",
+            "P004",
+            "P005",
+            "P006",
+            "P007",
+            "P008",
+            "P009",
+            "P010",
+            "P011",
+            "P013",
+            "P014",
+            "P015",
+            "P016",
+            "P017",
+            "P018",
+            "P019",
+            "P020",
+            "P021",
+            "P022",
+            "W002"
+          ],
+          "tested": 2,
+          "mismatches": [
+            {
+              "id": "P012",
+              "a": "J4.4",
+              "b": "J5.3",
+              "expected": "closed",
+              "recorded": "open"
+            },
+            {
+              "id": "W001",
+              "a": "J4.3",
+              "b": "J5.3",
+              "expected": "open",
+              "recorded": "closed"
+            }
+          ]
+        },
+        "text": "测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\n填报 2 步，异常 2 步，待测 22 步。跳过仍属待测。\nP012 J4.4 ↔ J5.3  预期通，填报断\nW001 J4.3 ↔ J5.3  预期断，填报通\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量",
+        "raw": " log\n\n\n"
       },
-      "passed": false
+      "passed": true
     },
     {
       "language": "en",
@@ -355,7 +412,7 @@
       "expected": "probes",
       "exit": 0,
       "reply": {
-        "topic": "changes",
+        "topic": "probes",
         "status": "blocked",
         "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
         "board": "b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3",
@@ -365,96 +422,36 @@
           "refs": [],
           "source": "PCB1.epcb2"
         },
-        "evidence": [
-          {
-            "kind": "swap",
-            "severity": "block",
-            "key": "J5.3",
-            "old": {
-              "key": "J5.3",
-              "ref": "J5",
-              "num": "3",
-              "net": "SDA",
-              "x": 45.72,
-              "y": 6.35,
-              "face": "both",
-              "diameter": 1.75,
-              "hole": 1.0,
-              "evidence": {
-                "component": 251,
-                "designator": 254,
-                "footprint": 255,
-                "pad": 54,
-                "mapping": 249
-              }
-            },
-            "new": {
-              "key": "J5.3",
-              "ref": "J5",
-              "num": "3",
-              "net": "SCL",
-              "x": 45.72,
-              "y": 6.35,
-              "face": "both",
-              "diameter": 1.75,
-              "hole": 1.0,
-              "evidence": {
-                "component": 251,
-                "designator": 254,
-                "footprint": 255,
-                "pad": 54,
-                "mapping": 249
-              }
-            },
-            "partner": "J5.4"
+        "evidence": {
+          "J5.3": {
+            "current": "P012",
+            "previous": "W001",
+            "anchors": [
+              "J4.4",
+              "J4.3"
+            ],
+            "nets": [
+              "SCL",
+              "SDA"
+            ]
           },
-          {
-            "kind": "swap",
-            "severity": "block",
-            "key": "J5.4",
-            "old": {
-              "key": "J5.4",
-              "ref": "J5",
-              "num": "4",
-              "net": "SCL",
-              "x": 45.72,
-              "y": 3.81,
-              "face": "both",
-              "diameter": 1.75,
-              "hole": 1.0,
-              "evidence": {
-                "component": 251,
-                "designator": 254,
-                "footprint": 255,
-                "pad": 55,
-                "mapping": 250
-              }
-            },
-            "new": {
-              "key": "J5.4",
-              "ref": "J5",
-              "num": "4",
-              "net": "SDA",
-              "x": 45.72,
-              "y": 3.81,
-              "face": "both",
-              "diameter": 1.75,
-              "hole": 1.0,
-              "evidence": {
-                "component": 251,
-                "designator": 254,
-                "footprint": 255,
-                "pad": 55,
-                "mapping": 250
-              }
-            },
-            "partner": "J5.3"
+          "J5.4": {
+            "current": "P016",
+            "previous": "W002",
+            "anchors": [
+              "J4.3",
+              "J4.4"
+            ],
+            "nets": [
+              "SDA",
+              "SCL"
+            ]
           }
-        ],
-        "text": "接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量",
-        "raw": " changes\n\n\n"
+        },
+        "text": "双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量",
+        "raw": " probes\n\n\n"
       },
-      "passed": false
+      "passed": true
     },
     {
       "language": "zh",

@@ -17,7 +17,7 @@
     "pinwitness/__main__.py": "8bae69ab1ce71ce8c3022230048453a7fa521a6a7ea37d358d938b836fdfd632",
     "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
     "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
-    "pinwitness/query.py": "8a0256bb9f6d0e1a7552a4f9da56361adb83a2532091422cc65e1805e4ed7de3"
+    "pinwitness/query.py": "e28c4fa00e264afeec7376c89d3676ecd53d4eeb1e617aed1dbff4bd24b10f25"
   },
   "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
   "python": "3.9.6",

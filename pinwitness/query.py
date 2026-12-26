@@ -10,6 +10,22 @@ from .native import BoardError
 
 TOPICS = {"changes": "接口变化", "probes": "双表笔步骤", "log": "测量记录", "coverage": "检查范围"}
 PROMPT = """Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).
+Show me the pin changes. -> changes
+Show me the failed readings. -> log
+How many tests are needed? -> coverage
+Where do the multimeter probes go? -> probes
+What is the price? -> other
+Did the pin assignments change? -> changes
+Which pads should I touch? -> probes
+What errors are in my measurement log? -> log
+How many nets are covered? -> coverage
+{q} ->"""
+BILINGUAL = """Classify each circuit board question as changes (pinout), probes (test points), log (recorded faults), coverage (test counts), or other (unrelated).
+哪些管脚调整过？ -> changes
+表笔要先接到哪两个测试点？ -> probes
+请检查这份测量记录中的异常项。 -> log
+这份计划检查了多少组连接？ -> coverage
+怎么买元件？ -> other
 What changed on this connector? -> changes
 Which recorded steps failed? -> log
 How many test pairs are planned? -> coverage
@@ -17,8 +33,8 @@ How do I place the probes? -> probes
 What is the price? -> other
 Did the pin assignments change? -> changes
 Which pads should I touch? -> probes
-What errors are in my measurement log? -> log
-How many nets are covered? -> coverage
+Show the failed readings from my log. -> log
+How many networks are included? -> coverage
 {q} ->"""
 GRAMMAR = r'root ::= " " ("changes" | "probes" | "log" | "coverage" | "other") "\n"'
 FLAGS = ("--device", "none", "-ngl", "0", "--no-op-offload", "--no-kv-offload",
@@ -41,7 +57,8 @@ def run_model(question, runner, model):
     with tempfile.TemporaryDirectory(prefix="pw-query-") as folder:
         env.update(HOME=folder, USERPROFILE=folder, TMPDIR=folder, TEMP=folder, TMP=folder)
         prompt = Path(folder) / "question.txt"
-        prompt.write_bytes(PROMPT.format(q=question.strip()).encode("utf-8"))
+        template = BILINGUAL if any("\u3400" <= c <= "\u9fff" for c in question) else PROMPT
+        prompt.write_bytes(template.format(q=question.strip()).encode("utf-8"))
         cmd = [str(runner.resolve()), "-m", str(model.resolve()), *FLAGS, "-f", str(prompt)]
         try:
             proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True,
