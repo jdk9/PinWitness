@@ -76,8 +76,18 @@ footer{font-size:13px;color:var(--muted);gap:7px}noscript{display:block;padding:
 .pinFact .mono{font-size:16px}
 .pinFact .quiet{font-size:13px;margin:3px 0}
 .pick button:disabled{opacity:.52;cursor:default}
+.locator{padding:12px 14px;border-radius:12px;border:1px solid #bfd4ca;background:#f7fbf8}
+.locator summary{font-size:15px}.locator .tabs{max-height:112px;overflow:auto;padding:3px}
+.locator .tabs [aria-pressed=true]{background:var(--teal);color:white}
+.locator p{margin:9px 0 1px;font-size:13px}.locator .shiftLine{font-size:14px;font-weight:650}
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px;margin:9px 0}
+.plane{background:#10332f;border-radius:10px;padding:12px 14px;color:white;min-width:0}
+.plane .sheetTitle,.plane .locLine{color:#c4dfd6;font-size:12px}
+.plane .locNet{font-size:17px}.plane .locXY{font:600 13px/1.8 ui-monospace,monospace}
+.plane svg{width:100%;max-height:174px;display:block}.plane .absent{color:#d8e6dd}
+.plane .locLine{margin-top:3px}.locator .quiet{line-height:1.55}
 </style>
-<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span>
+<nav><span class="brand"><svg id="boardMark" viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span>
 <div class="toplinks">@@NAV@@</div></nav>
 <main>
 <div class="top"><div><h1>问板证</h1><p class="lead">用一句话，查换脚、表笔、实测记录或计划。也可以直接输入步骤号或焊盘号。</p></div>
@@ -118,7 +128,7 @@ footer{font-size:13px;color:var(--muted);gap:7px}noscript{display:block;padding:
 <datalist id="padList"></datalist><button id="checkDesign" type="button">对照两版设计</button>
 <div id="designNote" role="status" aria-live="polite"></div></section>
 <section class="box"><h3 id="whyTitle"><span class="dots"></span>为什么选这个主题</h3>
-<p id="why"></p><details id="explain"><summary>看相近例句与分数</summary><ol id="nearest"></ol><div id="scores"></div><p class="quiet">分数用于比较主题，可能为负值，不能当作正确率。例句只帮助选题。</p></details>
+<p id="why"></p><details id="explain"><summary>看相近例句与分数</summary><ol id="nearest"></ol><div id="scores"></div><p class="quiet">检索例句时会比较中英文含义、原句里的接线和装配条件、同语种用词。主题分数由分类器独立计算，可能为负，不能当作正确率。</p></details>
 </section>
 </aside></div>
 <p class="notes">@@NOTE@@ 查询结果不能单独用来放行。</p>

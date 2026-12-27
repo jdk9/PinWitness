@@ -4,15 +4,18 @@ from __future__ import annotations
 from html import escape
 import json
 
-from . import intent, lookup, query
+from . import intent, lookup, placement, query
 from .native import BoardError
 
 
 def selector():
     intent.model()
     model = json.loads(intent.read("intent.json"))
-    patterns = ("UNIT", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE")
+    patterns = ("UNIT", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE", "DEFERRED")
     return dict(model, samples=intent.samples(), terms=list(intent.table("terms.tsv")),
+                kernel=intent.KERNEL_WEIGHTS,
+                retrieval=dict(weights=dict(sorted(intent.MATCH_WEIGHT.items())),
+                               default=intent.MATCH_DEFAULT, percent=intent.MATCH_PERCENT),
                 stop=sorted(intent.STOP), focus=intent.FOCUS, ignore=intent.IGNORE,
                 guards={**intent.bench.patterns(), **{k:getattr(intent,k) for k in patterns}}, roles=intent.ROLES,
                 frames=intent.FRAMES, outside=sorted(intent.OUTSIDE), unavailable=sorted(intent.UNAVAILABLE),
@@ -43,9 +46,11 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
                 work=work, workText=lookup.workload_text(work), pairKeys=lookup.pair_keys(work),
                 consistency=lookup.consistency(work["measurements"]),
                 rule=lookup.REFERENCE_RULE, patterns=lookup.reference_patterns(plan, results, readings),
-                designNote=lookup.DESIGN_NOTE,
+                designNote=lookup.DESIGN_NOTE, positionNote=placement.NOTE,
+                positions={p["key"]:p for p in placement.positions(report, baseline, keys)},
                 visitTexts={p["key"]:lookup.visit_text(work,p["key"]) for p in facts},
-                old=baseline["name"] if baseline else None, plan=plan["id"], face=plan["face"],
+                old=baseline["name"] if baseline else None, partial=bool(baseline and baseline.get("refs")),
+                plan=plan["id"], face=plan["face"],
                 notes=report["notes"], cards=cards, start=start,
                 status=verdict[report["status"]], topics={t:v["evidence"] for t,v in views.items()},
                 texts={t:v["text"] for t,v in views.items()},
@@ -60,13 +65,15 @@ def data(boards, names, *, public=False):
                 label=dict(query.TOPICS, other="范围外", step="步骤查询", pin="焊盘查询"),
                 status=lookup.STATUS, kinds=names, access=lookup.ACCESS,
                 forms=lookup.FORMS, signalForms=lookup.SIGNAL_FORMS, relations=lookup.RELATIONS,
+                spoken=lookup.SPOKEN, rewrites=lookup.SPOKEN_REWRITES,
                 numbers=lookup.NUMBERS, dismiss=lookup.DISMISS, omit=lookup.OMIT_ID,
                 netPair=lookup.NET_PAIR, priorWords=lookup.PRIOR, currentWords=lookup.PRESENT,
                 revision=lookup.REVISION, revArticle=lookup.REV_ARTICLE, pinRole=lookup.PIN_ROLE,
                 padPair=lookup.PAD_PAIR, pairSeparator=lookup.PAIR_SEPARATOR,
                 connector=lookup.CONNECTOR, pinNote=lookup.PIN_NOTE, unbound=lookup.UNBOUND,
                 padClaim=lookup.PAD.pattern+lookup.PIN_NOTE,
-                pairLink=lookup.PAIR_LINK, stepBefore=lookup.STEP_BEFORE, stepAfter=lookup.STEP_AFTER,
+                pad=lookup.PAD.pattern, padList=lookup.PAD_LIST,
+                stepBefore=lookup.STEP_BEFORE, stepAfter=lookup.STEP_AFTER,
                 stepNote=lookup.STEP_NOTE,
                 designValue=lookup.DESIGN_VALUE, noDirect=lookup.NO_DIRECT,
                 designLimit=lookup.DESIGN_LIMIT,

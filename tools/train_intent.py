@@ -108,7 +108,8 @@ def main():
             approx = (dot(row, w) + m.RIDGE*w[i]) / m.SCALE
             if not math.isclose(target, approx, abs_tol=0.0001):
                 raise ValueError(f"Poor fit of the linear system at {i}/{topic}")
-    doc = dict(labels=m.LABELS, scale=m.SCALE, inputs=m.source_hashes(), features=keys, weights=weights)
+    doc = dict(labels=m.LABELS, scale=m.SCALE, inputs=m.source_hashes(), features=keys,
+               conditions=m.example_conditions(rows), weights=weights)
     payload = (json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
     if args.out:
         with args.out.open("xb") as f:

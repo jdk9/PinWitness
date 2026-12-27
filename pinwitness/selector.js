@@ -2,6 +2,7 @@
 function makeSelector(spec) {
   "use strict";
   const {labels, scale, samples, features, weights, guards} = spec;
+  const [linear, quadratic, lexicalWeight, interaction] = spec.kernel;
   const han = /[\u3400-\u9fff]/;
   const matches = (values, names) => names.some(k => values.has(k));
   const esc = word => word.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
@@ -37,7 +38,7 @@ function makeSelector(spec) {
     text = text.replace(pattern.NO_PARTS, " ").replace(pattern.OFF, " ").trim() || text;
     text = text.split(focusOn).pop().trim() || text;
     const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
-      .filter(x => x.trim() && !spec.ignore.some(w => x.trim().startsWith(w)));
+      .filter(x => x.trim() && !spec.ignore.some(w => x.trim().startsWith(w)) && !pattern.DEFERRED.test(x.trim()));
     return keep.join(" ").trim() || text;
   }
   function powered(text) {
@@ -47,7 +48,7 @@ function makeSelector(spec) {
   function concepts(text) {
     const found = new Set();
     for (const [key, re] of rules) if (key !== "live" && re.test(text)) found.add(key);
-    if (powered(text)) found.add("live");
+    if (powered(text.replace(pattern.CLEARED," ").replace(pattern.UNLINKED," "))) found.add("live");
     if (pattern.CODE.test(text) && pattern.OUTCOME.test(text) && !pattern.EXPECTED.test(text)) {
       found.add("record"); found.add("observed");
     }
@@ -132,21 +133,64 @@ function makeSelector(spec) {
     for (const [key,w] of values) values.set(key, w/length);
     return values;
   }
+  // Each example has a translation. Only the pair's unlabelled concepts
+  // contribute to the matching profile. Keep actual example text monolingual.
+  const match = spec.retrieval;
+  const weight = key => match.weights[key] ?? match.default;
+  function attributes(whole) {
+    const result=[];
+    // These expressions have a global flag for replacement. Never let their
+    // previous lastIndex affect the next question.
+    const present = re => whole.search(re)!==-1;
+    if (present(pattern.NO_PARTS) || present(pattern.NOT_MOUNTED)) result.push("partsRemoved");
+    if ([pattern.UNLINKED,pattern.CLEARED,pattern.OFF,pattern.POWER_OFF_NOTE].some(present)) result.push("powerOffNote");
+    const conditions=whole.replace(pattern.NOT_MOUNTED," ").replace(pattern.NO_PARTS," ");
+    if (pattern.LEFT_INSTALLED.test(whole)) result.push("stillFitted");
+    if (pattern.ASSEMBLY.test(conditions) || pattern.INSTALLED.test(conditions) || pattern.ON_BOARD.test(conditions) ||
+        pattern.MOUNTED.test(conditions) || pattern.FIXED_PARTS.test(conditions)) result.push("partsFitted");
+    const supplied=whole.replace(pattern.CLEARED," ").replace(pattern.UNLINKED," ");
+    if (pattern.NOT_ISOLATED.test(whole) || powered(supplied) || pattern.ENERGIZED_PATH.test(supplied))
+      result.push("notIsolated");
+    if (pattern.CONNECTED.test(supplied) || pattern.ATTACHED.test(supplied) || pattern.ATTACHED_EQUIPMENT.test(supplied))
+      result.push("equipmentAttached");
+    return result;
+  }
+  const profiles=[];
+  for (let i=0; i<samples.length; i+=2) {
+    const mass=new Map();
+    for (const j of [i,i+1]) {
+      for (const key of new Set([...features[j],...spec.conditions[j]]))
+        mass.set(key,(mass.get(key) || 0)+weight(key));
+    }
+    let norm=0;
+    for (const [k,v] of mass) norm+=v*v/weight(k);
+    profiles.push({mass,norm});
+  }
   const data = samples.map(([q, label, lang], i) => ({
-    q, label, lang, keys: new Set(features[i]), lex:lexical(focus(q)), alpha:weights[i]
+    q, label, lang, keys: new Set(features[i]), lex:lexical(focus(q)), alpha:weights[i], profile:profiles[i>>1]
   }));
   const descending = (a,b) => b[0]-a[0] || (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0);
   function classify(raw) {
     const q = validate(raw), lang = han.test(q) ? "zh" : "en", text = focus(q);
     const keys = concepts(text), words = lexical(text), scores = labels.map(() => 0), near = [];
+    const state=attributes(normalize(q)), query=new Set([...keys,...state]);
+    let norm=0;
+    for (const key of query) norm+=weight(key);
     for (const sample of data) {
       let hits = 0, cosine = 0;
       for (const name of keys) if (sample.keys.has(name)) hits++;
       const concepts = hits ? hits / Math.sqrt(keys.size * sample.keys.size) : 0;
       for (const [word, weight] of words) cosine += weight * (sample.lex.get(word) || 0);
-      const similarity = .40 * concepts + .15 * concepts ** 2 + .35 * cosine + .10 * concepts * cosine;
+      const similarity = linear * concepts + quadratic * concepts ** 2 +
+                         lexicalWeight * cosine + interaction * concepts * cosine;
       for (let j=0; j<scores.length; j++) scores[j] += similarity * sample.alpha[j];
-      if (lang === sample.lang && q !== sample.q) near.push([+similarity.toFixed(6), sample.q, sample.label]);
+      if (lang === sample.lang && q !== sample.q) {
+        let shared=0;
+        for (const key of query) shared+=sample.profile.mass.get(key) || 0;
+        const semantic=shared ? shared**2/(norm*sample.profile.norm) : 0;
+        const rank=(match.percent*semantic+(100-match.percent)*cosine)/100;
+        near.push([+rank.toFixed(6),sample.q,sample.label]);
+      }
     }
     const ranked = labels.map((name,i) => [+(scores[i]/scale).toFixed(8), name]).sort(descending);
     let choice = ranked[0][1], reason = "classified";
@@ -157,18 +201,14 @@ function makeSelector(spec) {
       choice = "other"; reason = "insufficient";
     }
     if (matches(keys,spec.unavailable)) { choice = "other"; reason = "out-of-scope"; }
-    const whole = normalize(q), conditions = whole.replace(pattern.NOT_MOUNTED," ").replace(pattern.NO_PARTS," ");
-    if (pattern.LEFT_INSTALLED.test(whole) || pattern.ASSEMBLY.test(conditions) || pattern.INSTALLED.test(conditions) ||
-        pattern.ON_BOARD.test(conditions) || pattern.MOUNTED.test(conditions) || pattern.FIXED_PARTS.test(conditions)) {
+    if (state.includes("stillFitted") || state.includes("partsFitted")) {
       choice = "other"; reason = "assembled";
     }
-    const supplied = whole.replace(pattern.CLEARED," ").replace(pattern.UNLINKED," ");
-    if (pattern.NOT_ISOLATED.test(whole) || powered(supplied) || pattern.CONNECTED.test(supplied) ||
-        pattern.ATTACHED.test(supplied) || pattern.ENERGIZED_PATH.test(supplied) || pattern.ATTACHED_EQUIPMENT.test(supplied)) {
+    if (state.includes("notIsolated") || state.includes("equipmentAttached")) {
       choice = "other"; reason = "powered";
     }
     near.sort(descending);
     return {choice, reason, ranked, nearest:near.slice(0,3)};
   }
-  return {classify, validate, normalize, focus, concepts};
+  return {classify, validate, normalize, focus, concepts, attributes};
 }

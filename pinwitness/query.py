@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import os
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
 from .native import BoardError
-from . import intent, lookup
+from . import intent, lookup, placement
 
 TOPICS = {"changes": "接口变化", "probes": "双表笔步骤", "log": "测量记录", "coverage": "检查范围"}
 GRAMMAR = r'root ::= " " ("changes" | "probes" | "log" | "coverage" | "other") "\n"'
@@ -249,6 +250,28 @@ def explain_choice(args, reply, choice, raw):
             reply["route"]["modelPrompt"] = prompt(args.question, choice, no_hint=args.no_hint)
 
 
+def coordinates(args, reply, result, baseline, ids):
+    """Never expand an unbound question to other pads. The log has no measured XY."""
+    if not args.xy and (args.json or not (args.pin or args.step or
+            (args.question and re.search(
+                r"坐标|位移|挪了|平移|偏移|多少毫米|几毫米|(?<![a-z])(?:xy|coordinates?|displacements?|mm|millimet(?:er|re)s?)(?![a-z])",
+                intent.focus(args.question))))):
+        return
+    keys = list(dict.fromkeys(ids))
+    if not keys:
+        raise BoardError("请指定要对照坐标的焊盘或步骤，如 --pin J5.3 --xy 或 --step W001 --xy")
+    rows = placement.positions(result, baseline, keys)
+    if args.json:
+        reply["positions"] = rows
+        reply["positionNote"] = placement.NOTE
+    else:
+        lines = [placement.NOTE, *(p["text"] for p in rows)]
+        if "guide" in reply:
+            reply["guide"].extend(lines)
+        else:
+            reply["text"] += "\n" + "\n".join(lines)
+
+
 def respond(args, result, readings, names, verdict, recorded=None, baseline=None):
     """Resolve the requested view. A failed external run cannot silently become a local win."""
     pins = args.pin
@@ -261,9 +284,12 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         if args.runner or args.model:
             raise BoardError("--design-pair 直接按焊盘号查询，无需指定模型")
         reply = design_answer(result, baseline, args.design_pair)
+        coordinates(args, reply, result, baseline, args.design_pair)
         print(json.dumps(reply,ensure_ascii=False) if args.json else reply["text"])
         return 0
     if args.net_pair:
+        if args.xy:
+            raise BoardError("--net-pair 没有唯一的焊盘位置，请使用 --step 或 --pin 查询坐标")
         if args.runner or args.model:
             raise BoardError("--net-pair 直接按网名查询，无需指定模型")
         data=lookup.workload(result,readings)
@@ -289,6 +315,7 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
             counts=lookup.workload(result,readings)
             reply["summary"]=[lookup.visit_text(counts,p["key"]) for p in reply["evidence"]]
             reply["text"]+="\n"+"\n".join(reply["summary"])
+        coordinates(args, reply, result, baseline, (item["key"] for item in reply["evidence"]))
         print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
         return 0
     if exact:
@@ -296,6 +323,7 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
             raise BoardError("--step 直接按当前计划查询，无需指定模型")
         rows = lookup.cards(result, (lookup.step_id(s) for s in exact), readings, recorded)
         reply = lookup.exact(result, rows)
+        coordinates(args, reply, result, baseline, (p["key"] for row in rows for p in row["pins"]))
         print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
         return 0
     topic, raw, choice = choose(args.topic, args.question, args.runner, args.model, no_hint=args.no_hint)
@@ -312,6 +340,7 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         free = lookup.unplanned_design(args.question, result, baseline)
         if free:
             reply = design_answer(result, baseline, free, unplanned=True)
+            coordinates(args, reply, result, baseline, free)
             if raw is not None:
                 reply["raw"] = raw
             explain_choice(args, reply, choice, raw)
@@ -383,6 +412,9 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
     if args.explain or choice:
         reply.update(supplement(args.question, topic, result, readings, recorded, baseline,
                                 rows, reply.get("pins")))
+    selected = [p["key"] for p in reply.get("pins", ())]
+    selected.extend(p["key"] for row in rows for p in row["pins"])
+    coordinates(args, reply, result, baseline, selected)
     if args.json:
         print(json.dumps(reply, ensure_ascii=False))
     else:

@@ -30,8 +30,10 @@ def digest(path):
 
 def sources(root, version):
     files = list(ENGINE) + (list(LOCAL) if version == "after" else [])
-    if version == "after" and (root/"pinwitness/bench.py").is_file():
-        files.append("bench.py")
+    if version == "after":
+        for module in ("bench.py", "placement.py"):
+            if (root/"pinwitness"/module).is_file():
+                files.append(module)
     paths = [root / "pinwitness" / file for file in files] + [root / LOG]
     for project in (A, B):
         paths.extend(sorted(p for p in (root/project).rglob("*") if p.is_file() and not p.name.startswith(".")))

@@ -77,7 +77,7 @@ def expected_scope(scene):
     raise ValueError("Unknown board")
 
 
-def context(scene, *, argv=None, expected=None, options=None, scope=None):
+def context(scene, *, argv=None, expected=None, options=None, scope=None, moved=()):
     argv=argv or field.BOARDS[scene]
     valid,progress=expected or facts(scene)
     current, base=(native.load(ROOT/argv[i]) for i in (0,2))
@@ -110,11 +110,11 @@ def context(scene, *, argv=None, expected=None, options=None, scope=None):
         p=board.pads[key]
         return dict(net=p.net,source=board.source,line=p.evidence["mapping"])
     hidden=set(views["coverage"][1]["evidence"]["hidden"])
-    swaps={x["key"] for x in views["changes"][1]["evidence"]}
+    swaps={x["key"] for x in views["changes"][1]["evidence"] if x["kind"]=="swap"}
     for key in current.pads:
         state = "unassigned" if not current.pads[key].net else "hidden" if key in hidden else "accessible"
         expected=dict(key=key,prior=source(base,key),current=source(current,key),compared=True,
-                      changes=["swap"] if key in swaps else [],access=state,
+                      changes=(["swap"] if key in swaps else [])+(["moved"] if key in moved else []),access=state,
                       steps=[s["id"] for s in steps if key in (s["a"],s["b"])])
         if index[key]!=expected:
             raise ValueError(f"{scene}: pin facts changed for {key}")

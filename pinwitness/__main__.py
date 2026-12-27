@@ -79,6 +79,7 @@ def parser():
                      help="按自然语言选题后，在查询具体证据前将选题记录写入标准错误流")
     ask.add_argument("--log", type=Path, help="同一计划导出的测量记录")
     ask.add_argument("--explain", action="store_true", help="附加待测编号、网名或内置分类器选择依据")
+    ask.add_argument("--xy", action="store_true", help="附上选中焊盘或步骤两端的原图毫米坐标、位移和来源行")
     ask.add_argument("--json", action="store_true", help="以 JSON 输出主题和证据")
     ask.add_argument("--no-diagnose", dest="diagnose", action="store_false", help="对照未启用双参照的计划")
     scan.add_argument("--strict", action="store_true", help="将需复核项也作为失败处理")

@@ -25,7 +25,12 @@ class Regressions(unittest.TestCase):
         self.assertEqual([pin["key"] for pin in doc["results"][11]["reply"]["pins"]],["J5.4"])
         self.assertEqual([row["id"] for row in doc["results"][18]["reply"]["detail"]],["P012"])
         details=doc["results"][3]["reply"]["detail"]
-        self.assertEqual([r["id"] for r in details],["P016","W002"])
+        # The question asks for the matching SDA contact on J4. The adjacent
+        # SCL isolation row W002 would answer a different question.
+        self.assertEqual([r["id"] for r in details],["P016"])
+        self.assertEqual([(p["key"], p["net"]) for p in details[0]["pins"]],
+                         [("J4.3","SDA"),("J5.4","SDA")])
+        self.assertEqual(details[0]["expected"], "closed")
         details[0]["expected"]="open"
         with self.assertRaises(ValueError):
             holdout.verify(tag,doc,cases,hashes,views)

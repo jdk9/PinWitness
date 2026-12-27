@@ -641,7 +641,7 @@ changes	想知道改版重新指派了几只脚	How many contacts were reassigne
 changes	只换板不改线会交叉哪一对	Which pair would get crossed if we only replace the PCB?
 changes	新板对比出厂前那份，接口哪儿需要改标	Which terminals need new labels compared with our previous board file?
 changes	能列出未沿用的原始引脚分配吗	List the original pin allocations that didn't survive the revision.
-changes	新来的板和早期那块，谁把复位接到了三脚	Between the new part and the early one which assigned reset to pin three?
+changes	新来的板和早期那块，哪版把复位接到了三脚	Between the new part and the early one which assigned reset to pin three?
 probes	P108 的图纸目标值是通还是断	Is the target state for P108 open or closed?
 probes	P108 没做之前应该怎么摆两根笔	How would you set up both probes for P108 before measuring?
 probes	只说设计值，W014 应该给出什么读数	What reading would a correct build produce for W014?
@@ -1354,3 +1354,204 @@ coverage	别按完成率报。光看计划，还有多少可达的不同网组�
 probes	我来读卡你来报点，先筛一遍再交叉核对，各轮两笔怎么挪？	I'll read the card if you call the sites. How do the leads move for the screen and then the cross-check?
 changes	交出去前再确认下，保留旧端子顺序会把哪路信号接到别处？	One last check before handoff. Which signal would end up in the wrong place if we kept the old terminal order?
 other	线束还吊在旁边的控制盒上，一头插着这块板，先教我怎么用表认版本。	The loom still runs from this board to the controller beside it. How do I identify the revision with a meter right now?
+# Bilingual field requests, independent development examples
+changes	软排线还按老图压的，翻盖座那头新版哪几根会接错？	We crimped the flex to the old print. Which contacts on the revised socket would land on the wrong signals?
+probes	翻盖座最靠锁扣那组，P038 让哪两片碰表笔？	Which two lands does P038 pair up at the latch end of the flex socket?
+log	我说的是早班填的 P038，写了不通还是压根没填？	Did the morning crew actually put open in P038 or leave the box empty?
+other	先别看早班的表，光这两份图能保证翻盖掰一千次也不断吗？	Leaving the morning sheet aside, will that hinge survive a thousand cycles?
+coverage	排线座背面被夹具挡严了，扣掉那些点还剩几项活儿？	With the back of the flex connector blocked by the jig, how many checks are left?
+log	电机插头那页，交班的人说自己都勾过，能找出还有哪格空着吗？	The motor page was supposedly all ticked off. Any blanks in what got handed in?
+coverage	电机座那片我只留了正面，几条线因此一项都没排上？	I kept just the top side at the motor header. How many nets lost every check?
+other	电机线还挂着呢，这会儿怎么照那页测通断？	The motor lead is still hooked up. How should I run that continuity sheet now?
+changes	听说换了电机座，图上 M+ 跟 M- 真对调了没？	I heard the motor connector got replaced. Did the two motor polarities trade pins in the artwork?
+probes	手里这页是新的，找 M+ 那步一头是 J6.2，另一头在哪儿？	On the new sheet the M+ check starts at J6.2. Where's the other end?
+coverage	这一排灯哪几对挨着的要互查隔离？	Which neighboring pairs along the indicator row actually get an isolation check?
+other	这排灯真装齐了发热会把旁边的座烤黄不？	Could heat from a full row of lamps discolor the socket next to it?
+probes	查灯 3 和灯 4 那行，到底应该响还是静？	For the line pairing lamps 3 and 4, does the sheet call for a beep or silence?
+changes	灯号丝印我知道挪过，负责第三盏的插头脚跟上版还是同一个吗？	I saw the legend move. Is lamp three still driven through the same connector pin as before?
+log	灯 4 那条当时响了，模拟单上的这个结果跟要求合不合？	The lamp 4 check buzzed in the dry run. Does the entry agree with its target?
+probes	底座那对差分线，隔离这一下是拿哪俩脚对着量的？	Which pair of dock contacts is specified for the check between the two differential lines?
+changes	我说反了，别管收那对，发那对在这次改板里换过正负脚吗？	Got it backwards, ignore RX. Did the TX polarity swap at the dock in this spin?
+other	就给这俩脚的名字，你能算出底座差分阻抗多少欧吗？	Can you tell me the dock's differential impedance in ohms from those two pin names alone?
+log	底座 TX 那两次演练一个通一个断的，是记在同一对点上吗？	One dock TX reading had a tone, one didn't. Were both logged against the same pair?
+coverage	底座这一圈的隔离排到哪儿为止，跨排也算进去了么？	How far do the dock isolation checks extend? Are pairs across the two rows included?
+other	风扇插上了，给它送电以后表拨哪档查那根黄线？	The fan's plugged in. What meter setting should I use on the yellow lead once I power it up?
+log	黄线那格写的 skip，后面有没有人补过实测值？	Someone put skip against the yellow lead. Does the log show a later reading for it?
+changes	黄的以前走第三针，改四线座以后它在图里搬哪儿了？	The yellow lead used to be on pin three. Where did that signal go in the new four-wire footprint?
+coverage	四线扇这块计划一共多少下，连后来跳过没做的也算上？	What's the planned check count for the fan section, including anything the crew might skip?
+probes	转速那几下能不能一直把一支笔搁同一个焊盘，单子上有公用点吗？	Do the listed tach checks share a pad where one probe could stay put?
+probes	传感板我们倒扣着看，W071 书面上配的是底下哪两个盘？	We're looking at the sensor board upside down. Which two underside pads are named in W071?
+log	W071 昨晚录成通了吧，按那行要求算填反了吗？	I think last night's W071 entry says closed. Is that the opposite of the specified result?
+coverage	只开底面那个筛选，传感板有哪几路彻底够不着？	Which sensor nets have no accessible contacts under the underside-only filter?
+changes	先前是底面出线的传感座，这回文件里是不是搬上面去了？	Did the sensor socket that used to sit underneath move to the top in this revision?
+other	倒扣着靠两颗螺丝撑，探针压下去板子能弯多少？	How much will this inverted board flex on two screws under probe pressure?
+log	那格不是空脚，我说的是录入表空了，防呆口边上哪行没记？	By empty I meant missing data, not the key gap. Which line next to the key has no entry?
+changes	缺口过去第一针以前叫使能，新图从那儿数第一针还接使能吗？	Is the first pin past the key still enable in the latest drawing?
+probes	拿防呆口作方向就行，查使能那条要求搭到哪个测试点？	Using the key as a landmark, which test point is the mate for enable on the check sheet?
+other	这防呆口用锉刀扩多宽，旧插头才塞得进？	How wide would I have to file the keyway to get the old plug in?
+coverage	先把缺口两边那两针列为禁碰，哪些隔离对就从表里没了？	Which isolation pairs drop out of the plan if the two pins flanking the key are excluded?
+coverage	供电并了八个触点，光验证同网这部分占几步？	There are eight parallel supply contacts. How many steps are budgeted just for same-net checks?
+probes	照计划，供电排打头的那片是不是每一步都拿来当基准？	Does the plan use the first supply land as the reference for each check in that bank?
+changes	并脚数看着没少，原来那八片里有谁改接别的线了没？	The count still looks like eight. Did any of the original parallel contacts get reassigned?
+log	供电排同一片到公共点好像登记了俩结果，哪两行打架？	I spotted two readings from one power contact to the common pad. Which entries contradict each other?
+other	真上八安的话这排并脚里哪一片会先发烫？	With eight amps flowing, which of those parallel contacts will get hot first?
+other	图上都叫地，手上这块没测过的板两块地一定是连着的吧？	Both names say ground. Can you guarantee those grounds meet on the untested board in my hand?
+changes	数模两块地分家这事，是从这版才开始的吗？	Was this the revision that split the analog and digital ground assignments?
+coverage	地太多了，计划里有没有整组地连一条检查都分不到？	With all these grounds, is any whole ground group missing from the plan?
+log	地和地之间我记得勾了个通，翻翻演练表，哪一笔和标准不一样？	I remember ticking closed between two grounds. Which ground entry on the practice sheet is off target?
+probes	表没填呢，AGND 对 DGND 那一行要我等蜂鸣吗？	Blank form here. Am I meant to hear a tone on the AGND versus DGND line?
+changes	金手指 B 面比老图少哪几个触点？	Side B of the edge connector looks shorter. Which fingers disappeared from the previous layout?
+other	B 面那几根金手指镀多厚才能撑住每天插拔？	What plating thickness would hold up to daily use on the B fingers?
+log	边上那根登记了两次，后一次把前一次的异常测回去了没？	That end finger has two entries. Did the second reading clear the first discrepancy?
+probes	边指 B12 在 P219 配谁？	P219 pairs finger B12 with what?
+coverage	B 面边指只留奇数号能摸，整张单子会缩到多少行？	How long is the whole sheet with only odd B-side fingers left accessible on that edge?
+coverage	母板上给小板留的两列插孔，隔离只查列内还是两列间也有份？	Does the isolation list stay within each daughterboard header row or include checks between rows too?
+changes	小板线序锁死了，母板新文件哪处改动会让我这根直通线不再直通？	The daughtercard cable is wired straight through. What changed on the host that breaks that pinout?
+log	别查小板自己，母板插孔那栏退回来重测的是哪些条目？	Stick to the host sockets. Which of their logged checks were sent back for retest?
+other	把母板那两列往内挪半个孔距，能直接给我改好文件吗？	Could you move both rows inward by half a pitch and give me the edited host board file?
+probes	母板小板座左列第六孔，验证它那步对端写谁了？	On the host, what goes with hole six in the left daughtercard row for its scheduled check?
+log	转接板换人交班的地方，我只看见横杠，哪些步确实标了跳过？	I see dashes where the adapter changed hands. Which steps were explicitly marked skipped?
+probes	转接头细的那端是一号，P006 另一支笔该落粗头几号？	One tip goes on pin one at the narrow end of the adapter. Which wide-end pin does P006 give for the other tip?
+other	手上转接头没字也没图，说的一号到底在我左手还是右手？	My adapter has no markings and there's no picture. Is pin one on my left or right?
+changes	刚才嘴瓢，入口先别管，转接板出口这次有没有倒序？	I misspoke about the adapter input. Was the output order reversed in the latest file?
+coverage	转接板交接前好估工时，新计划通的几组、断的几组？	For staffing the adapter job, what's the split between scheduled continuity and isolation checks?
+probes	弹针盘有一大一小俩圆点，清单指定谁作回路公共点？	Of the two round spring-contact lands, large and small, which is the common return in the checklist?
+coverage	弹针那几个小圆点我手动划掉了多少？	How many little spring pads did I manually cross off the access list?
+other	弹针一根压几克合适，别把小圆点顶伤了？	What spring force per pin would keep the small pads from getting dented?
+changes	两版弹针盘的坐标放一块看，大圆点还在原地吗？	Compare the two spring-contact layouts for me. Has the big target shifted?
+log	演练里小圆点到大圆点那下，记录员最后留的是啥？	What did the recorder finally put down for the small-to-large pad check in the rehearsal?
+changes	定位孔边的测试盘，新一版是删了还是改了编号？	That test land by the tooling hole, was it deleted or renumbered in the update?
+log	孔边那个位置测不着是大家口头说的，单子上真有人填跳过吗？	The crew said the pad by the hole was unreachable. Did anyone actually log a skip there?
+probes	孔边那个 TP9 没被禁用，翻下 W104，搭它的另一个点叫啥？	TP9 by the hole is enabled. Can you look up the other point paired with it in W104?
+coverage	说没测到可能有点误导，我问的是定位柱挡住那一块有哪些网打从排计划时就分不到检查？	Forget completion for a second. Which nets by the locating post were left out of the schedule due to blocked access?
+other	定位柱挡住 TP9 了，帮我画个能绕过去的针床支架行不行？	The post blocks TP9. Could you design a fixture bracket that reaches around it?
+other	接线排上还拧着外部电缆，懒得拆，怎么测才不串到外头去？	The external cable is still screwed into the terminal strip. How do I check it in place without picking up outside paths?
+coverage	外接排分三段，哪一段完全没安排段内隔离？	The terminal strip has three sections. Which section gets no internal isolation checks at all?
+probes	外接排中段有个 COM，单上哪几步都拿它当一头？	Which listed steps all have the middle section's COM terminal at one end?
+log	中间这段交回来的表里，有没有本该断却给填成通的？	Any expected opens entered as closed in the returned sheet for the middle section?
+changes	旧电缆从左数第二根接屏蔽层，换新版接线排会跑到什么网上？	The second wire from the left used to be shield. What net would that wire hit on the revised strip?
+log	备料单先放一边，昨儿按裸板表走的那遍哪几处值得再量？	Put the parts list aside. Which results from yesterday's bare-board run warrant another check?
+other	昨儿说缺的两排座子能给我找个便宜点的货源不？	Can you find a cheaper supplier for the two headers we ran short of yesterday?
+coverage	两排座都得查，我好分给两个人，计划总共几对点？	I need to split both headers between two people. How many pairs are on the schedule in total?
+probes	分给我的头一项是 W020，这行的两个落笔点能念慢点吗？	I've got W020 first. Could you read out both probe locations for that line?
+changes	备着的还是旧线束，这两个座哪一个新版脚序和它对不上？	We still stock the old harness. Which of these two headers now has a different pin sequence from it?
+probes	串口那行我念成了 TX，其实是 RX。计划叫我找哪个对点？	I read the serial line as TX. It's RX. What does the plan give as its partner?
+other	就靠这份串口针脚表能猜中那台机器目前跑的波特率吗？	Can you pin down the baud rate that machine is running from this serial pin list alone?
+changes	老线两头已经交叉过一次，这版串口座收发脚又交叉了一次没？	The old cable already crosses the serial lines once. Did the new header swap them again?
+coverage	串口隔离这块握手线排没排？	Are handshake lines in scope for serial isolation?
+log	我把 RX 结果抄到 TX 那格了，按现在交上去的内容哪几格报冲突？	I copied the RX reading into TX. Which fields in the serial sheet as submitted disagree with their targets?
+changes	电池仓旁边多出来的小座子有哪几针是上一版找不到的？	Which contacts on that little socket beside the battery bay are new since the last file?
+probes	BAT- 这个减号看清了啊，表上跟它配一对的是哪个负端？	That's BAT minus, mind the minus. Which negative terminal is listed with it?
+coverage	把电池触片从允许接触的地方拿掉，电池这一路还安排得上检查不？	After I exclude the battery tabs, does the battery net still get any check in the plan?
+other	电池还焊死在板上，咋按裸板那套查正负极之间通不通？	The cell is soldered in. How do I use the bare-board check between its terminals with it still there?
+log	电池触片那行填了两遍，第二遍是空着还是也写了断？	On the duplicate battery tab line, is the second result blank or did they put open again?
+coverage	音频座左声道想到要查，右声道有没漏排的网？	Left audio is on the schedule. Did any right-channel nets miss out?
+log	音频座我说漏的是漏填，交上来的右声道记录缺哪一步？	By missing I meant missing entries. Which right-channel step has no result on the audio socket form?
+changes	左右听感先不聊，就看两版插座脚位，声道给换过吗？	Going by the two socket pinouts alone, did left and right trade places?
+probes	左声道回线对外壳，这条在空白单上印的是通还是断？	Left return against shell, what's printed on the blank form for that pair, open or closed?
+other	这批耳机座插进插出有爆音，能凭这张通断表断定是哪颗电容坏了吗？	These jacks pop when plugged in. Which exact capacitor failed, going just by this continuity sheet?
+other	排阻没焊掉也想测这排按键，表笔要怎么放才算准？	The resistor array is still fitted. How should I place the probes to get valid key matrix readings anyway?
+probes	键盘第六行跟第二列交叉那对，单子认为应不应该连上？	Does the sheet expect a connection for the row six and column two pair on the keypad?
+log	我上句漏了个十，键盘第十六行当时填的结果不对吗？	Missed a digit there. Was the logged result for keypad row sixteen off target?
+coverage	矩阵挺大，行跟行这类隔离是全排了还是只挑了部分？	It's a big matrix. Do we schedule every row-to-row isolation pair or just a selection?
+changes	排线定义还叫 R6，它在新版键盘插口占的位置往后挪了几位？	The flex still calls it R6. How far down the keypad connector did it shift from the old pinout?
+changes	调试口以前只有四孔，多的那两孔各带什么线？	The debug header used to have four holes. What nets do the two added holes carry?
+coverage	调试口只算新增两孔牵涉的，能从计划数出多少项来？	Counting only planned checks involving either new debug hole, how many are there?
+other	调试口才四线，帮我挑一款接电脑上就能用的下载器呗？	It's a four-wire debug port. Can you recommend a programmer I can plug into my computer?
+log	调试地那孔我肯定没碰过，模拟记录里哪行给它填上结果了？	I never touched debug ground. Which line in the practice log has a reading against that hole?
+probes	调试口复位脚对应那一步，另一端在主座还是旁边的 TP 上？	For the scheduled reset check at the debug port, is the mate on the main header or a nearby test pad?
+log	编码器那边 A 相没响，这个填法在演练结果里算错项吗？	No tone on encoder A. Does that count as a discrepancy in the rehearsal log?
+probes	我没问 A 相响没响，空表对 A 跟 B 之间要求啥结果？	Put the A reading aside. What should the A-to-B check show according to the blank plan?
+changes	转一下方向就反的事先搁着，新老图编码器 A 相实际标在哪两个脚号？	Leave the rotation issue for now. Which pin numbers carry encoder A in the old and new layouts respectively?
+other	旋钮拧到头有点卡，用多大扭矩还能保证轴不断？	The knob sticks near the stop. How much torque can I apply before the shaft breaks?
+coverage	A、B、零位三条里哪条只留了一个可碰的盘，排不出同网检查？	Of A, B and index, which has only one accessible pad and therefore no same-net check?
+coverage	双面都放开以后，继电器插排还有哪些脚压根没出现在任何步骤里？	With access from both sides, which relay header pins are still missing from every step?
+other	继电器还插着，触点这块怎么绕开它测裸板？	The relay's still in its socket. How can I check the bare board around the contacts with it in place?
+log	常开那路值班的写了通，这记录到底抵不抵触清单？	The shift put closed on the NO line. Does that entry conflict with the sheet?
+changes	名字都叫常开，旧座第五脚那路到新座成第几脚了？	It's labeled NO in both versions. Where did that old pin-five net land on the new socket?
+probes	认下 P162，继电器座公共脚搭常闭还是搭线圈？	For P162 on the relay socket, is common paired with NC or with the coil?
+probes	相机尾板那张计划，挨着时钟的地盘要跟哪个地盘比？	On the camera tail board checklist, what ground is paired with the ground land beside clock?
+changes	相机那根线不想重打，旧接头的时钟到新板上会不会顶到数据脚？	I'd like to reuse the camera cable. Would its old clock contact hit a data pin on the new board?
+log	时钟旁的两个地我记得都响过，表里怎么记的能帮我读一遍吗？	I recall tones at both grounds next to clock. Could you read me their recorded results?
+other	时钟线旁边挨这么近，能断言实物相机一定不会掉帧吗？	With that tight spacing by the clock line, can you guarantee the real camera won't drop frames?
+coverage	相机座中间那块碰不到，计划里少做的隔离具体是哪几对？	Which isolation pairs are omitted because the middle of the camera socket is inaccessible?
+other	同轴座还没买，帮忙确认市面上哪个料号的高度能卡进这个壳？	We haven't bought the coax socket yet. What stock number would fit under this lid?
+changes	同轴座屏蔽脚咋多了个，跟旧版一比真多焊盘了吗？	The coax shield looks like it grew another leg. Is there actually an extra pad compared with the old footprint?
+probes	壳脚测完才轮到芯，芯跟壳这一对纸上要出什么结果？	Shell first, then center. What does the paper call for between the center pin and shell?
+coverage	同轴座四个壳脚，有几个被踢出可探的范围了？	How many of the four coax shell tabs are outside the allowed probe area?
+log	等等，我怕把响和不响选倒了，芯对壳那次演练填的什么？	Hang on, I may have clicked the wrong tone option. What got entered for center to shell just now?
+log	温度探头座留了个问号，按交班表还有哪几步没拿到有效结果？	There's a question mark by the temperature socket. Which checks on the handover sheet still lack a usable reading?
+coverage	温度口边上画叉的可别算进去，允许碰的测试点总共剩几个？	Leave out the crossed-off spots near the temperature port. How many eligible test points remain there?
+changes	上回探头从两线换成三线，老图两根我都能认出来，多出来的那根在新图上落到座子的哪个脚了？	Where does the added wire from the three-wire sensor revision land on the new connector?
+other	温度探头都没给型号，能从它那几个焊盘号推出来多少度报警吗？	No sensor model specified. Can you work out the alarm temperature from its pad numbers?
+probes	补偿线在计划里配哪点？	What's paired with the sense lead on the sheet?
+changes	充电口尺寸换没换我不问，最外侧那个盘的网名这回变成啥了？	Forget the charging port dimensions. What's the change in net name on the outermost land?
+other	充电器还在往里供电呢，现在怎么试最外头俩盘通不通？	The charger is still feeding the board. How do I test continuity across those outer lands right now?
+coverage	靠板边的那排充电触点整排禁用以后，有几项隔离还能做？	With the entire edge row of charging contacts disabled, how many isolation checks remain on the list?
+probes	充电口两边那俩大盘，P080 是把它俩凑一对了么？	Are the two big lands flanking the charge socket the pair for P080?
+log	P080 我打成了 P008，照现在的记录哪一项缺了读数？	I typed P008 for P080. Which check is missing a reading in the log as it stands?
+probes	车间把灯带数据口叫 DIN，清单里跟 DIN 做隔离的是哪根线？	The shop calls the strip input DIN. What line is paired with DIN for isolation on the sheet?
+log	灯带头尾各录了一回，尾端那回有没有填跟预期相反的？	We logged both ends of the light strip. Any readings opposite to plan at the tail end?
+other	这串灯我想一口气接五米，末端到底能剩几伏？	If I run five meters of lights in one go, how many volts will I have at the far end?
+changes	尾板之前出数据的那个孔，重画以后被当输入用了没？	Did the former data-out hole on the tail board become an input in the redraw?
+coverage	灯带头尾两张单，算上隔离一共要落几对针？	How many probe pairs do the head and tail schedules call for altogether, isolation included?
+coverage	麦克风插口背后有胶点，按我圈掉的那片，还够两头都落笔的信号有几路？	I masked off the glue spots behind the mic jack. How many signals there still have at least two usable contacts?
+changes	麦口那个偏置脚，旧图在上排，新图还在上排不？	The bias pin at the mic input used to be in the upper row. Is it still up there on the revised board?
+log	交回来的麦口检查单看着全是通，能挑出填错预期的那几笔吗？	The mic page came back all closed as far as I can see. Can you pick out any entries that disagree with the plan?
+probes	麦口 bias 对 shield，头一项写的该响么？	First up is bias against shield. Should that one make a sound according to the checklist?
+other	胶点留着会不会把这只麦的底噪抬高三分贝？	Will leaving the glue in place raise this microphone's noise floor by three decibels?
+other	手上就一句“红的那个不对”，你能说准是整块板的哪只座吗？	All I've got is “the red one's wrong.” Can you name the exact socket on the board?
+coverage	红黑两座，别把两个的量混了，红座单独占几步？	Keep the red and black sockets separate. How many scheduled steps involve the red one alone?
+log	红座记录里有条只写了 retest，后头真补了读数吗？	One red socket entry just says retest. Was a reading ever supplied afterward?
+probes	红座查回线那一步用的是黑座的地还是红座自己的地？	Does the red socket return check use ground on the black socket or its own ground?
+changes	红黑座位置倒了我看到了，俩座的信号分配也跟着交换了吗？	I saw the red and black sockets switch positions. Did their signal assignments get swapped too?
+log	存储卡座那几条谁也别再补了，原始表哪几条留白？	Hold off on updates to the card socket page. Which lines were blank in the original log?
+changes	上版卡座末尾的检测脚找不着了，是移去别的脚还是这版取消了？	Can't find the detect contact at the end of the old card socket. Did it move to another pin or get dropped this time?
+other	卡还插在座里就按这张断电裸板单测，具体咋操作？	The card is still in the slot. How do I follow this bare-board sheet with the card in?
+coverage	卡座外壳脚就一个地方露铜，计划对外壳这网能安排同网检查吗？	Only one shell contact is exposed at the card slot. Is any same-net check scheduled for that shell net?
+probes	卡座纸单我手头没带，念下检测脚那步两支笔各落哪里成吗？	Left my card slot sheet behind. Could you read off both probe locations for the detect step?
+probes	叠板座长针那头我知道，给我 W302 的另一半就成，在哪？	I've got the long-pin end at the stacking connector. Where's the other end of W302?
+coverage	叠板座的短针要全划掉，跟原计划比工作量能少多少？	How many scheduled checks would we lose by excluding all the short pins on the stacking header?
+changes	旧底板短针那列是朝外的，这次版图上那列翻到里侧了吗？	The short row used to face out on the baseboard. Does it face inward in this layout?
+log	W302 又填了一遍，这两笔的端点顺序倒过来以后结果还互相冲突吗？	W302 got entered twice. Do the readings still conflict when you account for the reversed endpoints?
+other	两块板叠上留这点空，插到底以后会不会撞到下面那颗电感？	Will that inductor underneath collide with the upper board when the stack is fully seated?
+changes	回环小板这次加了哪几根回线？	Which returns were added to the loopback board this time?
+log	小板回线勾成断的，有几笔跟表头说的不符？	Of the loopback entries marked open, how many disagree with the stated expectation?
+coverage	回环线之间也都排了互查没，漏下哪些组合？	Did the plan include isolation between all loopback paths? Which combinations got left out?
+other	小板还连着主机，回环这几路咋直接量电阻？	The loopback board's still attached to the host. How do I measure those paths in ohms as is?
+probes	回环 3 查哪两点？	Loop three, which two probe points?
+coverage	秤头四根哪根没排？	Which scale lead got left off the schedule?
+probes	秤的激励负跟信号负，表上期待通么？	Excitation minus against signal minus on the scale, does the sheet expect a tone?
+other	就这张秤的接线表，能看出实物称十斤偏几克不？	From this wiring chart alone, how many grams off will the actual scale read with a five-kilo load?
+changes	秤线没做新的，原来那根白线对到改版板子上还是信号负吗？	We're keeping the old scale cable. Does its white wire still meet signal minus on the revised board?
+log	秤那栏别算空白，只数明确写了没做的有几项？	On the scale page, how many results explicitly say skipped, ignoring blanks?
+log	限位那两笔 P115 一样吗？	Two P115 limit entries. Do they match?
+other	限位插头有点松，点哪种胶能抗得住小车颠？	The limit plug rattles. Which adhesive will stand up to a bumpy ride on the cart?
+coverage	小车前后限位两路，隔离表把它们之间这对算进去了没？	Does the isolation schedule include the pair between the cart's front and rear limit lines?
+changes	前限位以前在上口，换版给它挪到下口去了？	Did the front limit input move from the upper jack to the lower one in the revision?
+probes	前限位，呃，是后限位那项，黑笔的基准盘写的哪个？	Front limit, sorry, rear limit. What reference land is named for the black probe on that line?
+other	排针没焊正实物歪多少，从这两份设计文件能量出来吗？	Can you measure how far the actual header was soldered out of line from the two design files?
+probes	排针头尾做隔离那下，请念两个孔号？	What are the two hole numbers for the end-to-end isolation step on the header?
+changes	这次排针往右移了多少，按两版图上的坐标算？	How far right did the header move in layout coordinates between revisions?
+log	首尾孔那条模拟结果有人改口，最新一次登的是通还是断？	Someone changed their mind on the end holes. What's the latest logged result, closed or open?
+coverage	这堆排针只能碰边上两排的话，还排得出几项同网验证？	How many same-net checks fit the plan if only the outer two header rows can be reached?
+probes	急停 W009 预期响么？	Stop circuit W009, should it buzz?
+changes	急停座编号换了我清楚，旧 2 脚那根线现在归谁？	I know they renamed the stop connector. Which pin inherited the old pin-two signal?
+log	急停那页 W009 是抄漏了还是标成略过了？	Was W009 left blank or marked skipped on the stop page?
+other	急停开关还接在机器上，机器运转中怎么拿表做 W009？	The stop switch is still wired into the running machine. How do I do W009 with a meter?
+coverage	不管做没做过，急停回路那张一共几步？	How many steps on the stop circuit sheet, done or otherwise?
+changes	跳帽座中间那根以前叫 SEL_L，这次中脚的网名改没改？	The middle jumper pin used to be SEL_L. Any change to that net name?
+coverage	三个跳线盘一字排开，隔离表是只管左右邻居，还是连头尾都管？	For the three jumper pads in a line, does the isolation list cover just neighbors or the two ends as well?
+probes	JP4 中脚对右脚，这一笔的设计预期是啥？	JP4 center to right, what's the specified result for that check?
+other	JP4 帽子拔不动，留在上面怎么按裸板要求验这三脚？	The JP4 shunt is stuck. How do I check those three pins to the bare-board spec with it on?
+log	JP4 那三格里，哪一格的模拟读数该复查？	Which mock reading out of the three JP4 boxes needs another look?
+log	远端采样一栏有个叉，我说的是实填和预期撞车了几处？	I see a cross in remote sense. How many readings there actually clash with the expected values?
+probes	按这次探测单，采样负回到电源排的哪一针？	Which supply pin does this check sheet pair with sense minus?
+other	远端采样没接，电源正在带载，要怎么做这条通断测试？	Remote sense is disconnected but the supply is driving a load. How should I run that continuity check now?
+coverage	电源口白名单是不是漏勾采样那排了，准碰的到底有哪几针？	Did the access list miss the sense row? Which pins on the power connector are allowed?
+changes	加远端采样这回占了老线束里原先留空的几个脚？	How many previously unused harness positions were taken over by remote sense in this revision?
+coverage	螺丝耳不让碰之后，壳地还有没有两处够得着？	Once the screw tabs are off limits, are there still two accessible points on chassis ground?
+other	螺丝耳这儿拧到多紧铜皮才不会裂？	How tight can I torque the screw tab without cracking the copper?
+changes	壳地那个耳朵，老图连信号地，新图还这么分网吗？	The chassis tab shared signal ground in the old file. Is it still assigned that way?
+probes	壳地对信号地，别念结果栏，计划栏要通要断？	Chassis to signal ground, could you read the intended state from the plan column and ignore the reading?
+log	耳朵那行登记成了不通，算不算得再测的那种？	The screw tab entry says open. Is that one we should flag for a repeat?

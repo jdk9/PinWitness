@@ -29,10 +29,14 @@ BUS_ARGS = (BUS+"E.epcb2", "--base", BUS+"D.epcb2", "--face", "bottom",
 RIBBON = "examples/ribbon-test/"
 RIBBON_ARGS = (RIBBON+"G.epcb2", "--base", RIBBON+"F.epcb2", "--skip", "K11.6",
                "--skip", "K33.3", "--skip", "K44.7", "--isolation", "5")
+MOTION = "examples/motion-test/"
+MOTION_ARGS = (MOTION+"N.epcb2", "--base", MOTION+"M.epcb2", "--face", "bottom",
+               "--skip","EX7.6","--skip","EX10.7","--skip","EX13.8","--isolation","4")
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
             "examples/simulated-old.json", CONFLICT, challenge.RETURN_LOG,
             *(BUS+name for name in ("README.md","D.epcb2","E.epcb2","readings.json")),
             *(RIBBON+name for name in ("README.md","F.epcb2","G.epcb2","readings.json")),
+            *(MOTION+name for name in ("README.md","M.epcb2","N.epcb2","readings.json")),
             *(SERIAL+name for name in ("README.md","R.epcb2","S.epcb2","readings.json"))]
 PROOFS = ["LICENSE", "docs/evidence/console.json", "docs/evidence/walkthrough.json",
           MANIFEST, *SOURCES, "tools/verify_sources.py",
@@ -151,6 +155,7 @@ def main():
             ("serial", 1, [*SERIAL_ARGS, "--diagnose"]),
             ("bus", 1, [*BUS_ARGS, "--diagnose"]),
             ("ribbon", 1, [*RIBBON_ARGS, "--diagnose"]),
+            ("motion", 1, [*MOTION_ARGS, "--diagnose"]),
             ("partial", 0, [A+"/pcb/PCB1.epcb2", "--face","bottom","--skip","J1.3",
                             "--net","SDA","--net","SCL","--isolation","-1"])):
             folder = "reports/" + case
@@ -260,14 +265,30 @@ def main():
         result = json.loads(run(test, 4, "audit", "reports/ribbon/report.json", records))
         if result["tested"]!=32 or result["failed"]!=["P022","P025","W001","W002"] or len(result["pending"])!=6:
             raise ValueError("Inaccurate simulated ribbon test")
-        board = (*RIBBON_ARGS,"--log",records)
-        view = json.loads(run(test,0,"ask",*board,"--net-pair","SYNC_N","SYNC_P","--json"))
+        ribbon = (*RIBBON_ARGS,"--log",records)
+        view = json.loads(run(test,0,"ask",*ribbon,"--net-pair","SYNC_N","SYNC_P","--json"))
         if view["evidence"]["steps"]!=["W001","W002"] or view["plan"]!=reports["ribbon"]["plan"]["id"]:
             raise ValueError("Supplemental steps should add one distinct isolation pair")
-        info = json.loads(run(test,0,"ask",*board,"--question","K11.6 被排除了吗？","--explain","--json"))
+        question = "K11.6 被排除了吗？"
+        info = json.loads(run(test,0,"ask",*ribbon,"--question",question,"--explain","--json"))
         pin, = info["pins"]
-        if not pin["wrongFace"] or not pin["excluded"] or info["workload"]["unplanned"]!=39:
+        if (info["plan"]!=reports["ribbon"]["plan"]["id"] or pin["key"]!="K11.6"
+                or not pin["wrongFace"] or not pin["excluded"] or info["workload"]["unplanned"]!=39):
             raise ValueError("Lost an exclusion reason or counted it twice")
+        encoder = (*MOTION_ARGS,"--log",MOTION+"readings.json")
+        result = json.loads(run(test,4,"audit","reports/motion/report.json",encoder[-1]))
+        if result["tested"]!=21 or result["failed"]!=["P007","W001"] or len(result["pending"])!=6:
+            raise ValueError("Inaccurate simulated encoder test")
+        view = json.loads(run(test,0,"ask",*encoder,"--pin","EX10.2","--pin","EX13.3","--xy","--json"))
+        shifted, reassigned = view["positions"]
+        if (view["plan"]!=reports["motion"]["plan"]["id"] or shifted["delta"]["dx"]!=.635
+                or shifted["delta"]["dy"]!=-.254 or reassigned["delta"]["distance"]!=0
+                or reassigned["prior"]["net"]!="ENC_A" or reassigned["current"]["net"]!="ENC_B"):
+            raise ValueError("Wrong movement or pin assignment")
+        # A valid pin from a different board must not yield a generic report.
+        if (run(test,2,"ask",*encoder,"--question",question,"--explain","--json").strip()
+                or run(test,2,"ask",*ribbon,"--pin","EX10.2","--xy","--json").strip()):
+            raise ValueError("A cross-board lookup returned evidence")
         print(f"OK  {len(data)} files, {len(reports)} reports, 4 paired steps, 3 conflict trials and offline Q&A")
 
 

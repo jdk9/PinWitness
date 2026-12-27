@@ -28,6 +28,9 @@ SCENES = (
     ("ribbon", "12 芯排线 · 两个条件同时排除", "ribbon-test/G.epcb2", "ribbon-test/F.epcb2",
      "ribbon-test/readings.json", dict(skip=["K11.6","K33.3","K44.7"],isolation=5),
      "P022", "ribbon", ["P022","W001","P025","W002","P032","P035"]),
+    ("motion", "编码器 · 移位与换网", "motion-test/N.epcb2", "motion-test/M.epcb2",
+     "motion-test/readings.json", dict(face="bottom",skip=["EX7.6","EX10.7","EX13.8"],isolation=4),
+     "P007", "motion", ["P007","W001","P006","W002","P003","P021"]),
 )
 
 
