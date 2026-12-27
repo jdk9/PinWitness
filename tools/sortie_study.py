@@ -19,7 +19,7 @@ from tools.shift_study import transcript, FILES, summary
 
 DATA = ROOT/"docs/evidence/sortie"
 PAPER = ("questions","targets","facts")
-RECORDS = None
+RECORDS = "26acf40c54f1a852fa57cc601aa3f2cf89356ad649eba7f7ada517d6331f2ae2"
 BOARD = "f4a5727a895be94162525d23327695a68926004c98d43e158a137af61926f723"
 
 
