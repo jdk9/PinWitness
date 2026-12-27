@@ -14,7 +14,11 @@ STEP = re.compile(r"(?<![A-Za-z0-9_])([PW][0-9]{3,})(?![A-Za-z0-9_]|\.[A-Za-z0-9
 STEP_WORD = re.compile(intent.CODE, re.I | re.ASCII)
 DISMISS = tuple(x for x in intent.IGNORE if x not in
                 ("i haven't measured", "i have not tested", "before i measure")) + (
-                    "先别问", "先不要看", "不用管", "先不用管", "别给我看", "别看")
+                    "先别问", "先不要看", "不用管", "先不用管", "别给我看", "别看", "不查", "不要查",
+                    "别查", "不必查", "先略过", "先排除", "don't show", "do not show", "not interested in")
+OMIT_ID = (r"(?:(?<![a-z])(?:not|except|excluding|instead of|rather than) +(?:step +)?|"
+           r"(?:不要查|不查|(?<!是)不是问|别查|不包括|除去|不含|不要看|(?<!是)不是|而非|排除掉) *)"
+           r"(?:[a-z]+[0-9]+\.[a-z0-9]+|[pw] *#? *[0-9]+)(?![a-z0-9_]|\.[a-z0-9])")
 PAD = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z]+[0-9]+\.[A-Za-z0-9]+)(?![A-Za-z0-9_])")
 VALUE = {"closed": "通", "open": "断"}
 STATUS = {"no-log": "未提供记录", "pending": "待测，未填写", "skip": "已跳过，仍待测",
@@ -25,9 +29,11 @@ LIMIT = "仅限断电、未装元件、无外接线的独立裸板。通断预�
 # Parse only explicit designators. Resolve aliases via the actual pad table and keep
 # the original key even when the user capitalises the designator differently.
 NUMBERS = dict(zip(("零","一","二","三","四","五","六","七","八","九","十",
-                    "zero","one","two","three","four","five","six","seven","eight","nine","ten"),
-                   [str(n) for n in range(11)] * 2))
-ORDINALS = "first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth"
+                    "zero","one","two","three","four","five","six","seven","eight","nine","ten",
+                    "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"),
+                   [str(n) for n in range(11)] + [str(n) for n in range(21)]))
+ORDINALS = ("first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|"
+            "fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth")
 NUMBERS.update({w: str(i) for i,w in enumerate(ORDINALS.split("|"), 1)})
 for _i in range(11, 100):
     _digits = "零一二三四五六七八九"
@@ -35,7 +41,8 @@ for _i in range(11, 100):
     NUMBERS[(_digits[_tens] if _tens>1 else "")+"十"+(_digits[_ones] if _ones else "")] = str(_i)
 _REF = r"(?<![a-z0-9_])([a-z]+[0-9]+)(?![0-9])"
 _NUMBER = (r"([0-9]+|[二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九零]|"
-           r"zero|one|two|three|four|five|six|seven|eight|nine|ten)")
+           r"zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+           r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty)")
 _EN_PIN = r"(?:pin|terminal|contact|pad)"
 _ZH_PIN = r"(?:号(?:脚|针|引脚|焊盘|管脚)?|脚|针|引脚|焊盘|管脚)"
 # Each pattern captures the designator, first number and optionally a second
@@ -81,18 +88,46 @@ SIGNAL_FORMS = (
 )
 
 
-def signals(words, pool):
+# Net names can move to another contact during a revision. Never look up an
+# explicitly historical label in the current design or resolve a mixed clause
+# against just one side. Keep this grammar identical in the offline desk.
+PRIOR = (r"旧|老版|上一版|改版前|原版|原图|基准|改之前|原来|此前|"
+         r"(?<![a-z0-9_])(?:old|earlier|prior|previous|original|baseline|former|before)(?![a-z0-9_])")
+PRESENT = (r"新图|新版|本版|这版|现在|当前|改版后|"
+           r"(?<![a-z0-9_])(?:new|current|latest|revised|now)(?![a-z0-9_])")
+REVISION = r"(?<![a-z0-9_])(?:rev(?:ision)?\.? +([a-z0-9]+)|([a-z0-9]+) *版)"
+
+
+def scope_for(words, prior, current):
+    def marked(name, pattern):
+        if re.search(pattern, words, re.I | re.ASCII):
+            return True
+        short = (name or "").rsplit("-",1)[-1].lower()
+        return any((a or b).lower()==short for a,b in re.findall(REVISION, words, re.I | re.ASCII))
+    return marked((prior or {}).get("name"), PRIOR), marked(current, PRESENT)
+
+
+def signals(words, pool, *, prior=None, current=None):
     """Return positions and keys only when exactly one pad carries that net on that connector."""
+    old, new = scope_for(words, prior, current)
     for pattern, reverse in SIGNAL_FORMS:
         for m in re.finditer(pattern, words, re.I | re.ASCII):
             ref, net = m.groups()[::-1] if reverse else m.groups()
             if net.lower() in NUMBERS or re.fullmatch(r"[0-9]+(?:st|nd|rd|th)?",net,re.I):
                 continue
-            matches = [key for key,p in pool.items()
-                       if key.rsplit(".",1)[0].lower()==ref.lower()
-                       and (p["net"] or "").lower()==net.lower()]
+            def bound(pads):
+                return [key for key,p in pads.items()
+                        if key.rsplit(".",1)[0].lower()==ref.lower()
+                        and (p["net"] or "").lower()==net.lower()]
+            matches = bound(pool)
+            if old:
+                previous = bound((prior or {}).get("pins", {}))
+                if new and previous != matches:
+                    raise BoardError(f"{ref} 的 {net} 在两版中不能确定同一个脚，请指定脚号")
+                matches = previous
             if len(matches)!=1:
-                raise BoardError(f"{ref} 不能按当前网名 {net} 确定唯一焊盘，请改用明确脚号")
+                revision = "基准" if old else "当前"
+                raise BoardError(f"{ref} 不能按{revision}网名 {net} 确定唯一焊盘，请改用明确脚号")
             yield m.start(), matches[0]
 
 
@@ -110,7 +145,7 @@ def references(text):
     text = unicodedata.normalize("NFKC", text).replace("’", "'")
     clauses = re.split(r"[，。;；,?!？！]+|[.](?=\s)", text)
     keep = [c for c in clauses if c.strip() and not c.strip().lower().startswith(DISMISS)]
-    return ", ".join(keep).strip() or text
+    return re.sub(OMIT_ID, " ", ", ".join(keep).strip(), flags=re.I | re.ASCII)
 
 
 def steps_in(text, pool, pads):
@@ -152,7 +187,7 @@ def pin_expression(text, pool, board=None):
     return []
 
 
-def mentioned(text, pool, *, aliases=True, networks=False):
+def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=None, include_removed=False):
     words = references(text) if aliases else unicodedata.normalize("NFKC", text)
     hits = [(m.start(), m[1]) for m in PAD.finditer(words)
             if m[1] in pool or not re.fullmatch(r"[vV][0-9]+\.[0-9]+", m[1])]
@@ -166,8 +201,10 @@ def mentioned(text, pool, *, aliases=True, networks=False):
                     if num:
                         hits.append((item.start(), groups[0] + "." + NUMBERS.get(num.lower(), num)))
         if networks:
-            hits.extend(signals(words, pool))
+            hits.extend(signals(words, pool, prior=prior, current=current))
     hits.sort(key=lambda hit:hit[0])
+    if include_removed and prior:
+        pool = set(pool) | set(prior["pins"])
     return list(dict.fromkeys(canonical(key, pool) for _, key in hits))
 
 
@@ -288,10 +325,10 @@ def by_pin(doc, facts):
                 baseline=doc["baseline"], evidence=facts, text="\n".join(lines))
 
 
-def requested(text, doc, *, aliases=True):
+def requested(text, doc, *, aliases=True, prior=None):
     """Resolve explicit steps, one pad or a unique pair of numbered pads in either order."""
     words = references(text) if aliases else unicodedata.normalize("NFKC", text)
-    pads = mentioned(text, doc["pads"], aliases=aliases, networks=aliases)
+    pads = mentioned(text, doc["pads"], aliases=aliases, networks=aliases, prior=prior, current=doc.get("name"))
     steps = (steps_in(words, doc["pads"], pads) if aliases
              else list(dict.fromkeys(x.upper() for x in STEP.findall(words))))
     if len(pads) == 1 and not steps:
@@ -440,6 +477,242 @@ def describe_coverage(scope):
             omitted = len(items) > 12 or (key == "preview" and len(items)<scope["missing"])
             text += f"\n{label}  " + "、".join(" ↔ ".join(p) for p in items[:12]) + (" …" if omitted else "")
     return text
+
+
+DESIGN_VALUE = (r"蜂鸣|导通|通断|应通|该通|断开|开路|闭合|鸣叫|响|同网|"
+                r"(?<![a-z])(?:beep|ring|buzz|conduct|connected|continuous|continuity|"
+                r"closed|open|same net|shorted|tone)(?![a-z])")
+NO_DIRECT = "当前计划没有直接测这一对的步骤，没有可引用的点对读数。以下只核对设计。"
+DESIGN_LIMIT = "只比较设计网名，不代表实测导通、可达性或实物状态。"
+
+
+def unplanned_design(question, doc, prior):
+    """Allow a drawing-only answer for an explicit expectation, never for a reading."""
+    words = references(question)
+    normalized = intent.normalize(words)
+    if (not re.search(intent.EXPECTED,normalized) or not re.search(DESIGN_VALUE,normalized)
+            or re.search(intent.OBSERVATION,normalized) or STEP_WORD.search(words)):
+        return []
+    pins = mentioned(question, doc["pads"], networks=True, prior=prior, current=doc["name"],
+                     include_removed=True)
+    if len(pins)!=2 or any({s["a"],s["b"]}==set(pins) for s in doc["plan"]["steps"]):
+        return []
+    return pins
+
+
+def compare_terminals(facts, current, old):
+    """Compare intended net membership, with no dependence on the active plan or readings."""
+    if len(facts) != 2 or facts[0]["key"] == facts[1]["key"]:
+        raise BoardError("请提供两个不同的完整焊盘号")
+    keys = [p["key"] for p in facts]
+    def design(side, version, label):
+        endpoints = [p[side] for p in facts]
+        if side == "prior" and not all(p["compared"] for p in facts):
+            reason = "缺少基准或超出锁定范围"
+        elif any(p is None for p in endpoints):
+            reason = "缺少对应焊盘"
+        elif not all(p["net"] for p in endpoints):
+            reason = "存在未分配网名的焊盘"
+        else:
+            reason = None
+        if reason:
+            expected = None
+            text = f"{label} {version or ''} · {reason}，无法判断设计通断。"
+        else:
+            expected = "closed" if endpoints[0]["net"] == endpoints[1]["net"] else "open"
+            def show(key, p):
+                source = p["source"] + (":"+str(p["line"]) if p["line"] is not None else "")
+                return f"{key} {p['net']} [{source}]"
+            text = f"{label} {version} · 应{VALUE[expected]}　" + " ↔ ".join(map(show, keys, endpoints))
+        return dict(version=version, expected=expected, pins=endpoints, text=text)
+    return dict(keys=keys, prior=design("prior",old,"基准"), current=design("current",current,"当前"))
+
+
+def comparisons(rows, facts, current, old):
+    return [dict(step=c["id"], **compare_terminals(
+        [facts[p["key"]] for p in c["pins"]],current,old)) for c in rows]
+
+
+DESIGN_NOTE = "以下按网名分别判断设计预期。步骤编号和填报只属于当前计划，不能当作基准版的读数。"
+REFERENCE_RULE = ("按本版参照、基准参照的顺序，在两端接触稳定、参照脚未改网的前提下，"
+                  "通再断符合本版线序，断再通符合基准线序。同通或同断需复测。"
+                  "两个读数不能单独确认板子版本或故障。")
+
+
+def reference_patterns(plan, recorded, audit, rows=()):
+    """Interpret only complete, named two-anchor checks. Never infer a board revision."""
+    ids = {r["id"] for r in rows}
+    out = []
+    for fixed, pair in plan.get("diagnosis", {}).items():
+        steps = [pair["current"], pair["previous"]]
+        if ids and not set(steps) <= ids:
+            continue
+        values = [(recorded or {}).get(step) for step in steps]
+        if recorded is None:
+            key, text = "no-log", "未提供记录"
+        elif any(v not in ("closed", "open") for v in values):
+            key, text = "incomplete", "未收齐两次通断值"
+        elif audit and audit.get("conflicts"):
+            key, text = "conflict", "整份记录有矛盾，请先复测，不判断线序"
+        elif values == ["closed", "open"]:
+            key, text = "current", "这两项与本版线序预期一致"
+        elif values == ["open", "closed"]:
+            key, text = "baseline", "这两项与基准线序预期一致"
+        else:
+            key, text = "neither", "两种预期都不符合，需复测"
+        # Interpret in canonical order, then display in the operator's order.
+        if rows and next(c["id"] for c in rows if c["id"] in steps) == steps[1]:
+            steps.reverse()
+            values.reverse()
+        codes = " → ".join(step + " " + VALUE.get(v, "跳过" if v == "skip" else "未填")
+                           for step, v in zip(steps, values))
+        roles = f"本版参照 {pair['current']}、基准参照 {pair['previous']}"
+        out.append(dict(fixed=fixed, steps=steps, recorded=values, pattern=key, explanation=text, roles=roles,
+                        text=f"{fixed} · {roles}。{codes}。{text}。"))
+    return out
+
+
+def workload(doc, audit=None):
+    """One linear pass over actual steps. Keep unplanned net pairs implicit."""
+    plan=doc["plan"]
+    report=plan["summary"]
+    scope=coverage(doc)
+    counts={net:0 for net in report["selected"]}
+    hidden=set(report["hidden"])
+    both=0
+    for key,pad in doc["pads"].items():
+        if pad["net"] in counts and key not in hidden:
+            counts[pad["net"]]+=1
+            both+=pad["face"]=="both"
+    visits={}
+    pairs={}
+    for step in plan["steps"]:
+        column="extra" if step.get("supplemental") else step["kind"]
+        for terminal in ("a","b"):
+            count=visits.setdefault(step[terminal],dict(join=0,isolate=0,extra=0))
+            count[column]+=1
+        if step["kind"]=="isolate":
+            pair=tuple(sorted(step["nets"]))
+            pairs.setdefault(pair,[]).append(step["id"])
+    measured=None
+    if audit is not None:
+        measured=dict(tested=audit["tested"],pending=len(audit["pending"]),failed=len(audit["failed"]),
+                      conflict=bool(audit.get("conflicts")))
+        if measured["tested"]+measured["pending"]!=len(plan["steps"]):
+            raise BoardError("记录与计划工作量不一致")
+    if (sum(counts.values())!=report["accessible"] or len(pairs)!=scope["planned"] or
+            sum(sum(row.values()) for row in visits.values())!=2*len(plan["steps"])):
+        raise BoardError("计划统计和测点明细不一致")
+    return dict(saved=report["naive"]-report["joins"],unreachable=scope["possible"]-scope["reachable"],
+                unplanned=scope["reachable"]-scope["planned"],both=both,counts=counts,visits=visits,
+                excluded=scope["excluded"],
+                measurements=measured,pairs=[dict(nets=list(key),steps=ids) for key,ids in pairs.items()])
+
+
+def visit_text(data,key):
+    counts=data["visits"].get(key,dict(join=0,isolate=0,extra=0))
+    return (f"{key} 在计划中出现 {sum(counts.values())} 次。常规同网 {counts['join']} 次，"
+            f"常规隔离 {counts['isolate']} 次，补测 {counts['extra']} 次。")
+
+
+def progress_text(measured):
+    if measured is None:
+        return "未提供记录，不能据此推断测量进度。"
+    return (f"已填通断 {measured['tested']} 步，待测 {measured['pending']} 步，"
+            f"与设计不符 {measured['failed']} 步。")
+
+
+def consistency(measured):
+    if not measured or not measured["tested"]:
+        return "没有已填的通断值，无法核对记录之间是否矛盾。"
+    if measured["conflict"]:
+        return "接触稳定时，已填记录存在互相矛盾的通路。请保留原始记录，整组复测。"
+    return "在已填记录中，未发现被导通路径反驳的断开记录。这不能证明实板合格。"
+
+
+def workload_text(data):
+    return [f"仅比较同网检查，生成树比逐对测量少 {data['saved']} 步。",
+            f"未安排的隔离网对中，{data['unreachable']} 对有网络无可达点，"
+            f"另有 {data['unplanned']} 对两边都可达但未安排。",
+            f"可达点中有 {data['both']} 个双面接点。",
+            progress_text(data["measurements"])]
+
+
+def isolation_pair(data,left,right):
+    """Distinguish a planned pair from an inaccessible one and a sampling gap."""
+    counts=data["counts"]
+    if left not in counts or right not in counts:
+        raise BoardError("请逐字指定当前选中的两个网名，可用 --topic coverage --explain 查看")
+    if left==right:
+        raise BoardError("隔离需要两个不同的网络")
+    pair=sorted((left,right))
+    missing=[net for net in pair if not counts[net]]
+    ids=next((x["steps"] for x in data["pairs"] if x["nets"]==pair),[])
+    state="planned" if ids else "unreachable" if missing else "unplanned"
+    return dict(nets=pair,steps=ids,unreachable=missing,state=state)
+
+
+def pair_text(pair):
+    label=" ↔ ".join(pair["nets"])
+    if pair["steps"]:
+        return label+" 已安排隔离，步骤 "+"、".join(pair["steps"])+"。计划不代表读数。"
+    if pair["unreachable"]:
+        return label+" 未安排隔离。“"+"、".join(pair["unreachable"])+"”在本计划中无可达点。"
+    return label+" 两边都可达，但计划未安排这对隔离。"
+
+
+def pair_keys(data):
+    """Only name a pair automatically when both names are unambiguous on the whole board."""
+    names = [*data["counts"], *data["excluded"]]
+    groups = {}
+    for name in names:
+        simple = unicodedata.normalize("NFKC", name).lower()
+        if re.fullmatch(r"[a-z0-9_+-]{2,}", simple) and re.search("[a-z]", simple):
+            groups.setdefault(simple, []).append(name)
+    keys = {token: hits[0] if len(hits) == 1 and hits[0] in data["counts"] else None
+            for token, hits in groups.items()}
+    if keys.get("gnd") == "GND" and not any(k != "GND" and re.search("gnd|ground|地", k, re.I) for k in names):
+        keys["ground"] = "GND"
+    return keys
+
+
+_NET_WORD = r"([a-z0-9_+-]+|接地|地网|地线|地)"
+NET_PAIR = (r"(?<![a-z0-9_+.@-])" + _NET_WORD +
+            r"(?: *(?:和|与|同|跟|对|到|至|、|↔|&|/|<>|→) *| +(?:and|vs\.?|versus|to|against|with|from) +(?:the +)?)"
+            + _NET_WORD + r"(?![a-z0-9_+-]|\.[a-z0-9])")
+
+
+def named_pair(question, data):
+    """Bind neighbours in one retained clause. Never fill an unknown endpoint from elsewhere."""
+    keys = pair_keys(data)
+    text = references(question).lower()
+    if keys.get("ground") == "GND":
+        keys.update(dict.fromkeys(("接地","地网","地线","地"),"GND"))
+    hits = {keys[t] for t in re.findall(_NET_WORD, text) if t in keys}
+    if len(hits) != 2 or None in hits:
+        return None
+    for a,b in re.findall(NET_PAIR, text):
+        if {keys.get(a),keys.get(b)} == hits:
+            return isolation_pair(data,keys[a],keys[b])
+    return None
+
+
+def pair_issue(question, data):
+    """Explain a literal unresolved endpoint without inventing a pair or diagnosing a short."""
+    keys = pair_keys(data)
+    if keys.get("ground") == "GND":
+        keys.update(dict.fromkeys(("接地","地网","地线","地"),"GND"))
+    for group in re.findall(NET_PAIR, references(question), re.I | re.ASCII):
+        left,right = [keys.get(t.lower()) for t in group]
+        if left and left==right:
+            return f"{left} 两次指向同一网络。隔离查询需要两个不同的网络。"
+        if (left is None) == (right is None):
+            continue
+        token = group[0 if not left else 1]
+        if ((token.lower() in keys or re.fullmatch(r"[A-Z][A-Z0-9_+-]{1,}",token))
+                and not re.fullmatch(r"[A-Z]+[0-9]+",token) and token not in ("I","II","III")):
+            return f"无法按 {token} 唯一确定选中的网名，本次只列范围，不判断该对隔离。"
+    return None
 
 
 def progress(audit, recorded):

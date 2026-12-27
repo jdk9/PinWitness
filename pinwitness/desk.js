@@ -25,6 +25,98 @@ function openDesk(doc, data, initial) {
   function ids(parent, list) {
     for (const id of list) button(parent, id, () => chooseId(id));
   }
+  function namedPair(q) {
+    const keys = new Map(Object.entries(board.pairKeys));
+    const text = references(q).toLowerCase();
+    if (keys.get("ground") === "GND")
+      for (const alias of ["接地","地网","地线","地"]) keys.set(alias,"GND");
+    const tokens = text.match(/[a-z0-9_+-]+|接地|地网|地线|地/g) || [];
+    const hits = [...new Set(tokens.filter(t=>keys.has(t)).map(t=>keys.get(t)))];
+    if (hits.length !== 2 || hits.includes(null)) return null;
+    for (const [,a,b] of text.matchAll(new RegExp(data.netPair,"g"))) {
+      if (keys.get(a)!==keys.get(b) && hits.includes(keys.get(a)) && hits.includes(keys.get(b)))
+        return [keys.get(a),keys.get(b)];
+    }
+    return null;
+  }
+  function pairIssue(q) {
+    const keys=new Map(Object.entries(board.pairKeys));
+    if (keys.get("ground")==="GND")
+      for(const alias of ["接地","地网","地线","地"]) keys.set(alias,"GND");
+    for(const [,a,b] of references(q).matchAll(new RegExp(data.netPair,"gi"))) {
+      const left=keys.get(a.toLowerCase()),right=keys.get(b.toLowerCase());
+      if(left && left===right) return left+" 两次指向同一网络。隔离查询需要两个不同的网络。";
+      if(!!left===!!right) continue;
+      const token=left?b:a;
+      if((keys.has(token.toLowerCase()) || /^[A-Z][A-Z0-9_+-]{1,}$/.test(token)) &&
+         !/^[A-Z]+[0-9]+$/.test(token) && !["I","II","III"].includes(token))
+        return "无法按 "+token+" 唯一确定选中的网名，本次只列范围，不判断该对隔离。";
+    }
+    return null;
+  }
+  function showPair(parent, a, b) {
+    const counts = board.work.counts;
+    if (a === b || ![a,b].every(k=>Object.prototype.hasOwnProperty.call(counts,k))) {
+      add(parent,"p","请选择两个不同的已选网络。","warn");
+      return;
+    }
+    const names = [a,b].sort();
+    const match = board.work.pairs.find(p=>p.nets.includes(a) && p.nets.includes(b));
+    const missing = names.filter(n=>!counts[n]);
+    const label = names.join(" ↔ ");
+    const text = match ? label+" 已安排隔离，步骤 "+match.steps.join("、")+"。计划不代表读数。"
+      : missing.length ? label+" 未安排隔离。“"+missing.join("、")+"”在本计划中无可达点。"
+      : label+" 两边都可达，但计划未安排这对隔离。";
+    add(parent,"p",text,match?"line":"warn");
+    if (match) ids(add(parent,"div",null,"actions"),match.steps);
+    return text;
+  }
+  function setupPairs() {
+    const names = board.topics.coverage.selected;
+    const pads = Object.keys(board.facts);
+    byId("padList").replaceChildren();
+    for (const key of pads.slice(0,500)) add(byId("padList"),"option",key).value=key;
+    const start=code(board.start);
+    for (const [i,id] of ["padA","padB"].entries())
+      byId(id).value=start?start.pins[i].key:pads[i]||"";
+    byId("designNote").replaceChildren();
+    byId("pairControl").hidden = names.length < 2;
+    for (const [i,id] of ["netA","netB"].entries()) {
+      const column = byId(id);
+      column.replaceChildren();
+      for (const name of names) add(column,"option",name).value = name;
+      column.value = names[i] || "";
+    }
+    byId("pairNote").replaceChildren();
+  }
+  function unplannedDesign(q) {
+    const words=model.normalize(references(q)), terms=data.selector.guards;
+    if (!new RegExp(terms.EXPECTED).test(words) || !new RegExp(data.designValue).test(words)
+        || new RegExp(terms.OBSERVATION).test(words) || new RegExp(terms.CODE,"i").test(words)) return null;
+    const pins=namedPads(q,true,true);
+    if (pins.length!==2 || board.cards.some(c=>pins.every(k=>c.pins.some(p=>p.key===k)))) return null;
+    return pins;
+  }
+  function compareDesign(parent,keys) {
+    const [a,b]=keys.map(k=>board.facts[k]);
+    if (keys[0]===keys[1]) throw new Error("请提供两个不同的完整焊盘号。");
+    const box=add(parent,"div",null,"line design");
+    const lines=[];
+    for (const [side,name,label] of [["prior",board.old,"基准"],["current",board.current,"当前"]]) {
+      const endpoints=[a[side],b[side]];
+      const reason = side==="prior" && !(a.compared && b.compared)?"缺少基准或超出锁定范围":
+        endpoints.some(p=>!p)?"缺少对应焊盘":endpoints.some(p=>!p.net)?"存在未分配网名的焊盘":"";
+      if (reason) {
+        lines.push(label+" "+(name||"")+" · "+reason+"，无法判断设计通断。");
+        continue;
+      }
+      const expected=endpoints[0].net===endpoints[1].net?"通":"断";
+      const detail=endpoints.map((p,i)=>keys[i]+" "+p.net+" ["+p.source+(p.line!==null?":"+p.line:"")+"]");
+      lines.push(label+" "+name+" · 应"+expected+"　"+detail.join(" ↔ "));
+    }
+    for (const line of lines) add(box,"p",line);
+    return lines;
+  }
   function showRow(card) {
     const box = add(answer, "div", null, "step");
     const problem = card.result === "mismatch" || card.conflict;
@@ -73,7 +165,7 @@ function openDesk(doc, data, initial) {
     const text = word.normalize("NFKC").replace(/’/g,"'");
     const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
       .filter(c=>c.trim() && !data.dismiss.some(p=>c.trim().toLowerCase().startsWith(p)));
-    return keep.join(", ").trim() || text;
+    return keep.join(", ").trim().replace(new RegExp(data.omit,"gi")," ");
   }
   function findKey(raw, pool) {
     if (pool.includes(raw)) return raw;
@@ -84,6 +176,10 @@ function openDesk(doc, data, initial) {
   function namedPads(word, all=false, byNet=false) {
     const part=references(word);
     const pool=all?Object.keys(board.facts):board.allPads;
+    const marked = (name,words) => new RegExp(words,"i").test(part) ||
+      [...part.matchAll(new RegExp(data.revision,"gi"))].some(m=>
+        (m[1]||m[2]).toLowerCase()===(name||"").split("-").pop().toLowerCase());
+    const old=marked(board.old,data.priorWords), now=marked(board.current,data.currentWords);
     const refs=[];
     for(const m of part.matchAll(/(?<![a-z0-9_])([a-z]+[0-9]+\.[a-z0-9]+)(?![a-z0-9_])/gi)){
       if(pool.includes(m[1]) || !/^V[0-9]+\.[0-9]+$/i.test(m[1])) refs.push([m.index,m[1]]);
@@ -101,9 +197,13 @@ function openDesk(doc, data, initial) {
         const [ref,net] = reverse?[match[2],match[1]]:[match[1],match[2]];
         if (Object.prototype.hasOwnProperty.call(data.numbers,net.toLowerCase()) ||
             /^[0-9]+(?:st|nd|rd|th)?$/i.test(net)) continue;
-        const hits=board.allPads.filter(key=>key.slice(0,key.lastIndexOf(".")).toLowerCase()===ref.toLowerCase()
-          && (board.facts[key].current.net||"").toLowerCase()===net.toLowerCase());
-        if (hits.length!==1) throw new Error(ref+" 不能按当前网名 "+net+" 确定唯一焊盘，请改用明确脚号。");
+        const bound=side=>Object.keys(board.facts).filter(key=>
+          key.slice(0,key.lastIndexOf(".")).toLowerCase()===ref.toLowerCase() &&
+          (board.facts[key][side]?.net||"").toLowerCase()===net.toLowerCase());
+        const hits=bound(old?"prior":"current");
+        if (old && now && JSON.stringify(hits)!==JSON.stringify(bound("current")))
+          throw new Error(ref+" 的 "+net+" 在两版中不能确定同一个脚，请指定脚号。");
+        if (hits.length!==1) throw new Error(ref+" 不能按"+(old?"基准":"当前")+"网名 "+net+" 确定唯一焊盘，请改用明确脚号。");
         refs.push([match.index,hits[0]]);
       }
     }
@@ -115,6 +215,7 @@ function openDesk(doc, data, initial) {
     const line=add(box,"div",null,"bar");
     add(line,"strong",fact.key,"mono");
     add(line,"strong",board.reasons[key]);
+    add(box,"p",board.visitTexts[key],"quiet");
     function pad(p) {return p?(p.net||"未分配")+"　"+p.source+(p.line===null?"":":"+p.line):"无此焊盘";}
     if (fact.compared) add(box,"p","基准　"+pad(fact.prior),"quiet");
     else add(box,"p","基准　无对照或不在锁定范围","quiet");
@@ -164,18 +265,37 @@ function openDesk(doc, data, initial) {
     }
     throw new Error(pads.length === 2 ? "当前计划未单独测这一对，不能用其他点对的记录代替。" : "当前计划没有涉及这一焊盘的步骤。");
   }
+  function patterns(rows) {
+    const given = new Set(rows.map(s=>s.id));
+    const pairs = board.patterns.filter(pair=>!rows.length || pair.steps.every(id=>given.has(id)));
+    if (!pairs.length) return;
+    add(answer,"p",board.rule,"line");
+    for (const pair of pairs) {
+      const order=rows.length?rows.filter(c=>pair.steps.includes(c.id)).map(c=>c.id):pair.steps;
+      const codes=order.map(id=>{
+        const v=code(id).recorded;
+        return id+" "+(value[v]||(v==="skip"?"跳过":"未填"));
+      });
+      add(answer,"p",pair.fixed+" · "+pair.roles+"。"+codes.join(" → ")+"。"+pair.explanation+"。",
+        ["neither","conflict"].includes(pair.pattern)?"warn":"line");
+    }
+  }
   function stepAnswer(rows, topic) {
     const s = rows[0], reading = value[s.recorded];
     byId("headline").textContent = rows.length === 1 ?
-      s.id+" · 预期"+value[s.expected]+"，"+(reading ? "填报"+reading : data.status[s.result]) :
+      s.id+" · 当前 "+board.current+" 预期"+value[s.expected]+"，"+(reading ? "填报"+reading : data.status[s.result]) :
       "找到 "+rows.length+" 个相关步骤";
-    if (rows.length===1 && topic==="probes") {
-      add(answer,"p","按设计，两端"+(s.expected==="closed"?"属于同一网络，应通。":"分属不同网络，应断。"),"intro");
+    if (topic==="probes") {
+      add(answer,"p",board.designNote,"intro");
+      for (const row of rows) compareDesign(answer,row.pins.map(p=>p.key));
+      if (rows.length===1) add(answer,"p","按当前设计，两端"+(s.expected==="closed"?"属于同一网络，应通。":"分属不同网络，应断。"),"intro");
     }
     if (rows.length===1 && topic==="log") {
       add(answer,"p","核对提交的记录　"+data.status[s.result]+(s.conflict?"，涉及矛盾读数。":"。"),"intro");
     }
     if (rows.some(r=>r.conflict)) conflictInfo();
+    if (topic==="probes") patterns(rows);
+    if (topic==="log") add(answer,"p","整份记录　"+board.consistency,"line");
     if (rows.length>1 && topic==="probes") {
       const shared=s.pins.filter(p=>rows.every(r=>r.pins.some(x=>x.key===p.key)));
       if (shared.length===1) {
@@ -216,9 +336,11 @@ function openDesk(doc, data, initial) {
           button(actions,id+"　"+p.anchors[i]+" "+p.nets[i]+" 应"+(i?"断":"通"),()=>chooseId(id));
         }
       }
+      patterns([]);
     } else if (t === "log") {
       head.textContent = "异常 "+r.failed.length+" 步，待测 "+r.pending.length+" 步";
       figures([[r.tested,"已填通断"],[r.tested-r.failed.length,"与预期一致"],[r.failed.length,"与预期不符"]]);
+      add(answer,"p",board.consistency,"line");
       const skip = board.cards.filter(x=>x.result==="skip").map(x=>x.id);
       add(answer,"p","已跳过 "+skip.length+" 步，未填 "+(r.pending.length-skip.length)+" 步。","line");
       add(answer, "p", (skip.length ? skip.join("、")+" 已跳过，仍计入待测。" : "本次没有跳过的步骤。")+"未填写的项目不计为异常。");
@@ -246,7 +368,8 @@ function openDesk(doc, data, initial) {
       }
       if (s.hidden.length<excluded.length+opposite.length)
         add(answer,"p","有些焊盘同时符合两种排除条件，统计可达点时只减一次。","quiet");
-      add(answer,"p","计划包含尚未执行的步骤。查看实际进度，请查测量记录。","warn");
+      for (const line of board.workText) add(answer,"p",line,"line");
+      add(answer,"p","计划总数不代表完成量。查看实际进度，请查测量记录。","warn");
     }
   }
   function explain(route,topic) {
@@ -284,7 +407,7 @@ function openDesk(doc, data, initial) {
     for (const b of choices) b.setAttribute("aria-pressed",String(b.dataset.topic===manual));
     for (const b of byId("quick").children) b.setAttribute("aria-pressed",String(!manual && q === b.textContent));
     try {
-      let route=null, rows=[], pins=explicitPin?[explicitPin]:[];
+      let route=null, rows=[], direct=null, pins=explicitPin?[explicitPin]:[];
       if (!topic) {
         const word=model.validate(q);
         const normalized=word.normalize("NFKC").replace(/’/g,"'");
@@ -301,11 +424,23 @@ function openDesk(doc, data, initial) {
           if ([...word].length < 2) throw new Error("请用简短问题说明想查询的内容。");
           route=model.classify(q); topic=route.choice;
         }
-        if (["step","probes","log"].includes(topic)) rows=related(word);
-        if (topic==="changes" || topic==="coverage") pins=namedPads(word,topic==="changes",topic==="coverage");
+        if (topic==="probes") direct=unplannedDesign(word);
+        if (!direct && ["step","probes","log"].includes(topic)) rows=related(word);
+        if (topic==="changes" || topic==="coverage") pins=namedPads(word,topic==="changes",true);
       }
       explain(route,topic);
       byId("topic").textContent = manual ? "直接查看 · "+data.label[topic] : data.label[topic];
+      if (direct) {
+        byId("headline").textContent=direct.join(" ↔ ")+" · 仅核对设计";
+        add(answer,"p",data.noDirect,"intro");
+        const lines=compareDesign(answer,direct);
+        byId("safety").textContent=data.designLimit;
+        byId("raw").textContent=["--design-pair "+direct.join(" "),data.noDirect,...lines,
+                                  data.designLimit,"计划指纹",board.plan].join("\n");
+        byId("proof").hidden=false;
+        byId("links").hidden=!data.public;
+        return;
+      }
       if (topic === "other") {
         byId("headline").textContent=route.reason==="powered" ? "不提供带电测量指引" : route.reason==="assembled" ? "不提供装配后的测量指引" : "这次没有返回证据";
         add(answer,"p",byId("why").textContent);
@@ -316,6 +451,10 @@ function openDesk(doc, data, initial) {
       if (topic==="log" && !board.topics.log) throw new Error("未提供配套记录，无法查询填报结果。");
       if (topic==="changes" && !board.topics.changes) throw new Error("未提供基准，无法判断换版差异。");
       if (topic==="probes" && !rows.length && !board.topics.probes) throw new Error("没有双参照。请按步骤号或焊盘号直接查询。");
+      const pair = !manual && topic==="coverage" && namedPair(q);
+      const warning = !manual && !pair && topic==="coverage" && pairIssue(q);
+      if (warning) add(answer,"p",warning,"warn");
+      const pairNote = pair && showPair(answer,...pair);
       for (const pin of pins) pinBox(pin);
       if (topic==="pin") byId("headline").textContent=pins.join("、")+" · 网名和计划";
       else if (rows.length) stepAnswer(rows,topic);
@@ -323,8 +462,10 @@ function openDesk(doc, data, initial) {
       if (topic !== "coverage") byId("safety").textContent=data.limit;
       const lines=[];
       if (board.texts[topic]) lines.push("--topic "+topic,board.texts[topic]);
-      if (topic==="coverage") lines.push(board.scopeText);
-      for (const key of pins) lines.push("--pin "+key,board.pointTexts[key]);
+      if (topic==="coverage") lines.push(board.scopeText,...board.workText);
+      if (pairNote) lines.push("--net-pair "+pair.join(" "),pairNote);
+      if (warning) lines.push(warning);
+      for (const key of pins) lines.push("--pin "+key,board.pointTexts[key],board.visitTexts[key]);
       for (const row of rows) lines.push("--step "+row.id,board.stepTexts[row.id]);
       lines.push("计划指纹",board.plan);
       byId("raw").textContent=lines.join("\n");
@@ -363,12 +504,17 @@ function openDesk(doc, data, initial) {
     if (data.public && board.report==="serial") {
       samples.push("CN1 的四脚搭三脚应该断开吗？","CN1.1 被排除了吗？");
     }
+    if (data.public && board.report==="ribbon") {
+      samples.push("K11.6 被排除了吗？","P025 和 W002 哪支表笔可以不动？",
+                   "SYNC_N 和 SYNC_P 有没有安排隔离？","K44.10");
+    }
     samples.push("能带电测吗？");
     for (const b of choices) {
       b.disabled=!board.topics[b.dataset.topic];
       b.title=b.disabled?"该工程未提供此类证据":"";
     }
     byId("filter").value="";
+    setupPairs();
     pinFilter();
     byId("quick").replaceChildren();
     for(const text of samples)button(byId("quick"),text,()=>{input.value=text;run();});
@@ -379,6 +525,25 @@ function openDesk(doc, data, initial) {
     run(manual);
   }
   byId("filter").addEventListener("input",pinFilter);
+  for (const id of ["netA","netB"]) {
+    byId(id).addEventListener("change",()=>byId("pairNote").replaceChildren());
+  }
+  byId("checkPair").addEventListener("click",()=>{
+    const note = byId("pairNote");
+    note.replaceChildren();
+    showPair(note,byId("netA").value,byId("netB").value);
+  });
+  for (const id of ["padA","padB"])
+    byId(id).addEventListener("input",()=>byId("designNote").replaceChildren());
+  byId("checkDesign").addEventListener("click",()=>{
+    const box=byId("designNote");
+    box.replaceChildren();
+    try {
+      const keys=["padA","padB"].map(id=>findKey(byId(id).value.trim().normalize("NFKC"),Object.keys(board.facts)));
+      compareDesign(box,keys);
+      add(box,"p","只比较设计网名，不代表实测导通、可达性或实物状态。","quiet");
+    } catch(e) {add(box,"p",e.message,"warn");}
+  });
   byId("scene").disabled=!data.public;
   byId("scene").addEventListener("change",change);
   byId("go").addEventListener("click",()=>run());

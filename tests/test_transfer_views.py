@@ -40,7 +40,7 @@ class TransferViews(unittest.TestCase):
                 trial.capture(*params)
             with patch.object(trial,"invoke",return_value=success) as invoke_one:
                 trial.capture(*params,resume=trial.run.digest(path))
-                invoke_one.assert_called_once_with(Path(d),FULL,"bus","2",None,None)
+                invoke_one.assert_called_once_with(Path(d),FULL,"bus","2",None,None,boards=BOARDS)
             current=json.loads(path.read_bytes())["runs"]
             self.assertEqual(first,current[:2])
             self.assertEqual(len(current),3)
@@ -85,6 +85,7 @@ class TransferViews(unittest.TestCase):
         refs=verify.trial.reference(verify.ROOT,FULL,[(s,q) for s,_,q,_ in cases])
         verify.validate_refs(FULL,refs,cases)
         contexts=verify.contexts(cases,self.world,FULL,refs)
+        contexts=verify.score.augment(cases,contexts,BOARDS,self.world[0])
         for (scene,_,q,goal),(view,options) in zip(cases,contexts):
             with self.subTest(q=q):
                 out=invoke(self,"ask",*BOARDS[scene],"--question",q,"--json")
@@ -93,7 +94,8 @@ class TransferViews(unittest.TestCase):
                                                       view,intent.classify(q).topic,True,**options)
                 self.assertTrue(grade(out).passed)
                 original=json.loads(out)
-                for key in ("joint","progress","pins","detail","scope","guide","accessGroups"):
+                for key in ("joint","progress","pins","detail","scope","guide","accessGroups",
+                            "summary","designs","patterns","workload"):
                     if key in original:
                         changed=copy.deepcopy(original)
                         del changed[key]

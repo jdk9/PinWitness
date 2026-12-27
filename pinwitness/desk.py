@@ -38,8 +38,14 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
     if not start and cards:
         start = cards[0]["id"]
     scope = lookup.coverage(report)
+    work = lookup.workload(report,readings)
     return dict(name=name, title=report["name"], current=report["name"],
                 scope=scope, scopeText=lookup.describe_coverage(scope),
+                work=work, workText=lookup.workload_text(work), pairKeys=lookup.pair_keys(work),
+                consistency=lookup.consistency(work["measurements"]),
+                rule=lookup.REFERENCE_RULE, patterns=lookup.reference_patterns(plan, results, readings),
+                designNote=lookup.DESIGN_NOTE,
+                visitTexts={p["key"]:lookup.visit_text(work,p["key"]) for p in facts},
                 old=baseline["name"] if baseline else None, plan=plan["id"], face=plan["face"],
                 notes=report["notes"], cards=cards, start=start,
                 status=verdict[report["status"]], topics={t:v["evidence"] for t,v in views.items()},
@@ -55,7 +61,11 @@ def data(boards, names, *, public=False):
                 label=dict(query.TOPICS, other="范围外", step="步骤查询", pin="焊盘查询"),
                 status=lookup.STATUS, kinds=names, access=lookup.ACCESS,
                 forms=lookup.FORMS, signalForms=lookup.SIGNAL_FORMS,
-                numbers=lookup.NUMBERS, dismiss=lookup.DISMISS,
+                numbers=lookup.NUMBERS, dismiss=lookup.DISMISS, omit=lookup.OMIT_ID,
+                netPair=lookup.NET_PAIR, priorWords=lookup.PRIOR, currentWords=lookup.PRESENT,
+                revision=lookup.REVISION,
+                designValue=lookup.DESIGN_VALUE, noDirect=lookup.NO_DIRECT,
+                designLimit=lookup.DESIGN_LIMIT,
                 value=lookup.VALUE, limit=lookup.LIMIT)
 
 

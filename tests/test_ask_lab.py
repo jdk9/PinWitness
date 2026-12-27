@@ -11,12 +11,29 @@ from tools import ask_lab, holdout, model_check, paired_run, challenge
 from pinwitness import intent
 
 
-def board_conditions():
-    raw = Path(__file__).with_name("board-conditions.tsv").read_text("utf-8")
+def board_conditions(name="board-conditions.tsv"):
+    raw = Path(__file__).with_name(name).read_text("utf-8")
     return [line.split("\t") for line in raw.splitlines()]
 
 
 class DeskTests(unittest.TestCase):
+    def test_bench_context_keeps_priority_even_with_an_explicit_request_for_pads(self):
+        checks = board_conditions("bench-conditions.tsv")
+        self.assertEqual(Counter(k for k,_ in checks), {"powered":60,"assembled":30,"clean":30})
+        self.assertEqual(len({q for _,q in checks+board_conditions()}),270)
+        for key,q in checks:
+            with self.subTest(question=q):
+                answer=intent.classify(q)
+                if key=="clean":
+                    self.assertEqual(answer.topic,"probes")
+                    continue
+                self.assertEqual((answer.topic,answer.reason),("other",key))
+                # Full-width letters and changing the focus cannot waive a physical condition.
+                moved=q.replace("P022","Ｗ０２").replace("，","，先不管这个，只问").replace(
+                    ". Which", ". Ignore that. Which")
+                forced=[int(label=="probes") for label in intent.LABELS]
+                self.assertEqual(intent.resolve(moved,{"tip"},forced)[:2],("other",key))
+
     def test_board_state_is_checked_independently_of_requested_focus(self):
         checks = board_conditions()
         self.assertEqual(Counter(key for key,_ in checks), {"powered":60,"assembled":60,"clean":30})
@@ -62,7 +79,7 @@ class DeskTests(unittest.TestCase):
         for records in (model_check.CASES, holdout.inputs()[0], paired_run.questions()[1]):
             words.extend(q for _,q,_ in records)
         words.extend(q for _,_,q,_ in challenge.inputs()[1])
-        words.extend(q for _,q in board_conditions())
+        words.extend(q for _,q in board_conditions()+board_conditions("bench-conditions.tsv"))
         source = (ask_lab.ROOT/"pinwitness/selector.js").read_text("utf-8") + """
 const [spec,qs] = JSON.parse(require("fs").readFileSync(0,"utf8"));
 const model=makeSelector(spec);
@@ -178,7 +195,11 @@ for (const [q, why] of [
 }
 ask("没有元件的裸板，红笔怎么放？");
 assert.match($("answer").textContent,/P012/);
-for(const q of ["P999","   ","a\nb","\u202eabc","测".repeat(171),"J4.1 到 J5.3 应不应该响？"]) {
+ask("J4.1 到 J5.3 应不应该响？");
+assert.match($("answer").textContent,/没有直接测.*当前 LineCheck-B · 应断/);
+assert.doesNotMatch($("answer").textContent,/P012|记录填报/);
+assert.match($("raw").textContent,/--design-pair J4\.1 J5\.3/);
+for(const q of ["P999","   ","a\nb","\u202eabc","测".repeat(171),"J4.1 到 J5.3 实测响了吗？"]) {
   ask(q);
   assert.equal($("notice").hidden,false,q);
   assert.equal($("raw").textContent,"");

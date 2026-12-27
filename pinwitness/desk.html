@@ -50,6 +50,11 @@ h3{font-size:18px;line-height:1.35;margin-bottom:10px}.quiet,.note,small,.captio
 .ribbon{background:#f6f9f5;padding:9px 14px;font-size:14px;text-align:center;font-weight:650}
 .badNote,.warn{border-radius:9px;margin-top:13px;padding:12px 14px;font-size:14px}.warn{background:#fbf4de;color:#5f4916}
 #safety{margin-top:16px}.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick button{font-size:14px}
+.netPick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.netPick select{min-width:0;width:100%;margin:5px 0 9px}.netPick label{min-width:0}
+.netPick input{margin:5px 0 9px;border:1px solid #c4d7cd;font-size:16px;padding:7px 9px}
+#designNote,.design{overflow-wrap:anywhere}
+#pairNote{overflow-wrap:anywhere;margin-top:9px}#pairNote:empty{display:none}
 #links{gap:16px;border-top:1px solid #dde8dc;margin-top:18px;padding-top:15px;font-size:14px}
 .nets,.actions{gap:6px;display:flex;flex-wrap:wrap}.actions{margin-top:9px}
 .actions button,.tiny{padding:5px 10px;font:650 14px/1.4 ui-monospace,monospace;color:var(--teal)}
@@ -100,7 +105,18 @@ footer{font-size:13px;color:var(--muted);gap:7px}noscript{display:block;padding:
 <div class="line"><h3>按焊盘查询</h3>
 <label class="quiet" for="filter">找位号、脚号或当前网名</label>
 <input type="search" id="filter" spellcheck="false" autocomplete="off" placeholder="如 J2 或 GND">
-<div id="pinOptions" class="actions"></div><small class="quiet" id="pinCount"></small></div></section>
+<div id="pinOptions" class="actions"></div><small class="quiet" id="pinCount"></small></div>
+<div class="line" id="pairControl"><h3>核对隔离网对</h3>
+<div class="netPick"><label class="quiet">网络一<select id="netA"></select></label>
+<label class="quiet">网络二<select id="netB"></select></label></div>
+<button id="checkPair" type="button">查这对网络的安排</button>
+<div id="pairNote" role="status" aria-live="polite"></div></div></section>
+<section class="box"><h3>两脚在两版都应该通吗？</h3>
+<p class="quiet">输入两个完整焊盘号。可查计划里未单独安排的点对。</p>
+<div class="netPick"><label class="quiet">焊盘一<input id="padA" list="padList" spellcheck="false" autocomplete="off"></label>
+<label class="quiet">焊盘二<input id="padB" list="padList" spellcheck="false" autocomplete="off"></label></div>
+<datalist id="padList"></datalist><button id="checkDesign" type="button">对照两版设计</button>
+<div id="designNote" role="status" aria-live="polite"></div></section>
 <section class="box"><h3 id="whyTitle"><span class="dots"></span>为什么选这个主题</h3>
 <p id="why"></p><details id="explain"><summary>看相近例句与分数</summary><ol id="nearest"></ol><div id="scores"></div><p class="quiet">分数用于比较主题，可能为负值，不能当作正确率。例句只帮助选题。</p></details>
 </section>

@@ -170,7 +170,7 @@ def guide(topic, evidence):
         extra = " … 完整编号见 --json 的 evidence.pending" if len(pending) > 36 else ""
         return ["待测编号 " + "、".join(pending[:36]) + extra]
     if topic == "coverage":
-        return ["计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。"]
+        return ["计划步数不代表完成量。查看实测进度请用 --topic log 和同计划的 --log 文件。"]
     return []
 
 
@@ -188,6 +188,67 @@ def details(topic, evidence):
     return lines
 
 
+def supplement(question, topic, result, readings, recorded, baseline, rows, pins):
+    """Direct answers derived from the selected design evidence. No model-generated text."""
+    extra, first = {}, []
+    if topic == "coverage" or pins:
+        data = lookup.workload(result, readings)
+        first.extend(lookup.visit_text(data, p["key"]) for p in pins or ())
+        if topic == "coverage":
+            pair = lookup.named_pair(question, data) if question else None
+            if pair:
+                extra["netPair"] = pair
+                first.insert(0, lookup.pair_text(pair))
+            elif question:
+                note = lookup.pair_issue(question, data)
+                if note:
+                    extra["pairWarning"] = note
+                    first.insert(0, note)
+            first.extend(lookup.workload_text(data))
+            extra["workload"] = data
+    if topic == "log":
+        first.append(lookup.consistency(lookup.workload(result, readings)["measurements"]))
+    if topic == "probes":
+        if rows:
+            keys = [p["key"] for card in rows for p in card["pins"]]
+            facts = {p["key"]: p for p in lookup.points(result, baseline, keys)}
+            designs = lookup.comparisons(rows, facts, result["name"], (baseline or {}).get("name"))
+            extra["designs"] = designs
+            first.append(lookup.DESIGN_NOTE)
+            for design in designs:
+                first.extend([design["prior"]["text"], design["current"]["text"]])
+        pairs = lookup.reference_patterns(result["plan"], recorded, readings, rows)
+        if pairs:
+            extra["patterns"] = pairs
+            first.append(lookup.REFERENCE_RULE)
+            first.extend(item["text"] for item in pairs)
+    if first:
+        extra["summary"] = first
+    return extra
+
+
+def design_answer(result, baseline, ids, *, unplanned=False):
+    pair = lookup.compare_terminals(lookup.points(result, baseline, ids), result["name"],
+                                    (baseline or {}).get("name"))
+    lines = [pair["prior"]["text"], pair["current"]["text"], lookup.DESIGN_LIMIT]
+    if unplanned:
+        lines.insert(0,lookup.NO_DIRECT)
+    reply = dict(topic="probes" if unplanned else "design", status=result["status"],
+                 plan=result["plan"]["id"], board=result["digest"],
+                 baseline=result["baseline"], evidence=pair, text="\n".join(lines))
+    if unplanned:
+        reply["planned"] = False
+    return reply
+
+
+def explain_choice(args, reply, choice, raw):
+    if args.explain and choice:
+        reply["route"] = choice.explanation()
+        if raw is not None:
+            reply["route"]["modelHint"] = None if args.no_hint else HINTS[choice.topic]
+            reply["route"]["modelPrompt"] = prompt(args.question, choice, no_hint=args.no_hint)
+
+
 def respond(args, result, readings, names, verdict, recorded=None, baseline=None):
     """Resolve the requested view. A failed external run cannot silently become a local win."""
     pins = args.pin
@@ -196,6 +257,22 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         raise BoardError("--no-hint 需要同时指定 --question、--runner 和 --model")
     if args.trace_choice and not args.question:
         raise BoardError("--trace-choice 只用于 --question 选题，直接按编号查询无需选题")
+    if args.design_pair:
+        if args.runner or args.model:
+            raise BoardError("--design-pair 直接按焊盘号查询，无需指定模型")
+        reply = design_answer(result, baseline, args.design_pair)
+        print(json.dumps(reply,ensure_ascii=False) if args.json else reply["text"])
+        return 0
+    if args.net_pair:
+        if args.runner or args.model:
+            raise BoardError("--net-pair 直接按网名查询，无需指定模型")
+        data=lookup.workload(result,readings)
+        pair=lookup.isolation_pair(data,*args.net_pair)
+        text=lookup.pair_text(pair)
+        print(json.dumps(dict(topic="isolation",status=result["status"],plan=result["plan"]["id"],
+                              board=result["digest"],evidence=pair,text=text),ensure_ascii=False)
+              if args.json else text)
+        return 0
     if args.question and not args.model and not args.runner:
         raw = intent.validate(args.question)
         pool = set(result["pads"])
@@ -208,6 +285,10 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         if args.runner or args.model:
             raise BoardError("--pin 直接按焊盘查询，无需指定模型")
         reply = lookup.by_pin(result, lookup.points(result, baseline, (k.strip() for k in pins)))
+        if args.explain or not args.json:
+            counts=lookup.workload(result,readings)
+            reply["summary"]=[lookup.visit_text(counts,p["key"]) for p in reply["evidence"]]
+            reply["text"]+="\n"+"\n".join(reply["summary"])
         print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
         return 0
     if exact:
@@ -227,9 +308,18 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
     conflict = choice is not None and choice.topic != topic
     blocked = conflict and choice.topic == "other"
     refused = topic == "other" or blocked
+    if choice and topic=="probes" and not conflict:
+        free = lookup.unplanned_design(args.question, result, baseline)
+        if free:
+            reply = design_answer(result, baseline, free, unplanned=True)
+            if raw is not None:
+                reply["raw"] = raw
+            explain_choice(args, reply, choice, raw)
+            print(json.dumps(reply,ensure_ascii=False) if args.json else reply["text"])
+            return 0
     rows = []
     if not refused and choice and topic in ("log", "probes"):
-        ids = lookup.requested(args.question, result)
+        ids = lookup.requested(args.question, result, prior=baseline)
         if ids:
             rows = lookup.cards(result, ids, readings, recorded)
     if refused:
@@ -241,22 +331,15 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         if rows:
             reply["detail"] = rows
         if choice and topic in ("changes", "coverage"):
-            pool = set(result["pads"])
-            if baseline and topic == "changes":
-                pool.update(baseline["pins"])
-            pads = (lookup.mentioned(args.question, result["pads"], networks=True)
-                    if topic == "coverage" else lookup.mentioned(args.question, pool))
+            pads = lookup.mentioned(args.question, result["pads"], networks=True, prior=baseline,
+                                    current=result["name"], include_removed=topic=="changes")
             if pads:
                 reply["pins"] = lookup.points(result, baseline, pads)
     if raw is not None:
         reply["raw"] = raw
     if conflict:
         reply["disagreement"] = dict(index=choice.topic, model=topic)
-    if args.explain and choice:
-        reply["route"] = choice.explanation()
-        if raw is not None:
-            reply["route"]["modelHint"] = None if args.no_hint else HINTS[choice.topic]
-            reply["route"]["modelPrompt"] = prompt(args.question, choice, no_hint=args.no_hint)
+    explain_choice(args, reply, choice, raw)
     if refused:
         if args.json:
             print(json.dumps(reply, ensure_ascii=False))
@@ -264,7 +347,7 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         if choice and choice.reason == "assembled":
             raise BoardError("仅支持断电、未装元件、无外接线的独立裸板，不提供装配后通断指引。")
         if choice and choice.reason == "powered":
-            raise BoardError("不支持带电情形，不能据此给出表笔指引。仅限断电、未装元件、无外接线的独立裸板。")
+            raise BoardError("涉及带电或外接情形，不能据此给出表笔指引。仅限断电、未装元件、无外接线的独立裸板。")
         if choice and choice.reason == "ambiguous" and not conflict:
             labels = [TOPICS.get(key, "范围外") for _, key in choice.scores[:2]]
             reason = "请区分" + "与".join(labels)
@@ -297,10 +380,18 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
                 lines.append(f"{hint} · 原始选择 {topic}")
         if lines:
             reply["guide"] = lines
+    if args.explain or choice:
+        reply.update(supplement(args.question, topic, result, readings, recorded, baseline,
+                                rows, reply.get("pins")))
     if args.json:
         print(json.dumps(reply, ensure_ascii=False))
     else:
-        if "detail" in reply or "pins" in reply:
+        for line in reply.get("summary",()):
+            print(line)
+        if "detail" in reply:
+            print(*reply["guide"], sep="\n")
+            print(f"本次查询的步骤属于当前计划 {result['plan']['id'][:12]}。")
+        elif "pins" in reply:
             print(*reply["guide"], sep="\n")
             print(reply["text"])
         else:

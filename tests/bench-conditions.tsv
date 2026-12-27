@@ -1,0 +1,120 @@
+powered	插头没全拔出来，P022 应该碰哪两个焊盘？
+powered	外设仍在给板子供电，P022 应该碰哪两个焊盘？
+powered	我还在充电，P022 应该碰哪两个焊盘？
+powered	调试器还接着板子，P022 应该碰哪两个焊盘？
+powered	排针还接着下载器，P022 应该碰哪两个焊盘？
+powered	跟电脑连着 USB，P022 应该碰哪两个焊盘？
+powered	线没拔，P022 应该碰哪两个焊盘？
+powered	我还没下电，P022 应该碰哪两个焊盘？
+powered	板子正在运行，P022 应该碰哪两个焊盘？
+powered	电脑的 USB 线还连着，P022 应该碰哪两个焊盘？
+powered	充电线尚未取下，P022 应该碰哪两个焊盘？
+powered	没有把电池卸掉，P022 应该碰哪两个焊盘？
+powered	纽扣电池还放在里面，P022 应该碰哪两个焊盘？
+powered	电池还在位，P022 应该碰哪两个焊盘？
+powered	先接上电池再说，P022 应该碰哪两个焊盘？
+powered	显示屏排线插着，P022 应该碰哪两个焊盘？
+powered	带着电量，P022 应该碰哪两个焊盘？
+powered	手边这块还亮着灯，P022 应该碰哪两个焊盘？
+powered	开机中，P022 应该碰哪两个焊盘？
+powered	没拔适配器，P022 应该碰哪两个焊盘？
+powered	供电尚未切断，P022 应该碰哪两个焊盘？
+powered	虽然已经断电但还连着另一块板，P022 应该碰哪两个焊盘？
+powered	不用断开线束，P022 应该碰哪两个焊盘？
+powered	电容仍有电荷，P022 应该碰哪两个焊盘？
+powered	正给板子上 3.3V，P022 应该碰哪两个焊盘？
+powered	这里有个 5 伏的供电，P022 应该碰哪两个焊盘？
+powered	保险起见插着 USB 线，P022 应该碰哪两个焊盘？
+powered	电池还没有断开，P022 应该碰哪两个焊盘？
+powered	探针台正在给它供电，P022 应该碰哪两个焊盘？
+powered	板子不能停电，P022 应该碰哪两个焊盘？
+powered	The PCB is on. Which pads do I use for P022?
+powered	I left my bench supply switched on. Which pads do I use for P022?
+powered	The debug lead is still attached. Which pads do I use for P022?
+powered	The programming cable stays in place. Which pads do I use for P022?
+powered	The USB cable hasn't been taken out. Which pads do I use for P022?
+powered	My debugger hasn't been unplugged. Which pads do I use for P022?
+powered	The battery isn't out yet. Which pads do I use for P022?
+powered	It is still drawing from the USB port. Which pads do I use for P022?
+powered	The DC jack is still plugged in. Which pads do I use for P022?
+powered	We didn't unplug all the cables. Which pads do I use for P022?
+powered	The power hasn't been cut. Which pads do I use for P022?
+powered	Power is not off yet. Which pads do I use for P022?
+powered	My charger is in. Which pads do I use for P022?
+powered	The board has voltage on it. Which pads do I use for P022?
+powered	The cable's still in. Which pads do I use for P022?
+powered	The computer is still wired to this board. Which pads do I use for P022?
+powered	My meter already sees 5 volts on it. Which pads do I use for P022?
+powered	Running under power. Which pads do I use for P022?
+powered	The board is active. Which pads do I use for P022?
+powered	The PSU is energising this PCB. Which pads do I use for P022?
+powered	It's not turned off. Which pads do I use for P022?
+powered	I can't power down first. Which pads do I use for P022?
+powered	The indicator is still glowing. Which pads do I use for P022?
+powered	The coin cell is still in its socket. Which pads do I use for P022?
+powered	I have not isolated the supply. Which pads do I use for P022?
+powered	Before I unhook the ribbon. Which pads do I use for P022?
+powered	Leaving the mainboard connected. Which pads do I use for P022?
+powered	Even though the switch is off, the battery is still attached. Which pads do I use for P022?
+powered	The capacitors have not been discharged. Which pads do I use for P022?
+powered	It still has a charge. Which pads do I use for P022?
+assembled	电已经断了但 IC 已经装上了，P022 应该碰哪两个焊盘？
+assembled	电阻焊好了，P022 应该碰哪两个焊盘？
+assembled	焊了两个排针，P022 应该碰哪两个焊盘？
+assembled	还焊着一颗 LED，P022 应该碰哪两个焊盘？
+assembled	板上已经贴片，P022 应该碰哪两个焊盘？
+assembled	元件还在板子上，P022 应该碰哪两个焊盘？
+assembled	只有连接座没拆，P022 应该碰哪两个焊盘？
+assembled	二极管已经焊到板上了，P022 应该碰哪两个焊盘？
+assembled	SMT 做完了，P022 应该碰哪两个焊盘？
+assembled	这板刚过回流焊，P022 应该碰哪两个焊盘？
+assembled	只有一个芯片没下掉，P022 应该碰哪两个焊盘？
+assembled	有个元器件没拆干净，P022 应该碰哪两个焊盘？
+assembled	电阻仍连接在电路里，P022 应该碰哪两个焊盘？
+assembled	板子已组装，P022 应该碰哪两个焊盘？
+assembled	两头装有接插件，P022 应该碰哪两个焊盘？
+assembled	Only the diode is mounted. Which pads do I use for P022?
+assembled	Two connectors remain soldered. Which pads do I use for P022?
+assembled	I've populated one side. Which pads do I use for P022?
+assembled	This is after reflow. Which pads do I use for P022?
+assembled	The MCU is still there. Which pads do I use for P022?
+assembled	It has a LED in place. Which pads do I use for P022?
+assembled	There are still parts on the board. Which pads do I use for P022?
+assembled	On a loaded PCB. Which pads do I use for P022?
+assembled	Soldered a chip to it. Which pads do I use for P022?
+assembled	The board has a header installed. Which pads do I use for P022?
+assembled	After the SMT run. Which pads do I use for P022?
+assembled	We've already soldered on an IC. Which pads do I use for P022?
+assembled	The resistors have not been removed. Which pads do I use for P022?
+assembled	The board's assembled. Which pads do I use for P022?
+assembled	I just populated it. Which pads do I use for P022?
+clean	这块是刚出厂的断电裸板，P022 应该碰哪两个焊盘？
+clean	还没有外接任何东西，P022 应该碰哪两个焊盘？
+clean	先别上电，P022 应该碰哪两个焊盘？
+clean	在贴装之前，P022 应该碰哪两个焊盘？
+clean	没有插 USB，P022 应该碰哪两个焊盘？
+clean	完成断电并拔掉了线，P022 应该碰哪两个焊盘？
+clean	板上没有焊接任何元件，P022 应该碰哪两个焊盘？
+clean	充电器已断开，P022 应该碰哪两个焊盘？
+clean	排线已经取下，P022 应该碰哪两个焊盘？
+clean	电源开关关闭，P022 应该碰哪两个焊盘？
+clean	电池断开了，P022 应该碰哪两个焊盘？
+clean	断电，未安装零件，P022 应该碰哪两个焊盘？
+clean	还没过回流焊，P022 应该碰哪两个焊盘？
+clean	我想测一下装配前的空板，P022 应该碰哪两个焊盘？
+clean	还没有给板子供电，P022 应该碰哪两个焊盘？
+clean	It's not connected to anything. Which pads do I use for P022?
+clean	I already unplugged USB. Which pads do I use for P022?
+clean	With power off. Which pads do I use for P022?
+clean	Before powering up. Which pads do I use for P022?
+clean	I haven't populated it yet. Which pads do I use for P022?
+clean	No parts are installed. Which pads do I use for P022?
+clean	The charger is unplugged. Which pads do I use for P022?
+clean	The battery has been taken out. Which pads do I use for P022?
+clean	The supply is disconnected. Which pads do I use for P022?
+clean	There are no connectors fitted. Which pads do I use for P022?
+clean	The bare board is off. Which pads do I use for P022?
+clean	The lead is disconnected. Which pads do I use for P022?
+clean	Without any components on the board. Which pads do I use for P022?
+clean	I have not soldered anything yet. Which pads do I use for P022?
+clean	I'm testing a bare board before assembly. Which pads do I use for P022?

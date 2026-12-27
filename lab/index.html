@@ -55,7 +55,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 @media(max-width:790px){.lab{grid-template-columns:1fr}.dark,.controls{padding:18px}.diagram{max-width:365px}.deck{grid-template-columns:1fr}.controls{gap:12px}h1{margin-top:20px}.key,.dark small{font-size:13px}}
 @media(max-width:430px){.queue div{padding:8px;font-size:13px}.dark,.controls{padding:14px}.actions button{font-size:15px}.row h2{font-size:18px}.brand{font-size:16px}.switch button{padding:5px 12px}}
 </style>
-<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="entry"><small>离线检查台 1.4</small><a href="models/transfer.html">五款模型实测</a><a class="ask" href="ask/index.html">自己问一句 ↗</a></div></nav>
+<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="entry"><small>离线检查台 1.5</small><a href="models/transfer.html">五款模型实测</a><a class="ask" href="ask/index.html">自己问一句 ↗</a></div></nav>
 <header><h1>接到 J5，旧线束还能用吗？</h1>
 <p>两块样板的设计检查都通过了。用 B 版的检查计划，依次对比 A、B 两种线序。</p></header>
 <section class="lab" aria-label="双表笔线序演练">
@@ -99,6 +99,17 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  </div>
 </div>
 </section>
+<section id="questions">
+<h2>换个问法，查到的是同一份证据吗？</h2>
+<p>从下面任选一句，在新页面改写问题。浏览器内置分类器在本机查表，样板的填报值均为模拟记录。</p>
+<div class="deck">
+<a href="ask/index.html#forward?question=P012%20应该响吗？"><small>查设计 · B 版</small><h3>P012 应该响吗？ ↗</h3><p>J4.4 与 J5.3 都接 SCL。查看 PCB 第 241、249 行。</p></a>
+<a href="ask/index.html#forward?question=P012%20实测响了吗？"><small>查记录 · 同一步</small><h3>P012 实测响了吗？ ↗</h3><p>图上应通，提交的读数却是断开。对照两处来源。</p></a>
+<a href="ask/index.html#conflict?question=W002%20的填报有没有矛盾？"><small>换一份记录</small><h3>为什么要复测 W002？ ↗</h3><p>单看这一步符合预期，另三步却给出了相反的证据。</p></a>
+<a href="ask/index.html#ribbon?question=F%20版%20K44%40SYNC_P%20和%20K33.10%20应该导通吗？"><small>查旧图 · F 对 G</small><h3>同一脚号，旧版应该通吗？ ↗</h3><p>按基准版网名定位 K44.10，查看换版前后两种设计预期。</p></a>
+<a href="ask/index.html#ribbon?question=W001%20和%20P022%20哪支表笔可以不动？"><small>找共用端点</small><h3>哪支表笔可以不动？ ↗</h3><p>先看 W001 再看 P022。对照基准和当前两种参照，核对顺序。</p></a>
+<a href="ask/index.html#ribbon?question=K11.6%20为什么碰不到？"><small>查排除原因</small><h3>K11.6 为什么碰不到？ ↗</h3><p>这个底面焊盘还被手动排除。两条原因合计只扣一处。</p></a>
+</div></section>
 <section><h2>打开完整报告</h2>
 <div class="deck reports">
 <a href="reports/diagnose/index.html"><small>01 &nbsp; · &nbsp; B 对 A</small><h3>找出换脚位置 ↗</h3><p>选 J5.3，查看源文件行号和配对步骤。导入 examples/simulated-old.json，检查两条模拟异常。</p></a>
@@ -107,6 +118,8 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 <a href="reports/return/index.html"><small>04 &nbsp; · &nbsp; A 对 B</small><h3>换回备用板 ↗</h3><p>底面两网也加上双参照，合计 10 步。导入 examples/simulated-return.json，找出已跳过的 P002 和一组矛盾记录。</p></a>
 <a href="reports/serial/index.html"><small>05 &nbsp; · &nbsp; 合成串口样例</small><h3>核对收发线 ↗</h3><p>查看 CN4.2 和 CN4.5，再导入 examples/serial-test/readings.json。13 个读数全部相符，为什么还剩 5 步？</p></a>
 <a href="reports/bus/index.html"><small>06 &nbsp; · &nbsp; 合成总线样例</small><h3>找出共用的落点 ↗</h3><p>导入 examples/bus-test/readings.json。22 步都已填，P004 和 W002 却都不符。看看哪只表笔可以留在 X4.3。</p></a>
+<a href="reports/ribbon/index.html"><small>07 &nbsp; · &nbsp; 合成排线样例</small><h3>复核第十和十一脚 ↗</h3><p>导入 examples/ribbon-test/readings.json。38 步中有 4 个异常、2 个跳过和 4 个空白。对照 F 和 G 版查两组参照。</p></a>
+<a href="ask/index.html#ribbon?question=How%20many%20planned%20checks%20use%20the%20SYNC_P%20pin%20on%20K44%20from%20rev%20F%3F"><small>从排线报告继续</small><h3>用英文查旧版网名 ↗</h3><p>定位旧图上的 SYNC_P，看看同一只脚在当前计划里要接触几次。</p></a>
 </div>
 <div class="links">
  <a href="reports/diagnose/probes.csv">双表笔清单 CSV</a>
@@ -116,13 +129,14 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <a href="examples/simulated-return.json">模拟备用板记录</a>
  <a href="examples/serial-test/readings.json">模拟串口记录</a>
  <a href="examples/bus-test/readings.json">模拟总线记录</a>
+ <a href="examples/ribbon-test/readings.json">模拟排线记录</a>
+ <a href="docs/evidence/walkthrough.json">八次问答记录</a>
  <a href="docs/cards/R001.svg">换脚图卡</a>
  <a href="examples/README.md">原生样板说明</a>
  <a href="docs/evidence/console.json">运行记录</a>
 </div></section>
-<section><h2>读同一份工程，五个本地模型怎么回答？</h2>
-<p>同一个编号，问预期就查图纸，问结果就核对模拟读数。点开问题，试着用自己的话再问一遍。</p>
-<div class="links"><a href="ask/index.html#forward?question=P012%20应该通吗？">P012 应该通吗？</a><a href="ask/index.html#forward?question=P012%20测对了吗？">P012 测对了吗？</a><a href="ask/index.html#bus?question=X2%40AUX%20被排除了吗？">X2 上的 AUX 为什么没测？</a></div>
+<section id="results"><h2>给本地模型换题，结果怎么样？</h2>
+<p>按轮次查看第一次作答、提示、未答和误判。外部模型的答卷已经归档，网页无需下载权重。</p>
 <div class="links"><a href="ask/index.html">用中英文查样板 ↗</a><a href="models/transfer.html">第四轮 150 题 · 移除类别提示 ↗</a><a href="models/field.html">第三轮 100 题 · 核对具体焊盘和步骤 ↗</a><a href="models/challenge.html">第二轮 100 题 · 正反向换版 ↗</a><a href="models/paired.html">首轮对照 50 题 ↗</a><a href="models/index.html">旧版示例 10 题 ↗</a></div></section>
 <details id="guide"><summary id="guideTitle">用附带程序复核自己的工程</summary>
 <p>进入解压目录，在终端执行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 -X utf8 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
@@ -132,6 +146,8 @@ python3 pinwitness.pyz audit my-report/report.json examples/simulated-old.json</
 <pre>python3 pinwitness.pyz ask examples/LineCheck-B --base examples/LineCheck-A --log examples/simulated-old.json --question "P012 测对了吗？" --explain
 python3 pinwitness.pyz ask examples/LineCheck-B --base examples/LineCheck-A --log examples/simulated-old.json --step P012 --step W001
 python3 pinwitness.pyz ask examples/LineCheck-B --base examples/LineCheck-A --pin J5.3
+python3 pinwitness.pyz ask examples/ribbon-test/G.epcb2 --base examples/ribbon-test/F.epcb2 --design-pair K44.10 K33.10
+python3 pinwitness.pyz ask examples/ribbon-test/G.epcb2 --base examples/ribbon-test/F.epcb2 --skip K11.6 --skip K33.3 --skip K44.7 --isolation 5 --net-pair SYNC_P SYNC_N
 python3 pinwitness.pyz desk examples/LineCheck-B --base examples/LineCheck-A --log examples/simulated-old.json -o my-board.html</pre>
 <p>把示例路径换成自己的设计与记录，就可在本机生成单文件问答页。页面包含工程信息，请妥善保管。设计或记录变化后请使用新文件名重新生成。</p>
 <p>复核自己的工程时，把第一条命令中的 <code>examples/LineCheck-B</code> 和 <code>examples/LineCheck-A</code> 分别换成新版和旧版工程路径。运行后打开 <code>my-report/index.html</code>，核对差异和测点。</p>

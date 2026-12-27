@@ -26,11 +26,16 @@ SERIAL_ARGS = (SERIAL+"S.epcb2", "--base", SERIAL+"R.epcb2",
 BUS = "examples/bus-test/"
 BUS_ARGS = (BUS+"E.epcb2", "--base", BUS+"D.epcb2", "--face", "bottom",
             "--skip", "X2.5", "--skip", "X1.7", "--isolation", "4")
+RIBBON = "examples/ribbon-test/"
+RIBBON_ARGS = (RIBBON+"G.epcb2", "--base", RIBBON+"F.epcb2", "--skip", "K11.6",
+               "--skip", "K33.3", "--skip", "K44.7", "--isolation", "5")
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
             "examples/simulated-old.json", CONFLICT, challenge.RETURN_LOG,
             *(BUS+name for name in ("README.md","D.epcb2","E.epcb2","readings.json")),
+            *(RIBBON+name for name in ("README.md","F.epcb2","G.epcb2","readings.json")),
             *(SERIAL+name for name in ("README.md","R.epcb2","S.epcb2","readings.json"))]
-PROOFS = ["LICENSE", "docs/evidence/console.json", MANIFEST, *SOURCES, "tools/verify_sources.py",
+PROOFS = ["LICENSE", "docs/evidence/console.json", "docs/evidence/walkthrough.json",
+          MANIFEST, *SOURCES, "tools/verify_sources.py",
           "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
 A, B = ("examples/LineCheck-" + rev for rev in "AB")
 
@@ -132,7 +137,7 @@ def main():
     build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
-        d = Path(tmp)/"离线检查台 1.4"
+        d = Path(tmp)/"离线检查台 1.5"
         for name, value in data.items():
             out = d / name
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -145,6 +150,7 @@ def main():
                            "--face","bottom","--diagnose"]),
             ("serial", 1, [*SERIAL_ARGS, "--diagnose"]),
             ("bus", 1, [*BUS_ARGS, "--diagnose"]),
+            ("ribbon", 1, [*RIBBON_ARGS, "--diagnose"]),
             ("partial", 0, [A+"/pcb/PCB1.epcb2", "--face","bottom","--skip","J1.3",
                             "--net","SDA","--net","SCL","--isolation","-1"])):
             folder = "reports/" + case
@@ -250,6 +256,18 @@ def main():
         page = (test/"总线问答.html").read_text("utf-8")
         if reports["bus"]["plan"]["id"] not in page or " href=" in page or "CN4.2" in page:
             raise ValueError("Incorrect private bus snapshot")
+        records = RIBBON+"readings.json"
+        result = json.loads(run(test, 4, "audit", "reports/ribbon/report.json", records))
+        if result["tested"]!=32 or result["failed"]!=["P022","P025","W001","W002"] or len(result["pending"])!=6:
+            raise ValueError("Inaccurate simulated ribbon test")
+        board = (*RIBBON_ARGS,"--log",records)
+        view = json.loads(run(test,0,"ask",*board,"--net-pair","SYNC_N","SYNC_P","--json"))
+        if view["evidence"]["steps"]!=["W001","W002"] or view["plan"]!=reports["ribbon"]["plan"]["id"]:
+            raise ValueError("Supplemental steps should add one distinct isolation pair")
+        info = json.loads(run(test,0,"ask",*board,"--question","K11.6 被排除了吗？","--explain","--json"))
+        pin, = info["pins"]
+        if not pin["wrongFace"] or not pin["excluded"] or info["workload"]["unplanned"]!=39:
+            raise ValueError("Lost an exclusion reason or counted it twice")
         print(f"OK  {len(data)} files, {len(reports)} reports, 4 paired steps, 3 conflict trials and offline Q&A")
 
 

@@ -25,7 +25,7 @@ function makeSelector(spec) {
   }
   function focus(question) {
     let text = normalize(question);
-    text = text.replace(pattern.NO_PARTS, " ").trim() || text;
+    text = text.replace(pattern.NO_PARTS, " ").replace(pattern.OFF, " ").trim() || text;
     text = text.split(focusOn).pop().trim() || text;
     const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
       .filter(x => x.trim() && !spec.ignore.some(w => x.trim().startsWith(w)));
@@ -51,6 +51,28 @@ function makeSelector(spec) {
     }
     if (pattern.UNIT.test(text)) found.add("units");
     for (const [key, re] of roles) if (re.test(text)) found.add(key);
+    const context = new Set(found);
+    const include=(...keys)=>keys.forEach(k=>found.add(k));
+    const discard=(...keys)=>keys.forEach(k=>found.delete(k));
+    if (context.has("lineage")) {
+      include("versions");
+      if (!matches(context,["registered","reportedState","fault","physical","setup"]))
+        discard("observed","record","progress");
+    }
+    if ((context.has("accessRule") || context.has("assignmentUse")) &&
+        !matches(context,["reportedState","registered","instrument","provenance","setup","contactTest"])) {
+      include("inventory","scope","schedule");
+      if (context.has("accessRule") && !context.has("job")) {
+        include("access");
+        if (context.has("address") && !matches(context,["record","instrument","fault"]))
+          discard("cause");
+      }
+    }
+    if (context.has("contactTest") && !matches(context,["reportedState","registered"]))
+      include("setup","place","expect");
+    if (context.has("reportedState")) include("registered","record","observed");
+    if (["versions","harness","retain"].every(k=>context.has(k)) && !context.has("registered"))
+      include("compare","baseline","assignment");
     if (["precheck","registered","retest","conclusion"].every(k=>found.has(k)) &&
         !rules.get("conclusion").test(text.replace(new RegExp(spec.roles.precheck,"g"),""))) {
       found.delete("conclusion");
@@ -105,7 +127,7 @@ function makeSelector(spec) {
       for (const name of keys) if (sample.keys.has(name)) hits++;
       const concepts = hits ? hits / Math.sqrt(keys.size * sample.keys.size) : 0;
       for (const [word, weight] of words) cosine += weight * (sample.lex.get(word) || 0);
-      const similarity = .45 * concepts + .35 * concepts ** 2 + .2 * cosine;
+      const similarity = .40 * concepts + .25 * concepts ** 2 + .35 * cosine;
       for (let j=0; j<scores.length; j++) scores[j] += similarity * sample.alpha[j];
       if (lang === sample.lang && q !== sample.q) near.push([+similarity.toFixed(6), sample.q, sample.label]);
     }

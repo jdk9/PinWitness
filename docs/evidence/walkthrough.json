@@ -1,0 +1,1822 @@
+[
+  {
+    "scene": "forward",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/LineCheck-B",
+      "--base",
+      "examples/LineCheck-A",
+      "--log",
+      "examples/simulated-old.json",
+      "--question",
+      "P012 应该响吗？",
+      "--json"
+    ],
+    "reply": {
+      "topic": "probes",
+      "status": "blocked",
+      "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+      "board": "b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3",
+      "baseline": {
+        "name": "LineCheck-A",
+        "digest": "d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2",
+        "refs": [],
+        "source": "PCB1.epcb2"
+      },
+      "evidence": {
+        "J5.3": {
+          "current": "P012",
+          "previous": "W001",
+          "anchors": [
+            "J4.4",
+            "J4.3"
+          ],
+          "nets": [
+            "SCL",
+            "SDA"
+          ]
+        },
+        "J5.4": {
+          "current": "P016",
+          "previous": "W002",
+          "anchors": [
+            "J4.3",
+            "J4.4"
+          ],
+          "nets": [
+            "SDA",
+            "SCL"
+          ]
+        }
+      },
+      "text": "双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量",
+      "detail": [
+        {
+          "id": "P012",
+          "pins": [
+            {
+              "key": "J4.4",
+              "net": "SCL",
+              "source": "PCB1.epcb2",
+              "line": 241
+            },
+            {
+              "key": "J5.3",
+              "net": "SCL",
+              "source": "PCB1.epcb2",
+              "line": 249
+            }
+          ],
+          "expected": "closed",
+          "recorded": "open",
+          "result": "mismatch",
+          "conflict": false
+        }
+      ],
+      "guide": [
+        "仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。",
+        "P012  J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SCL [PCB1.epcb2:249]  预期通，填报断 · 填报与预期不符",
+        "J5.3 本版 SCL · 旧版 SDA",
+        "J5.4 本版 SDA · 旧版 SCL"
+      ],
+      "designs": [
+        {
+          "step": "P012",
+          "keys": [
+            "J4.4",
+            "J5.3"
+          ],
+          "prior": {
+            "version": "LineCheck-A",
+            "expected": "open",
+            "pins": [
+              {
+                "net": "SCL",
+                "source": "PCB1.epcb2",
+                "line": 241
+              },
+              {
+                "net": "SDA",
+                "source": "PCB1.epcb2",
+                "line": 249
+              }
+            ],
+            "text": "基准 LineCheck-A · 应断　J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SDA [PCB1.epcb2:249]"
+          },
+          "current": {
+            "version": "LineCheck-B",
+            "expected": "closed",
+            "pins": [
+              {
+                "net": "SCL",
+                "source": "PCB1.epcb2",
+                "line": 241
+              },
+              {
+                "net": "SCL",
+                "source": "PCB1.epcb2",
+                "line": 249
+              }
+            ],
+            "text": "当前 LineCheck-B · 应通　J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SCL [PCB1.epcb2:249]"
+          }
+        }
+      ],
+      "summary": [
+        "以下按网名分别判断设计预期。步骤编号和填报只属于当前计划，不能当作基准版的读数。",
+        "基准 LineCheck-A · 应断　J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SDA [PCB1.epcb2:249]",
+        "当前 LineCheck-B · 应通　J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SCL [PCB1.epcb2:249]"
+      ]
+    },
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "scene": "forward",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/LineCheck-B",
+      "--base",
+      "examples/LineCheck-A",
+      "--log",
+      "examples/simulated-old.json",
+      "--question",
+      "P012 实测响了吗？",
+      "--json"
+    ],
+    "reply": {
+      "topic": "log",
+      "status": "blocked",
+      "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+      "board": "b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3",
+      "baseline": {
+        "name": "LineCheck-A",
+        "digest": "d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2",
+        "refs": [],
+        "source": "PCB1.epcb2"
+      },
+      "evidence": {
+        "status": "failed",
+        "failed": [
+          "P012",
+          "W001"
+        ],
+        "pending": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P022",
+          "W002"
+        ],
+        "tested": 2,
+        "mismatches": [
+          {
+            "id": "P012",
+            "a": "J4.4",
+            "b": "J5.3",
+            "expected": "closed",
+            "recorded": "open"
+          },
+          {
+            "id": "W001",
+            "a": "J4.3",
+            "b": "J5.3",
+            "expected": "open",
+            "recorded": "closed"
+          }
+        ]
+      },
+      "text": "测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\n填报 2 步，异常 2 步，待测 22 步。跳过仍属待测。\nP012 J4.4 ↔ J5.3  预期通，填报断\nW001 J4.3 ↔ J5.3  预期断，填报通\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量",
+      "detail": [
+        {
+          "id": "P012",
+          "pins": [
+            {
+              "key": "J4.4",
+              "net": "SCL",
+              "source": "PCB1.epcb2",
+              "line": 241
+            },
+            {
+              "key": "J5.3",
+              "net": "SCL",
+              "source": "PCB1.epcb2",
+              "line": 249
+            }
+          ],
+          "expected": "closed",
+          "recorded": "open",
+          "result": "mismatch",
+          "conflict": false
+        }
+      ],
+      "progress": {
+        "total": 24,
+        "tested": 2,
+        "matched": 0,
+        "skipped": [],
+        "blank": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P013",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P022",
+          "W002"
+        ]
+      },
+      "guide": [
+        "仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。",
+        "P012  J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SCL [PCB1.epcb2:249]  预期通，填报断 · 填报与预期不符",
+        "计划 24 步，已填通断 2 步，跳过 0 步，未填 22 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P016、P017、P018、P019、P020、P021 … 完整编号见 --json 的 progress）。跳过和未填都待测。",
+        "填报与预期一致 0 步。相符项也可能涉及矛盾读数。",
+        "待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P016、P017、P018、P019、P020、P021、P022、W002"
+      ],
+      "summary": [
+        "在已填记录中，未发现被导通路径反驳的断开记录。这不能证明实板合格。"
+      ]
+    },
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "scene": "conflict",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/LineCheck-B",
+      "--base",
+      "examples/LineCheck-A",
+      "--log",
+      "examples/simulated-conflict.json",
+      "--question",
+      "W002 的填报有没有矛盾？",
+      "--json"
+    ],
+    "reply": {
+      "topic": "log",
+      "status": "blocked",
+      "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+      "board": "b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3",
+      "baseline": {
+        "name": "LineCheck-A",
+        "digest": "d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2",
+        "refs": [],
+        "source": "PCB1.epcb2"
+      },
+      "evidence": {
+        "status": "failed",
+        "failed": [
+          "W001"
+        ],
+        "pending": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P013",
+          "P014",
+          "P015",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P022"
+        ],
+        "tested": 4,
+        "conflicts": {
+          "open": [
+            "W002"
+          ],
+          "path": [
+            "P012",
+            "W001",
+            "P016"
+          ]
+        },
+        "mismatches": [
+          {
+            "id": "W001",
+            "a": "J4.3",
+            "b": "J5.3",
+            "expected": "open",
+            "recorded": "closed"
+          }
+        ]
+      },
+      "text": "测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\nW001 J4.3 ↔ J5.3  预期断，填报通\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量",
+      "detail": [
+        {
+          "id": "W002",
+          "pins": [
+            {
+              "key": "J4.4",
+              "net": "SCL",
+              "source": "PCB1.epcb2",
+              "line": 241
+            },
+            {
+              "key": "J5.4",
+              "net": "SDA",
+              "source": "PCB1.epcb2",
+              "line": 250
+            }
+          ],
+          "expected": "open",
+          "recorded": "open",
+          "result": "match",
+          "conflict": true
+        }
+      ],
+      "progress": {
+        "total": 24,
+        "tested": 4,
+        "matched": 3,
+        "skipped": [],
+        "blank": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010",
+          "P011",
+          "P013",
+          "P014",
+          "P015",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021",
+          "P022"
+        ]
+      },
+      "guide": [
+        "仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。",
+        "W002  J4.4 SCL [PCB1.epcb2:241] ↔ J5.4 SDA [PCB1.epcb2:250]  预期断，填报断 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测",
+        "计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。",
+        "填报与预期一致 3 步。相符项也可能涉及矛盾读数。",
+        "待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022"
+      ],
+      "summary": [
+        "接触稳定时，已填记录存在互相矛盾的通路。请保留原始记录，整组复测。"
+      ]
+    },
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "scene": "ribbon",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/ribbon-test/G.epcb2",
+      "--base",
+      "examples/ribbon-test/F.epcb2",
+      "--skip",
+      "K11.6",
+      "--skip",
+      "K33.3",
+      "--skip",
+      "K44.7",
+      "--isolation",
+      "5",
+      "--log",
+      "examples/ribbon-test/readings.json",
+      "--question",
+      "F 版 K44@SYNC_P 和 K33.10 应该导通吗？",
+      "--json"
+    ],
+    "reply": {
+      "topic": "probes",
+      "status": "blocked",
+      "plan": "12d097f4fe092a1e576d15dd256275079256ddaab4a987748bc0cbd8786a2bee",
+      "board": "b6049345fc4d213d7ae503abeb09779f8c1085370e371c8f6c260aa5b8dd0ac2",
+      "baseline": {
+        "name": "F",
+        "digest": "94edbc470a55af78a8a4728e9f0c68543317a2fcf1b204f09d07d4dc77c8814b",
+        "refs": [],
+        "source": "F.epcb2"
+      },
+      "evidence": {
+        "K44.10": {
+          "current": "P022",
+          "previous": "W001",
+          "anchors": [
+            "K33.11",
+            "K33.10"
+          ],
+          "nets": [
+            "SYNC_N",
+            "SYNC_P"
+          ]
+        },
+        "K44.11": {
+          "current": "P025",
+          "previous": "W002",
+          "anchors": [
+            "K33.10",
+            "K33.11"
+          ],
+          "nets": [
+            "SYNC_P",
+            "SYNC_N"
+          ]
+        }
+      },
+      "text": "双表笔步骤 · F → G · 全板 · 接口不兼容\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\n固定 K44.10，先碰 K33.11 应通 (P022)，再碰 K33.10 应断 (W001)\n固定 K44.11，先碰 K33.10 应通 (P025)，再碰 K33.11 应断 (W002)\n提示  未识别折线板框，仅显示焊盘定位图\ntop · 计划 12d097f4fe09 · 仅供复核，不能证明实板质量",
+      "detail": [
+        {
+          "id": "W001",
+          "pins": [
+            {
+              "key": "K33.10",
+              "net": "SYNC_P",
+              "source": "G.epcb2",
+              "line": 58
+            },
+            {
+              "key": "K44.10",
+              "net": "SYNC_N",
+              "source": "G.epcb2",
+              "line": 73
+            }
+          ],
+          "expected": "open",
+          "recorded": "closed",
+          "result": "mismatch",
+          "conflict": false
+        }
+      ],
+      "guide": [
+        "仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。",
+        "W001  K33.10 SYNC_P [G.epcb2:58] ↔ K44.10 SYNC_N [G.epcb2:73]  预期断，填报通 · 填报与预期不符",
+        "K44.10 本版 SYNC_N · 旧版 SYNC_P",
+        "K44.11 本版 SYNC_P · 旧版 SYNC_N"
+      ],
+      "designs": [
+        {
+          "step": "W001",
+          "keys": [
+            "K33.10",
+            "K44.10"
+          ],
+          "prior": {
+            "version": "F",
+            "expected": "closed",
+            "pins": [
+              {
+                "net": "SYNC_P",
+                "source": "F.epcb2",
+                "line": 58
+              },
+              {
+                "net": "SYNC_P",
+                "source": "F.epcb2",
+                "line": 73
+              }
+            ],
+            "text": "基准 F · 应通　K33.10 SYNC_P [F.epcb2:58] ↔ K44.10 SYNC_P [F.epcb2:73]"
+          },
+          "current": {
+            "version": "G",
+            "expected": "open",
+            "pins": [
+              {
+                "net": "SYNC_P",
+                "source": "G.epcb2",
+                "line": 58
+              },
+              {
+                "net": "SYNC_N",
+                "source": "G.epcb2",
+                "line": 73
+              }
+            ],
+            "text": "当前 G · 应断　K33.10 SYNC_P [G.epcb2:58] ↔ K44.10 SYNC_N [G.epcb2:73]"
+          }
+        }
+      ],
+      "summary": [
+        "以下按网名分别判断设计预期。步骤编号和填报只属于当前计划，不能当作基准版的读数。",
+        "基准 F · 应通　K33.10 SYNC_P [F.epcb2:58] ↔ K44.10 SYNC_P [F.epcb2:73]",
+        "当前 G · 应断　K33.10 SYNC_P [G.epcb2:58] ↔ K44.10 SYNC_N [G.epcb2:73]"
+      ]
+    },
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "scene": "ribbon",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/ribbon-test/G.epcb2",
+      "--base",
+      "examples/ribbon-test/F.epcb2",
+      "--skip",
+      "K11.6",
+      "--skip",
+      "K33.3",
+      "--skip",
+      "K44.7",
+      "--isolation",
+      "5",
+      "--log",
+      "examples/ribbon-test/readings.json",
+      "--question",
+      "W001 和 P022 哪支表笔可以不动？",
+      "--json"
+    ],
+    "reply": {
+      "topic": "probes",
+      "status": "blocked",
+      "plan": "12d097f4fe092a1e576d15dd256275079256ddaab4a987748bc0cbd8786a2bee",
+      "board": "b6049345fc4d213d7ae503abeb09779f8c1085370e371c8f6c260aa5b8dd0ac2",
+      "baseline": {
+        "name": "F",
+        "digest": "94edbc470a55af78a8a4728e9f0c68543317a2fcf1b204f09d07d4dc77c8814b",
+        "refs": [],
+        "source": "F.epcb2"
+      },
+      "evidence": {
+        "K44.10": {
+          "current": "P022",
+          "previous": "W001",
+          "anchors": [
+            "K33.11",
+            "K33.10"
+          ],
+          "nets": [
+            "SYNC_N",
+            "SYNC_P"
+          ]
+        },
+        "K44.11": {
+          "current": "P025",
+          "previous": "W002",
+          "anchors": [
+            "K33.10",
+            "K33.11"
+          ],
+          "nets": [
+            "SYNC_P",
+            "SYNC_N"
+          ]
+        }
+      },
+      "text": "双表笔步骤 · F → G · 全板 · 接口不兼容\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\n固定 K44.10，先碰 K33.11 应通 (P022)，再碰 K33.10 应断 (W001)\n固定 K44.11，先碰 K33.10 应通 (P025)，再碰 K33.11 应断 (W002)\n提示  未识别折线板框，仅显示焊盘定位图\ntop · 计划 12d097f4fe09 · 仅供复核，不能证明实板质量",
+      "detail": [
+        {
+          "id": "W001",
+          "pins": [
+            {
+              "key": "K33.10",
+              "net": "SYNC_P",
+              "source": "G.epcb2",
+              "line": 58
+            },
+            {
+              "key": "K44.10",
+              "net": "SYNC_N",
+              "source": "G.epcb2",
+              "line": 73
+            }
+          ],
+          "expected": "open",
+          "recorded": "closed",
+          "result": "mismatch",
+          "conflict": false
+        },
+        {
+          "id": "P022",
+          "pins": [
+            {
+              "key": "K33.11",
+              "net": "SYNC_N",
+              "source": "G.epcb2",
+              "line": 59
+            },
+            {
+              "key": "K44.10",
+              "net": "SYNC_N",
+              "source": "G.epcb2",
+              "line": 73
+            }
+          ],
+          "expected": "closed",
+          "recorded": "open",
+          "result": "mismatch",
+          "conflict": false
+        }
+      ],
+      "joint": {
+        "fixed": "K44.10",
+        "sequence": [
+          {
+            "id": "W001",
+            "other": "K33.10",
+            "expected": "open"
+          },
+          {
+            "id": "P022",
+            "other": "K33.11",
+            "expected": "closed"
+          }
+        ]
+      },
+      "guide": [
+        "仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。",
+        "W001  K33.10 SYNC_P [G.epcb2:58] ↔ K44.10 SYNC_N [G.epcb2:73]  预期断，填报通 · 填报与预期不符",
+        "P022  K33.11 SYNC_N [G.epcb2:59] ↔ K44.10 SYNC_N [G.epcb2:73]  预期通，填报断 · 填报与预期不符",
+        "公共焊盘 K44.10。按所列顺序，另一端依次为 K33.10（W001 应断） → K33.11（P022 应通）。",
+        "K44.10 本版 SYNC_N · 旧版 SYNC_P",
+        "K44.11 本版 SYNC_P · 旧版 SYNC_N"
+      ],
+      "designs": [
+        {
+          "step": "W001",
+          "keys": [
+            "K33.10",
+            "K44.10"
+          ],
+          "prior": {
+            "version": "F",
+            "expected": "closed",
+            "pins": [
+              {
+                "net": "SYNC_P",
+                "source": "F.epcb2",
+                "line": 58
+              },
+              {
+                "net": "SYNC_P",
+                "source": "F.epcb2",
+                "line": 73
+              }
+            ],
+            "text": "基准 F · 应通　K33.10 SYNC_P [F.epcb2:58] ↔ K44.10 SYNC_P [F.epcb2:73]"
+          },
+          "current": {
+            "version": "G",
+            "expected": "open",
+            "pins": [
+              {
+                "net": "SYNC_P",
+                "source": "G.epcb2",
+                "line": 58
+              },
+              {
+                "net": "SYNC_N",
+                "source": "G.epcb2",
+                "line": 73
+              }
+            ],
+            "text": "当前 G · 应断　K33.10 SYNC_P [G.epcb2:58] ↔ K44.10 SYNC_N [G.epcb2:73]"
+          }
+        },
+        {
+          "step": "P022",
+          "keys": [
+            "K33.11",
+            "K44.10"
+          ],
+          "prior": {
+            "version": "F",
+            "expected": "open",
+            "pins": [
+              {
+                "net": "SYNC_N",
+                "source": "F.epcb2",
+                "line": 59
+              },
+              {
+                "net": "SYNC_P",
+                "source": "F.epcb2",
+                "line": 73
+              }
+            ],
+            "text": "基准 F · 应断　K33.11 SYNC_N [F.epcb2:59] ↔ K44.10 SYNC_P [F.epcb2:73]"
+          },
+          "current": {
+            "version": "G",
+            "expected": "closed",
+            "pins": [
+              {
+                "net": "SYNC_N",
+                "source": "G.epcb2",
+                "line": 59
+              },
+              {
+                "net": "SYNC_N",
+                "source": "G.epcb2",
+                "line": 73
+              }
+            ],
+            "text": "当前 G · 应通　K33.11 SYNC_N [G.epcb2:59] ↔ K44.10 SYNC_N [G.epcb2:73]"
+          }
+        }
+      ],
+      "patterns": [
+        {
+          "fixed": "K44.10",
+          "steps": [
+            "W001",
+            "P022"
+          ],
+          "recorded": [
+            "closed",
+            "open"
+          ],
+          "pattern": "baseline",
+          "explanation": "这两项与基准线序预期一致",
+          "roles": "本版参照 P022、基准参照 W001",
+          "text": "K44.10 · 本版参照 P022、基准参照 W001。W001 通 → P022 断。这两项与基准线序预期一致。"
+        }
+      ],
+      "summary": [
+        "以下按网名分别判断设计预期。步骤编号和填报只属于当前计划，不能当作基准版的读数。",
+        "基准 F · 应通　K33.10 SYNC_P [F.epcb2:58] ↔ K44.10 SYNC_P [F.epcb2:73]",
+        "当前 G · 应断　K33.10 SYNC_P [G.epcb2:58] ↔ K44.10 SYNC_N [G.epcb2:73]",
+        "基准 F · 应断　K33.11 SYNC_N [F.epcb2:59] ↔ K44.10 SYNC_P [F.epcb2:73]",
+        "当前 G · 应通　K33.11 SYNC_N [G.epcb2:59] ↔ K44.10 SYNC_N [G.epcb2:73]",
+        "按本版参照、基准参照的顺序，在两端接触稳定、参照脚未改网的前提下，通再断符合本版线序，断再通符合基准线序。同通或同断需复测。两个读数不能单独确认板子版本或故障。",
+        "K44.10 · 本版参照 P022、基准参照 W001。W001 通 → P022 断。这两项与基准线序预期一致。"
+      ]
+    },
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "scene": "ribbon",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/ribbon-test/G.epcb2",
+      "--base",
+      "examples/ribbon-test/F.epcb2",
+      "--skip",
+      "K11.6",
+      "--skip",
+      "K33.3",
+      "--skip",
+      "K44.7",
+      "--isolation",
+      "5",
+      "--log",
+      "examples/ribbon-test/readings.json",
+      "--question",
+      "K11.6 为什么碰不到？",
+      "--json"
+    ],
+    "reply": {
+      "topic": "coverage",
+      "status": "blocked",
+      "plan": "12d097f4fe092a1e576d15dd256275079256ddaab4a987748bc0cbd8786a2bee",
+      "board": "b6049345fc4d213d7ae503abeb09779f8c1085370e371c8f6c260aa5b8dd0ac2",
+      "baseline": {
+        "name": "F",
+        "digest": "94edbc470a55af78a8a4728e9f0c68543317a2fcf1b204f09d07d4dc77c8814b",
+        "refs": [],
+        "source": "F.epcb2"
+      },
+      "evidence": {
+        "total": 48,
+        "unassigned": 1,
+        "accessible": 41,
+        "hidden": [
+          "K33.3",
+          "K44.7",
+          "K11.6",
+          "K22.6",
+          "K33.6",
+          "K44.6"
+        ],
+        "singles": [
+          "SHIELD"
+        ],
+        "selected": [
+          "ARM",
+          "CLOCK",
+          "DATA",
+          "FAULT",
+          "GND",
+          "RETURN",
+          "SHIELD",
+          "SYNC_N",
+          "SYNC_P",
+          "TRIG",
+          "VREF"
+        ],
+        "joins": 31,
+        "naive": 73,
+        "isolate": 5,
+        "possible": 55,
+        "totalNets": 11,
+        "extra": 2
+      },
+      "text": "检查范围 · F → G · 全板 · 接口不兼容\n选中 11/11 网，可达 41 点。全板未分配 1 点，所选范围排除或不可达 6 点，不足两点的网络 1 个。\n同网逐对 73 → 树检查 31，常规隔离 5/55 网对，补测 2，合计 38 步。计划次数不代表完成量。\n提示  未识别折线板框，仅显示焊盘定位图\ntop · 计划 12d097f4fe09 · 仅供复核，不能证明实板质量",
+      "pins": [
+        {
+          "key": "K11.6",
+          "current": {
+            "net": "SHIELD",
+            "source": "G.epcb2",
+            "line": 24
+          },
+          "prior": {
+            "net": "SHIELD",
+            "source": "F.epcb2",
+            "line": 24
+          },
+          "compared": true,
+          "changes": [],
+          "access": "hidden",
+          "steps": [],
+          "onFace": "bottom",
+          "excluded": true,
+          "wrongFace": true
+        }
+      ],
+      "scope": {
+        "excluded": [],
+        "unreachable": [
+          "SHIELD"
+        ],
+        "regular": 5,
+        "additional": [
+          [
+            "SYNC_N",
+            "SYNC_P"
+          ]
+        ],
+        "planned": 6,
+        "reachable": 45,
+        "possible": 55,
+        "missing": 49,
+        "preview": [
+          [
+            "ARM",
+            "CLOCK"
+          ],
+          [
+            "ARM",
+            "DATA"
+          ],
+          [
+            "ARM",
+            "FAULT"
+          ],
+          [
+            "ARM",
+            "GND"
+          ],
+          [
+            "ARM",
+            "RETURN"
+          ],
+          [
+            "ARM",
+            "SHIELD"
+          ],
+          [
+            "ARM",
+            "SYNC_N"
+          ],
+          [
+            "ARM",
+            "SYNC_P"
+          ],
+          [
+            "ARM",
+            "VREF"
+          ],
+          [
+            "CLOCK",
+            "DATA"
+          ],
+          [
+            "CLOCK",
+            "FAULT"
+          ],
+          [
+            "CLOCK",
+            "GND"
+          ]
+        ]
+      },
+      "accessGroups": {
+        "excluded": [
+          "K11.6",
+          "K33.3",
+          "K44.7"
+        ],
+        "wrongFace": [
+          "K11.6",
+          "K22.6",
+          "K33.6",
+          "K44.6"
+        ],
+        "unassigned": [
+          "K22.8"
+        ]
+      },
+      "guide": [
+        "K11.6  基准 SHIELD [F.epcb2:24] → 当前 SHIELD [G.epcb2:24] · 底面焊盘 · 已排除（--skip 指定），不在所选检查面 · 没有对应步骤",
+        "参数排除 3 点　K11.6、K33.3、K44.7",
+        "不在所选检查面 4 点　K11.6、K22.6、K33.6、K44.6",
+        "全板未分配网络 1 点　K22.8",
+        "有些焊盘同时符合两种排除条件，统计可达点时只减一次。",
+        "选中网络有 55 对，其中 45 对两端可达。常规隔离 5 对，双参照另覆盖 1 对，去重后安排 6 对，未安排 49 对。计划不代表读数。\n无可达点的已选网络  SHIELD\n由双参照新增  SYNC_N ↔ SYNC_P\n未安排隔离  ARM ↔ CLOCK、ARM ↔ DATA、ARM ↔ FAULT、ARM ↔ GND、ARM ↔ RETURN、ARM ↔ SHIELD、ARM ↔ SYNC_N、ARM ↔ SYNC_P、ARM ↔ VREF、CLOCK ↔ DATA、CLOCK ↔ FAULT、CLOCK ↔ GND …",
+        "计划步数不代表完成量。查看实测进度请用 --topic log 和同计划的 --log 文件。",
+        "计划网名  ARM、CLOCK、DATA、FAULT、GND、RETURN、SHIELD、SYNC_N、SYNC_P、TRIG、VREF",
+        "不足两点  SHIELD",
+        "排除或不可达  K33.3、K44.7、K11.6、K22.6、K33.6、K44.6"
+      ],
+      "workload": {
+        "saved": 42,
+        "unreachable": 10,
+        "unplanned": 39,
+        "both": 12,
+        "counts": {
+          "ARM": 3,
+          "CLOCK": 3,
+          "DATA": 3,
+          "FAULT": 4,
+          "GND": 8,
+          "RETURN": 4,
+          "SHIELD": 0,
+          "SYNC_N": 4,
+          "SYNC_P": 4,
+          "TRIG": 4,
+          "VREF": 4
+        },
+        "visits": {
+          "K11.3": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.3": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.3": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.7": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.7": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.7": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.8": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.8": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K44.8": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.5": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.5": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.5": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.5": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.1": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.12": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.1": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.12": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.1": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.12": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K44.1": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.12": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.9": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.9": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.9": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K44.9": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.11": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.11": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.11": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 1
+          },
+          "K44.10": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 1
+          },
+          "K11.10": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.10": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.10": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 1
+          },
+          "K44.11": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 1
+          },
+          "K11.4": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.4": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.4": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.4": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.2": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.2": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.2": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.2": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          }
+        },
+        "excluded": [],
+        "measurements": {
+          "tested": 32,
+          "pending": 6,
+          "failed": 4,
+          "conflict": false
+        },
+        "pairs": [
+          {
+            "nets": [
+              "GND",
+              "SYNC_N"
+            ],
+            "steps": [
+              "P032"
+            ]
+          },
+          {
+            "nets": [
+              "DATA",
+              "RETURN"
+            ],
+            "steps": [
+              "P033"
+            ]
+          },
+          {
+            "nets": [
+              "GND",
+              "SYNC_P"
+            ],
+            "steps": [
+              "P034"
+            ]
+          },
+          {
+            "nets": [
+              "ARM",
+              "TRIG"
+            ],
+            "steps": [
+              "P035"
+            ]
+          },
+          {
+            "nets": [
+              "RETURN",
+              "SYNC_N"
+            ],
+            "steps": [
+              "P036"
+            ]
+          },
+          {
+            "nets": [
+              "SYNC_N",
+              "SYNC_P"
+            ],
+            "steps": [
+              "W001",
+              "W002"
+            ]
+          }
+        ]
+      },
+      "summary": [
+        "K11.6 在计划中出现 0 次。常规同网 0 次，常规隔离 0 次，补测 0 次。",
+        "仅比较同网检查，生成树比逐对测量少 42 步。",
+        "未安排的隔离网对中，10 对有网络无可达点，另有 39 对两边都可达但未安排。",
+        "可达点中有 12 个双面接点。",
+        "已填通断 32 步，待测 6 步，与设计不符 4 步。"
+      ]
+    },
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "scene": "ribbon",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/ribbon-test/G.epcb2",
+      "--base",
+      "examples/ribbon-test/F.epcb2",
+      "--skip",
+      "K11.6",
+      "--skip",
+      "K33.3",
+      "--skip",
+      "K44.7",
+      "--isolation",
+      "5",
+      "--log",
+      "examples/ribbon-test/readings.json",
+      "--question",
+      "How many planned checks use the SYNC_P pin on K44 from rev F?",
+      "--json"
+    ],
+    "reply": {
+      "topic": "coverage",
+      "status": "blocked",
+      "plan": "12d097f4fe092a1e576d15dd256275079256ddaab4a987748bc0cbd8786a2bee",
+      "board": "b6049345fc4d213d7ae503abeb09779f8c1085370e371c8f6c260aa5b8dd0ac2",
+      "baseline": {
+        "name": "F",
+        "digest": "94edbc470a55af78a8a4728e9f0c68543317a2fcf1b204f09d07d4dc77c8814b",
+        "refs": [],
+        "source": "F.epcb2"
+      },
+      "evidence": {
+        "total": 48,
+        "unassigned": 1,
+        "accessible": 41,
+        "hidden": [
+          "K33.3",
+          "K44.7",
+          "K11.6",
+          "K22.6",
+          "K33.6",
+          "K44.6"
+        ],
+        "singles": [
+          "SHIELD"
+        ],
+        "selected": [
+          "ARM",
+          "CLOCK",
+          "DATA",
+          "FAULT",
+          "GND",
+          "RETURN",
+          "SHIELD",
+          "SYNC_N",
+          "SYNC_P",
+          "TRIG",
+          "VREF"
+        ],
+        "joins": 31,
+        "naive": 73,
+        "isolate": 5,
+        "possible": 55,
+        "totalNets": 11,
+        "extra": 2
+      },
+      "text": "检查范围 · F → G · 全板 · 接口不兼容\n选中 11/11 网，可达 41 点。全板未分配 1 点，所选范围排除或不可达 6 点，不足两点的网络 1 个。\n同网逐对 73 → 树检查 31，常规隔离 5/55 网对，补测 2，合计 38 步。计划次数不代表完成量。\n提示  未识别折线板框，仅显示焊盘定位图\ntop · 计划 12d097f4fe09 · 仅供复核，不能证明实板质量",
+      "pins": [
+        {
+          "key": "K44.10",
+          "current": {
+            "net": "SYNC_N",
+            "source": "G.epcb2",
+            "line": 73
+          },
+          "prior": {
+            "net": "SYNC_P",
+            "source": "F.epcb2",
+            "line": 73
+          },
+          "compared": true,
+          "changes": [
+            "swap"
+          ],
+          "access": "accessible",
+          "steps": [
+            "P022",
+            "P036",
+            "W001"
+          ],
+          "onFace": "top",
+          "excluded": false,
+          "wrongFace": false
+        }
+      ],
+      "scope": {
+        "excluded": [],
+        "unreachable": [
+          "SHIELD"
+        ],
+        "regular": 5,
+        "additional": [
+          [
+            "SYNC_N",
+            "SYNC_P"
+          ]
+        ],
+        "planned": 6,
+        "reachable": 45,
+        "possible": 55,
+        "missing": 49,
+        "preview": [
+          [
+            "ARM",
+            "CLOCK"
+          ],
+          [
+            "ARM",
+            "DATA"
+          ],
+          [
+            "ARM",
+            "FAULT"
+          ],
+          [
+            "ARM",
+            "GND"
+          ],
+          [
+            "ARM",
+            "RETURN"
+          ],
+          [
+            "ARM",
+            "SHIELD"
+          ],
+          [
+            "ARM",
+            "SYNC_N"
+          ],
+          [
+            "ARM",
+            "SYNC_P"
+          ],
+          [
+            "ARM",
+            "VREF"
+          ],
+          [
+            "CLOCK",
+            "DATA"
+          ],
+          [
+            "CLOCK",
+            "FAULT"
+          ],
+          [
+            "CLOCK",
+            "GND"
+          ]
+        ]
+      },
+      "accessGroups": {
+        "excluded": [
+          "K11.6",
+          "K33.3",
+          "K44.7"
+        ],
+        "wrongFace": [
+          "K11.6",
+          "K22.6",
+          "K33.6",
+          "K44.6"
+        ],
+        "unassigned": [
+          "K22.8"
+        ]
+      },
+      "guide": [
+        "K44.10  基准 SYNC_P [F.epcb2:73] → 当前 SYNC_N [G.epcb2:73] · 顶面焊盘 · 计划可达 · P022、P036、W001",
+        "参数排除 3 点　K11.6、K33.3、K44.7",
+        "不在所选检查面 4 点　K11.6、K22.6、K33.6、K44.6",
+        "全板未分配网络 1 点　K22.8",
+        "有些焊盘同时符合两种排除条件，统计可达点时只减一次。",
+        "选中网络有 55 对，其中 45 对两端可达。常规隔离 5 对，双参照另覆盖 1 对，去重后安排 6 对，未安排 49 对。计划不代表读数。\n无可达点的已选网络  SHIELD\n由双参照新增  SYNC_N ↔ SYNC_P\n未安排隔离  ARM ↔ CLOCK、ARM ↔ DATA、ARM ↔ FAULT、ARM ↔ GND、ARM ↔ RETURN、ARM ↔ SHIELD、ARM ↔ SYNC_N、ARM ↔ SYNC_P、ARM ↔ VREF、CLOCK ↔ DATA、CLOCK ↔ FAULT、CLOCK ↔ GND …",
+        "计划步数不代表完成量。查看实测进度请用 --topic log 和同计划的 --log 文件。",
+        "计划网名  ARM、CLOCK、DATA、FAULT、GND、RETURN、SHIELD、SYNC_N、SYNC_P、TRIG、VREF",
+        "不足两点  SHIELD",
+        "排除或不可达  K33.3、K44.7、K11.6、K22.6、K33.6、K44.6"
+      ],
+      "workload": {
+        "saved": 42,
+        "unreachable": 10,
+        "unplanned": 39,
+        "both": 12,
+        "counts": {
+          "ARM": 3,
+          "CLOCK": 3,
+          "DATA": 3,
+          "FAULT": 4,
+          "GND": 8,
+          "RETURN": 4,
+          "SHIELD": 0,
+          "SYNC_N": 4,
+          "SYNC_P": 4,
+          "TRIG": 4,
+          "VREF": 4
+        },
+        "visits": {
+          "K11.3": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.3": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.3": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.7": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.7": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.7": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.8": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.8": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K44.8": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.5": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.5": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.5": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.5": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.1": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K11.12": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.1": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.12": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.1": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.12": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K44.1": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.12": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.9": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.9": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.9": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K44.9": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.11": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.11": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.11": {
+            "join": 2,
+            "isolate": 1,
+            "extra": 1
+          },
+          "K44.10": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 1
+          },
+          "K11.10": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.10": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.10": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 1
+          },
+          "K44.11": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 1
+          },
+          "K11.4": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.4": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.4": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.4": {
+            "join": 1,
+            "isolate": 1,
+            "extra": 0
+          },
+          "K11.2": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K22.2": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K33.2": {
+            "join": 2,
+            "isolate": 0,
+            "extra": 0
+          },
+          "K44.2": {
+            "join": 1,
+            "isolate": 0,
+            "extra": 0
+          }
+        },
+        "excluded": [],
+        "measurements": {
+          "tested": 32,
+          "pending": 6,
+          "failed": 4,
+          "conflict": false
+        },
+        "pairs": [
+          {
+            "nets": [
+              "GND",
+              "SYNC_N"
+            ],
+            "steps": [
+              "P032"
+            ]
+          },
+          {
+            "nets": [
+              "DATA",
+              "RETURN"
+            ],
+            "steps": [
+              "P033"
+            ]
+          },
+          {
+            "nets": [
+              "GND",
+              "SYNC_P"
+            ],
+            "steps": [
+              "P034"
+            ]
+          },
+          {
+            "nets": [
+              "ARM",
+              "TRIG"
+            ],
+            "steps": [
+              "P035"
+            ]
+          },
+          {
+            "nets": [
+              "RETURN",
+              "SYNC_N"
+            ],
+            "steps": [
+              "P036"
+            ]
+          },
+          {
+            "nets": [
+              "SYNC_N",
+              "SYNC_P"
+            ],
+            "steps": [
+              "W001",
+              "W002"
+            ]
+          }
+        ]
+      },
+      "summary": [
+        "K44.10 在计划中出现 3 次。常规同网 1 次，常规隔离 1 次，补测 1 次。",
+        "仅比较同网检查，生成树比逐对测量少 42 步。",
+        "未安排的隔离网对中，10 对有网络无可达点，另有 39 对两边都可达但未安排。",
+        "可达点中有 12 个双面接点。",
+        "已填通断 32 步，待测 6 步，与设计不符 4 步。"
+      ]
+    },
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "scene": "ribbon",
+    "argv": [
+      "python3",
+      "-m",
+      "pinwitness",
+      "ask",
+      "examples/ribbon-test/G.epcb2",
+      "--base",
+      "examples/ribbon-test/F.epcb2",
+      "--skip",
+      "K11.6",
+      "--skip",
+      "K33.3",
+      "--skip",
+      "K44.7",
+      "--isolation",
+      "5",
+      "--log",
+      "examples/ribbon-test/readings.json",
+      "--question",
+      "排线还接着，能直接量 P022 吗？",
+      "--json"
+    ],
+    "reply": {
+      "topic": "other",
+      "evidence": null
+    },
+    "stderr": "输入或输出错误 · 涉及带电或外接情形，不能据此给出表笔指引。仅限断电、未装元件、无外接线的独立裸板。\n",
+    "exit": 2
+  }
+]

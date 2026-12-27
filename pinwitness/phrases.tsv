@@ -903,3 +903,204 @@ other	这些记录能看出用的是哪种材质的探针吗	What is the tip mat
 other	因为接头生锈才导致那一笔填反了吗	Did rust on the connector cause that unexpected entry?
 other	帮我找出表上有人代签的证据	Can the sheet prove someone forged a signature?
 other	如果板上还装着继电器应当把哪脚短到地去试	Which relay terminal can I short to ground while the relay is fitted?
+# 训练问法中的编号只作指代示例，不携带任何板图答案。
+changes	图纸换到下一版，P7.2 还是模拟地吗	Is P7.2 an analog ground pad on the later print too?
+changes	板间插头原来标的 J8.4 是高位，改板后有出入吗	Our cable calls J8.4 high. Does the new drawing agree?
+changes	我这张接线卡上 RST 占了 K3.7，能分辨它是照哪个版抄的吗	Which drawing matches my wiring note that RST sits at K3.7?
+changes	重布线后看下 S6.4 和 S6.6 是不是保持接地	Did S6.4 and S6.6 stay grounded through the reroute?
+changes	出两列，左边原标号的信号，右边新图同一个孔的信号	Give me a side-by-side list of signal names at the same terminal before and after.
+changes	想核实 W8 第七针从一开始就没接过网吗	Was pin seven of W8 always unassigned?
+changes	把新旧两张图中 TB7.5 这条线各自的名字找出来	Look up the two names that TB7.5 has carried across the drawings.
+changes	K7.2 什么时候从输入定义变成了输出定义，前一版就这样吗	Was K7.2 already marked OUT in the previous schematic or did that happen this revision?
+changes	早些时候 CN8 的第一脚写的是不是屏蔽地	Did the older print call CN8 pin one shield ground?
+changes	帮我查 U3.5 和 U3.6 的引脚分配沿革	I'd like the pin assignment history for U3.5 and U3.6.
+changes	老表的收线注释挪给了 J7.1，现版也是这么写的吗	The old sheet puts RX at J7.1. Is that true today?
+changes	维护手册把 CN9.7 写成电源脚，能一直这么叫吗	Does CN9.7 keep its supply label from the manual?
+changes	回到上一个硬件版本，Y2.4 的作用还相同吗	If I revert the hardware one spin, does Y2.4 serve the same purpose?
+changes	给我 P8.4 和 P8.5 两个脚的改前改后对照	Pull up a comparison of P8.4 and P8.5 before and after the edit.
+changes	变更单上被改名的那几条线在哪些脚上	Which terminals were affected by the net renaming?
+changes	旧端子图里没这一位，刚加上去的是哪里	Which position was added since the old connector diagram?
+changes	P8.2 从什么线上撤下来了，又换到了哪一条线上	What signal did P8.2 give up and what replaced it?
+changes	先导板跟最新版的跳线孔定义对得上么	Does the jumper header on the pilot board match the latest release?
+changes	拿版本一的排线当基准，插座有几处对不上号	How many connector discrepancies do we get with the first cable as baseline?
+changes	图号更新了，J9.6 和 J9.7 那两个定义也转移了吗	The drawing number changed. Did either definition at J9.6 or J9.7 move with it?
+changes	当初空着的 TP12.1 在这次布局里还是空吗	Is TP12.1 still vacant in this layout?
+changes	TB6.2 连到电源正了，这变化是后来的还是原本如此	TB6.2 is on the positive supply now. Is that new?
+changes	B 两侧两个接插件的端子表需要按这次改动更新哪些行	Which rows of the two terminal tables need edits for this board update?
+changes	新旧图叠在一起，CN7.1 的物理位置动了么	When the two prints line up, does CN7.1 shift?
+changes	换上另一家连接器后还按先前的针序吗	Do we keep the earlier numbering scheme with the replacement connector?
+changes	版本换了，线色标记对应的信号有没有串位	Were any circuit names moved relative to the old harness labels?
+changes	查查图纸，重拉线之后两个供电端还在原来的孔上吗	Are the two supply terminals in their original holes after re-routing?
+changes	R3 版里 P2.8 究竟是时钟脚还是数据脚，和基线一致吗	Does the clock versus data assignment at P2.8 in R3 match the baseline?
+changes	把时钟线的原始落脚和现在落脚都列一下	Where did clock land initially and where does it land today?
+changes	手绘接线表跟第几稿 PCB 的引脚安排相符	Which PCB revision has the same pin assignments as the annotated wiring list?
+changes	原装转接头保留，插座两路信号有改序吗	Can I keep the adapter as wired or have the two signals changed order?
+changes	第一批 K6.2 写着正端，今天这个还是吗	We designated K6.2 as positive on the first lot. Still the same?
+changes	把 X8 的两个版本调出来看看哪个信号换了地方	Pull up the X8 pinouts and check which net was relocated.
+changes	原板上的引脚七在改版中被废弃了吗	Was terminal seven retired in the revision?
+changes	现在 L9.8 写的是使能，以前可有别名	L9.8 is named ENABLE today. Was it ever called something else on the earlier layout?
+changes	J8 第六个触点还留着吗，有换定义吗	Does J8's sixth contact still exist with the same assignment?
+changes	J6.7 和 J6.8 这对的正负号在两份资料里是否一致	Are J6.7 and J6.8 marked with matching polarity in both files?
+changes	铜皮重画后原先那个供电脚有被改用作别的信号吗	Was the former supply terminal reassigned when they redrew the copper?
+changes	跨版检查只看 X9.1，接的还是同一条线么	Compare X9.1 alone. Does it stay on the same line?
+changes	线序表拿错版了，J9 第四脚在两个版本各叫什么	I mixed up the two pin lists. What do they call the fourth pin of J9 in each?
+probes	做 P073 这一步，表针分别搭在哪儿	Which points are at either end of P073?
+probes	W013 是拿哪两个接点互相量	What two terminals make up test W013?
+probes	按原理图，J7.1 搭到 J7.3 有没有声	On a correctly connected board, would the meter chirp from J7.1 to J7.3?
+probes	在后面点，U7.5 和 TP4.1 图上应该是通路吧	From the underside, do U7.5 and TP4.1 form a closed path by design?
+probes	照着那份测点安排，K2.1 对 K3.4 要有连续性吗	On that checklist, is continuity intended between K2.1 and K3.4?
+probes	P063 的两个落点哪一个是被测端，哪一个是对照端	Could you identify the two ends I need to touch for P063?
+probes	要留一个探头不动做 P041 和 P042，能夹在哪	Can I leave a lead in one place when I do P041 and P042?
+probes	四步都用同一夹子，有共同接点吗	Do all four operations share a clip point?
+probes	CN8.4 和 CN8.1 只看原定通断，别给我上次填的	Just the intended state between CN8.4 and CN8.1, leave out the last reading.
+probes	P102 这道绝缘用表要听不到声音才算正常吗	Am I aiming for silence when I check the separation in P102?
+probes	W012 这一行该用哪个参照对老图上的脚位	Which contact is the old reference for row W012?
+probes	要按图分辨线序，测同一脚时新旧参照打哪两个孔	If I keep one probe in place, what pair of old and new references distinguishes the wiring?
+probes	要验时钟，探头停在 K8.2，按方案另一头怎么切换	With one lead on K8.2, what should I do with the other to check clock?
+probes	清单最下面那项 P099 是把哪一对隔开来量	Which two points form the isolation pair P099 at the foot of the list?
+probes	如果设计没错，CN9.1 到 CN8.6 算同网对吗	Should CN9.1 and CN8.6 ring as members of one net?
+probes	P065 这一项的接点组合和标准读数给一下	Give me the terminal pair and reference reading for P065.
+probes	不用看工作表之前填的，问的是理论上通不通	Forget prior worksheet entries. Is it supposed to conduct?
+probes	接地最后一步 P094 接的是哪两根腿	Which two pins define that last ground segment P094?
+probes	探针以 TP6.1 作公共端，现在是该去同网端还是异网端	If I use TP6.1 as my common point, should I visit a matching or different net next?
+probes	我准备做值班表里的 W018，蜂鸣器该不该叫	I'm about to run W018 from the shift list. Should the buzzer go off?
+probes	按这次换版的方案做 P032，从哪一针到哪一针	For the new revision's P032, which two pins go together?
+probes	两脚先查 J8.3 对 J8.4，规定是断还是通	What's specified across J8.3 and J8.4, open or closed?
+probes	P084 需要量哪段线，正常现象是什么	What span am I testing at P084 and what would a good board do?
+probes	固定夹子跨三项，哪一个物理端同用	Across the three steps, which physical endpoint stays put?
+probes	别按习惯猜，找计划中 K2.3 到 K2.4 的通断预期	Read the planned outcome from K2.3 to K2.4 instead of assuming.
+probes	为了区分两张图，夹住 P8.3 后还要依次点谁	Once I clip on P8.3, which contacts should I touch in turn to distinguish the two drawings?
+probes	检查 J9.4 按哪个方案摆探针，列出相关的点对	Show me the probe pairs I would use to check J9.4.
+probes	地和时钟的两页之间，P086 这道该听到响声吗	Does the worksheet call for a beep on P086 between ground and clock?
+probes	设计连通关系上这两针本来就该通吧	Looking at the design, these two pins are meant to conduct, correct?
+probes	探头碰到 W037 两端时，设计期望哪种读数	Which state is expected when the tips are at both ends of W037?
+probes	先按底面的图，核实 J9.6 到 J2.4 的预定状态	On the underside drawing, what is the intended state from J9.6 to J2.4?
+probes	P123 跟 W025 反复量的那只脚是哪只	What contact is common to P123 and W025?
+probes	TP5.1 是我拿黑线夹的地方，红线下一个接哪里	If the black clip is on TP5.1, where should the red one land next?
+probes	同网那步 P050 一端是 X7.6，另一端呢	One end of the continuity check P050 is X7.6. What's on the far end?
+probes	不管之前谁测过，P048 的正确预期是什么	Regardless of who checked P048 before, what should it read?
+probes	我手里没有记录，只想知道 W024 两脚该怎么落笔	No log in hand. Where should my leads go for W024?
+probes	哪些信号脚要用两组参照来分辨线序	Which signal terminals get both reference checks for the wiring test?
+probes	请说 P037 对应的两个落脚和理想通断	Name both touch points and the ideal state for P037.
+probes	表头要是一直静音，按设计 P018 算符合吗	Would silence at P018 be the design intent?
+probes	夹子停在连接器脚上，先后碰哪两处才能验出反接	With one clip on the connector, where do I touch next to detect reversed lines?
+log	查 K7.5 接 J8.1，当班留下的读数是啥	What state did the shift leave on file between K7.5 and J8.1?
+log	P054 的记录比原定值差在哪，是不该响却响了吗	How does P054 differ from its intended state? Did it beep when it shouldn't?
+log	J9.4 搭 J9.7 那行勾了没有，翻工单看下	Look back at the form. Was anything ticked for J9.4 to J9.7?
+log	光看已填的数，有没有一个开路其实被几段通路绕过去了	Do the saved connections provide a path around any reported open?
+log	复核 W034 这一格，测的和规定的一不一样	Can you reconcile the reading for W034 with the target?
+log	能帮我看 P047 这笔到底对了没	Did we get the test at P047 right?
+log	W016 未填还是填了跳过，我要接班	I'm taking over. Is W016 untouched or explicitly marked skip?
+log	任务进度核一下，前一班实际完成了多少条	I'd like a progress check. How much did the earlier shift actually finish?
+log	设计图先放一旁，已给的记录自己能否互相印证	Without relying on the artwork, are the entries consistent with one another?
+log	P099 的填表情况如何，我担心选了相反的状态	What did we put against P099? I'm worried it was the opposite state.
+log	返工前查 TP5.1 与 X6.3 的历史通断结果	Read back the observed state for TP5.1 and X6.3 before rework.
+log	当前有数的里面和图纸相符的占几条	Of the ones with readings, how many line up with the print?
+log	表里都填过了，但有几项还是有偏差	Even though the sheet is filled out, how many discrepancies remain?
+log	先扫一眼最近填的，剩下要补测的编号都给我	From this latest return, can you list outstanding test numbers?
+log	P020 和 P024 有没有矛盾的证据需要整组再测	Were P020 or P024 implicated in any inconsistent set of readings?
+log	表里 J6.3 对 J6.1 这次填的是响，对不对	Was the recorded beep from J6.3 to J6.1 a match?
+log	我抄了 W019 和 P072 两项，帮我比比哪项填反	I transcribed W019 and P072. Which entry goes against the plan?
+log	实际读数里有几个本来要断结果却连上了	How many planned opens were reported as connected?
+log	有没有一项看起来通过却牵涉了互相冲突的数据	Do any apparent passes belong to a contradictory set?
+log	翻下记录本，P042 的实绩与标准差在哪儿	Where did P042 fall short of what was specified according to the log?
+log	K8.1 到 K8.4 这一回填得靠谱吗	What did we actually mark for K8.1 to K8.4, and did that match?
+log	按昨晚留的记录，哪条导通链跟某个空开记录冲突	Which series of recorded connections clashes with a recorded open on last night's sheet?
+log	上次 P274 开路了，表里算对还是错	Was the open recorded for P274 considered right or wrong?
+log	真测完的算一个数，不要把没填的也算进去	Count only actual meter entries and leave empty slots out.
+log	表里有写过 W028 的结果吗，当时选什么	Is there an entry for W028, and what was selected?
+log	当前录入的几项需要重新检查，列一下步骤	Show me which of the checks we entered warrant another look.
+log	不用讲全计划的工时，告诉我还有几个待确认的空	Set aside total workload. How many readings have yet to be filled in?
+log	P038 和 W006 两次测量，记录值跟标准各相差在哪	Compare the measured states with their targets for P038 and W006.
+log	这表没填完，先帮我筛出异常，缺测另列	The worksheet is incomplete. Separate the wrong readings from the missing ones.
+log	W011 对应的结果在交接单上写成什么了	What does the handover form say happened on W011?
+log	先别追查故障部位，单看提交的数互相打不打架	Leave the fault location aside. Do the submitted readings conflict?
+log	这组返测上传之后，通过了几道，没通过几道	After these retest entries, how many match and how many fail?
+log	有几处读数需要回头再看，哪些已经标为略过	Which entries deserve review and which were flagged as skipped?
+log	P127 的对照结果里通和断是不是颠倒了	Were open and closed swapped in what we entered for P127?
+log	照着存档报一下 P073 的状态，不用讲设计要求	Tell me the saved state for P073, leave out the intended result.
+log	这份记录有没有互相推翻的打勾项，举一组	Show an example of any mutually incompatible ticks on this sheet.
+log	之前把 J7.5 这一头量过几回，它涉及的记录有哪些	Which observations have we already entered for J7.5?
+log	纸上 P022 这项是合格的，系统登记也一样吗	The paper says P022 passed. Does the entry in our log agree?
+log	填的数量对了，数值全都吻合吗	We've got all the entries. Do their values check out?
+log	上一班写了断的 W007 需不需要再复核	Should the reported open for W007 be rechecked?
+coverage	计划中 CN9.6 被安排了几次接触	How many times does the plan call for a touch at CN9.6?
+coverage	把 K4.5 和 K4.7 各自用到的工作项分两行给我	Give me two lists of scheduled tasks, one for K4.5 and one for K4.7.
+coverage	排除名单里写着 P7.6 吗，从这面工装够得着吗	Is P7.6 on the exclusion list or beyond the reach of this fixture?
+coverage	X6.2 在同网、常规隔离和补测里分别占了多少步	Break down the use of X6.2 by continuity, standard isolation and supplemental tests.
+coverage	P9.8 这脚没上表，是不是让操作员给去掉了	Was P9.8 purposely dropped from the list of usable contacts?
+coverage	选底面后 S6.8 符合条件吗，有没有被手工跳掉	Is S6.8 eligible from underneath or skipped by request?
+coverage	两套参照去重之后，实际安排到几组不同网络	When the references are included, how many different net pairs does the plan address?
+coverage	这次治具计划主动略去了哪些端子	What terminals does this fixture setup omit by choice?
+coverage	查 J9.7 有没有被人为筛掉，而不是扎不到	Is J9.7 deliberately filtered out despite being reachable?
+coverage	我想估算探针寿命，单片里 K3.1 要碰多少下	To estimate probe wear, how many touches per board are scheduled for K3.1?
+coverage	J9.1 跟 J9.4 各自出现在哪些测量行，分开查	For J9.1 and J9.4 separately, list the rows where they appear.
+coverage	板子翻过来以后，有哪些焊盘落在这一面之外	After flipping the board, which terminals lie outside the chosen face?
+coverage	只做正面的时候漏掉的那个网一共牵涉几个网对	How many net pairs are affected by the net we can't reach from the front?
+coverage	这批不让测 TB5.4 的原因是上层接点还是排除参数	Was TB5.4 omitted because it's on the other layer or because of a skip option?
+coverage	P8.3 是没有网络还是本次没挑它所在的网络	Does P8.3 have no assignment or is its net outside the selected set?
+coverage	如果按本张检查单从头做到尾，每项都算是多大工作量	What's the workload for a complete run of the sheet, all rows included?
+coverage	要算每片触点的占用率，K3 第四针关联的任务是哪几步	Which scheduled operations use the fourth contact on K3? I'm counting visits per board.
+coverage	顶面压针的条件下，CN6.2 仍满足进表要求吗	With a fixture pressing from above, does CN6.2 still qualify?
+coverage	我手动指定不测哪几项，脚号能列出来吗	Which contacts have I manually excluded from the selection?
+coverage	被选了但一个点也接触不了的网络，要列出名字	List the selected nets that have no reachable contacts.
+coverage	常规隔离上限以外，补测多顾到了哪条网对	Which extra net combinations are covered only by the diagnostic checks?
+coverage	板面不对和被屏蔽掉两种情况各有几个脚，是否重合	How many pads are on the wrong face or excluded by name, and do those sets overlap?
+coverage	如果每个网内都两两测，相比原计划会多测几回	How many extra continuity checks would an exhaustive pass take?
+coverage	TP5.1 只是没排到步骤里，还是不在计划可达范围	Is TP5.1 reachable but unused, or out of bounds for this schedule?
+coverage	W7.2 那个点为什么缺席，按条件筛掉的还是从下面碰不到	What kept W7.2 out of the fixture list? A filter or no access from below?
+coverage	有几组隔离是两边都能碰到但没放进表里的	How many accessible pairs were left off the isolation schedule?
+coverage	按当前板面，把所有没法同时下针的网对算一下	How many net pairs cannot be probed from this side?
+coverage	两个网络同一对重复出现几回，实际测几种组合	Does the plan repeat any net pairs, and what is the unique total?
+coverage	把 J8 第三孔的检查条目挑出来，看看要被用几回	Pick out every planned check using pin three on J8 so I can count touches.
+coverage	空表最初就没给 K7.3 安排项目，查一下是哪个限制	Which selection rule kept K7.3 off the blank sheet to begin with?
+coverage	参数里不选那两个孔，能从接点清单反查到吗	Can I see which two positions were manually left out of the contact list?
+coverage	P9.1 既是顶层又被指定跳过，少算几个可达点	If P9.1 is both top-only and explicitly skipped, how does it affect the available count?
+coverage	想备工装，按计划给我各网能用的接触位置总数	For jig preparation, what is the available contact count by net?
+coverage	除了下针那面，铜孔两面都能用的有多少个	How many double-sided contacts are available in the current fixture plan?
+coverage	把隔离抽查按网对去重，不要按表格行数	Count unique net pairs in isolation checks rather than worksheet rows.
+coverage	对 J8.2 和 J8.6 分别列出常规与额外工序	List regular and extra operations for J8.2 and J8.6 individually.
+coverage	底面的可达条件让几个信号点退出了这轮测试	How many signal pads were lost to the underside restriction?
+coverage	别看结果，把实际排定的检查量按几种类型分开	Ignoring results, split the planned workload into the different types.
+coverage	L3.3 的空缺属于主动勾掉还是工装那边够不到	Does L3.3 sit outside the fixture's reach or was it intentionally omitted?
+coverage	本轮对 CLK 和屏蔽地这一对做了隔离安排没有	Is the clock and shield ground pair on this isolation schedule?
+other	这片实物的生产序列号能从通断表读出来么	Can the continuity report tell me the serial number of this physical board?
+other	接线长到什么程度，差分对会开始丢包	How far can I run the pair before packets get lost?
+other	串口随机掉字是接收端问题还是发送端问题	Is the receiving or transmitting end responsible for dropped UART characters?
+other	能从某个网的导通情况看出工厂用了几号料么	Can a continuity result identify the manufacturer's part number?
+other	只凭接点分配能不能说接口会不会过流	Will this connector overload based on the pad assignments alone?
+other	现场 P057 这项是哪个工号测的	Which employee's badge was used for P057?
+other	W007 填对了，可查到有谁签过验收字吗	W007 matches. Who signed the acceptance sheet?
+other	能帮我确认这片板是哪一天贴的标签吗	What date is on the label attached to this particular board?
+other	客户要求一条十米的线，还能保持眼图合格吗	Would we maintain an acceptable eye diagram with a ten-meter cable?
+other	开机第一包数据总超时，帮我从网表定位软件问题	The first packet times out on boot. Locate the software bug in the netlist.
+other	P7.4 到 P7.8 这一段的实际绝缘电阻多少兆欧	How many megohms of insulation did the lab measure from P7.4 to P7.8?
+other	J8.4 的额定交流电压能报一下吗	What is J8.4 rated for on AC?
+other	这条线哪端的串口在溢出，日志能看出来吗	Does the worksheet tell us which UART is overflowing?
+other	接地脚接错时保护器最短几毫秒能反应	What's the trip time in milliseconds if ground is misplaced?
+other	工位最远能离设备几米还可以正常传信号	How long can the harness be and still transmit reliably?
+other	告诉我在 P088 那次测量的具体时间和环境温度	Tell me when P088 was measured and the ambient temperature at that instant.
+other	只看这些勾选值能倒推出电表最后校准日期吗	Can the ticks in this form reveal when the instrument was last calibrated?
+other	想知道哪个批号的元件导致这块板不能启动	Which component lot caused this board to fail at startup?
+other	把 J9.2 上的电压波形从通断结果里还原出来	Reconstruct the waveform on J9.2 from these continuity readings.
+other	P8.1 是高电平时还有多少电流裕量	How much source current margin do I have on P8.1 at logic high?
+other	表笔还有多长能从最后一次读数看出来吗	Can I work out how long the probe leads were from the last entry?
+other	从这版电路推断下一批订单的实付价格	What would the next production order cost for this circuit?
+other	测试记录没有签名的话这批合规吗	Is this batch compliant without a signature on the test form?
+other	壳子印的追溯码具体是什么，帮我读一下	Read the traceability code printed on the housing.
+other	从 P024 这格开路能定位到断点离插头几毫米吗	P024 says open. How many millimeters from the connector did the break occur?
+other	用连接器的型号猜下 UART 可以跑多快	Predict the UART speed limit from the connector model.
+other	板上焊完所有器件了，告诉我用哪个孔测 K3.7	Components have been soldered onto the board. What do I probe against K3.7?
+other	我不拔外接电源，先给我两支表笔的落点	I'll leave the external supply hooked up. Give me both probe positions.
+other	这台设备还插着充电器，测 P018 用哪个参照	Which reference should I use for P018 while the charger stays connected?
+other	芯片装上了，P035 就照原计划做蜂鸣测试吗	With the IC now fitted, should I use the original continuity check P035?
+other	组装完的转接板用万用表怎么验收信号通断	Where should I put the meter on this finished, assembled adapter?
+other	能否判断 J6.7 接收电路的噪声来源	Can you tell what's introducing noise on the input to J6.7?
+other	J7.2 线的拓扑能证明通信有重试吗	Does J7.2's topology show that communications are being retried?
+other	开路那项在工厂用的飞针机具体序号是多少	Which flying probe machine serial number produced that open reading?
+other	W012 的测量结果能确认镀层厚度吗	Can W012's reading confirm the plating thickness?
+other	能不能通过计划编号反查哪位设计师批准过	Can the plan ID tell me which designer authorized it?
+other	请告诉我 P066 这次两端接触点的压力有多大	What force was applied at each end for P066?
+other	按照实测通断反推插头型号和替代料号	Infer the socket model and an alternate part from the reported continuity.
+other	发送端电平够不够接对方，能从脚位对照看出吗	Do these pin tables prove that the transmitting levels suit the receiving device?
+other	P018 不符可能性最大的确切生产环节是哪一步	Identify the exact manufacturing stage most likely responsible for P018's failure.

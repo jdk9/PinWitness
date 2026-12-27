@@ -25,6 +25,9 @@ SCENES = (
     ("bus", "总线 · 双面接点与排除原因", "bus-test/E.epcb2", "bus-test/D.epcb2",
      "bus-test/readings.json", dict(face="bottom", skip=["X2.5","X1.7"],isolation=4),
      "P004", "bus", ["P004","W002","P007","W001","P020"]),
+    ("ribbon", "12 芯排线 · 两个条件同时排除", "ribbon-test/G.epcb2", "ribbon-test/F.epcb2",
+     "ribbon-test/readings.json", dict(skip=["K11.6","K33.3","K44.7"],isolation=5),
+     "P022", "ribbon", ["P022","W001","P025","W002","P032","P035"]),
 )
 
 

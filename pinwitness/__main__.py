@@ -67,6 +67,8 @@ def parser():
     route = ask.add_mutually_exclusive_group(required=True)
     route.add_argument("--topic", choices=("changes", "probes", "log", "coverage"), help="直接指定主题，无需模型")
     route.add_argument("--pin", action="append", help="按焊盘查基准和当前网名、计划范围、涉及的步骤，如 --pin J5.3")
+    route.add_argument("--net-pair", nargs=2, metavar=("NET1","NET2"), help="查询所选网对是否有隔离检查，例如 --net-pair CLK GND")
+    route.add_argument("--design-pair", nargs=2, metavar=("PAD1","PAD2"), help="按两版网名核对任意两焊盘的设计通断，不读取其他点对的结果")
     route.add_argument("--step", action="append", help="按检查编号查点对、预期和填报，可重复，如 --step P012")
     route.add_argument("--question", help="内置分类器可直接提问，另可同时指定 --runner 和 --model")
     ask.add_argument("--runner", type=Path, help="受信任的本地 llama-completion 可执行文件")

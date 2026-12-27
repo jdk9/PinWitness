@@ -17,6 +17,18 @@ python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --log
 
 核对 `topic=log`、`detail[0].id=W002`、`expected=open`、`recorded=open`、`result=match` 和 `conflict=true`。若只看 `result`，会漏掉矛盾。查看 `evidence.conflicts.path`，可找到 P012、W001、P016 三条通路。参见[四条读数的证明](method.md#四条记录为什么不能同时成立)。
 
+## 如果计划里没有这个点对
+
+在合成排线样板上，同一网的两点不一定安排了直接测量。试着只改变下面命令的提问部分。
+
+```sh
+python3 -m pinwitness ask examples/ribbon-test/G.epcb2 --base examples/ribbon-test/F.epcb2 --skip K11.6 --skip K33.3 --skip K44.7 --isolation 5 --log examples/ribbon-test/readings.json --question "K11.10 和 K44.10 按设计应该导通吗？" --json
+```
+
+这两个点在 F 版同属 SYNC_P，在 G 版分属 SYNC_P 和 SYNC_N。返回 `planned=false`，设计预期分别为通和断。没有这对端点的记录，不能用邻近步骤的读数补上。把问题换成“K11.10 和 K44.10 实际测通了吗？”会以 2 退出。直接查图可用 `--design-pair K11.10 K44.10`，查询某对网有没有安排隔离可用 `--net-pair SYNC_P SYNC_N`。
+
+用网名定位时，`K44@SYNC_P` 默认按当前版找脚，即 G 版的 K44.11。明确写出“F 版 K44@SYNC_P”会按旧图找到 K44.10。两版一起提及且网名移动、同一插座有多个同名脚或没有基准时，请写出完整焊盘号。已知网名也可能属于当前计划之外的范围。不能按名字可靠匹配时，直接用两个精确网名查询。
+
 ## 内置分类器怎么学
 
 [训练例句](../pinwitness/phrases.tsv)按中文和英文成对编写，各主题、各语言等量。文件不含待测工程、真实仪表记录或任何模型权重。另有[概念词表](../pinwitness/terms.tsv)和[上下文处理](../pinwitness/intent.py)。例如“先不管 P012，只问 W002”需要区分被搁置的部分和当前问题。带电和装配状态的检查仍覆盖原句，不能靠“忽略电池”绕开。
@@ -24,7 +36,7 @@ python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --log
 每条请求提取两组特征。第一组把同义词和上下文映射到概念。第二组保留汉字的单字、二字和三字片段，以及英文单词与字符片段。两个概念集合的余弦相似度为 `c`，字词特征的余弦相似度为 `w`。训练和检索采用同一相似度函数。
 
 ```text
-K(x, y) = 0.45 c + 0.35 c² + 0.20 w
+K(x, y) = 0.40 c + 0.25 c² + 0.35 w
 (K + 0.25 I) A = Y
 ```
 
@@ -35,7 +47,9 @@ python3 -B -I tools/train_intent.py
 python3 -B -m unittest tests.test_ask_lab tests.test_desk tests.test_query
 ```
 
-第一条用标准库重新拟合并检查模型文件逐字节一致。可选的 `python3 -B tools/train_intent.py --numpy --folds` 需要本机已有 NumPy，额外计算配对八折开发验证。同一句的中英版本放在同一折，仍可能有意思接近的其他表达。这是开发检查，独立新题的成绩另报。
+第一条用标准库重新拟合并检查模型文件逐字节一致。可选的 `python3 -B tools/train_intent.py --numpy --folds` 需要本机已有 NumPy，额外计算配对八折开发验证。1.5 使用 2,200 条训练例句，每个主题各 220 组中英文表达。同一组放在同一折，仍可能遇到意思接近的其他表达。该检查只用于开发，独立新题成绩另报。
+
+工作台条件还有两份公开回归集，分别为 [150 条基本条件](../tests/board-conditions.tsv) 和 [120 条口语描述](../tests/bench-conditions.tsv)。后者由 60 条供电或外接、30 条装配、30 条可查条件组成。它们参与过开发。拒答检查只能识别部分描述，不能检测实物或确认现场处于安全状态。
 
 [网页实现](../pinwitness/selector.js)读取同一份概念、模型和训练数据。网页中的设计快照由 Python 生成，网页只查询随页所附的计划。它不会把脚号和读数发送给外部服务。不要把自己生成的工程快照当作匿名文件公开。
 
@@ -45,6 +59,7 @@ python3 -B -m unittest tests.test_ask_lab tests.test_desk tests.test_query
 
 - `raw` 保留原始模型文本，`topic` 表示最终主题。两者有可能不同。分歧记录在 `disagreement`。内置建议拒答时，外部模型不能单独放行。
 - 推理失败时明确报错。未定位到所问的一对脚时，不借用另一对的读数。使用者可用确切的 `--pin`、`--step` 或 `--topic` 复核。
-- 提示本身可能出错。请同时看[旧题干扰实验](regression.md)和[新题验收规则](field-protocol.md)。同一提示、同一批问题下的多家模型会一起出错。
+- 在相同的 `--runner` 和 `--model` 后加 `--no-hint`，会从同语言例句取最近七条，最相近的放最后。保留例句标签，不给当前问题的类别建议。加 `--explain --json` 可读 `route.modelPrompt`。加 `--trace-choice` 在标准错误流先记录原始选择，即使点位解析失败也能复核。
+- 提示本身可能出错。请同时看[旧题干扰实验](regression.md)和[新题验收规则](cross-protocol.md)。同一提示、同一批问题下的多家模型会一起出错。
 
 指令中的程序和模型由使用者在本地提供。只运行自己信任的可执行文件。默认直接使用内置分类器，整个安装和查询过程不需要推理服务。
