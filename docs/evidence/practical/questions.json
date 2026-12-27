@@ -1,0 +1,1082 @@
+[
+ [
+  "relay",
+  "en",
+  "For the fixture inventory, how many distinct pads are listed in the board data as probeable from either side, counting each pad once?",
+  "coverage"
+ ],
+ [
+  "relay",
+  "zh",
+  "RC2上A路驱动对地这项，记录员怎么填的？",
+  "log"
+ ],
+ [
+  "motion",
+  "zh",
+  "要排 ENABLE 的补测顺序，EX7 分别到 EX10 和 EX13 的两项在这次记录里各是什么状态？",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "昨天聊的是 RESET 和 UART_TX，今天评审把 TX 换成了 RX。计划里有没有单独查 RESET 跟 UART_RX 之间的隔离？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我在估单点磨损，刚才说 J5 的 4 脚说错了，是 3 脚。把补测也算上，整套计划里有几次要落到这只脚？",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "My old jig came down from above. With the current fixture approaching the underside of the PCB, is position 7 on EX10 usable as a probe point, and why?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "For the isolated bare board, which pad can I leave one probe on throughout P012, P020 and W001?",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "I'm grouping P007, P008 and W002 on the worksheet. Which probe point on the isolated bare board do all three checks share?",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "上次工单关注的是 EX13 第 4 脚，这回请看 EX13 第 3 脚和 EX4 第 4 脚这一对。若按 M、N 两版图纸各判一次，分别应该通还是断？",
+  "probes"
+ ],
+ [
+  "relay",
+  "en",
+  "Still tethered to the controller without isolation. Is this bare-board checklist valid?",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "X4的3号脚这回哪些读数跟E版图纸对不上？",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "给断电隔离的裸板补判定标准，J4 和 J5 各取第 3 脚，这一对在 A 版和 B 版分别该通还是该断？",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "Going from P013 to W002, which pad can I keep a probe on?",
+  "probes"
+ ],
+ [
+  "relay",
+  "zh",
+  "群里转的是 P016 那行的截图，我要核对的却是 P018。翻一下这次原始记录，我要查的这行是跳过、留白，还是填了通断？",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "这批板用的什么表面处理工艺？",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "评审嫌总缺口把摸不到的网也算进来了。只保留两边各有可接触焊盘的网对，把补测也视为覆盖，仍有多少对没排隔离检查？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "会议纪要把 K33 也列进去了，那部分我另查。只论 K44，F 和 G 两版第十脚和第十一脚对应的同步网名分别怎么写？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "按这份计划，从顶面能探到CN2的3V3焊盘吗，为什么？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "What result did the operator actually enter for the check between pin 4 on J4 and pin 4 on J5?",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "What net does J5's former SCL pad belong to now?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "前一班说两条补测都要复查，我先核原始记录。W002 这行这次实际填的是什么，跟当次预期对得上吗？",
+  "log"
+ ],
+ [
+  "motion",
+  "en",
+  "Which pad could stay under one tip for both checks between LIMIT pads?",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "For the revision history on the connector map, which nets belong beside pins 2 and 5 of CN4 on R and on S?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "The bench supply is still connected and switched on, with no isolation. Does the continuity checklist apply in that state?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "J5的3、4脚改版前后各挂哪条线？",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "What did pin five on CN4 carry before and after the respin?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "准备在断电隔离的裸板上从 CN1 核到 CN4，计划里 RESET 的同网检查依次要把表笔落在哪几对脚上？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "K44两根同步线各自的脚号从F到G怎么变的？",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "只算同网导通，跟每个网内可测点两两查比，省几步？",
+  "coverage"
+ ],
+ [
+  "relay",
+  "en",
+  "How many readings, skips and blanks are there across the entire worksheet?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "The reset checks have already been transcribed. For the link from pin 5 of CN2 to pin 5 of CN3, what, if anything, did the operator enter this time?",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "从R换到S，CN4上两根串口线的脚号怎么变的？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "交接单上 P004 和 P012 的实测栏应该照原表各抄成什么状态？",
+  "log"
+ ],
+ [
+  "motion",
+  "zh",
+  "现场反馈编码器偶尔丢计数，凭这份检查报告能判断是不是固件滤波参数造成的吗？",
+  "other"
+ ],
+ [
+  "relay",
+  "en",
+  "How many planned checks involve RC2 pin two, including supplemental checks?",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "I'm updating the EX13 inspection legend. How were ENC_A and ENC_B assigned to pin numbers in M compared with N?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "送检板已经焊好了芯片和阻容元件，还能按这张裸板表判定通断吗？",
+  "other"
+ ],
+ [
+  "motion",
+  "zh",
+  "电机停转了，但控制板的供电还开着，也没有做电气隔离。现在这种状态适用这套通断检查吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Does the plan include any probe visits to K22's eighth pad?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "The bare-board form has separate columns for D and E. Which state, open or closed, should I expect between X3 pin 2 and X4 pin 2 in each revision?",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "Is this procedure valid after the passives have been populated?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "复核 J5 第 3 脚的原始记录，跟 J4 的 3 脚、4 脚配对时各记了什么结果？",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "顶面那张检查单上我圈的是 CN1 和 CN2 各自的 3 脚，旁边手写的 4 是页码。按计划，这两点之间应该通还是断？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Where can I leave one tip for P021, P022 and P032?",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "复查隔离清单时，HOME 和 LIMIT 这一对能勾上“已安排”吗？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Is the ribbon meant to fold over K44 inside the enclosure?",
+  "other"
+ ],
+ [
+  "motion",
+  "zh",
+  "给两版断电隔离的裸板做判定卡，EX10 的 3 脚和 EX13 的 4 脚之间，M 版和 N 版分别应通还是断？",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "要是板上已贴了芯片，这张表还能用吗？",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "Leave the RX and TX stickers out of this. Did the net assignment of the middle pin on the five-pin CN4 change between R and S?",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "The board is still on the live bus with no isolation from the other nodes. Can this inspection sheet be used as is?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "K22到K33的CLOCK那项是留空了还是标了跳过？",
+  "log"
+ ],
+ [
+  "relay",
+  "en",
+  "The supervisor crossed out P012 on my copy. I'm preparing the check within TX20, between its second and third pads. What result does the plan call for there on the isolated bare board?",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "底面下针能碰到X3的WAKE吗，原因呢？",
+  "coverage"
+ ],
+ [
+  "relay",
+  "en",
+  "For P014, should we expect continuity or an open on each revision (U and V)?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "同事拿出一份串口通断表给采购看。采购只想知道 CN4 的配套插头该报哪个厂家的哪个料号，这份资料能确定吗？",
+  "other"
+ ],
+ [
+  "motion",
+  "zh",
+  "EX10的INDEX点从M版到N版，X和Y各挪了多少？",
+  "changes"
+ ],
+ [
+  "relay",
+  "en",
+  "The annotation next to RM12 is distracting. From U to V, how far and in which direction did the centre of pad 4 on TX20 move along each axis?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "串口那页的线束标签先放一边。我需要核板图，从 R 到 S，CN4 上原来标 UART_TX 的那一脚网名有变化吗？",
+  "changes"
+ ],
+ [
+  "relay",
+  "en",
+  "How did the DRIVE_A pin assignment on RM12 change from U to V?",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "以EX7为一端的ENABLE通断项，这回各记了啥？",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "My fixture sketch labels both CN1 and CN2. I'm only checking the fourth pad of CN2 today. Can the fixture reach it from the top under this plan, and what determines that?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "zh",
+  "交接的人按插座分组，可我想逐行看。帮我对照本次原表，P004 和 P005 各自是有读数、明确跳过，还是压根没填？",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "我刚才报错了编号，别查 W001，要看的是两边都在 3 号脚的那条补测。它这次实填的结果跟预期一致吗？",
+  "log"
+ ],
+ [
+  "relay",
+  "en",
+  "Someone read back the RC2 end as pin 2. I meant pin 6 of RC2 against pin 4 of RM12. What did this run record for that pair and did it match the expected result on the sheet?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "When I total up contacts for the full run, how many do I book against pin 4 of CN2, counting either probe?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "The cable drawing lists seven positions per connector. For the workload estimate, which of the last four positions on X1 have any steps assigned in the bottom-side plan?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "变更单上我把 J4 和 J5 抄反了。请按脚号对照两版图，J5 的 3、4 两脚在改版前后分别挂在哪个网？",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "The USB adapter's still attached without isolation. Does this procedure apply?",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "Which X4 pin carried BUS_H on D and which carries it on E?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "复核时有人在抄件上把实测值填进了预期栏。先把那栏遮住，只按图纸，J4 和 J5 各自的第 3 脚之间，A 版和 B 版分别应当通还是断？",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "Who's the approved vendor for X4's mating plug?",
+  "other"
+ ],
+ [
+  "relay",
+  "en",
+  "I'm reconciling the entries from RC2 pin 6 to the two DRIVE pads on RM12. What result was recorded for each pairing?",
+  "log"
+ ],
+ [
+  "motion",
+  "en",
+  "What reading is on file for EX4 pin 3 against EX13 pin 3?",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "查ARM从K22到K44的连通性，表笔落哪俩点？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "The sample on my bench is fully populated, including the termination resistors. Are the bare-board pass criteria valid for this sample?",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "上次核的是 RC2，这次只看 RM12。请把 RM12 的二脚和四脚按脚号列清楚，U、V 两版分别是什么网名？",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "A USB serial adapter is still plugged into the board and hasn't been isolated. Is this the right test plan for that setup?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "这批排线板已经贴装了电阻阵列，能沿用这份裸板检查表来验收吗？",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "The markup circles pin 3 on both J4 and J5. For the J4 end alone, what net was pin 3 on in LineCheck-A and what is it on in LineCheck-B?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Which steps on the whole sheet were explicitly marked as skipped? I'm keeping blank entries off the skip list.",
+  "log"
+ ],
+ [
+  "motion",
+  "en",
+  "For my shift report, what did each check between pin 3 of EX13 and the pads on EX4 actually read?",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "先别管 X4 上那对总线脚，评审在追问另一个标注。X1 的 5 脚在 D 版和 E 版各有没有分配网络？",
+  "changes"
+ ],
+ [
+  "relay",
+  "zh",
+  "工单附的是这份板级通断表，客户追问的却是继电器触点在额定负载下的电气寿命。现有资料能给出承诺的动作次数吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "核一下 K44 末尾的 10、11、12 脚，工卡上各脚的 F 版和 G 版网名该怎么填？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "查一下漏检风险，清单里安排了 3V3 和 SCL 之间的隔离检查吗？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "zh",
+  "R 版在 CN4 上标着 UART_TX 的那一脚，到了 S 版工卡上要标什么网名？",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "Before I sign off the transcription, could all the readings on this sheet be true at the same time, regardless of what the drawing calls for?",
+  "log"
+ ],
+ [
+  "motion",
+  "en",
+  "This unit has the encoder interface IC and its passives soldered in. Can I use the bare-board checklist to accept it?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "交班截图只截到同步那几行。按这次整张记录算，总共有多少项，其中多少有实测结果、多少明确跳过、多少还空着？",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "What did we log for each J4-to-J5 check involving J5 pin 3?",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "交班要核对用到 TX20 上 ENABLE 焊盘的所有步骤，原表里各步的实测栏填了什么？",
+  "log"
+ ],
+ [
+  "relay",
+  "en",
+  "The harness notes mention TX20 pin 4 as a spare. Two pin numbers back from that, can pin 2 be contacted from the top under the current plan, and why?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "Did we log continuity or an open between X2's two grounds?",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "电池仍接在板上没隔离，还能用这份测点表吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "For the change notice, what were the old and new net assignments for pin 3 at X3 and pin 3 at X4?",
+  "changes"
+ ],
+ [
+  "relay",
+  "zh",
+  "按计划，RM12的VREF从顶面能下针吗，为什么？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Our incoming forms still say 'bare PCB'. This particular lot already has its termination resistors soldered in. Do these pass criteria still apply as written?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "J4的3脚跟J5的3脚互测，按A版和B版各该通还是断？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Which net took over K44 pin eleven on revision G?",
+  "changes"
+ ],
+ [
+  "motion",
+  "en",
+  "I’m rearranging the order we’ll run the checks in. If I group the first three P steps together on an isolated bare board, which contact can one tip stay on throughout?",
+  "probes"
+ ],
+ [
+  "relay",
+  "en",
+  "Can I trace this particular board back to a fabrication lot using the inspection paperwork alone?",
+  "other"
+ ],
+ [
+  "motion",
+  "en",
+  "The inspector is handling compliance separately. Looking only at rows with actual readings, does any recorded open contradict a chain of recorded connections in the same run?",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "Can I mark the SCL pad on J2 as reachable from the top on the fixture drawing, and what supports that call?",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "给 K33 的 11 脚核算整单用针次数，每步用到就算一次，没执行的计划项也算上，共有几次？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "夹具表原来只统计同网的落针，现在要把隔离和补充项也算进去。按完整计划，X4 上的第 3 脚一共被用到几次？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "对方说数据采集已经停了，不过板子还连着采集器，整套没有隔离。此时还能沿用这份裸板通断检查方案吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "更新 X4 的针位表时，BUS_H 在 D 版和 E 版两栏分别该圈哪一脚？",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "Can the bottom-side fixture reach the WAKE contact at X3, and what in the pad details explains why?",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "How often does EX4's ENC_B pad come up in the plan, including supplemental checks?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "要重印 J5 的针位标签，3、4 脚的网名从 A 版到 B 版各有什么变化？",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "Which contact can stay under one probe across P004, P017 and W002?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "CN3到CN4的地线那项填了啥？",
+  "log"
+ ],
+ [
+  "motion",
+  "en",
+  "The main switch is off, but the board is still connected to the encoder and hasn't been isolated from it. Does this plan cover that setup?",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "已经焊了阻容的板，还能按这张表判通断吗？",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "刚才我把 P003 也念进去了，那步另排。现在只看 P001、P017 和 W001，哪只焊盘是这三步共用的落针点？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "On the probe wear sheet, how many contacts should I allow for the DATA pad at K33 across all planned checks, including isolation?",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "复核 K33 和 K44 的两组同号脚，10 对 10、11 对 11 这回分别测成了什么？",
+  "log"
+ ],
+ [
+  "motion",
+  "en",
+  "The drawing review also covers the EX10 footprint shift. For my change note, stick to EX13 pins 3 and 4. How did each net assignment compare between M and N?",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "计划里查HOME和INDEX隔离，针尖分别落哪儿？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "For the 3V3-to-SDA isolation check at J1, where do both tips go?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排针全焊好了，这份检查计划还适用吗？",
+  "other"
+ ],
+ [
+  "motion",
+  "en",
+  "Did EX13 pin three keep its old encoder channel on the revised drawing?",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "I have a note saying to compare P013, but the review moved to P010. For that pair of pads, would we expect continuity or an open on R and on S respectively, regardless of the log?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I was asked for the whole ARM net at first. For the fixture drawing, which planned checks, if any, use pin 3 on K33 and pin 3 on K44 respectively?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "The supplier used the same PCB revision for two builds. The sample on my desk has all the ICs fitted. Can I use the bare-board checks to sign off this populated sample?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "底面那套夹具这周用不上。只按顶面方案看，K11 第 6 脚能不能落针，影响它的条件有哪些？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "审图会上有人指着 BUS_H 和 BUS_L 的名字说可以签阻抗验收单。光凭现有检查资料，能确认这对线的差分阻抗合格吗？",
+  "other"
+ ],
+ [
+  "relay",
+  "en",
+  "The traveler has separate U and V columns for RM12. What net should I list for each of its two DRIVE pins in each column?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "Can I reach J3's ground pad from the top, and why?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "I copied the two entries for J5 pin 4 into my notes by mistake. What did we actually log between pin 3 of J5 and pin 4 of J4 this time?",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "复核针床点位时，RM12 的 5 脚能不能从顶面下针，原因是什么？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "刚才排顺序时漏了补测。若把 P022、P036 和 W001 放在一组做，断电隔离的裸板上哪一个落点可以三步都不挪？",
+  "probes"
+ ],
+ [
+  "relay",
+  "zh",
+  "TX20的1、5脚改版后横坐标各变了多少？",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "纸上把探针分了红黑两列，我算寿命时两列都要算。包括补测在内，EX4 的 4 号焊盘在全套计划中共出现几次？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "质量单上要填责任工序，单凭这份通断记录能认定是蚀刻出了问题吗？",
+  "other"
+ ],
+ [
+  "motion",
+  "zh",
+  "不用报整板的失败项。就这次 EX13 第 3 脚分别对 EX4 的 3、4 两脚做的检查，原表各记了什么？",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "撇开图纸，这轮填的通断能同时成立吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "裸板那份已经存档了。手头另一片焊齐了电阻和芯片，能原样套用这份通断判据做验收吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "返工单要写故障位置，现有记录够不够把问题定位到某一个具体过孔？",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "工位上的板还连着外部电源，正在供电也没隔离，当前这套通断检查适用吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "返工单上写了两条跨座检查，只复核从 X3 二脚到 X4 三脚这一条。把当前读数搁一边，D 和 E 版图纸分别要求它通还是断？",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "The bench label says 'idle', but the board is still tied to a live supply through the harness. Is this continuity plan applicable in that state?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'm comparing the bare-board acceptance criteria for F and G. Should K33 pin 10 to K44 pin 11 read open or closed on each version?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "The printout folds right across P019. I can read P018 above it, but for P019 itself, where should the two tips land and what should I expect on an isolated bare board?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "CN3的2脚对CN4的5脚，R、S两版各该通还是断？",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "The release note just lists UART_RX and UART_TX. A customer wants the factory baud rate of the finished unit for their inventory sheet. Can we establish it from this packet?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "电源还连着，没做隔离，能套用这份裸板检查表吗？",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "估算探针磨损时，每步用到该脚就算一次，整套计划含附加检查在 CN3 的 5 脚上共算几次接触？",
+  "coverage"
+ ],
+ [
+  "relay",
+  "zh",
+  "核对 TX20 定位图时，1、2、5 脚在 U 版和 V 版的 X 坐标分别是多少？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "算上补测，计划里有几步要碰J5的第3脚？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "X4上原接BUS_L的脚，E版接到哪个网了？",
+  "changes"
+ ],
+ [
+  "relay",
+  "zh",
+  "RC2第6脚到RM12第4脚，旧版新版各应通还是断？",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "治具要重核定位，EX10 的 1 脚和 9 脚各自在 M、N 两版图纸上的坐标是多少？",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "Do the ground and RESET pads on CN1 both get probe coverage?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "We're rewriting the expected-results column, not reviewing failures. For the two pads in W001, should the meter indicate an open or continuity on revision D and on revision E?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "Which fab lot was this board pulled from?",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "P004这对点在D、E两版图上分别该通还是断？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "At K33 and K44 I'm auditing the two pads marked SYNC_P on revision F. What net does each of those same pads carry on G?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "屏蔽网跟RETURN之间，计划里有查隔离这项吗？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "Did BUS_L versus ground make the isolation checklist?",
+  "coverage"
+ ],
+ [
+  "relay",
+  "en",
+  "The test sheet came with the unbuilt panels. Our sample now has the relays and their driver components installed. Is that sheet still valid for judging continuity on this sample?",
+  "other"
+ ],
+ [
+  "relay",
+  "en",
+  "The fixture sheet needs a common contact for P001, P002, P017 and W001. Which pad on the isolated bare board fits all four checks?",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "标注里把 EX10 的 5 脚和 EX13 的 5 脚画在同一张局部图上。我只校对前者，从 M 版到 N 版，它的焊盘中心沿 X、Y 各偏了多少？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Our parts sheet changed the connector description. I only need the board history for K22 position 8. What net, if any, did it carry on each revision?",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "Set the acceptance limits aside. If all entries came from one unchanged board, can the recorded opens and connections all be true at once, even through indirect paths?",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm checking the pinout insert for the next shift. What changed, if anything, in the net assignment for pin 4 on each of J4 and J5 between LineCheck-A and LineCheck-B?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "给断电隔离的裸板核对 DATA 的同网导通清单，按计划从头到尾依次要测哪几对焊盘？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "What did we log for each same-numbered pair of sync pins on K33 and K44?",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "The fault report names X4, but my redline covers the other end. Which nets were assigned to pins 2 and 3 of X3 in D and in E, pin by pin?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "A colleague pencilled in P034 as a follow-up, but we're grouping P024, P025 and W001 for now. Which single pad could hold one probe for all three planned checks?",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "For the coverage audit, can you mark each of pins 6 through 9 on EX7 as used or unused as a probe point in the plan?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm reusing the probe points from P010. Should I expect an open or a closed circuit on revision R and on revision S of the bare board?",
+  "probes"
+ ],
+ [
+  "relay",
+  "zh",
+  "断电隔离的裸板上，一支表笔落在 RC2 的 SENSE_A 脚，按计划做 RC2 内部的隔离检查时，另一支要分别落在哪些脚？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "We already reviewed the supply rails. Does the plan include an isolation check between SDA and SCL anywhere on the board, counting the extra checks too?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "Which entries involving pin 3 of X4 need to go on the retest ticket because the recorded state disagrees with the plan?",
+  "log"
+ ],
+ [
+  "ribbon",
+  "en",
+  "The handover summary groups the checks by connector. I need to hand over just the clock check from K22 to K33 and the data check from K33 to K44. What was entered for each?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "How much of the sheet is filled in, counting skips separately from readings?",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "治具只从底面下针，X2 上的 AUX 脚能列为可接触点吗，依据是什么？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "断电隔离后的裸板要连做 P004、P017 和 W002，哪一个落点能让一支表笔三步都不用挪？",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "交班前要对总数，整张单子一共多少项，其中有通断读数、标了跳过、留空的各占几项？",
+  "log"
+ ]
+]
