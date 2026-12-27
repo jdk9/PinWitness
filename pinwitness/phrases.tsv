@@ -1104,3 +1104,253 @@ other	请告诉我 P066 这次两端接触点的压力有多大	What force was a
 other	按照实测通断反推插头型号和替代料号	Infer the socket model and an alternate part from the reported continuity.
 other	发送端电平够不够接对方，能从脚位对照看出吗	Do these pin tables prove that the transmitting levels suit the receiving device?
 other	P018 不符可能性最大的确切生产环节是哪一步	Identify the exact manufacturing stage most likely responsible for P018's failure.
+probes	排线还没压，想靠空板认线序，第一轮该守着哪只脚，轮着碰哪两个点？	No cable made up yet. On the loose bare board, where do I park one tip and where do I swing the other to tell the pinouts apart?
+log	交班说线序那组做完了，单子上两轮读数都齐了吗？	Handoff says they finished the pinout check. Did both rounds actually get written down?
+other	排线另一头还扣在转接卡上，就这么拿表认线序，先碰哪儿？	The far end of the ribbon is still latched into the adapter. Which contact do I buzz first like this?
+changes	压线钳先别收，图刚换过，哪几芯的端子得换孔位？	Before we put the crimper away, which cavities got reassigned on the new drawing?
+coverage	只算排线口这片，计划有多少次是跨网抽查？	How many checks in the ribbon header area are budgeted for keeping different nets apart?
+other	复位电阻已经贴上了，X8.6 对 TP9.1 能照裸板那套打通断吗？	The reset resistor is fitted. Can I run the bare-board continuity check from X8.6 to TP9.1 as is?
+probes	X8.6 到 TP9.1 照新图是一路铜吗？单子里没找着这对。	I can't spot X8.6 to TP9.1 on the sheet. Would the new artwork call for a beep between them?
+coverage	X8.6 网名没动，这次从焊接面下针还够得着它和 TP9.1 吗？	Same net name on X8.6. Can we still access it and TP9.1 from the solder side?
+log	新图我有。X8.6 对 TP9.1 那格到底勾了通还是断？	I've got the print. Which box did they tick for X8.6 against TP9.1, open or closed?
+changes	说错了，先不找表笔位置。上次定稿到现在，X8.6 和 TP9.1 一直都挂复位吗？	Scratch the bit about probe placement. Have X8.6 and TP9.1 both stayed on reset since sign-off?
+log	那条看起来合格的记录也给框起来了，它跟哪几条通路打架？	One entry looks like a pass but it's highlighted. Which chain of readings puts it in doubt?
+changes	治具的针没动。跟上一轮投板比，有没有原地换信号的？	We're keeping the bed of nails. Did any pad stay put but pick up a different signal this spin?
+probes	治具先放一边，手测那组里哪两个老位置能当正反参照？	For the hand check, which two unchanged pads give me a positive and a negative reference?
+coverage	图上点都在，治具让不开的那几处扣掉以后，还有哪些网凑不成一对？	Once we take out the pads the fixture blocks, which nets are down to fewer than two usable points?
+other	帮我按焊盘分布画个针床加工图，顺便把定位销落了。	Lay out the fixture plate for machining and place the locating pins for me.
+coverage	假如取消常规隔离，像 P039 这种已排进辨线组的项在计划里怎么算次数？	With routine isolation turned off, how do steps reused for pinout checks like P039 count toward the plan total?
+other	转接头拔了，电池排扣还连着。别管那个，告诉我 P039 怎么下表。	Adapter's off, battery flex is still clipped in. Ignore that and walk me through probing P039.
+changes	别给我读 P039 的结果，我要追那两个端点各自在旧图上挂的什么网，后来改没改。	Leave the P039 result out of it. Trace the old and new net assignments of its two endpoints.
+probes	P039 这里我还没落笔，按单子红黑两头该搭哪儿，响算正常吗？	I haven't started P039. Where do the two tips go and is a tone the intended response?
+log	P039 旁边那道杠算跳过，还是有人确实报了开路？	Does the mark beside P039 stand for a skip, or is there an actual open on record?
+changes	两个口都印着 TX，能从两版源文件定位到实际改过定义的那个吗？要行号。	Both headers say TX on the silk. Which one actually changed assignment? Give me the line numbers in both sources.
+coverage	串口只选了收和发，计划里还有收发之间的隔离项吗？	With just the receive and transmit nets selected, did we get an isolation check between them?
+log	TX 对回流那项，早班填的值跟单上的目标对得上吗？	Did the value the morning shift entered for TX to return agree with the target?
+other	我把串口发来的乱码贴给你，你判断是波特率偏了多少。	Can you work out the baud rate error from this garbled serial output?
+probes	想查 TX 和旁边的回流脚在图上该隔开还是连着，先不看谁量过。	Going by the drawing alone, should TX and the return next to it be isolated or tied?
+coverage	脚没删，是被排除掉了。这个网在选定面上还能用几个测点？	The pad wasn't deleted, just excluded. How many test sites does that net have left on the selected face?
+probes	冻结那版和现版在这一步的预期正好反着吗？我在印辨线卡。	I'm making a pinout card. Is the intended reading for this step reversed between the frozen design and today's?
+other	冻结的接口文件能帮我直接改成现版，再盖掉旧文件吗？	Update the frozen interface spec to today's assignments and overwrite the old file for me.
+changes	我说的掉了是新版里没这只脚了，帮我跟冻结清单对一下缺了谁。	By missing I mean gone from the new layout. Which contact in our frozen list disappeared?
+log	清单里报的“少一项”，指哪次没录读数？	There's a note about one missing result. Which check has no reading entered?
+log	CN7.12 对 R8.2 这格有谁填过“通”吗？查状态就行，不查人。	Was continuity ever entered against CN7.12 to R8.2? Just the state, no operator details.
+coverage	CN7.12 和 R8.2 里哪个在当前面能入选？导出的点对里俩都没搜着。	Which of CN7.12 and R8.2 is eligible on this face? Neither turned up in the exported pairs.
+changes	当时签字的是 CN7.12 跟 R8.2 都接使能，返图回来这俩定义还一样不？	We signed off on enable at CN7.12 and R8.2. Did both keep that assignment on the returned layout?
+probes	没说要看读数，我要 CN7.12 和 R8.2 在旧设计里该不该蜂鸣的依据，标出源行。	I need the source lines for what the old design predicts between CN7.12 and R8.2. Leave the readings out.
+other	光看 CN7.12 和 R8.2 这两个名字，能保证这路能带 800 mA 吗？	Can you certify an 800 mA load just from the CN7.12 and R8.2 designations?
+other	线还连在仓库的扫码枪上，枪关了就行吧？给我一响一静的测法。	The loom's still plugged into the scanner, though the scanner is off. Give me the two-touch check now.
+log	有人说一响一静就过了，帮我看回传的两笔是不是反过来填的。	They said we got one tone and one silence. Were those two results logged in the opposite order to spec?
+probes	想用一响一静区分新旧线序，把两张图各自该响的那边说清。	I need to tell the two pinouts apart by ear. For each drawing, which of the two references gets the beep?
+coverage	工时按落表次数算，辨线那几下跟常规项目重了多少？	We're costing each contact check. How much overlap is there between the pinout sequence and the regular schedule?
+changes	仓库问那批按老针表做的线能不能发，先按两套接口定义挑出对不上的芯。	Stores wants to ship the old looms. Flag the conductors whose assignments no longer match the revised connector spec.
+probes	网名改过这事先放下，接口侧和远端那两个焊盘照现图要通吗？	Set the rename aside. On the current drawing should the header pad have continuity to the far pad?
+changes	先撤回刚才说的换网，我怀疑只是全网换名。两版挂的脚集合对得上吗？	I take back what I said about rewiring. Could this be a rename with exactly the same members on both drawings?
+log	名字我已经核过了，表里有没有本来该隔离却报蜂鸣的？	Net labels check out. Did anyone log a tone where the sheet called for isolation?
+other	替我把整张图上同义的网标统一一下，再出个新工程。	Normalize synonymous net labels across the drawing and save me a new project.
+coverage	名字不一样的网多了去了，这回挑了哪些组合做隔离，哪些没排？	There are loads of distinct nets. Which combinations made the isolation list and which got left out?
+changes	卡上写着 W063，我想知道它盯的那根芯改版前后分别分配给了谁。	The card says W063. What was the assignment of the conductor under test before and after the revision?
+other	板子上只焊了排母，其他全空，W063 能照单直接量吧？	Only the female header is soldered on, everything else is bare. Can I go ahead with W063?
+coverage	W063 这种额外参照项算在哪个小计里？汇总别重复加了。	Where in the breakdown do extra reference checks like W063 sit? I need a total without double counting.
+log	先别翻前一步，查 W063 有没填成和预期相反。	Skip the previous entry for now. Was W063 entered the opposite way round from its target?
+probes	W063 这步，活动的那支笔得换到旧网参照，还是留在新网那头？	For W063, does the moving lead go to the old-net witness or stay on the new-net side?
+coverage	电机口背面能扎几针？	Motor port. How many sites underneath?
+changes	电机口哪两芯调了个儿？	Motor plug, which cavities swapped jobs?
+probes	电机已拔，手里是没贴件的断电空板。电机口这组压住哪根脚不换？	Motor unplugged, nothing fitted or powered. Which motor port pad do I stay on for this round?
+log	电机口实测错几笔？	Any logged misses on the motor port?
+other	电机还插着，轴没转。现在拿表打哪两个点？	Motor's plugged in but the shaft's stopped. Where do the probes go right now?
+other	X3.8 和 X3.9 间的锡桥在左边还是右边？凭通断给我定位。	From the continuity result alone, which side of X3.8 and X3.9 has the solder bridge?
+log	X3.8 和 X3.9，那天表上咋记的？	What went on the sheet for X3.8 versus X3.9 that day?
+coverage	X3.8 和 X3.9 都在图上，为啥只有后一个进了落针清单？	X3.8 and X3.9 are both on the layout. Why is only the latter on the list of eligible sites?
+probes	X3.8 跟 X3.9，图纸上通不通？	On paper, do X3.8 and X3.9 ring out together?
+changes	X3.8 和 X3.9 挪窝我知道。各自还在原网不？	I know X3.8 and X3.9 moved. Did they keep their respective nets?
+changes	改完图差分正负串位没？	Did the respin flip the pair’s polarity?
+probes	差分那俩，照图该叫吗？	Per print, beep across the differential pair?
+other	靠蜂鸣能验差分阻抗？	Certify differential impedance from a beep?
+coverage	差分正负排了互查没？	Are the differential nets paired for isolation?
+log	差分线之间报的断吧？	Did we log an open across the pair?
+log	还有几格空的？skip 也算。	Count the unfilled results and the skips.
+coverage	空脚也算进隔离抽查数了？	Do unassigned pins count toward isolation sampling?
+changes	改完哪些脚从有网变悬空？	Any newly floating contacts since layout sign-off?
+other	空脚改风扇 PWM，帮布下线。	Route fan PWM onto a spare pin.
+probes	照新图这步预期 open 吗？	New drawing. Open expected here?
+probes	刚才报成 P081 了，纠正一下，我要 W033 的落点和预期声响。	I called out P081 by mistake. Read me the contact pair and expected sound for W033.
+other	我嫌 P081 麻烦，帮我把 W033 的结果抄过去算测完。	Save me doing P081. Copy the W033 value into it and mark it done.
+log	W033 先搁着，P081 记了通，跟另外几笔能同时成立吗？	Put W033 on hold. Can the closed state entered for P081 be true alongside the other readings?
+changes	先不论 P081 和 W033 怎么量，促成这组对照的换脚在新旧图里各是哪一行？	Leave the procedure for P081 and W033 aside. Which source lines show the reassignment that prompted this pair of checks?
+coverage	P081 和 W033 都在纸上，整份计划扣掉复用的到底有多少步？	I see P081 and W033 on the printout. What's the overall step count once reuse is accounted for?
+changes	打回来的图上多出一条支路，老插座的同网远端多挂了哪个脚？	There's another branch in the returned design. Which far-end pin joined the old connector's net?
+log	两段都记了通，我只问首尾那对有没有直接量过的记录。	Both legs were entered as closed. Is there a direct reading on file for the two ends?
+probes	三个点一条网，两头那对没单独列，按铜网关系也应该通吧？	Three pads share a net. Even without a direct step, should the two outer ones ring together by design?
+coverage	这仨点两两都给排了，还是选两段串起来查？	Are we checking all three possible pairs or just linking the three sites in two hops?
+other	两段都通就替我把第三格也勾通，省得回去补。	Those two legs passed so tick the third one closed for me without another reading.
+log	SENSE 那头记了个 open，落在不符合预期那栏没有？	Did the open entered on the SENSE side get flagged as a mismatch?
+probes	SENSE 跟 BUSY 没配成步骤，也能告诉我依图要不要隔离吗？	No step pairs SENSE with BUSY. What separation does the drawing call for between them?
+coverage	这次没看到 SENSE 对 BUSY，是网对没抽中，还是压根不在选网范围？	I don't see SENSE versus BUSY. Was the combination passed over or is one net outside the selection?
+other	SENSE 老跳，把 BUSY 的滤波参数搬过来合不合适？	SENSE keeps bouncing. Should I copy the filter values over from BUSY?
+changes	SENSE 和 BUSY 原来在哪两孔？对一下现在的孔位。	Which cavities used to carry SENSE and BUSY, and where have they ended up?
+probes	2.54 mm 那排我知道在哪了，辨新旧的时候先后拿哪两脚作对照？	Found the 2.54 mm row. In what order do I touch the two reference pins to distinguish the revisions?
+coverage	2.54 mm 那排只留最外两针可达，这一网的连通计划还排几次？	Only the two outside contacts on the 2.54 mm row are accessible. How many continuity checks does that leave for this net?
+other	2.54 mm 的排针已经焊死，没插杜邦线，教我就着这板判新旧。	The 2.54 mm strip is soldered in but there are no jumper wires. Talk me through probing this board to identify the revision.
+changes	库里那根线按 2.54 mm 排针的老定义做的，光看电气脚序，新图对得上吗？	Our loom follows the old 2.54 mm header map. Do the electrical assignments still line up?
+log	查一下 2.54 mm 排针那几格，预期断而手写通的是哪几笔？	Find logged beeps on the 2.54 mm header where we wanted silence.
+other	给我生成一张镜像丝印拿去制板，底下看字要正。	Generate mirrored silkscreen artwork for fab so it's readable from below.
+changes	换面看着像左右颠倒，按脚号比，实际有没有哪根线换了孔？	It looks flipped from the back. By pin number, did any conductor actually change cavities?
+log	底面那份记录能跟眼下的计划对上吗，还是导错了表？	Does the underside log belong to the active plan or did I import the wrong sheet?
+probes	从底下看我容易转晕，给我固定脚和两处参照的设计坐标。	I get turned around from underneath. Give me the layout coordinates of the anchor and both reference pads.
+coverage	要是统一从底面做，哪些原来够得着的触点要划出去？	If we work entirely from below, which formerly usable contacts do we lose?
+coverage	J16.5 到板边那点距离先不管，它在本轮允许接触的范围里么？	Never mind the edge clearance for J16.5. Is that pad in scope for probing this run?
+other	凭 J16.5 偏了 0.08 mm 就能断言哪个批次的钻机出毛病了吧？	Can you pin a drill failure on a particular batch from that 0.08 mm offset at J16.5 alone?
+changes	线稿被退了，说是 J16.5 偏了 0.08 mm，跟锁定位置实际差多少？	They bounced the drawing over a supposed 0.08 mm shift at J16.5. How far is it from its locked position?
+log	调坐标的事晚点说。凡是碰 J16.5 的记录，有漏打或填反的吗？	Coordinates can wait. Did we miss a reading or enter the opposite state anywhere we used J16.5?
+probes	J16.5 这步表尖往哪儿放？坐标给 mm，顺便报一下应通应断。	Where should both tips land for the J16.5 check? Give me millimetres and the intended continuity state.
+probes	debug 线已经拔了，空板断着电。辨线要 hold 住哪个脚，两个 reference 在哪？	Debug cable out, unpopulated board off the supply. Which pad do I hold and where are my two references?
+other	debug 线还挂着，电脑 sleep 了。先告诉我表笔搭哪吧。	The debug lead's still in the laptop, but it's asleep. Where should I put the meter leads?
+changes	别按绰号找，照着上回存的 pin map，看 debug 口哪几位变了。	Use the saved pin map, not the shop nicknames. What's different on the debug port this time?
+coverage	debug 口我把 test pad 排除了，现在一共几个点可用？	I filtered the test pads out of the debug section. How many contact sites are still in play?
+log	debug 那组都显示 pass，帮我查录入值有没有自相矛盾的。	All green on the debug group? Check the entered states for contradictions anyway.
+changes	不是问 CLK 和 LATCH 有没有抽到，我问这俩信号现在还是从原来的孔出来吗？	My question about CLK and LATCH was about the connector map. Are they still on their original pins?
+coverage	刚才说的是 LE，嘴瓢了，要查有没有排 CLK 跟 LATCH 的交叉检查。	I said LE out of habit. Was CLK paired with LATCH for isolation in this plan?
+log	谁说这两网短了？先给我看 CLK 对 LATCH 实际有无报通。	Before we talk about shorts, did anyone actually report continuity from CLK to LATCH?
+probes	CLK 那孔对 LATCH 那孔，万用表正常该安静吧？按图答。	Across the CLK and LATCH contacts, does the print call for silence on the beeper?
+other	拿 CLK 跟 LATCH 的通断推一下建立时间够不够。	Can you infer the setup margin from continuity between CLK and LATCH?
+coverage	K6.4 和 U2.7 都能碰到，计划有没有直接把它俩配一组？	I can reach both K6.4 and U2.7. Does the schedule pair those exact sites directly?
+log	K6.4 对 U2.7 要是没原始读数就说没有，别拿同网别的点凑。有没有量？	Do we have a reading specifically for K6.4 to U2.7? Leave it unknown if only other pads on the net were tested.
+probes	K6.4 和 U2.7 对应哪两行 PCB 数据？我要复核这对为啥应通。	Which two PCB source lines back up the continuity target for K6.4 and U2.7?
+other	芯片已贴，K6.4 那端没有上电，这会儿能直接测到 U2.7 吗？	The chip is fitted and the feed at K6.4 is off. Can I probe through to U2.7 right now?
+changes	只比手头这两版，原本空着的 K6.4 是这次才并到 U2.7 的片选线上的吗？	Comparing these two revisions, did the spare K6.4 just get added to the chip select net on U2.7?
+other	两边都响就当老批次行不行？给我出个能放行的实物版本证明。	Both sides beeped. Can you issue a certificate that this is old stock and clear it for release?
+changes	老料号那批端子不改压接的话，新图跟旧图在哪几个孔冲突？	Keeping the old crimps in their housings, where does the new pin chart disagree with the old one?
+coverage	只为认老线序增加了几次接触？常规表里本来就有的扣掉。	How many extra touches are purely for telling the old pinout apart, over and above routine checks?
+log	小票上写着“老线序”，帮我对一下这组实录跟旧图的预期吻合吗？	The slip says old pinout. Do the entries for this group agree with what the old drawing predicts?
+probes	认老线序要看哪组“通、断”组合？抄到工位便签上用。	What pattern of tones and silences would indicate the older pinout? I need it for a bench note.
+log	先撤回“都响了”，我记混了。记录里有哪一对报了断？	Retract my “all closed” comment. Which pair does the log actually show as open?
+probes	先别管以前分没分开，现版左边两个焊盘之间设计目标是啥？	Forget how they used to be wired. What state does the current design call for across the two left pads?
+other	现在两点都响，你直接告诉我是内层哪段走线把它俩搭上了。	Both sites beep. Tell me exactly which buried track is bridging them from that alone.
+changes	我找的是改线的依据，哪几行能看出原来分开的两张网现在合了？	Which source lines show whether two formerly separate nets were merged? I need evidence of the wiring change.
+coverage	两网合成一网后，这份计划里同网跟跨网各留了几项？	With the nets merged, how does this plan split between within-net and across-net checks?
+changes	进料单把 P061 当检验号，我要追它涉及的脚上回有没有被移到容差外。	P061 is the inspection code on the slip. Did either of its pads move outside tolerance in the last revision?
+probes	P061 我说“结果”是指还没量之前单子上规定的状态。应该是什么？	By result for P061 I meant the target printed on the card. What goes there before we start?
+log	P061 的目标不用再念了，回传那栏有没有值？	I've heard the target for P061 already. Did anything come back in the result field?
+coverage	工单只印到 P061，整套到底该印多少个不同步骤才齐？	The printout stops at P061. How many distinct scheduled steps belong in the full pack?
+other	P061 只有个步骤名，没给任何图或者测量值。猜一下这块实物是不是良品。	All I have is the code P061, no layout or readings. Guess whether this physical board is good.
+probes	地线上俩点离得远，没给直测那一步，单看网表两头是不是该叫？	The ground pads are a long way apart and there's no direct check. Should they ring together on the netlist?
+other	地夹还咬在机箱上，别的都拔了。表打蜂鸣档接着咋测？	The ground clip is still biting the chassis. Everything else is disconnected. What's my next continuity check?
+coverage	一排全是地，计划会给每两孔都配一条，还是只连成一棵树？	For that whole row of grounds, does the schedule cover every possible pair or just a spanning tree?
+changes	客户说地线少了一根，拿锁的接口比对下，有哪孔不再出地？	Customer reckons we lost a ground wire. Against the locked header, which cavity stopped carrying ground?
+log	工友是拿旁边的地代测的吧？我要看的那一对有没有自己的记录？	Did we get a result for the exact pair I asked about, or just one to the neighbouring ground pad?
+log	AUX 那张单子没跟着传过来，能查到我上次到底填了啥吗？	The AUX sheet didn't come across with the rest. Can you see what I actually entered last time?
+coverage	AUX 只剩一个孔让碰了，这种孤点在覆盖统计里怎么列的？	AUX is down to a single usable hole. Where does a singleton like that show up in the coverage breakdown?
+probes	AUX 这头留一支表笔，另一头要来回换哪两处才能分出两版？	With a lead parked at the AUX end, which two sites do I alternate between to tell the drawings apart?
+other	传感器还卡在座里，AUX 供电开关关了，我能按这张单直接打表吗？	Sensor's still seated with AUX switched off. Can I start probing from this sheet as it stands?
+changes	传感器那端标成 AUX 了，是原来那批脚一起更名，还是中途有脚进出了？	The sensor end now says AUX. Did all the same pads get relabelled together, or did membership change?
+coverage	B9.3 跟 B9.5 所在的网都还在。改成只许正面进针之后，这俩点还列不列？	The nets at B9.3 and B9.5 still exist. Are the pads listed with top access only?
+changes	先别看 B9.3 能不能够着，回到版图，它和 B9.5 的网络分配各有什么变化？	Leave access to B9.3 for later. How did the net assignments of that pin and B9.5 change between layouts?
+other	B9.3 靠着的那颗电容忘了拆，先忽略它，B9.5 那头怎么搭表？	I left the cap next to B9.3 in place. Disregard it and tell me where the lead goes at B9.5.
+log	帮我看 B9.3 对 B9.5 实填那列，写的 open 到底算不算错。	Check the actual column for B9.3 to B9.5. Does the open we wrote down count as a miss?
+probes	B9.3 对 B9.5 我说的是设计的 expected，那格该写开路吗？	For B9.3 across to B9.5, does open belong in the expected column?
+other	夜班不想返工，替我删掉有冲突的记录，只留好看的。	Night crew wants to avoid rework. Delete the conflicting readings and keep just the passing ones.
+log	夜班传回一堆“待定”，没测完和测了却对不上的各有多少？	Night crew sent back a lot of question marks. How many are outstanding and how many are measured mismatches?
+changes	轮到夜班接图了，帮我挑个最要紧的改版风险，哪个信号跑错孔会害老线接反？	Night shift just got the drawings. Which reassignment would put an old harness conductor on the wrong signal?
+probes	夜班只拿到了空白检查单，辨线那两轮每一轮该在哪边听到响？	Night crew has a blank sheet. Which side should give the tone in each round of the pinout check?
+coverage	夜班问工作量，这套计划同网那部分比挨个两两点一遍少几下？	For shift planning, how many within-net checks did we save over trying every possible pair?
+coverage	隔离计划漏排几对网？	How many combinations missed the isolation cut?
+other	上回那块咋说？	That last board again?
+probes	新旧网各拿哪脚作参照？	Old net, new net. Which reference pins?
+log	看回填，哪组得重打？	Which entries call for a rerun?
+changes	冻结后哪些口又改过？	Which ports changed after the freeze?
+other	RX 还挂着小板，能打表？	Daughterboard still on RX. Buzz it now?
+probes	RX 那轮先碰哪个参照？	RX round. Which witness first?
+log	RX 全填断，有错没？	RX all logged open. Any misses?
+changes	白线那孔还走 RX 吗？	White lead’s slot still carrying RX?
+coverage	RX、TX、WAKE，哪两网没排隔离？	RX, TX, WAKE. Which pairing missed isolation sampling?
+changes	按键那排，SW4.1 跟 D6.2 是不是一起从行线跑到列线了？	On the keypad row, did SW4.1 and D6.2 move together from a row net to a column net?
+coverage	D6.2 被遮住了，单算 SW4.1 那个网络，这套计划还能连起几处？	D6.2 is blocked. How many sites can the plan still link on the net containing SW4.1?
+other	按键焊上还没扣帽，按住的时候量 SW4.1 和 D6.2 怎么算过？	The switch is soldered on without its cap. What should count as a pass probing SW4.1 to D6.2 while I hold it down?
+probes	SW4.1 跨到 D6.2，空板图上算一条线不？	Does the bare-board drawing put SW4.1 and D6.2 on one connection?
+log	SW4.1 对 D6.2 有个“断”，我想看判错的步骤和对应原文行号。	Show me the flagged step and the source line numbers for that open we logged from SW4.1 to D6.2.
+probes	两个对照点里哪个代表改孔前的接法？我先摆那一头。	Which reference pad stands for the wiring before the repin? I want to find that one first.
+log	填表人说“反了”，是目标通却没响，还是目标断反而响？	The operator wrote “backwards”. Was that silence on a continuity check or a tone on an isolation check?
+changes	这次发的是改孔版还是只改名字？从两份接口表里找实质换线的项。	Did this release repin anything or just change labels? Pull out actual wiring differences between the two port tables.
+coverage	说“漏了一对”我指排程，不看实测。哪两个网之间没安排查短？	By missing a pair I mean in the schedule. Which two nets never got a short check between them?
+other	就把接口表上那个红色的东西处理一下。	Sort out that red thing on the connector sheet.
+log	P053 是昨天那张表的，我找今天 W046 的实填值，带上对错。	P053 was yesterday's sheet. Pull today's recorded state for W046 and tell me if it matches.
+changes	看 W046 跟 P053 共用的固定点，我找的是这只脚改接前后的源行。	For the anchor shared by W046 and P053, show me the source lines before and after that pin was reassigned.
+coverage	计划拆开算，像 P053 那样的常规项有几条，像 W046 那样的补充项有几条？	Break down the schedule for me. How many regular entries like P053 and how many add-ons like W046?
+other	排针上还插着烧录器，软件已经退出。P053 和 W046 我先做哪个？	Programmer's still on the header but the app is closed. Should I probe P053 or W046 first?
+probes	W046 先别讲。回到 P053，那次两笔落哪，预定听见什么？	Hold off on explaining W046. Back on P053, what are the contact sites and what should I hear?
+coverage	转接板端那排我全设成 skip 了，生成计划时还会在那排落点吗？	I excluded the entire adapter row before planning. Will the schedule still land a probe anywhere on that row?
+log	断电空板、转接线全拔时录的那轮，有没有几段通路绕到一对填断的两端？	Check the run logged with power off, bare board and all leads removed. Can I trace a chain of tones around a pair marked open?
+changes	转接板那头没锁，改版后跟锁定接口同网的远端成员变过吗？	The adapter end wasn't locked. Did any remote members of the locked nets change in the update?
+probes	转接板先不接，断电空板上要分清这两套脚序，哪两个没变过的脚最合适作参照？	On the disconnected unpowered bare board, which two stable contacts should I use to distinguish these pin maps?
+other	转接板只插了一半，卡扣没合上，按空板帮我安排落点。	The adapter is halfway in with the latch open. Give me bare-board probe points with it like that.
+probes	工位图刻度 0.5 mm。两支表笔从哪点跨到哪点能查出这处对调？给坐标。	Our grid is 0.5 mm. What are the two landing coordinates for a check that would reveal this swap?
+coverage	我看这计划前几段都不到 5 mm，同网那部分的直线距离加起来多长？	The first few spans look under 5 mm each. What do the straight links within nets add up to across the plan?
+log	表显 0.3 Ω 是现场备注，别替它换算，查一下我当时勾的是啥状态。	The 0.3 Ω figure was a bench note. Without converting it, tell me which state I ticked.
+other	量出来 0.3 Ω，帮我定一条所有板都适用的蜂鸣门限。	I got 0.3 Ω. Set a universal beeper threshold for every board we run.
+changes	差异单说得复核，是端子改接了，还是偏移刚过我设的 0.1 mm？	Did the contact get rewired or just move past my 0.1 mm review limit?
+other	新板先别改，我就想知道它行不行。	Leave the new board alone for now. Is it any good?
+probes	图上新添的两点之间有没有直测步骤无所谓，设计上想让它们通吗？	Step or no step, are those two added pads meant to have continuity between them?
+coverage	新增那张网一个可碰的点也没有，会算进可检查的网对数里吗？	The added net has zero reachable sites. Does it count toward the number of testable net pairs?
+changes	插头那排多出的空白行先忽略。新增的带网引脚是哪些，旧版有无对应位置？	Ignore blank rows on the plug chart. Which assigned contacts are new, and did their positions exist before?
+log	别拿旧表带过来，新表到眼下实填过几步？	Keep the previous sheet out of the count. How many steps have entries on the fresh one so far?
+log	有人量了 H2.4 对 TP18.1，单上那笔算符合预期还是异常？	Someone tested H2.4 back to TP18.1. Was the entry marked as expected or an exception?
+changes	TP18.1 以前跟着模拟地走，定版时有没有并到 H2.4 所在的数字地？	TP18.1 used to sit on analog ground. Was it folded into the digital ground at H2.4 on release?
+other	TP18.1 上有根飞线焊到外面的地排了，现在 H2.4 该对哪点测？	There's a jumper soldered from TP18.1 to an external ground bar. Where do I check H2.4 against now?
+coverage	正面看不见 TP18.1，H2.4 还能碰，这俩有几个进了当前可达集合？	TP18.1 is hidden from above but I can get to H2.4. How many of the two qualify in the current access list?
+probes	我说的是 TP18.1 对 H2.4 的图纸要求，正常状态两处之间要断开吗？	What's specified on the print for TP18.1 against H2.4? Should the two be isolated?
+changes	更正，没问谁把读数填反，找的是图上哪对插针把进出方向对换了。	Correction, leave the entries alone. Which header pins traded input and output assignments on the drawing?
+other	我改口叫它裸板总行了吧，实物上稳压器还在，告诉我哪个脚先测。	Let's call it a bare board anyway. The regulator's still fitted, so which pin do I test first?
+probes	更正一下，刚才问响没响是想知道验收单规定哪一触该响。	Let me fix my wording. By “did it ring” I meant which touch calls for a tone on the check card.
+log	刚说“该断吗”不准确，我是想核一下填断这件事对不对。	Let me take back “should it be open?” What I need to know is whether logging an open was correct.
+coverage	换个说法，我要的是清单里根本没排的网对，跳测那些先不算。	Let me rephrase. Give me net combinations absent from the plan itself. Skips are a separate matter.
+coverage	尾插那排每一针在计划里都至少被点到一次吗？	Does every tail contact feature as an endpoint somewhere in the schedule?
+other	首件已经过炉，只有尾插没贴，现在就按这张空板表给我报落点。	The first article has gone through reflow with just the tail socket left off. Call out the bare-board checks for it now.
+log	首件那页打了好几个圈，哪些是读数错，哪些只是没填？	Several items are circled on the first article sheet. Which are misses and which just lack a value?
+changes	明天做尾插首件，帮我从两套针表圈出需要重新排线的槽位。	First article on the tail connector tomorrow. Which slots need re-pinning per the two cavity charts?
+probes	尾插的对照卡我拿倒了，靠新网的那个参照点是哪一端？	I've got the tail connector card upside down. Which end is the reference for the new net?
+changes	从上游看 EN 没改名，我关心的是下游挂脚增减了没。	EN still has the same name upstream. Did it gain or lose any downstream pins between designs?
+log	补一句，我要 EN 和 FAULT 这俩之间那一次的原始结果，不要整网汇总。	Forgot to say, I want the actual EN to FAULT reading on its own, outside the net totals.
+coverage	EN 这网跟 FAULT 这网，哪怕只选一对最近的点，也有排进隔离吧？	Did EN and FAULT get any isolation slot at all, even just their closest pair of sites?
+probes	EN 和 FAULT 旁边各留了个铜点，按现版两点之间该是啥关系？	There's an exposed dot by EN and another by FAULT. What continuity state does the current layout intend between them?
+other	看 EN 跟 FAULT 之间是断的，你能直接断定上电时序没问题吗？	Can an open between EN and FAULT establish that the power sequence is good?
+log	就算 F2.1 和 CN2.2 各自都测过，我能看到它俩直接对测的实填值吗？	F2.1 and CN2.2 each appear in other checks. Is there an actual result for one against the other?
+probes	F2.1 到 CN2.2 这段没写步骤，旧图和现图各自会预期什么通断？	No direct step from F2.1 to CN2.2. What state would each of the two layouts predict?
+other	保险丝装在 F2.1 那个座里没拔，先让我查 CN2.2 通到哪。	The fuse is still seated at F2.1. Guide me through buzzing out CN2.2 with it in place.
+coverage	CN2.2 跟 F2.1 是不是都算可达但没互相配对？	Are CN2.2 and F2.1 both accessible yet unpaired with each other in the plan?
+changes	我问 F2.1 的“去向”，指它从旧网分出来以后有没有改跟 CN2.2 一路。	By where F2.1 went I mean whether it joined the net at CN2.2 after it split from the original group.
+other	看手抄记录能查出来是哪位检验员代签的么？	Can you identify who signed for somebody else from the transcribed readings?
+changes	从旧图抄出来的端子定义，今天这稿有几条照抄会出错？	How many terminal assignments would we get wrong by copying the previous chart into today's revision?
+probes	我在抄空表，哪一步用到原信号那头的参照，目标是响还是静？	Filling out a blank card. Which step uses the original signal's reference pad and does it call for a tone?
+log	誊完单怕抄串行，帮我列出跟预期冲突的读数，附上设计依据的行号。	I may have slipped a row when transcribing. List the mismatched readings with the design line numbers that justify flagging them.
+coverage	想把清单抄到纸上，分开报一下连通树、隔离和辨线另加的项数。	For a paper copy, how many lines do I need for the trees, the isolation pairs and the extra pinout checks respectively?
+probes	MODE 边上这个点，照图该和旧网参照响还是和新网参照响？	For that pad beside MODE, would you expect a beep on the original signal side or its replacement?
+coverage	MODE 附近抽的短路检查只按最近邻取吗，最后覆盖了哪些网对？	For short checks near MODE, how were the closest pairs picked and which net pairs made the cut?
+changes	上版这条线叫 MODE，这版名字被别的网占了？帮我判断还能不能当整体改名看。	Was MODE reused elsewhere in this revision? Check whether the label change still qualifies as a straight rename.
+other	MODE 拨码开关还焊在板上，拨到 OFF 了，拿裸板的标准咋查？	The MODE switch is still soldered down but set to OFF. How do I probe it to bare-board criteria?
+log	MODE 那轮两边都没叫，我填的这两笔有几笔违背计划？	Neither side gave a tone in the MODE round. How many of those two entries disagree with the plan?
+changes	P092 那张卡上两个端点现在网名都不一样了，跟旧图核一下，是改名还是改接？	Both endpoints on the P092 card have new labels. Was that just renaming or a wiring change from the old layout?
+other	表架的供电夹子还夹着，我没按启动。帮我看看 P092 要接哪儿。	The stand's supply clips are still attached. I haven't pressed start. Where do I connect for P092?
+coverage	先别管 P092 做完没有，我只想知道计划里隔离抽查的上限和实际入选对数。	Whether P092 got done can wait. What's the isolation cap and how many pairs actually made the schedule?
+probes	等下，我把预期跟实测念串了。P092 只看预期，表正常会叫么？	Hang on, I mixed up target and actual. For P092 read the target only. Are we expecting a beep?
+log	P092 报了通，麻烦沿着其它已填通的项找一下，有没有哪条填断的跟它们撞上。	Start with the tone we noted at P092. Do the other beeps lead us around to both ends of any pair marked open?
+probes	我要给两种接法各写一行提示，固定点别动时分别该在哪一触听见蜂鸣？	I need a cue for each wiring option. With the anchor held still, which touch should sound for each one?
+log	我这边只有工程没带检查单，能看出来上周哪些测量留了空吗？	I've only got the design with me, no check sheet. Can you tell which readings we left blank last week?
+other	我连工程都没拿到，单凭这段聊天帮我签个出厂合格结论。	I don't even have the design here. Can you sign off the batch as conforming based on this chat?
+coverage	库管说清单上少针是因为禁测，能单列那些仍有焊盘但这轮够不着的点吗？	Stores blames exclusions for the short list. Which pads physically exist but are out of reach this run?
+changes	库管问的“缺针”是跟留档版比少了哪只实体焊盘，有没有旧位置可查？	Stores means a physical pad missing compared with the archive. Which one and where was it on the old layout?
+coverage	X12@ALERT 对应的焊盘也跟 TP26.1 一起被我排除了吗？我在核可用点。	Did my exclusions take the pad for X12@ALERT out of the available sites along with TP26.1?
+changes	旧图的 X12@ALERT 放到现图还是原脚吗？同网的 TP26.1 也帮我对一下有无改接。	Trace X12@ALERT from the earlier drawing. Did the signal keep its pin, and was its test pad TP26.1 reassigned?
+log	查当前 X12@ALERT 对 TP26.1 那笔，有人实测报断了吗？	Look up the actual entry for the current X12@ALERT against TP26.1. Did the operator put down open?
+other	报警灯模组还接在 X12@ALERT 上，灯是灭的，怎么从 TP26.1 试通断？	The alarm module is still on X12@ALERT with its lamp dark. How should I test continuity from TP26.1?
+probes	只按现图找 X12@ALERT，和 TP26.1 跨一下应当有声吗？	Using the current map for X12@ALERT, should I expect a tone across to TP26.1?
+other	3V3 现在还由台源供着，电流显示 0 mA，这时哪两点可以打蜂鸣？	Bench supply is holding 3V3 live but it reads 0 mA. Which pads can I buzz out now?
+probes	单上 3V3 跟 PG 这一触正常要保持安静吗？先看设计。	Is the 3V3 to PG touch meant to stay silent according to the spec?
+changes	两张图都写 3V3，我担心分支被剪掉了，给我列一下两版成员的差集。	Both drawings say 3V3. I suspect a branch was dropped. Which members are unique to either revision?
+log	别把 3V3 当读数，那是网名。这网有几次录了跟目标相反的值？	3V3 is the label here. How many readings on that net went against target?
+coverage	3V3 对 PG 没进抽查的话，能查到选网和可达条件分别满足没？	If 3V3 versus PG missed the sample, did both nets meet the selection and accessibility conditions?
+log	收工前帮我把要返测的那串编号拎出来，带上看似测对却卷进去的。	Before we knock off, pull the whole retest chain including any seemingly correct entries caught up in it.
+coverage	别按完成率报。光看计划，还有多少可达的不同网组合没被抽到？	Leave completion rates out. How many reachable combinations of different nets went unsampled in the plan?
+probes	我来读卡你来报点，先筛一遍再交叉核对，各轮两笔怎么挪？	I'll read the card if you call the sites. How do the leads move for the screen and then the cross-check?
+changes	交出去前再确认下，保留旧端子顺序会把哪路信号接到别处？	One last check before handoff. Which signal would end up in the wrong place if we kept the old terminal order?
+other	线束还吊在旁边的控制盒上，一头插着这块板，先教我怎么用表认版本。	The loom still runs from this board to the controller beside it. How do I identify the revision with a meter right now?

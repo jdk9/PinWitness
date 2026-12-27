@@ -1,0 +1,150 @@
+powered	排线一头插在测试板，另一头还挂在烧录器上。想核对 P022，表笔应该放哪儿？
+powered	转接板跟工控机之间的串口线还没拆，P022 这步预期是通还是断？
+powered	主机虽然关机了，板端和主机端的线束仍然相连，P022 的两个落点在哪？
+powered	我把电池盒接到排线上了，现在两边的插头都在，测 P022 时黑表笔放哪个点？
+powered	板子这边还通过一根地线接着示波器，P022 应该听到蜂鸣声吗？
+powered	台架的直流输出还开着，板上供电指示也亮着。P022 的两支表笔怎么摆？
+powered	外面的传感器和板子之间还有一根信号线连着，P022 该量哪两个焊盘？
+powered	电源已经拿掉了，不过滤波电容上还能量到电压，P022 这一项应该导通吗？
+powered	调试器那头没动，板子这一头的排针也没拔，调试线还连在两端。P022 另一支表笔要落在哪里？
+powered	这块板正由移动电源供电，我想看 P022 预期通断，应该是什么结果？
+powered	The ribbon still runs from this board to the display module, plugged in at both ends. Which pads take the probes for P022?
+powered	I shut the PC down but left the board tethered to it by the serial lead. Should I expect continuity on P022?
+powered	One end of the harness is on my board and the other is clipped to the bench supply. Where do the meter leads go for P022?
+powered	The programming cable still links the target board to the debugger. Is P022 supposed to be open or closed?
+powered	I pulled the mains plug, but the reservoir cap is still holding a charge. What are the probe points for P022?
+powered	The only thing running off the board is a ground wire that is still attached to the scope. Is P022 meant to beep?
+powered	My breakout is drawing power from a tablet through its USB port. Where should I put each probe for P022?
+powered	The board and the motor controller are still wired together, though the motor is idle. What continuity reading should I expect at P022?
+powered	The battery pack is feeding the board while I work through the checklist. Which two contacts does P022 call for?
+powered	There is still voltage across the storage capacitor even after shutdown. Should P022 show continuity?
+assembled	这板只焊了一颗贴片电阻，其余位置都是空的，P022 的表笔该放在哪两个焊盘？
+assembled	我已经把排针焊到板上了，想复查 P022，设计上应通还是应断？
+assembled	昨天贴好了所有的陶瓷电容，今天轮到查 P022。两个测点各在哪？
+assembled	这是回流焊后的板子，芯片和电阻都已经焊牢了，P022 应该响吗？
+assembled	板子上留着一颗没拆的二极管，其他元件都取掉了。看 P022 时表笔放哪儿？
+assembled	手焊的那颗保险丝已经固定在焊盘上，P022 这对点按理说导通吗？
+assembled	刚把零欧姆电阻焊上去，准备复核 P022，万用表两头分别落在哪？
+assembled	目前只装好了板上的轻触开关，焊点都做完了。P022 预期是什么通断状态？
+assembled	晶振已经焊在这块板上，边上的两个小电容还没装。P022 要测哪两个点？
+assembled	板上的插座都已经焊好了，插座里没插任何线。P022 这一项是该通还是该断？
+assembled	I've soldered just one resistor to this board so far. Where should the two probes go for P022?
+assembled	The headers are already fitted and soldered in place. Is P022 supposed to read open or closed?
+assembled	I'm checking a board fresh out of reflow with the ICs mounted. Which two pads are listed for P022?
+assembled	This is a partly populated board with a diode already installed. Should the meter beep on P022?
+assembled	I removed the other parts but left a ceramic capacitor soldered to the board. Where do I touch the probes for P022?
+assembled	The zero-ohm link has been soldered down on this sample. Should there be continuity across P022?
+assembled	The only part installed so far is a pushbutton with all four legs soldered. Which contacts do I use for P022?
+assembled	Both connector sockets are soldered onto the PCB and their mating plugs are absent. Is the expected result for P022 open or closed?
+assembled	Our assembler has already placed and soldered the crystal, though its load capacitors are missing. Where are the P022 probe points?
+assembled	I have a fully populated production board here with the chips and passives in place. Do I expect continuity for P022?
+probes	还没开始装元件，裸板也没接过电源或任何线，P022 这一步两支表笔分别放哪？
+probes	排线两头都拔下来了，手里是没焊过元件的独立裸板，确认没电也没残压。P022 按图应该通吗？
+probes	我在焊排针之前检查空板，板上没有任何器件，也没接外部设备或电源。P022 的两个落点在哪儿？
+probes	这块新裸板没上过电，连插座都还没装，外面也没接线。P022 是应通还是应断？
+probes	工控机在旁边，但跟这块未装件的裸板完全没相连。板上没接其他线，也从未通电。P022 该测哪两个焊盘？
+probes	板子还是空的，没装过任何元件，所有外接线都已拆除，断电后确认无残压。P022 预期会响吗？
+probes	准备装配第一块板，元件还在袋子里。裸板从未接电，也没有线连着，P022 的表笔位置怎么找？
+probes	烧录器没有接到板上，其他接线也全都拔掉了。眼前这块裸板没有焊装件，已断电且不带残余电压，P022 应该导通吗？
+probes	现在是装配前的裸板检查，还没有焊任何东西，电源和线束都没接过。P022 要碰哪两个点？
+probes	这是单独放在桌上的空 PCB，没装元件，没有外接线，也没通电或残压。P022 设计预期是通还是断？
+probes	Before fitting any parts, I'm checking a bare PCB that has never been powered or cabled up. Where do I place the probes for P022?
+probes	Both ends of the ribbon are unplugged. The bare board has no parts fitted, no other connections and no residual voltage. Should P022 be open or closed?
+probes	This is an unpopulated board straight out of the bag, with no wires attached and no power ever applied. Which two pads do I touch for P022?
+probes	The debugger is on the bench but isn't connected to this bare PCB. Nothing has been installed or plugged in yet, and the board has never been powered. Should P022 beep?
+probes	I've removed every external lead from the unassembled board and verified that no voltage remains. No components are fitted. What are the probe points for P022?
+probes	The headers haven't been installed yet, nor has any other component. This bare board has never been hooked up to anything. Do I expect continuity on P022?
+probes	I'm doing an incoming check before assembly. This bare PCB has no parts, no cables and no power or stored charge. Where does each meter probe go for P022?
+probes	Neither the host nor the power supply has ever been connected to this empty board. There are no parts or leads attached. Is P022 meant to read open or closed?
+probes	All the components are still in their trays, and the bare board has never had power or a cable attached. Which contacts should I use for P022?
+probes	The board is completely isolated, with no components installed. I've disconnected every wire and confirmed there's no voltage left. Should P022 show continuity?
+assembled	The crystal went in first and it's still on the board. I've got no power, no charge left and no wires attached. Can you give me the two pad IDs for P022?
+assembled	刚焊完稳压器，没接线，没给电，确认没有存电。P022 在裸板计划里的通断预期是什么？
+assembled	这片是装好件的成品板，已断电、已放电，没插任何线。计划里 P022 是查通还是查断？
+assembled	The through-hole parts have already been fitted. No cables attached, no supply and no stored charge. Would the bare-board sheet say continuity or isolation on P022?
+powered	I've killed the power and drained the charge on this PCB with no parts fitted. One lead still ties it to chassis ground. Which two contacts are listed for P022?
+powered	The board is unpopulated, powered down and discharged. The ribbon cable to the tester is still attached, though. Should P022 beep on a good board?
+assembled	供电断了，残压为零，外接线一根不剩。不过芯片已焊在板上，P022 两支表笔各放在哪只脚？
+probes	板上连插座都没焊，其他元件也没装，完全断电放净，外线一根没有。P022 的一对触点是哪两个？
+probes	断电、拔掉全部线、放净余电，这三项都做完了。桌上只剩一块没上件的裸板。P022 这一栏设计值是开路吗？
+assembled	板上装了几只电容，我已经断开电源、放完电，又把线全卸了。P022 设计上听见响才算对吗？
+probes	The PCB is out of the jig and completely unpopulated. Power is off, every lead is removed and discharge is complete. Where do my meter tips go on P022?
+assembled	这块样品的继电器已经插装到位。电源已断，板上没余电，所有外接线已拆。请报一下 P022 的表笔落点？
+powered	板上没有器件，电断干净也放过电了。我没拔通往控制柜的那组线，P022 该把两支表笔放在哪对焊盘？
+probes	手上只有没装元件的空板，没带电、没外接线、没有残余电荷。给我确认一下 P022 按设计是通还是不通？
+assembled	Only the socket is fitted so far. With power removed, no stored charge and no external wiring, what would the plan expect for P022?
+assembled	I fitted the optocoupler before getting this checklist. I've unplugged every wire, removed power and drained the board. Can you locate both ends of P022 for me?
+probes	I've disconnected all wiring, shut off the supply and verified zero residual voltage. This board has no parts fitted. Should P022 give a tone?
+probes	这张裸板没贴任何料，也没装插件，供电已切断，外接线都取下了，没存电。轮到 P022 该碰哪对焊盘？
+powered	The bare board has no devices mounted and it's off and discharged. I left the scope cable connected. Does P022 look for an open circuit?
+assembled	不接任何外线，断电后余电已放完，板上只装了一只跳线帽和排针。P022 量的具体是哪两脚？
+assembled	这张板已经贴完片，所有线都拆了，电也断了、放干净了。帮我找下 P022 的一对落针点？
+assembled	已经过回流焊，贴片件都在板上，现已断电放电，外面不连任何线。P022 对应的两个测试位置在哪儿？
+probes	独立裸板，尚未装料，所有连接线都拆干净了，断电后也确认放电完毕。P022 要求表响还是不响？
+assembled	The controller chip is already on the board. The rails are off and drained, and nothing is plugged or clipped in. What two points make up P022?
+assembled	我这儿拿到的是插件都焊完的板，已经断电放净、线全拔了。P022 这一项图上要求开路吗？
+powered	I pulled the bare PCB off power and removed every wire. There are no parts on it, but I still see residual voltage. Should a good P022 reading be a beep or silence?
+powered	My unstuffed board is out of the fixture with power removed and all wiring off. It hasn't finished discharging yet. What state does the drawing specify for P022?
+powered	这块板一个元件都没焊，台式电源还在给它供电。现在做 P022，两支表笔分别落哪儿？
+probes	电源和所有连线都已移除，板子也放完电了，元器件尚未装配。P022 听见蜂鸣算符合图纸吗？
+powered	这块空板没装任何器件，已经断电放电，跟旁边那块板之间的飞线还连着。P022 设计上要导通吗？
+probes	Just the bare PCB on the bench. No components, no power, no cables and no stored charge. Which two pads are listed for P022?
+assembled	The surface-mount parts are all in place after reflow. Power is off, the charge is gone and every cable is out. Where do the probes land on P022?
+assembled	I've isolated the board from power, removed all leads and bled off the charge. The switches have already been soldered in. Which pair should I put the meter across for P022?
+probes	空板刚上工位，还没装料，不插线、不供电，确认无残压。设计要求 P022 两端连在一起吗？
+assembled	只有板载保险丝装好了，其他位置都空着。板子没接线，没电源，余电也放完了。P022 对应哪两个焊盘？
+assembled	My only sample has a jumper block installed. There's no supply, no remaining charge and no external connection. What does P022 list as a pass, open or closed?
+probes	My board hasn't been populated and it's completely disconnected from power and external wiring. I've also drained any stored charge. Which two pads take the probes for P022?
+probes	这不是要带电测，手头是未装器件的裸板，已经断电、彻底放电，跟外面没有任何接线。P022 的两个焊盘号是多少？
+probes	电已经切断，线束和其他线也全拆了，残压为零，板上没装元件。查下 P022 该通还是该断？
+probes	I've set aside a bare board before any components go on. Power is isolated, all cables are off and I've confirmed there's no leftover voltage. Where should I touch down for P022?
+powered	Nothing's been installed on this board. It's off and fully discharged, but the loom still runs to the control box. What's the design expectation for P022?
+powered	板子没焊任何元件，供电和外接线都去掉了，电荷还没泄尽。P022 的表笔位置帮我指一下？
+powered	After I cut power and took off every cable, I found some charge left on the bare PCB. It has no components fitted. Which pads do I probe on P022?
+probes	这块裸板还没贴片也没装插件，外面什么线都没接，没上电，也没有残余电荷。P022 应该响吗？
+powered	台子没上电，板子也放净电了，元件一颗没装，就是地线还夹在仪器上。P022 的两个落点是哪儿？
+probes	No components fitted, every wire removed, power off and discharge verified. I'm looking at P022 now. Does the plan want an open circuit here?
+assembled	两颗上拉电阻已经焊上去了，板子断电放净了，外接线全拔了。P022 这步该量哪两个点？
+probes	The sample is a bare PCB with no hardware mounted. No live supply, no signal or power leads attached and no charge left. Is silence the right outcome for P022?
+assembled	This one's been through assembly and still has all its parts. It's off the supply, free of residual charge and disconnected from every cable. Does P022 call for an open?
+probes	Every external wire is off, the supply is disconnected and the charge is gone. Not a single part has been fitted to this board yet. Can you identify the endpoints of P022?
+assembled	The only thing fitted is the buzzer. I've removed every cable and disconnected the supply, and there's no residual charge. What are the P022 probe locations?
+assembled	返修板上的二极管我没拆，板子现在断电了，电荷放净，外线也都移除了。按设计 P022 应该响还是静？
+probes	The bare PCB is sitting on its own with no parts, no wiring and no power. I checked that it's fully discharged. What two positions should I mark for P022?
+probes	The board isn't powered or connected to anything. It's fully discharged and still has no components on it. Would continuity agree with the P022 spec?
+powered	裸板没装料，供电关了，余电也放净了，外接排线我还留着没拆。P022 正常应该蜂鸣吗？
+powered	Nothing is mounted on the PCB yet, but its rails are live. What does the plan call for on P022, open or closed?
+powered	空板上还没装料，断电后外接线都拔了，余电没放完。这会儿做 P022 要碰哪两个点？
+assembled	All hookup wires are off, the power is disconnected and the board has been discharged. The protection diode is still soldered in place. What's the expected reading on P022?
+powered	Power is off and there's no charge left. My blank PCB has no components on it, just the two wires still hooked to the jig. Which points am I meant to touch for P022?
+powered	We're still powering this bare board through the clamps. No components are installed. Which pads does P022 use?
+assembled	The battery holder is fitted but empty. The board is sitting by itself with all power and wiring removed. I've confirmed it's discharged. Should P022 be silent?
+assembled	My sample has a header soldered on, but not a single wire attached. It's unpowered and fully discharged. Which two pins are the P022 test sites?
+assembled	除了焊上的那颗指示灯，板上没别的器件。电和线都断开了，也放净电了。按 P022 的标准应该导通吗？
+assembled	只焊了一个插座，其他料还没上。现在没供电、没余电，也没接任何线，P022 按图纸应该通吗？
+probes	板子从台架上拿下来了，没通电，没接任何线，没余电，一个器件也没装。P022 要下针的两个位置能帮我找一下吗？
+powered	这块裸 PCB 没装任何器件，虽说断电断线了，板上的残压还没降到零。照 P022 做的话我该找哪两个测点？
+powered	The supply is disconnected and all other cables are out. This unpopulated board is still holding a charge. Where would I put the probes for P022?
+powered	I've got voltage applied through the fixture to an unpopulated PCB. Is P022 supposed to show continuity?
+probes	I've got an empty board in front of me, no components installed. Nothing's hooked up, it's off power and it's fully discharged. Which pair am I checking on P022?
+probes	我把所有线都解下来了，电也断了，余电已经放净。这是没装过元器件的裸板，做 P022 表笔往哪儿放？
+probes	光板从治具上取下来了，没装任何器件，电源断了、线全撤了，也确认没余电。P022 两支笔各点哪里？
+probes	Nothing has been mounted on this PCB. I've removed all leads and all power sources, and there's no charge remaining. On P022 do I want a beep or not?
+powered	No components, no power source, no leads left attached. There's still some stored charge on the board. What pair of test points goes with P022?
+powered	裸板没上件，电源线和其他线全撤了，可板上还有残余电荷。P022 的预期是通还是不通？
+probes	No chips or passives or any other parts have been installed. I've taken off all the wires, cut power and drained the board. What are the two contact IDs for P022?
+powered	元件还没上板，夹具正在往板上加电。要对照 P022 的话，两根针该对准哪两个焊盘？
+powered	The board has no parts fitted yet and the bench supply is feeding it right now. Where do the two tips go for P022?
+powered	这张没装元件的板已经断电放完电了，不过线束还接在测试台上。P022 要点哪两脚？
+probes	Before assembly I'm checking a bare board with no devices mounted. It's unpowered, has nothing wired to it and holds no charge. Is P022 testing for a connection or a gap?
+assembled	I've got a fully populated unit on the mat, unpowered and discharged with every lead removed. Where do I land for P022?
+powered	裸板上还没装器件，治具的供电触点正送着电。按 P022 我该量哪一对点？
+probes	现在是单独一张空 PCB，元件一个也没上。断电放电已做完，没有外接线。P022 对应哪两个测试点？
+probes	This is a loose, unstuffed PCB. All power and cabling have been removed and there's no residual charge. What does the drawing expect me to see for P022?
+powered	我手上这张光板还没装任何料，正带着电，P022 这一行印的是预期通还是断？
+powered	My board is completely unstuffed and still under power. Can you point out the probe pair for P022?
+assembled	The rectifier is already in place. I've cut power, discharged the board and taken off all the wires. Is P022 marked for a beep?
+assembled	板子跟外面没连一根线，供电关了，电也放干净了，电阻阵列已经装上。P022 应该把针落在哪一对点上？
+powered	没装器件的光板刚从治具拿下来，已经断电、没有外接线，但还能测到残压。P022 这一步设计要求蜂鸣器响不响？
+probes	这不是装好件的板，板上没有元件。现在电已断，线都拔了，电荷也放干净了。P022 的两根探针各对哪儿？
+powered	没贴片也没装插件，电源开关还在 ON 位，板上实测有电。P022 按设计该响吗？

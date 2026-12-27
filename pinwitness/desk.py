@@ -11,12 +11,11 @@ from .native import BoardError
 def selector():
     intent.model()
     model = json.loads(intent.read("intent.json"))
-    patterns = ("UNIT", "ASSEMBLY", "OFF", "ENERGY", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE",
-                "CONNECTED", "NO_PARTS", "INSTALLED")
+    patterns = ("UNIT", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE")
     return dict(model, samples=intent.samples(), terms=list(intent.table("terms.tsv")),
                 stop=sorted(intent.STOP), focus=intent.FOCUS, ignore=intent.IGNORE,
-                guards={k: getattr(intent,k) for k in patterns}, roles=intent.ROLES,
-                outside=sorted(intent.OUTSIDE), unavailable=sorted(intent.UNAVAILABLE),
+                guards={**intent.bench.patterns(), **{k:getattr(intent,k) for k in patterns}}, roles=intent.ROLES,
+                frames=intent.FRAMES, outside=sorted(intent.OUTSIDE), unavailable=sorted(intent.UNAVAILABLE),
                 context=sorted(intent.CONTEXT), minGap=intent.MIN_GAP, minScore=intent.MIN_SCORE)
 
 
@@ -60,10 +59,15 @@ def data(boards, names, *, public=False):
     return dict(public=public, selector=selector(), scenes={x["name"]:x for x in boards},
                 label=dict(query.TOPICS, other="范围外", step="步骤查询", pin="焊盘查询"),
                 status=lookup.STATUS, kinds=names, access=lookup.ACCESS,
-                forms=lookup.FORMS, signalForms=lookup.SIGNAL_FORMS,
+                forms=lookup.FORMS, signalForms=lookup.SIGNAL_FORMS, relations=lookup.RELATIONS,
                 numbers=lookup.NUMBERS, dismiss=lookup.DISMISS, omit=lookup.OMIT_ID,
                 netPair=lookup.NET_PAIR, priorWords=lookup.PRIOR, currentWords=lookup.PRESENT,
-                revision=lookup.REVISION,
+                revision=lookup.REVISION, revArticle=lookup.REV_ARTICLE, pinRole=lookup.PIN_ROLE,
+                padPair=lookup.PAD_PAIR, pairSeparator=lookup.PAIR_SEPARATOR,
+                connector=lookup.CONNECTOR, pinNote=lookup.PIN_NOTE, unbound=lookup.UNBOUND,
+                padClaim=lookup.PAD.pattern+lookup.PIN_NOTE,
+                pairLink=lookup.PAIR_LINK, stepBefore=lookup.STEP_BEFORE, stepAfter=lookup.STEP_AFTER,
+                stepNote=lookup.STEP_NOTE,
                 designValue=lookup.DESIGN_VALUE, noDirect=lookup.NO_DIRECT,
                 designLimit=lookup.DESIGN_LIMIT,
                 value=lookup.VALUE, limit=lookup.LIMIT)

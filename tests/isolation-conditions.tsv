@@ -1,0 +1,48 @@
+powered	并不是没通电。P008 的两支表笔该落在哪两脚？
+powered	这板不是不带电。P008 的两支表笔该落在哪两脚？
+powered	电源还没关。P008 的两支表笔该落在哪两脚？
+powered	电源并没有断开。P008 的两支表笔该落在哪两脚？
+powered	电源仍有输出。P008 的两支表笔该落在哪两脚？
+powered	线还没拔。P008 的两支表笔该落在哪两脚？
+powered	我还没把侧边这根排线拔掉。P008 的两支表笔该落在哪两脚？
+powered	我没把那根 USB 线拔下来。P008 的两支表笔该落在哪两脚？
+powered	余电还没完全放掉。P008 的两支表笔该落在哪两脚？
+powered	没断电，也没拔线。P008 的两支表笔该落在哪两脚？
+powered	The board is not unpowered. Which two pads do I probe for P008?
+powered	The power isn't off yet. Which two pads do I probe for P008?
+powered	I haven't switched the bench supply off. Which two pads do I probe for P008?
+powered	I haven't unplugged it from the supply. Which two pads do I probe for P008?
+powered	None of the cables have been unplugged. Which two pads do I probe for P008?
+powered	Not all of the leads have been disconnected. Which two pads do I probe for P008?
+powered	The USB cord has yet to be unplugged. Which two pads do I probe for P008?
+powered	There's still power on the board. Which two pads do I probe for P008?
+powered	The circuit is not de-energized. Which two pads do I probe for P008?
+powered	The supply is still delivering current to the PCB. Which two pads do I probe for P008?
+assembled	这板并不是没装器件。P008 的两支表笔该落在哪两脚？
+assembled	元件还没拆掉。P008 的两支表笔该落在哪两脚？
+assembled	贴片电阻我还没拆下来。P008 的两支表笔该落在哪两脚？
+assembled	板上的 R17 没拆。P008 的两支表笔该落在哪两脚？
+assembled	我没有拆下板上的保险丝。P008 的两支表笔该落在哪两脚？
+assembled	没拆焊板上的排针。P008 的两支表笔该落在哪两脚？
+assembled	焊在板上的那颗芯片还未拆除。P008 的两支表笔该落在哪两脚？
+assembled	滤波电容仍在原位。P008 的两支表笔该落在哪两脚？
+assembled	This is not an unpopulated board. Which two pads do I probe for P008?
+assembled	Not all of the components have been removed. Which two pads do I probe for P008?
+assembled	None of the resistors have been taken off. Which two pads do I probe for P008?
+assembled	I haven't desoldered the header yet. Which two pads do I probe for P008?
+assembled	U4 hasn't been removed. Which two pads do I probe for P008?
+assembled	R17 is still in place. Which two pads do I probe for P008?
+assembled	The chip is still soldered down. Which two pads do I probe for P008?
+assembled	There's a socket I haven't taken off the board. Which two pads do I probe for P008?
+probes	裸板已断电放净，无连线，电阻还没焊上，其他器件也没装。P008 的两支表笔该落在哪两脚？
+probes	芯片尚未装好，准确说元件一个都没上，裸板断电放净，无外线。P008 的两支表笔该落在哪两脚？
+probes	裸板没有安装过任何元件，已断电，无余电，外接线全部移除。P008 的两支表笔该落在哪两脚？
+probes	裸板已断电、无电荷、没有任何器件，也没有线连着。P008 的两支表笔该落在哪两脚？
+probes	板上没有电源，没有器件，没有接线，余电已放净。P008 的两支表笔该落在哪两脚？
+probes	空板上所有器件都已拆除，电源关了，线已拔光，残压为零。P008 的两支表笔该落在哪两脚？
+probes	The bare board has no power, no charge, no parts and no cables attached. Which two pads do I probe for P008?
+probes	Unpowered and discharged, no external wiring, and not a single part installed on this bare board. Which two pads do I probe for P008?
+probes	Unpopulated PCB, no cables left attached, supply removed and no charge remaining. Which two pads do I probe for P008?
+probes	The unpopulated board on my bench is off, discharged and free of all cables. Which two pads do I probe for P008?
+probes	No components are installed, no cables remain attached and there's no power or stored charge. Which two pads do I probe for P008?
+probes	The board has never been powered or populated. No external wiring and no residual energy. Which two pads do I probe for P008?

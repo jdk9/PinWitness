@@ -157,15 +157,17 @@ function openDesk(doc, data, initial) {
   // embedded board. An unrecognized pin never becomes a guessed measurement.
   const forms = data.forms.map(([pattern, reverse])=>[new RegExp(pattern,"gi"), reverse]);
   const aliases = data.forms.map(([pattern])=>new RegExp("^"+pattern+"$","i"));
-  const signals = data.signalForms.map(([pattern, reverse])=>[new RegExp(pattern,"gi"), reverse]);
+  const signals = data.signalForms.map(([pattern, style])=>[new RegExp(pattern,"gi"), style]);
+  const join="(?: *(?:[、和及与跟到至对&↔]|以及) *| +(?:and|to|versus|against|with|vs\\.?) +)";
   const namedNet = data.signalForms.map(([pattern])=>new RegExp("^"+pattern+"$","i"));
   const isPin = /^[A-Za-z]+[0-9]+\.[A-Za-z0-9]+$/;
   const isStep = new RegExp("^"+data.selector.guards.CODE+"$");
   function references(word) {
     const text = word.normalize("NFKC").replace(/’/g,"'");
-    const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
+    const keep = text.split(/[，。;；,?!？！]+|(?<!rev)(?<!vs)[.](?=\s)/i)
       .filter(c=>c.trim() && !data.dismiss.some(p=>c.trim().toLowerCase().startsWith(p)));
-    return keep.join(", ").trim().replace(new RegExp(data.omit,"gi")," ");
+    return keep.join(", ").trim().replace(new RegExp(data.omit,"gi")," ")
+      .replace(new RegExp(data.connector,"gi"),"$1");
   }
   function findKey(raw, pool) {
     if (pool.includes(raw)) return raw;
@@ -176,11 +178,12 @@ function openDesk(doc, data, initial) {
   function namedPads(word, all=false, byNet=false) {
     const part=references(word);
     const pool=all?Object.keys(board.facts):board.allPads;
-    const marked = (name,words) => new RegExp(words,"i").test(part) ||
-      [...part.matchAll(new RegExp(data.revision,"gi"))].some(m=>
-        (m[1]||m[2]).toLowerCase()===(name||"").split("-").pop().toLowerCase());
-    const old=marked(board.old,data.priorWords), now=marked(board.current,data.currentWords);
     const refs=[];
+    for (const [,pin,number] of part.matchAll(new RegExp(data.padClaim,"gi"))) {
+      const n=data.numbers[number.toLowerCase()]||number;
+      if (pin.split(".")[1].toLowerCase()!==n.toLowerCase())
+        throw new Error("括注的脚号与焊盘不对应，请核对脚号。");
+    }
     for(const m of part.matchAll(/(?<![a-z0-9_])([a-z]+[0-9]+\.[a-z0-9]+)(?![a-z0-9_])/gi)){
       if(pool.includes(m[1]) || !/^V[0-9]+\.[0-9]+$/i.test(m[1])) refs.push([m.index,m[1]]);
     }
@@ -192,23 +195,90 @@ function openDesk(doc, data, initial) {
         for(const num of groups) if(num) refs.push([match.index,ref+"."+(data.numbers[num.toLowerCase()]||num)]);
       }
     }
-    if (byNet) for (const [regex, reverse] of signals) {
-      for (const match of part.matchAll(regex)) {
-        const [ref,net] = reverse?[match[2],match[1]]:[match[1],match[2]];
-        if (Object.prototype.hasOwnProperty.call(data.numbers,net.toLowerCase()) ||
-            /^[0-9]+(?:st|nd|rd|th)?$/i.test(net)) continue;
+    if (byNet) {
+      let old=new RegExp(data.priorWords,"i").test(part), now=new RegExp(data.currentWords,"i").test(part);
+      for (const m of part.matchAll(new RegExp(data.revision,"gi"))) {
+        if (new RegExp("^"+data.revArticle).test(part.slice(m.index))) continue;
+        const tag=m.slice(1).join("").toLowerCase();
+        const matches=name=>name && [name,name.split("-").pop()].some(s=>s.toLowerCase()===tag);
+        if (!matches(board.old) && !matches(board.current)) throw new Error("指定版本与所给图纸不符，请核对基准版和当前版。");
+        old=old || matches(board.old);
+        now=now || matches(board.current);
+      }
+      function resolve(ref,net,weak,fromPrior=old,fromCurrent=now) {
         const bound=side=>Object.keys(board.facts).filter(key=>
           key.slice(0,key.lastIndexOf(".")).toLowerCase()===ref.toLowerCase() &&
           (board.facts[key][side]?.net||"").toLowerCase()===net.toLowerCase());
-        const hits=bound(old?"prior":"current");
-        if (old && now && JSON.stringify(hits)!==JSON.stringify(bound("current")))
+        const current=bound("current"),hits=fromPrior?bound("prior"):current;
+        if (weak && !current.length && !hits.length && /^[A-Za-z]+$/.test(net) && net!==net.toUpperCase()) return null;
+        if (fromPrior && fromCurrent && JSON.stringify(hits)!==JSON.stringify(current))
           throw new Error(ref+" 的 "+net+" 在两版中不能确定同一个脚，请指定脚号。");
-        if (hits.length!==1) throw new Error(ref+" 不能按"+(old?"基准":"当前")+"网名 "+net+" 确定唯一焊盘，请改用明确脚号。");
-        refs.push([match.index,hits[0]]);
+        if (hits.length!==1) throw new Error(ref+" 不能按"+(fromPrior?"基准":"当前")+"网名 "+net+" 确定唯一焊盘，请改用明确脚号。");
+        return hits[0];
+      }
+      const named=[];
+      let remaining=part;
+      for (const [pattern,relation] of data.relations) for (const match of remaining.matchAll(new RegExp(pattern,"gi"))) {
+        const [,ref,second,third]=match;
+        if (relation==="replace") {
+          refs.push([match.index,resolve(ref,second,false,false,true)]);
+          refs.push([match.index,resolve(ref,third,false,true,false)]);
+        } else {
+          refs.push([match.index,resolve(ref,third,false)]);
+          refs.push([match.index,resolve(second,third,false)]);
+          named.push([match.index,third.toLowerCase()]);
+        }
+        remaining=remaining.slice(0,match.index)+" ".repeat(match[0].length)+remaining.slice(match.index+match[0].length);
+      }
+      for (const [regex,style] of signals) for (const match of remaining.matchAll(regex)) {
+        if (style==="same") {
+          const names=new Set(named.filter(([pos])=>pos<match.index).map(([,net])=>net));
+          if (names.size!==1) throw new Error("同名脚缺少唯一的前置网名，请写明位号和网名。");
+          refs.push([match.index,resolve(match[1],[...names][0],false)]);
+          continue;
+        }
+        const groups=match.slice(1);
+        if (style==="on") groups.unshift(...groups.splice(-3));
+        let parts=groups.slice(0,3).filter(Boolean);
+        if (parts.length>1 || style==="bare") parts=parts.filter(r=>!isStep.test(r.toLowerCase()) ||
+          board.allPads.some(p=>p.split(".")[0].toLowerCase()===r.toLowerCase()));
+        const nets=groups.slice(3).filter(Boolean);
+        const number=n=>Object.prototype.hasOwnProperty.call(data.numbers,n.toLowerCase()) || /^[0-9]+(?:st|nd|rd|th)?$/i.test(n);
+        if (parts.length>1 && nets.length>1) throw new Error("多个位号和网名不能唯一配对，请逐个写出位号和脚号。");
+        if (nets.length>1 && new Set(nets.map(n=>n.toLowerCase())).size===1)
+          throw new Error("两端指向同一焊盘，请提供两个不同的脚号。");
+        if (parts.length===1 && nets.every(number)) continue;
+        const weak=(style==="bare" || (style==="on" && /^(?:[0-9]+\.[0-9]+v|[a-z0-9_+#/-]+) +(?:on|of|at) +/i.test(match[0])))
+          && !new RegExp(join+"$","i").test(part.slice(0,match.index))
+          && !new RegExp("^"+join,"i").test(part.slice(match.index+match[0].length));
+        for (const ref of parts) for (const net of nets) {
+          if (number(net)) {
+            refs.push([match.index,ref+"."+(data.numbers[net.toLowerCase()]||net.replace(/(st|nd|rd|th)$/i,""))]);
+            continue;
+          }
+          const role=style==="on" && parts.length===1 && nets.length===1 &&
+            new RegExp("^"+data.pinRole+"$").test(net) &&
+            refs.some(([,p])=>isPin.test(p) && p.split(".")[0].toLowerCase()===ref.toLowerCase() &&
+              part.toLowerCase().includes(p.toLowerCase()));
+          const key=resolve(ref,net,weak || role);
+          if (key) {
+            const note=new RegExp("^"+data.pinNote,"i").exec(remaining.slice(match.index+match[0].length));
+            if (note) {
+              const n=data.numbers[note[1].toLowerCase()]||note[1];
+              if (parts.length!==1 || nets.length!==1 || key.toLowerCase()!==(ref+"."+n).toLowerCase())
+                throw new Error("括注的脚号与网名不能确定同一焊盘，请核对版本和脚号。");
+            }
+            named.push([match.index,net.toLowerCase()]);
+            refs.push([match.index,key]);
+          }
+        }
       }
     }
     refs.sort((a,b)=>a[0]-b[0]);
-    return [...new Set(refs.map(([,key])=>findKey(key,pool)))];
+    const keys=[...new Set(refs.map(([,key])=>findKey(key,pool)))];
+    if (keys.length===1 && new RegExp(join,"i").test(part.slice(refs[0][0],refs[refs.length-1][0])))
+      throw new Error("两端指向同一焊盘，请提供两个不同的脚号。");
+    return keys;
   }
   function pinBox(key) {
     const fact=board.facts[key], box=add(answer,"div",null,"pinFact");
@@ -251,12 +321,60 @@ function openDesk(doc, data, initial) {
     }
     if (names.some(n=>!steps.has(n))) throw new Error("当前计划中没有这个步骤。请核对上方样板或改用右侧编号。");
     const selected = [...new Set(names)].map(code);
+    const words=references(text), groups=[...words.matchAll(new RegExp(data.padPair,"gi"))];
+    if (pads.length) {
+      const owners=new Set(pads.map(p=>p.split(".")[0].toLowerCase()));
+      for (const key of pads) for (const side of ["current","prior"]) {
+        const net=board.facts[key][side]?.net;
+        if (net && !refs.has(net.toUpperCase())) owners.add(net.toLowerCase());
+      }
+      for (const m of words.matchAll(new RegExp(data.unbound,"gi"))) {
+        if (owners.has(m[1].toLowerCase()) || isStep.test(m[1].toLowerCase())) continue;
+        if (new RegExp(data.pairLink+"$","i").test(words.slice(0,m.index)) ||
+            new RegExp("^"+data.pairLink,"i").test(words.slice(m.index+m[0].length)))
+          throw new Error("另一端的位号没有对应脚号，请写出两个完整焊盘号。");
+      }
+    }
     if (selected.length) {
+      const byLabel=raw=>{
+        const id=raw[0].toUpperCase()+raw.slice(1).replace(/[ #]/g,"").padStart(3,"0");
+        return selected.find(s=>s.id===id);
+      };
+      for (const note of words.matchAll(new RegExp(data.stepNote,"gi"))) {
+        const s=byLabel(note[1]);
+        if (s && namedPads(note[2],false,true).some(k=>!s.pins.some(p=>p.key===k)))
+          throw new Error("括注焊盘与相邻步骤不对应，请逐条核对。");
+      }
+      for (const group of groups) {
+        const pair=group.slice(1).map(k=>findKey(k,board.allPads));
+        const label=new RegExp(data.stepBefore,"i").exec(words.slice(0,group.index)) ||
+          new RegExp(data.stepAfter,"i").exec(words.slice(group.index+group[0].length));
+        const choices=label?[byLabel(label[1])]:selected;
+        if (pair[0]===pair[1] || !choices.some(s=>s && pair.every(k=>s.pins.some(p=>p.key===k))))
+          throw new Error("指定点对与步骤不对应，请逐条核对。");
+      }
       if (pads.some(p=>!selected.some(s=>s.pins.some(pin=>pin.key===p)))) throw new Error("焊盘与步骤不对应，请核对编号。");
       return selected;
     }
     if (!pads.length) return [];
-    if (pads.length > 2) throw new Error("一次请指定一对焊盘，或直接列出步骤号。");
+    if (pads.length>2 || groups.length>1) {
+      const sep=new RegExp("^"+data.pairSeparator+"$","i");
+      const num=(words.match(/(?<![a-z0-9_])[a-z]+[0-9]+\.[a-z0-9]+(?![a-z0-9_])/gi)||[]).length;
+      if (groups.length<2 || 2*groups.length!==num || groups.some((g,i)=>i &&
+          !sep.test(words.slice(groups[i-1].index+groups[i-1][0].length,g.index))))
+        throw new Error("每组请明确写出一对焊盘，用逗号分隔，或直接列出步骤编号。");
+      const used=new Set(), matches=[];
+      for (const group of groups) {
+        const pair=group.slice(1).map(p=>findKey(p,board.allPads));
+        const direct=board.cards.filter(s=>pair.every(k=>s.pins.some(p=>p.key===k)));
+        if (pair[0]===pair[1] || direct.length!==1 || matches.includes(direct[0]))
+          throw new Error("有重复点对或未单独测量的点对，请核对当前计划。");
+        for (const p of pair) used.add(p);
+        matches.push(direct[0]);
+      }
+      if (used.size!==pads.length || pads.some(p=>!used.has(p))) throw new Error("点对之外还有焊盘，请逐对写出对应脚号。");
+      return matches;
+    }
     const cards = board.cards.filter(s=>pads.every(k=>s.pins.some(p=>p.key===k)));
     if (cards.length) return cards;
     const pairs = board.topics.probes || {};
@@ -415,9 +533,7 @@ function openDesk(doc, data, initial) {
           pins=[findKey(normalized, Object.keys(board.facts))];topic="pin";
         } else if (aliases.some(re=>re.test(normalized))) {
           pins=namedPads(word,true);topic="pin";
-        } else if (namedNet.some(re=>re.test(normalized))) {
-          pins=namedPads(word,false,true);
-          if (!pins.length) throw new Error("请核对网名或输入完整焊盘号。");
+        } else if (namedNet.some(re=>re.test(normalized)) && (pins=namedPads(word,false,true)).length) {
           topic="pin";
         } else if (isStep.test(model.normalize(word))) topic="step";
         else {

@@ -13,8 +13,10 @@ function makeSelector(spec) {
     ).join("|"))
   ]));
   const pattern = Object.fromEntries(Object.entries(guards).map(([k, v]) =>
-    [k, new RegExp(v, ["OFF","NO_PARTS"].includes(k) ? "g" : "")]));
+    [k, new RegExp(v, ["OFF","NO_PARTS","UNLINKED","CLEARED","NOT_MOUNTED"].includes(k) ? "g" : "")]));
   const roles = Object.entries(spec.roles).map(([key, re]) => [key, new RegExp(re)]);
+  const address = new RegExp(spec.roles.address);
+  const frames = spec.frames.map(rule=>({...rule,expr:new RegExp(rule.expr)}));
   function normalize(q) {
     return q.normalize("NFKC").toLowerCase().replace(/’/g, "'");
   }
@@ -25,6 +27,13 @@ function makeSelector(spec) {
   }
   function focus(question) {
     let text = normalize(question);
+    if (pattern.CONDITION_NOTE.test(text)) {
+      const parts=text.split(/[。;；,，]|[.](?=\s)/);
+      const last=parts.pop(), context=parts.join(" ");
+      if (context && pattern.CODE.test(last) && !pattern.CODE.test(context) &&
+          !address.test(context) && !pattern.NOTE_REQUEST.test(context))
+        text=last;
+    }
     text = text.replace(pattern.NO_PARTS, " ").replace(pattern.OFF, " ").trim() || text;
     text = text.split(focusOn).pop().trim() || text;
     const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
@@ -32,6 +41,7 @@ function makeSelector(spec) {
     return keep.join(" ").trim() || text;
   }
   function powered(text) {
+    text=text.replace(pattern.CLEARED," ");
     return pattern.ENERGY.test(text) || rules.get("live").test(text.replace(pattern.OFF, " "));
   }
   function concepts(text) {
@@ -92,6 +102,13 @@ function makeSelector(spec) {
       for (const key of ["fault","discrepancy","observed","record","remaining","unfinished","progress"]) found.delete(key);
       found.add("expect");
     }
+    for (const rule of frames) {
+      if ((rule.any.length && !matches(found,rule.any)) || matches(found,rule.unless)) continue;
+      if(rule.expr.test(text)) {
+        discard(...rule.drop);
+        include(rule.name,...rule.add);
+      }
+    }
     if (matches(found, spec.outside)) found.add("outside");
     return found;
   }
@@ -127,7 +144,7 @@ function makeSelector(spec) {
       for (const name of keys) if (sample.keys.has(name)) hits++;
       const concepts = hits ? hits / Math.sqrt(keys.size * sample.keys.size) : 0;
       for (const [word, weight] of words) cosine += weight * (sample.lex.get(word) || 0);
-      const similarity = .40 * concepts + .25 * concepts ** 2 + .35 * cosine;
+      const similarity = .40 * concepts + .15 * concepts ** 2 + .35 * cosine + .10 * concepts * cosine;
       for (let j=0; j<scores.length; j++) scores[j] += similarity * sample.alpha[j];
       if (lang === sample.lang && q !== sample.q) near.push([+similarity.toFixed(6), sample.q, sample.label]);
     }
@@ -140,9 +157,16 @@ function makeSelector(spec) {
       choice = "other"; reason = "insufficient";
     }
     if (matches(keys,spec.unavailable)) { choice = "other"; reason = "out-of-scope"; }
-    const whole = normalize(q), conditions = whole.replace(pattern.NO_PARTS," ");
-    if (pattern.ASSEMBLY.test(conditions) || pattern.INSTALLED.test(conditions)) { choice = "other"; reason = "assembled"; }
-    if (powered(whole) || pattern.CONNECTED.test(whole)) { choice = "other"; reason = "powered"; }
+    const whole = normalize(q), conditions = whole.replace(pattern.NOT_MOUNTED," ").replace(pattern.NO_PARTS," ");
+    if (pattern.LEFT_INSTALLED.test(whole) || pattern.ASSEMBLY.test(conditions) || pattern.INSTALLED.test(conditions) ||
+        pattern.ON_BOARD.test(conditions) || pattern.MOUNTED.test(conditions) || pattern.FIXED_PARTS.test(conditions)) {
+      choice = "other"; reason = "assembled";
+    }
+    const supplied = whole.replace(pattern.CLEARED," ").replace(pattern.UNLINKED," ");
+    if (pattern.NOT_ISOLATED.test(whole) || powered(supplied) || pattern.CONNECTED.test(supplied) ||
+        pattern.ATTACHED.test(supplied) || pattern.ENERGIZED_PATH.test(supplied) || pattern.ATTACHED_EQUIPMENT.test(supplied)) {
+      choice = "other"; reason = "powered";
+    }
     near.sort(descending);
     return {choice, reason, ranked, nearest:near.slice(0,3)};
   }

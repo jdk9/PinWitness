@@ -16,6 +16,7 @@ class IntentTests(unittest.TestCase):
         self.assertEqual(len({q for q,_,_ in rows}), len(rows))
         data = json.loads(intent.read("intent.json"))
         self.assertEqual(data["inputs"], intent.source_hashes())
+        self.assertEqual(set(data["inputs"]),{"terms.tsv","phrases.tsv","intent.py","bench.py"})
         self.assertEqual(len(data["features"]), len(rows))
         for (text, label, language), saved, vector in zip(rows, data["features"], data["weights"]):
             with self.subTest(text=text):

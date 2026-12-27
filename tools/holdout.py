@@ -57,11 +57,12 @@ def current_options(views):
                     extras=paired_verify.current_extras(question,report,base,audit,log["results"]),
                     scope=lookup.coverage(report),access_groups=lookup.access_groups(report))
         if selected in ("probes","log"):
-            ids = lookup.requested(question, report)
+            ids = lookup.requested(question, report, prior=base)
             details = lookup.cards(report,ids,audit,log["results"])
             opts.update(details=details,joint=lookup.shared_contact(details))
         elif selected in ("coverage","changes"):
-            keys = lookup.mentioned(question,report["pads"],networks=selected=="coverage")
+            keys = lookup.mentioned(question,report["pads"],networks=True,prior=base,
+                                    current=report["name"],include_removed=selected=="changes")
             opts.update(pins=lookup.points(report,base,keys))
             if selected == "coverage":
                 opts["cover_pins"] = opts["pins"]

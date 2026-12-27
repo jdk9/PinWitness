@@ -22,6 +22,8 @@ class Regressions(unittest.TestCase):
                                        reply=json.loads(out),exit=code,passed=True))
         views=holdout.direct_views()
         self.assertEqual(holdout.verify(tag,doc,cases,hashes,views)["total"],20)
+        self.assertEqual([pin["key"] for pin in doc["results"][11]["reply"]["pins"]],["J5.4"])
+        self.assertEqual([row["id"] for row in doc["results"][18]["reply"]["detail"]],["P012"])
         details=doc["results"][3]["reply"]["detail"]
         self.assertEqual([r["id"] for r in details],["P016","W002"])
         details[0]["expected"]="open"

@@ -20,6 +20,8 @@ OMIT_ID = (r"(?:(?<![a-z])(?:not|except|excluding|instead of|rather than) +(?:st
            r"(?:不要查|不查|(?<!是)不是问|别查|不包括|除去|不含|不要看|(?<!是)不是|而非|排除掉) *)"
            r"(?:[a-z]+[0-9]+\.[a-z0-9]+|[pw] *#? *[0-9]+)(?![a-z0-9_]|\.[a-z0-9])")
 PAD = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z]+[0-9]+\.[A-Za-z0-9]+)(?![A-Za-z0-9_])")
+PAD_PAIR = PAD.pattern + r"(?: *(?:对|到|至|↔|→|<>|—) *| +(?:to|versus|vs\.?|against) +)" + PAD.pattern
+PAIR_SEPARATOR = r" *(?:[,、]|和|与|以及|及|and|&) *(?:(?:以及|and) +)?"
 VALUE = {"closed": "通", "open": "断"}
 STATUS = {"no-log": "未提供记录", "pending": "待测，未填写", "skip": "已跳过，仍待测",
           "match": "填报与预期一致", "mismatch": "填报与预期不符"}
@@ -45,26 +47,30 @@ _NUMBER = (r"([0-9]+|[二三四五六七八九]?十[一二三四五六七八九]
            r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty)")
 _EN_PIN = r"(?:pin|terminal|contact|pad)"
 _ZH_PIN = r"(?:号(?:脚|针|引脚|焊盘|管脚)?|脚|针|引脚|焊盘|管脚)"
-# Each pattern captures the designator, first number and optionally a second
-# number. Reverse English forms put the numeral first. The web UI imports these.
+_JOIN = r"(?: *(?:[、和及与跟到至对&↔]|以及) *| +(?:and|to|versus|against|with|vs\.?) +)"
+_NUM_END = r"(?![a-z0-9_一二三四五六七八九十]|\.[0-9]| *(?:[次步个组对条伏欧秒米轮项]|[vamw](?![a-z])))"
+_BARE_NUM = r"第? *" + _NUMBER + _NUM_END + r"(?: *" + _ZH_PIN + r")?"
+_NEXT_NUM = r"(?:" + _JOIN + r"| *[,/] *)#? *([0-9]+)" + _NUM_END
+_EN_OWNER = r"\s+(?:of|at|on|for)\s+"
+_EN_NEXT = (r"\s*(?:,|and|&|/|to|versus|against|with|vs\.?)\s*(?:" + _EN_PIN +
+            r"\s*)?#?\s*" + _NUMBER + r"(?![a-z0-9_])")
+# Reverse English forms put the numeral first. The web UI imports these.
 FORMS = (
     (_REF + r"\s*[#:]\s*" + _NUMBER + r"(?![a-z0-9_])", False),
-    (_REF + r"[.]\s*([0-9]+)\s*[/&、]\s*([0-9]+)(?![a-z0-9_.])", False),
+    (_REF + r"(?: *[.#:] *| +)([0-9]+)" + _NEXT_NUM + r"(?:" + _NEXT_NUM + r")?", False),
+    (_REF + r" *的 *" + _BARE_NUM + (r"(?:" + _JOIN + _BARE_NUM + r")?") * 2, False),
     (_REF + r"\s*的?\s*(?:针脚|管脚|引脚|脚|焊盘)\s*" + _NUMBER +
      r"(?![a-z0-9_])(?:\s*[、,和及与/]\s*(?:针脚|管脚|引脚|脚|焊盘)?\s*" +
      _NUMBER + r"(?![a-z0-9_]))?", False),
     (_REF + r"\s*的?\s*第?\s*" + _NUMBER + r"\s*(?:(?:" + _ZH_PIN +
      r")?\s*(?:[、,和及与/]|搭|对|跟|到|连到|连着|接到|碰|配|比|接|至)\s*第?\s*" +
      _NUMBER + r"\s*(?:两[个只]?)?\s*)?" + _ZH_PIN, False),
-    (_REF + r"(?:'s)?\s+" + _EN_PIN + r"s?\s*#?\s*" + _NUMBER +
-     r"(?![a-z0-9_])(?:\s*(?:,|and|&|to|versus|against|with|vs\.?)\s*(?:" +
-     _EN_PIN + r"\s*)?" + _NUMBER + r"(?![a-z0-9_]))?", False),
-    (r"(?<![a-z])" + _EN_PIN + r"\s*#?\s*" + _NUMBER + r"\s+(?:of|at|on|for)\s+" +
-     _REF + r"(?![a-z0-9_])", True),
+    (_REF + r"(?:'s)?\s+" + _EN_PIN + r"s?\s*#?\s*" + _NUMBER + r"(?![a-z0-9_])" +
+     (r"(?:" + _EN_NEXT + r"(?!" + _EN_OWNER + r"[a-z]+[0-9]))?") * 2, False),
+    (r"(?<![a-z])" + _EN_PIN + r"\s*#?\s*" + _NUMBER + _EN_OWNER + _REF + r"(?![a-z0-9_])", True),
     (_REF + r"(?:'s)?\s+" + _NUMBER + r"(?:st|nd|rd|th)\s+" + _EN_PIN + r"(?![a-z])", False),
-    (r"(?<![a-z])" + _EN_PIN + r"s?\s*#?\s*" + _NUMBER + r"\s*(?:and|&|to|/)\s*"
-     r"(?:" + _EN_PIN + r"\s*)?#?\s*" + _NUMBER + r"\s+(?:of|at|on|for)\s+" +
-     _REF + r"(?![a-z0-9_])", True),
+    (r"(?<![a-z])(?<![0-9] )(?<![0-9]'s )" + _EN_PIN + r"s?\s*#?\s*" + _NUMBER +
+     _EN_NEXT + r"(?:" + _EN_NEXT + r")?" + _EN_OWNER + _REF + r"(?![a-z0-9_])", True),
     (_REF + r"(?:'s)?\s+(" + ORDINALS + r")(?:\s+and\s+(" + ORDINALS +
      r"))?\s+" + _EN_PIN + r"s?(?![a-z])", False),
     (r"(?<![a-z])(" + ORDINALS + r")(?:\s+and\s+(" + ORDINALS + r"))?\s+" +
@@ -73,62 +79,180 @@ FORMS = (
      r"\s+(?:of|at|on|for)\s+" + _REF + r"(?![a-z0-9_])", True),
 )
 
-# Only explicit connector + net constructions. Never substitute SDA for DATA,
-# assume a particular supply voltage, or choose between duplicate ground pads.
-_SIGNAL = r"([a-z0-9_+#/-]{1,64})"
-_EN_SIGNAL = (r"(?!(?:a|an|and|or|but|any|which|what|whose|this|that|the|on|to|vs|of|for|"
-              r"with|against|at|other|next|old|new|another|second|each|every|same|one|first|last) +)"
-              + _SIGNAL)
+# All forms capture three connector slots (two optional), then literal net
+# names, or the net names first in reverse forms. Do not consume a second
+# independent expression as the continuation of a list.
+_REF_JOIN = r"(?:" + _JOIN + r"| *[,/] *)"
+_REFS = _REF + (r"(?:" + _REF_JOIN + _REF + r"(?![a-z0-9_]|\.[a-z0-9]))?") * 2
+_SIGNAL = (r"(?![0-9]+/[0-9])(?=[a-z0-9_+#/-]*[a-z0-9])"
+           r"([0-9]+\.[0-9]+v|[a-z0-9_+#/-]{1,64})(?![a-z0-9_+#/-]|\.[a-z0-9])")
+_WORD = (r"(?!(?:a|an|and|or|but|any|which|what|whose|this|that|the|on|to|vs|of|for|from|"
+         r"with|against|at|other|next|old|new|another|each|every|same|last|pins?|pads?|contacts?|"
+         r"terminals?|steps?|checks?|nets?|continuity|readings?|probes?|is|are|was|were|should|"
+         r"beep|connect(?:ed)?|continuous|buzz|ring|conduct|shorted|signal|signals|be|have|has)"
+         r"(?![a-z0-9_]))" + _SIGNAL)
+_LABEL = r"(?: *(?:信号)?(?:脚|端子|焊盘|引脚|针)| +" + _EN_PIN + r"s?(?![a-z0-9_]))"
+_ON = r" +(?:on|of|at) +"
+_NET = _WORD + _LABEL + "?"
+_NEXT_NET = (_JOIN + r"(?:the +)?(?![pw][0-9]+(?![a-z0-9_])|[a-z]+[0-9]+(?: *(?:的|上|那边|@|:|'s|[.])| +[a-z0-9_]))" +
+             _NET + r"(?!" + _ON + r"[a-z]+[0-9])")
+_MORE = (r"(?:" + _NEXT_NET + r")?") * 2
+_BEFORE = (r"(?:(?: *[、&和与] *| +(?:and|versus|vs\.?) +)(?:the +)?" + _NET + r")?") * 2
+_ON_REFS = _ON + _REFS + r"(?![a-z0-9_]|\.[a-z0-9]| *(?:'s|@|的|上|:)|" + _ON + r"[a-z]+[0-9])"
+_START = (r"(?:(?<!on )(?<!of )(?<!at )" + _REF + _REF_JOIN + r")?") * 2 + _REF
+# "bare" and "on" can also be ordinary prose. Only the board can confirm
+# a plain word in these positions. Explicit labels and possessives are strict.
 SIGNAL_FORMS = (
-    (_REF + r"(?:'s)? +" + _EN_SIGNAL + r" +(?:pin|pad|contact|terminal)(?![a-z0-9_])", False),
-    (r"(?<![a-z0-9_])" + _EN_SIGNAL + r" +(?:pin|pad|contact|terminal) +(?:on|of|at) +" +
-     _REF + r"(?![a-z0-9_])", True),
-    (_REF + r" *(?:的|上|上的|那边的)? *" + _SIGNAL + r" *(?:信号)?(?:脚|端子|焊盘|引脚|针)", False),
-    (_REF + r" *@ *" + _SIGNAL + r"(?![a-z0-9_])", False),
+    (_START + r" *(?:的|上的?|那边的|'s +(?:the +)?|@|:) *(?!" + _EN_PIN + r"s? +)" +
+     _SIGNAL + _LABEL + "?" + _MORE, "named"),
+    (_START + r" *" + _WORD + _LABEL + _MORE, "named"),
+    (r"(?<![a-z0-9_+#/.-])(?<!'s )" + _NET + _BEFORE + _ON_REFS, "on"),
+    (_START + r" +" + _WORD + r"(?! +(?:on|of|at) +[a-z]+[0-9])" + _MORE, "bare"),
+    # Resolve explicit same-signal references last, with one earlier name only.
+    (_REF + r" *(?:的|上的?) *同名(?:信号|网|引脚|脚|焊盘)?", "same"),
+    (r"(?<![a-z0-9_])the +(?:same(?: +(?:signal|net|pin|pad|one))?|one)" +
+     _ON + _REF + r"(?![a-z0-9_]|\.[a-z0-9])", "same"),
 )
 
 
 # Net names can move to another contact during a revision. Never look up an
 # explicitly historical label in the current design or resolve a mixed clause
 # against just one side. Keep this grammar identical in the offline desk.
-PRIOR = (r"旧|老版|上一版|改版前|原版|原图|基准|改之前|原来|此前|"
-         r"(?<![a-z0-9_])(?:old|earlier|prior|previous|original|baseline|former|before)(?![a-z0-9_])")
-PRESENT = (r"新图|新版|本版|这版|现在|当前|改版后|"
+PRIOR = (r"旧|老版|老图|上一版|改版前|原版|原图|基准|改之前|原来|此前|"
+         r"(?<![a-z0-9_])(?:old|earlier|prior|previous|original|baseline|former|"
+         r"before(?! +(?:i|we|testing|measuring|probing)\b))(?![a-z0-9_])")
+PRESENT = (r"新图|新版|新旧|旧新|本版|这版|现在|当前|改版后|"
            r"(?<![a-z0-9_])(?:new|current|latest|revised|now)(?![a-z0-9_])")
-REVISION = r"(?<![a-z0-9_])(?:rev(?:ision)?\.? +([a-z0-9]+)|([a-z0-9]+) *版)"
+_TAG = r"([a-z][0-9]*|[0-9]+[a-z]?|[a-z0-9]+(?:-[a-z0-9]+)+)"
+REVISION = (r"(?<![a-z0-9_-])(?:rev(?:[.:_-] *| +)([a-z0-9-]+)|(?:(?:revision|version)(?: +| *[-:] *)|版本 *[-:]? *)" + _TAG +
+            r"(?![a-z0-9_-])|([a-z0-9]+(?:-[a-z0-9]+)*) *版|" + _TAG +
+            r" +(?:revision|version)(?![a-z0-9_])|" + _TAG + r"(?= *[/和与、&] *[a-z0-9]+ *版))")
+
+
+# Distinguish an indefinite article ("a revision difference") from an
+# explicit identifier ("revision A", "the A revision", "A 版").
+REV_ARTICLE = r"a +(?:revision|version)(?= +(?:difference|change|comparison|mismatch|update|history|diff|issue)s?\b)"
+PIN_ROLE = r"(?:power|supply|ground|signal)"
+CONNECTOR = (_REF + r"(?: *(?:连接器|接插件|插座|排针|端子排|插头)(?= *(?:上|的|第|引脚|针脚|[0-9]))"
+             r"| +(?:connector|header|socket)(?= +(?:pin|contact|terminal|pad)s? +))")
+PIN_NOTE = (r" *\( *(?:" + _EN_PIN + r" +|第 *)?#? *" + _NUMBER +
+            r" *(?:" + _ZH_PIN + r")? *\)")
+UNBOUND = _REF + r"(?![a-z0-9_]|\.[a-z0-9])"
+PAIR_LINK = r"(?: *(?:对|到|至|连到|接到|↔|→|—|和|与) *| +(?:to|versus|against|and|vs\.?) +)"
+STEP_BEFORE = r"(" + intent.CODE + r") *(?:[:=(]|对应|标为|写的是)? *$"
+STEP_AFTER = r"^ *\( *(" + intent.CODE + r") *\)"
+STEP_NOTE = r"(" + intent.CODE + r") *\( *([^()]{1,120})\)"
+
+# These relations have scoped operands. Resolving them before simpler forms
+# prevents a verb after a connector from being mistaken for a signal name.
+RELATIONS = (
+    (_REF + r" *(?:的|上的?|@|:) *" + _SIGNAL +
+     r" *(?:现在|当前|这次|新版|改版后) *(?:是|在|用|放在|占用|占|接替|取代|换到|改到|对应|顶替|换成|移到|挪到)"
+     r"(?:了|着|用)?(?:的是|的|到)? *(?:旧版|原来|旧图|之前|此前|上一版|改版前|原版)(?:的)? *" + _SIGNAL, "replace"),
+    (_REF + r"(?:'s +| *@ *)" + _SIGNAL +
+     r" +(?:is +|has +|does +)?(?:now|currently) +(?:occup(?:y|ies)|us(?:e|es)|tak(?:e|es)|replac(?:e|es)|"
+     r"sit(?:s)? +on|on|at|in|mapped +to|assigned +to) +(?:the +)?(?:old|previous|former|original) +" +
+     _SIGNAL, "replace"),
+    (_REF + _JOIN + _REF + r" +(?:form|make +up|define|carry|provide|share|used +in|listed +in) +"
+     r"(?:(?:the|an?|our|intended|chosen|planned|same|end-to-end|continuity|connection|probe|test|signal) +){0,7}"
+     r"(?:tests?|checks?|pairs?|paths?|connections?|links?|routes?|continuity) +(?:for|on|along) +(?:the +)?" +
+     _WORD, "shared"),
+)
 
 
 def scope_for(words, prior, current):
-    def marked(name, pattern):
-        if re.search(pattern, words, re.I | re.ASCII):
-            return True
-        short = (name or "").rsplit("-",1)[-1].lower()
-        return any((a or b).lower()==short for a,b in re.findall(REVISION, words, re.I | re.ASCII))
-    return marked((prior or {}).get("name"), PRIOR), marked(current, PRESENT)
+    def labels(name):
+        name = (name or "").lower()
+        return {name, name.rsplit("-",1)[-1]}
+    old, new = labels((prior or {}).get("name")), labels(current)
+    tags = {"".join(m.groups("")).lower() for m in re.finditer(REVISION, words, re.I | re.ASCII)
+            if not re.match(REV_ARTICLE, words[m.start():], re.ASCII)}
+    if tags - old - new:
+        raise BoardError("指定版本与所给图纸不符，请核对基准版和当前版")
+    return tuple(bool(tags & names or re.search(pattern, words, re.I | re.ASCII))
+                 for names, pattern in ((old, PRIOR), (new, PRESENT)))
 
 
 def signals(words, pool, *, prior=None, current=None):
     """Return positions and keys only when exactly one pad carries that net on that connector."""
     old, new = scope_for(words, prior, current)
-    for pattern, reverse in SIGNAL_FORMS:
+
+    def number(n):
+        return n.lower() in NUMBERS or re.fullmatch(r"[0-9]+(?:st|nd|rd|th)?", n, re.I)
+
+    def resolve(ref, net, weak, old=old, new=new):
+        def bound(pads):
+            return [key for key,p in pads.items()
+                    if key.rsplit(".",1)[0].lower()==ref.lower()
+                    and (p["net"] or "").lower()==net.lower()]
+        matches = bound(pool)
+        previous = bound((prior or {}).get("pins", {})) if old else []
+        if weak and not matches and not previous and re.fullmatch(r"[A-Za-z]+", net) and not net.isupper():
+            return None
+        if old:
+            if new and previous != matches:
+                raise BoardError(f"{ref} 的 {net} 在两版中不能确定同一个脚，请指定脚号")
+            matches = previous
+        if len(matches)!=1:
+            revision = "基准" if old else "当前"
+            raise BoardError(f"{ref} 不能按{revision}网名 {net} 确定唯一焊盘，请改用明确脚号")
+        return matches[0]
+
+    named = []
+    for pattern, relation in RELATIONS:
+        for match in re.finditer(pattern, words, re.I | re.ASCII):
+            ref, second, third = match.groups()
+            if relation == "replace":
+                yield match.start(), resolve(ref, second, False, False, True)
+                yield match.start(), resolve(ref, third, False, True, False)
+            else:
+                yield match.start(), resolve(ref, third, False)
+                yield match.start(), resolve(second, third, False)
+                named.append((match.start(), third.lower()))
+            words = words[:match.start()] + " " * len(match[0]) + words[match.end():]
+    for pattern, style in SIGNAL_FORMS:
         for m in re.finditer(pattern, words, re.I | re.ASCII):
-            ref, net = m.groups()[::-1] if reverse else m.groups()
-            if net.lower() in NUMBERS or re.fullmatch(r"[0-9]+(?:st|nd|rd|th)?",net,re.I):
+            if style=="same":
+                names = {name for pos,name in named if pos<m.start()}
+                if len(names)!=1:
+                    raise BoardError("同名脚缺少唯一的前置网名，请写明位号和网名")
+                yield m.start(), resolve(m[1], names.pop(), False)
                 continue
-            def bound(pads):
-                return [key for key,p in pads.items()
-                        if key.rsplit(".",1)[0].lower()==ref.lower()
-                        and (p["net"] or "").lower()==net.lower()]
-            matches = bound(pool)
-            if old:
-                previous = bound((prior or {}).get("pins", {}))
-                if new and previous != matches:
-                    raise BoardError(f"{ref} 的 {net} 在两版中不能确定同一个脚，请指定脚号")
-                matches = previous
-            if len(matches)!=1:
-                revision = "基准" if old else "当前"
-                raise BoardError(f"{ref} 不能按{revision}网名 {net} 确定唯一焊盘，请改用明确脚号")
-            yield m.start(), matches[0]
+            groups = m.groups()
+            if style=="on":
+                groups = groups[-3:] + groups[:-3]
+            refs = [r for r in groups[:3] if r]
+            if len(refs)>1 or style=="bare":
+                refs = [r for r in refs if not STEP_WORD.fullmatch(r) or
+                        any(k.split(".")[0].lower()==r.lower() for k in pool)]
+            nets = [n for n in groups[3:] if n]
+            if len(refs)>1 and len(nets)>1:
+                raise BoardError("多个位号和网名不能唯一配对，请逐个写出位号和脚号")
+            if len(nets)>1 and len({n.lower() for n in nets})==1:
+                raise BoardError("两端指向同一焊盘，请提供两个不同的脚号")
+            if len(refs)==1 and all(map(number, nets)):
+                continue  # ordinary numeric lists belong to FORMS
+            weak = style=="bare" or (style=="on" and re.match(_SIGNAL + _ON, m[0], re.I | re.ASCII))
+            if weak and (re.search(_JOIN + "$", words[:m.start()], re.I) or re.match(_JOIN, words[m.end():], re.I)):
+                weak = False
+            for ref in refs:
+                for net in nets:
+                    if number(net):
+                        yield m.start(), ref + "." + NUMBERS.get(net.lower(), re.sub(r"(st|nd|rd|th)$", "", net.lower()))
+                        continue
+                    # A lower-case role may introduce an explicitly numbered pin.
+                    # Keep literal names, uppercase nets and missing pins strict.
+                    role = (style=="on" and len(refs)==len(nets)==1 and re.fullmatch(PIN_ROLE, net)
+                            and any(p[1].split(".")[0].lower()==ref.lower() for p in PAD.finditer(words)))
+                    key = resolve(ref, net, weak or role)
+                    if key:
+                        note = re.match(PIN_NOTE, words[m.end():], re.I | re.ASCII)
+                        if note:
+                            number_key = NUMBERS.get(note[1].lower(), note[1])
+                            if len(refs)!=1 or len(nets)!=1 or key.lower()!=(ref+"."+number_key).lower():
+                                raise BoardError("括注的脚号与网名不能确定同一焊盘，请核对版本和脚号")
+                        named.append((m.start(), net.lower()))
+                        yield m.start(), key
 
 
 def step_id(text):
@@ -143,9 +267,10 @@ def step_id(text):
 def references(text):
     """Drop a clause the user explicitly sets aside, retaining case and pin separators."""
     text = unicodedata.normalize("NFKC", text).replace("’", "'")
-    clauses = re.split(r"[，。;；,?!？！]+|[.](?=\s)", text)
+    clauses = re.split(r"[，。;；,?!？！]+|(?<!rev)(?<!vs)[.](?=\s)", text, flags=re.I | re.ASCII)
     keep = [c for c in clauses if c.strip() and not c.strip().lower().startswith(DISMISS)]
-    return re.sub(OMIT_ID, " ", ", ".join(keep).strip(), flags=re.I | re.ASCII)
+    words = re.sub(OMIT_ID, " ", ", ".join(keep).strip(), flags=re.I | re.ASCII)
+    return re.sub(CONNECTOR, r"\1", words, flags=re.I | re.ASCII)
 
 
 def steps_in(text, pool, pads):
@@ -192,6 +317,10 @@ def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=N
     hits = [(m.start(), m[1]) for m in PAD.finditer(words)
             if m[1] in pool or not re.fullmatch(r"[vV][0-9]+\.[0-9]+", m[1])]
     if aliases:
+        for claim in re.finditer(PAD.pattern+PIN_NOTE, words, re.I | re.ASCII):
+            number = NUMBERS.get(claim[2].lower(), claim[2])
+            if claim[1].rsplit(".",1)[1].lower() != number.lower():
+                raise BoardError("括注的脚号与焊盘不对应，请核对脚号")
         for pattern, reverse in FORMS:
             for item in re.finditer(pattern, words, re.I | re.ASCII):
                 groups = item.groups()
@@ -205,7 +334,10 @@ def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=N
     hits.sort(key=lambda hit:hit[0])
     if include_removed and prior:
         pool = set(pool) | set(prior["pins"])
-    return list(dict.fromkeys(canonical(key, pool) for _, key in hits))
+    keys = list(dict.fromkeys(canonical(key, pool) for _, key in hits))
+    if aliases and len(keys)==1 and re.search(_JOIN, words[hits[0][0]:hits[-1][0]], re.I | re.ASCII):
+        raise BoardError("两端指向同一焊盘，请提供两个不同的脚号")
+    return keys
 
 
 def points(doc, baseline, ids, *, reasons=True):
@@ -325,12 +457,72 @@ def by_pin(doc, facts):
                 baseline=doc["baseline"], evidence=facts, text="\n".join(lines))
 
 
+def explicit_pairs(words, pads, doc):
+    """Accept disjoint phrases, never infer a pairing from an unordered pin list."""
+    groups = list(re.finditer(PAD_PAIR, words, re.I | re.ASCII))
+    if (len(groups) < 2 or 2*len(groups) != len(PAD.findall(words)) or
+            any(not re.fullmatch(PAIR_SEPARATOR, words[a.end():b.start()], re.I | re.ASCII)
+                for a, b in zip(groups, groups[1:]))):
+        raise BoardError("每组请明确写出一对焊盘，用逗号分隔，或直接列出步骤编号")
+    used, ids = set(), []
+    for m in groups:
+        pair = {canonical(pin, doc["pads"]) for pin in m.groups()}
+        steps = [s["id"] for s in doc["plan"]["steps"] if {s["a"], s["b"]} == pair]
+        if len(pair) != 2 or len(steps) != 1 or steps[0] in ids:
+            raise BoardError("有重复点对或未单独测量的点对，请核对当前计划")
+        used.update(pair)
+        ids.extend(steps)
+    if used != set(pads):
+        raise BoardError("点对之外还有焊盘，请逐对写出对应脚号")
+    return ids
+
+
+def check_bindings(words, pads, steps, doc, prior):
+    """Never turn an unresolved second endpoint into a one-pin search or swap step labels."""
+    flags = re.I | re.ASCII
+    refs = {p.split(".")[0].lower() for p in pads}
+    if pads:
+        for key in pads:
+            # A real net label such as GPIO2 is not another connector.
+            for table in (doc["pads"],(prior or {}).get("pins",{})):
+                net = (table.get(key,{}).get("net") or "").lower()
+                if net and not any(k.split(".")[0].lower()==net for k in doc["pads"]):
+                    refs.add(net)
+        for m in re.finditer(UNBOUND, words, flags):
+            if m[1].lower() in refs or STEP_WORD.fullmatch(m[1]):
+                continue
+            if (re.search(PAIR_LINK+"$",words[:m.start()],flags) or
+                    re.match(PAIR_LINK,words[m.end():],flags)):
+                raise BoardError("另一端的位号没有对应脚号，请写出两个完整焊盘号")
+    if not steps or not pads:
+        return
+    bank = {s["id"]:{s["a"],s["b"]} for s in doc["plan"]["steps"] if s["id"] in steps}
+    for note in re.finditer(STEP_NOTE,words,flags):
+        step = step_id(note[1])
+        if step not in bank:
+            continue
+        keys = mentioned(note[2],doc["pads"],networks=True,prior=prior,current=doc["name"])
+        if not set(keys)<=bank[step]:
+            raise BoardError("括注焊盘与相邻步骤不对应，请逐条核对")
+    for match in re.finditer(PAD_PAIR,words,flags):
+        pair = {canonical(pin,doc["pads"]) for pin in match.groups()}
+        label = (re.search(STEP_BEFORE,words[:match.start()],flags) or
+                 re.match(STEP_AFTER,words[match.end():],flags))
+        choices = [bank.get(step_id(label[1]))] if label else bank.values()
+        if len(pair)!=2 or pair not in choices:
+            raise BoardError("指定点对与步骤不对应，请逐条核对")
+
+
 def requested(text, doc, *, aliases=True, prior=None):
     """Resolve explicit steps, one pad or a unique pair of numbered pads in either order."""
     words = references(text) if aliases else unicodedata.normalize("NFKC", text)
     pads = mentioned(text, doc["pads"], aliases=aliases, networks=aliases, prior=prior, current=doc.get("name"))
     steps = (steps_in(words, doc["pads"], pads) if aliases
              else list(dict.fromkeys(x.upper() for x in STEP.findall(words))))
+    if aliases:
+        check_bindings(words,pads,steps,doc,prior)
+    if aliases and not steps and (len(pads) > 2 or len(re.findall(PAD_PAIR, words, re.I | re.ASCII)) > 1):
+        return explicit_pairs(words, pads, doc)
     if len(pads) == 1 and not steps:
         related = [s["id"] for s in doc["plan"]["steps"] if pads[0] in (s["a"], s["b"])]
         if not related:
@@ -677,7 +869,11 @@ def pair_keys(data):
 
 
 _NET_WORD = r"([a-z0-9_+-]+|接地|地网|地线|地)"
+# A nominal suffix can sit between a net name and the conjunction. Keep
+# the global two-name check, even if a board also has a net named RAIL.
+_NET_SUFFIX = r"(?: +(?:rails?|lines?|signals?|nets?)| *(?:电源轨|信号线|网络|电源线|网|轨|线))?"
 NET_PAIR = (r"(?<![a-z0-9_+.@-])" + _NET_WORD +
+            _NET_SUFFIX +
             r"(?: *(?:和|与|同|跟|对|到|至|、|↔|&|/|<>|→) *| +(?:and|vs\.?|versus|to|against|with|from) +(?:the +)?)"
             + _NET_WORD + r"(?![a-z0-9_+-]|\.[a-z0-9])")
 
