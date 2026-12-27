@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .lookup import (_CONTACT, _EN_PIN, _FLAGS, _LINK, _N, _NUM_END, _ORD, _R,
+from .lookup import (_CONTACT, _EN_PIN, _FLAGS, _LINK, _N, _NUMBER, _NUM_END, _ORD, _R,
                      _ZH_PIN, PAD, SPOKEN, STEP_WORD, _number)
 from .native import BoardError
 
@@ -36,9 +36,10 @@ GRAMMAR = dict(
     hash=r"(?<![a-z0-9_])(?<![pw] )# *(?=[0-9]+ +(?:at|of|on|for) +)",
     same=r"\bsame +(" + _EN_PIN + r") +number +(?=(?:at|of|on|for) +)",
     invalid=r"(?:(?<![a-z0-9_])" + _EN + r" +#? *|第 *|脚号 *(?:为|是)? *)" + _INVALID +
-            r"|(?<![a-z0-9_.])" + _INVALID + r" *(?:号位|号?" + _CONTACT + r")",
+            r"|(?<![a-z0-9_.])" + _INVALID + r" *(?:号位|号?" + _CONTACT + r")|"
+            r"\b" + _EN + r" +#? *" + _NUM + r" *(?:through|thru|to|~|–|—|-) *#? *" + _INVALID,
     invalidNext=r"^(?: *[、和与/]| +and +) *#? *" + _INVALID + r"(?![0-9a-z_]| *[vamw]\b)",
-    tail=r"(" + _GROUP + r") +(respectively|do|does|did)(?= *,| *$)",
+    tail=r"(" + _GROUP + r") +((?:respectively|do|does|did)(?= *,| *$)|between(?= +\S+ +and +))",
     bridge=r"(" + _START + _CN + r" *" + _ZH_PIN + r"|" + PAD.pattern + r")(" +
            _LINK + r"| *对 *)(" + _GROUP + r"|" + _R + r")",
     owners=_GROUP,
@@ -71,6 +72,13 @@ GRAMMAR = dict(
     otherNumber=r"^ *(?:[,、/&和与]|and +|plus +) *#? *[0-9]+" + _NUM_END,
     more=r"(?:另取|再查|再看|另查|以及|\b(?:also|plus|as +well +as)) *$",
     range=r"^ *(?:through|thru|to|到|至|~|–|—|-) *(?:第|pin +|# *)?" + _NUM,
+    reverseSpan=(r"(?<![a-z0-9_.])(" + _EN + r") +#? *(" + _NUM + r") *"
+                 r"(through|thru|to|~|–|—|-) *(?:" + _EN + r" +)?#? *(" + _NUM +
+                 r") +(?:of|on|at|for) +(?:the +)?(?:" + _PART + r" +)?(" + _R + r")"),
+    middle=(r"\b(?:middle|cent(?:er|re)|central) +" + _EN_PIN + r"\b|"
+            r"(?:正?中间|正?中央|居中)(?:的|这|那)?一?[个只根]?" + _CONTACT),
+    width=(r"(?<![a-z0-9_.-])" + _NUMBER + r"(?:[-‐‑–]| +)" + _EN + r"\b|"
+           r"(?:一共|总共|共|有) *" + _NUMBER + r" *[个根只]? *" + _CONTACT),
     alternative=r"^ *(?:或者?|还是|or +) *#? *" + _NUM,
     shorthand=r"^(?:编号|标号)",
     labelOwner=_R + r" *(?:上|端|那边)? *的? *$",
@@ -103,7 +111,7 @@ def for_signals(words, numbered):
 
     def mask(m):
         if m[2].islower() and all(r.lower() in owners for r in re.findall(_R, m[1], _FLAGS)):
-            return m[0][:-len(m[2])] + " " * len(m[2])
+            return m[0][:-len(m[2])] + "·" * len(m[2])
         return m[0]
 
     def isolate(m):
@@ -153,6 +161,30 @@ def _bind(pos, refs, nums):
     return [(pos, f"{ref}.{n}") for ref in refs for n in nums]
 
 
+def middle_key(table, ref, count):
+    """Require the numeric middle to be the centre of one regular row."""
+    row = {k:p for k,p in table.items() if k.split(".")[0].lower()==ref.lower()}
+    n = len(row)
+    owners = {k.split(".")[0] for k in row}
+    error = "无法同时确认编号和空间的中间焊盘，请指定完整脚号"
+    if len(owners)!=1 or n<3 or n%2==0 or count and count!=str(n):
+        raise BoardError(error)
+    owner, = owners
+    keys = [f"{owner}.{i}" for i in range(1,n+1)]
+    if any(k not in row for k in keys) or len({p.get("face") for p in row.values()})!=1:
+        raise BoardError(error)
+    for axis in ("x","y"):
+        coords = [row[k].get(axis) for k in keys]
+        if any(type(v) not in (int,float) or not -1e8<v<1e8 for v in coords):
+            raise BoardError(error)
+        pitch = (coords[-1]-coords[0])/(n-1)
+        if any(abs(v-(coords[0]+i*pitch))>1e-5 for i,v in enumerate(coords)):
+            raise BoardError(error)
+    if all(abs(row[keys[0]][a]-row[keys[-1]][a])<=2e-5*(n-1) for a in ("x","y")):
+        raise BoardError(error)
+    return keys[n//2]
+
+
 def grouped(words, pool, numbered, bound):
     """Return additional positioned keys. The caller checks each against the board."""
     def usable(ref):
@@ -161,6 +193,22 @@ def grouped(words, pool, numbered, bound):
 
     refs = [r for r in re.finditer(_R, words, _FLAGS) if usable(r[0])
             and not words[:r.start()].endswith(".")]
+    # A singular "pin A to pin B" can denote a two-tip check. Only expand
+    # that wording with a distribution cue or an explicitly plural unit.
+    span = _has("reverseSpan", words)
+    if span and (span[3].lower() != "to" or span[1].lower().endswith("s") or
+                 re.search(SPOKEN["each"], words, _FLAGS)):
+        lo, hi = _number(span[2]), _number(span[4])
+        if (len(refs) != 1 or PAD.search(words) or any(
+                not span.start() <= m.start() < span.end() for m, _ in _slots(words, bound))
+                or not all(re.fullmatch(r"[1-9][0-9]{0,14}", n) for n in (lo, hi))
+                or any(_has(name, words[span.end():]) for name in ("otherNumber","alternative","invalidNext"))):
+            raise BoardError("请写出单个位号及完整的数字脚号范围")
+        start, end = int(lo), int(hi)
+        if start == end or abs(end-start) >= len(pool):
+            raise BoardError("指定脚号范围与焊盘列表不符")
+        step = 1 if start < end else -1
+        return [(span.start(), f"{span[5]}.{i}") for i in range(start, end+step, step)]
     slots = list(_slots(words, bound))
     if not slots:
         return []
