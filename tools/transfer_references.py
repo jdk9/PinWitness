@@ -62,7 +62,13 @@ def main():
                 subject = query.log_request(q)
                 step_ids = resolve(lookup.requested,subject,doc,prior=lock)
                 reference["logSteps"] = step_ids
-                reference["listKind"] = query.list_kind(subject) if step_ids == [] else None
+                # This helper runs against the imported checkout. Version 1.8
+                # only filtered the whole record, never a specified subset.
+                scoped = hasattr(query,"LOG_ACCEPTS")
+                can_filter = step_ids == [] or (scoped and step_ids is not None)
+                reference["listKind"] = query.list_kind(subject) if can_filter else None
+                if scoped and step_ids and reference["listKind"]:
+                    reference["scopedFilter"] = True
                 reference["pairedLabels"] = False
                 if reference["changePins"] is None:
                     try:

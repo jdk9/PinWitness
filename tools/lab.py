@@ -161,7 +161,7 @@ def main():
     build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
-        d = Path(tmp)/"离线检查台 1.8"
+        d = Path(tmp)/"离线检查台 1.9"
         for name, value in data.items():
             out = d / name
             out.parent.mkdir(parents=True, exist_ok=True)

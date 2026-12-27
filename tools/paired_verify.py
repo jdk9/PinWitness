@@ -89,10 +89,10 @@ def current_extras(question, report, base, audit, recorded, binding=None):
     return expected
 
 
-def checked_list(kind, report, audit, recorded):
+def checked_list(kind, report, audit, recorded, within=None):
     """Recompute a filtered list directly from step kinds and the original record."""
     from pinwitness import lookup
-    if kind not in ("mismatch","skip","pending"):
+    if kind not in ("mismatch","skip","pending","match","measured","notSkipped","notBlank","notMismatch"):
         raise ValueError("Unsupported list type")
     matches = []
     for step in report["plan"]["steps"]:
@@ -106,10 +106,19 @@ def checked_list(kind, report, audit, recorded):
             state = "match" if (step["kind"]=="join") == (actual=="closed") else "mismatch"
         else:
             raise ValueError("Invalid original log")
-        if state == kind:
+        if (state == kind or (kind=="measured" and state in ("match","mismatch"))
+                or (kind=="notSkipped" and state!="skip") or (kind=="notBlank" and state!="pending")
+                or (kind=="notMismatch" and state!="mismatch")):
             matches.append(key)
-    return dict(log_details=lookup.cards(report,matches,audit,recorded),
-                list_filter=dict(state=kind,count=len(matches),label=query.LOG_LABELS[kind]))
+    selection = dict(state=kind,count=len(matches),label=query.LOG_LABELS[kind])
+    if within:
+        allowed = {s["id"] for s in report["plan"]["steps"]}
+        if len(within)!=len(set(within)) or not set(within) <= allowed:
+            raise ValueError("Unknown or repeated member of a scoped request")
+        keep = set(matches)
+        matches = [key for key in within if key in keep]
+        selection.update(within=list(within),count=len(matches))
+    return dict(log_details=lookup.cards(report,matches,audit,recorded),list_filter=selection)
 
 
 def augment(cases, contexts, boards, world, bindings=None):
@@ -136,9 +145,9 @@ def augment(cases, contexts, boards, world, bindings=None):
             if ids is not None and (not isinstance(ids,list) or len(ids)!=len(set(ids))):
                 raise ValueError("Invalid log row selection")
             if kind is not None:
-                if ids != []:
-                    raise ValueError("A whole-record filter cannot replace a row selection")
-                extra.update(checked_list(kind,report,audit,recorded))
+                if ids is None or (ids and binding.get("scopedFilter") is not True):
+                    raise ValueError("Invalid scope for filtered readings")
+                extra.update(checked_list(kind,report,audit,recorded,ids))
             else:
                 # [] is a valid whole-log request. None means the named row
                 # could not be resolved, even if the probe locator succeeded.
@@ -246,7 +255,9 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
             if selected=="log" and list_filter is not None:
                 if reply.pop("logFilter",None) != list_filter:
                     raise ValueError(f"{who}: incorrect list type or count")
-                guide.insert(0, f"整份记录中{list_filter['label']}的有 {list_filter['count']} 步。")
+                within = list_filter.get("within")
+                where = f"指定的 {len(within)} 步中" if within else "整份记录中"
+                guide.insert(0, f"{where}{list_filter['label']}的有 {list_filter['count']} 步。")
             if selected=="changes" and candidate_note is not None:
                 if reply.pop("candidateNote",None) != candidate_note:
                     raise ValueError(f"{who}: missing qualifications for a pair of net labels")

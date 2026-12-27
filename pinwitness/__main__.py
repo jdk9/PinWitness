@@ -201,6 +201,10 @@ def main(argv=None):
         return execute(args)
     except (BoardError,OSError,UnicodeError,KeyError,TypeError,AttributeError,OverflowError,ValueError) as exc:
         print(f"输入或输出错误 · {exc}", file=sys.stderr)
+        if getattr(exc, "options", None):
+            print("只按当前图纸网名查脚，不推断收发方向。确认网名后可改用", file=sys.stderr)
+            for label, key in exc.options:
+                print(f"  {label}  →  --pin {key}", file=sys.stderr)
         return 2
 
 

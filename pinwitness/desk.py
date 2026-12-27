@@ -64,18 +64,21 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
 def data(boards, names, *, public=False):
     from . import pad_names
     from . import pin_groups
-    from . import check_selection
+    from . import check_selection, plan_query
     from . import signal_groups
+    from . import subject
     return dict(public=public, selector=selector(), scenes={x["name"]:x for x in boards},
                 label=dict(query.TOPICS, other="范围外", step="步骤查询", pin="焊盘查询"),
                 status=lookup.STATUS, kinds=names, access=lookup.ACCESS,
                 directionCandidate=lookup.DIRECTION_CANDIDATE, directionLimit=lookup.DIRECTION_LIMIT,
                 logLists=query.LOG_LISTS, logLabels=query.LOG_LABELS,
-                logScope=query.LOG_SCOPE, localRecord=query.LOCAL_RECORD,
+                logAsk=query.LOG_ASK, logEither=query.LOG_EITHER, logModifiers=query.LOG_MODIFIERS,
+                logAccepts=query.LOG_ACCEPTS, logMissing=query.LOG_MISSING,
+                logScope=query.LOG_SCOPE, localRecord=query.LOCAL_RECORD, logJudgement=query.LOG_JUDGEMENT,
                 forms=lookup.FORMS, signalForms=lookup.SIGNAL_FORMS, relations=lookup.RELATIONS,
                 signalGroups=signal_groups.grammar(), signalLabel=lookup._LABEL,
                 spoken=lookup.SPOKEN, rewrites=lookup.SPOKEN_REWRITES,
-                pinGroups=pin_groups.GRAMMAR,
+                subject=subject.PATTERNS, pinGroups=pin_groups.GRAMMAR,
                 padNames=pad_names.GRAMMAR,
                 numbers=lookup.NUMBERS, dismiss=lookup.DISMISS, omit=lookup.OMIT_ID,
                 netPair=lookup.NET_PAIR, priorWords=lookup.PRIOR, currentWords=lookup.PRESENT,
@@ -86,6 +89,7 @@ def data(boards, names, *, public=False):
                 pad=lookup.PAD.pattern, padList=lookup.PAD_LIST,
                 stepBefore=lookup.STEP_BEFORE, stepAfter=lookup.STEP_AFTER,
                 stepNote=lookup.STEP_NOTE, checkSelection=check_selection.PATTERNS,
+                planQuery=plan_query.grammar(),
                 designValue=lookup.DESIGN_VALUE, noDirect=lookup.NO_DIRECT,
                 designLimit=lookup.DESIGN_LIMIT,
                 value=lookup.VALUE, limit=lookup.LIMIT)
