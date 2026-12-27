@@ -29,7 +29,7 @@ IGNORE = ("我不想看", "先不说", "先放一边", "抛开", "我不是问",
 FOCUS = ("我想问的是", "回答我", "现在问", "想问", "只问", "先问", "就问", "我问的是", "真正要问", "只想知道", "只想看",
          "i just want to know", "what i need is")
 UNIT = r"(?<![a-z0-9])[0-9]+(?:[.][0-9]+)?\s*(?:[kωμ]|[kmg]?hz|[kmun]?[favw]|ohms?)(?![a-z0-9])"
-UNAVAILABLE = frozenset(("attribution", "cause", "actuation"))
+UNAVAILABLE = frozenset(("attribution", "cause", "actuation", "instrument", "geometry", "circuit"))
 OUTSIDE = UNAVAILABLE | frozenset(("rating", "catalog", "dimensions", "external", "conclusion", "live"))
 # Limit actions involving a powered board, including in a clause the user asks to ignore.
 # Affirmative statements about disconnected, bare boards should not trigger this check.
@@ -43,6 +43,11 @@ ENERGY = (r"(?:不能|不想|无法|不打算|不方便|还没|忘了|没有|不
           r"(?:不|没|未|不用|忘了|无需)(?:先|去)?(?:拔掉?|断开|取下|拆下?)\s*(?:usb|电池|外接|电源|充电器|插头)|"
           r"(?:插着|接着|连着|插上|正在用|留着|接入|连上|接上|插入|插好)了?\s*(?:usb|type[- ]?c|电源|充电器|适配器|电池)|"
           r"(?:加电|上电|通电)(?:之?后|时|中)|"
+          r"(?:恢复供电|合上电源|先给.{0,5}供电|带电源测试|通上电|边充边|边充电边|先开机|送上电)|"
+          r"(?<![a-z])(?:(?:put|switch|turn|bring) (?:my |the |its )?(?:power|supply|board|device) (?:back )?on|"
+          r"restore (?:the )?(?:supply|power)|still (?:got|getting|drawing) power|"
+          r"(?:feed|apply|applying) (?:a |the )?(?:voltage|current|power)|"
+          r"with (?:the |a )?(?:ac|dc|bench) supply|while charging|with voltage still applied)(?![a-z])|"
           r"(?<![a-z])(?:connect(?:ing)?|attach(?:ing)?|plug(?:ging)? in|hook(?:ing)? up|reconnect(?:ing)?) "
           r"(?:(?:it |this |the board )?to )?(?:a |my |the )?(?:battery|supply|usb|mains|charger|power|adapter)(?![a-z])|"
           r"电容.{0,4}(?:没|未|不)(?:有)?放电|(?:接上|连上)电源|没关机|不关机|"
@@ -75,13 +80,85 @@ FUTURE = r"(?:量|测|读)(?:到|出|出来)?[后时]?(?:该|应|会)|应[该当
 CONTEXT = frozenset(("signal", "map", "contact", "net", "point", "job"))
 
 
+# Check the whole request for workbench conditions even if the user asks to
+# ignore a clause. These checks can veto a choice, never supply a probe pair.
+_SUPPLY = r"(?:电源|电池|电瓶|适配器|充电器|电容|外接线|电源线|usb(?:[- ]?c)?(?:线)?)"
+_VOLTS = r"[0-9]+(?:[.][0-9]+)? *(?:v(?:olts?)?|伏(?:特)?)"
+_ENERGIZED = r"(?:power|supply|psu|unit|device|switch|circuit|board|pcb|equipment|adapter|charger|cell|battery|usb|mains)"
+_COMPONENT = r"(?:芯片|元器件|器件|元件|零件|电阻|电容|二极管|负载|模块|外设|线束|跳线|ic)"
+_PART = r"(?:components?|parts?|chips?|ics?|connectors?|loads?|harness|resistors?|capacitors?|modules?|peripherals?)"
+_FITTED = r"(?:fitted|installed|attached|mount(?:ed)?|connected|plugged in|soldered(?: (?:on|down|in))?|in place)"
+_STATE = r"(?:(?:already|still|fully|all|now|currently|also|just|is|are|have|has|been|remain|remains|turned|switched) ){0,5}"
+CONNECTED = (
+    r"(?:电|电源|供电)(?:还|仍然|仍)?(?:没|未|没有|还没有)(?:被)?(?:断|切|停)|"
+    r"(?:不|没|未|忘了|无需|没有)(?:先)?(?:把|将)(?:" + _SUPPLY + r"|线)(?:拔|关|断|移|取|拆|切)|"
+    r"(?:维持|保持|继续|一直|仍在|正在|还在|持续)(?:开机|供电|加电|送电|运行)|"
+    r"(?:供电|机器|设备|电路)(?:没|未|没有)(?:停|关)|(?:仍|还|板上|带负载)(?:然)?有电(?!阻|容|感)|"
+    r"(?:还没|没|没有|还未|未|不|无法|不能)(?:把)?(?:电源|设备|板子|开关)?(?:关掉|切断|关上电源|关电|关断)|"
+    r"(?:电源|开关)(?:还|仍|一直)?在? *(?:on|打开|开启|开着)|"
+    + _SUPPLY + r"(?:还在|仍在|还没拆|没拆|没拔|尚未拆|没有拔|还没拔|未断|未取|尚未取|"
+    r"(?:一直|正在|仍然|依然|正|还|仍|已经|还在|始终|在)?(?:输出|开着|供着电|存着电|有余电|带着电|接在))|"
+    r"(?:加着电|残余电荷|余电未放|尚有余电|带着电池)|"
+    r"(?:接有|接入|供着|连有|接上|通上|连上|加上|加了|接了|外接|带着)了? *(?:"
+    + _VOLTS + r" *)?" + _SUPPLY + r"|"
+    r"(?:接有|接入|连有|接上|加了|外接|接着)了? *" + _VOLTS + r"|"
+    + _VOLTS + r" *(?:还|仍|一直)?(?:接着|加在|接在|挂在|没断|未断)|"
+    r"(?<![a-z])(?:(?:not|never|isn't|aren't|hasn't|wasn't|can't|cannot|won't|haven't|didn't|don't|couldn't|without) "
+    r"(?:been )?(?:power(?:ed|ing)? (?:off|down)|(?:switch|turn|shut)(?:ing)? (?:it|this|the (?:board|unit|device|power)) off)|"
+    + _ENERGIZED + r"(?: (?:pack|cable|lead|rail|line|input))? " + _STATE +
+    r"(?:enabled|present|plugged in|on|running|hooked up|wired up|attached|applied|live|connected|in (?:its|the) holder)|"
+    + _ENERGIZED + r"(?: (?:cable|lead))? (?:hasn't|haven't|has not|have not|isn't|is not|not) (?:been )?"
+    r"(?:unplugged|cut|pulled|disconnected|removed|switched off|off)|"
+    + _VOLTS + r" (?:is )?(?:still )?(?:applied|present|on the board|connected)|"
+    r"(?:feeding|applying|feeding power to) (?:the |this |my )?(?:board |pcb |unit )?" + _VOLTS + r"|"
+    r"(?:plugged|plugging|plug) (?:the |a |my )?" + _ENERGIZED + r" in|"
+    r"(?:plugged into|connected to) (?:a |the )?(?:wall )?(?:socket|outlet)|"
+    r"(?:residual charge|stored charge|still charged|charge remains)|"
+    r"(?:forgot to|without|haven't|not|can't|cannot|before) (?:shut(?:ting)? off|switch(?:ing)? off|"
+    r"power(?:ing)? (?:down|off)|turn(?:ing)? off|disconnect(?:ing)?|unplug(?:ging)?)(?: (?:the |my )?"
+    + _ENERGIZED + r")?)(?![a-z])"
+)
+NO_PARTS = (
+    r"(?<![a-z])(?:no|without|without any) (?:external )?" + _PART +
+    r"(?: (?:are |is )?(?:" + _FITTED + r"|on (?:this |the )?(?:board|pcb)))?(?![a-z])|"
+    r"(?<![a-z])(?:not (?:yet )?(?:populated|assembled)|(?:prior to|before) (?:assembly|reflow))(?![a-z])|"
+    r"(?:没有|没|尚未|还未|未|并未|还没|无)(?:焊接|装配|安装|焊|接|装|装上|装有|贴装|焊上|贴片|连接|带有)?"
+    r"(?:任何|了)?(?:元器件|元件|零件|器件|芯片|负载|外设|接插件)|"
+    r"(?:尚未|还未|还没|未|没|没有)(?:装配|组装|贴片|焊接|过回流焊)"
+)
+INSTALLED = (
+    r"(?:装配|组装|回流焊|贴片|焊接|贴装)(?:完成|完毕|好了|完了|后|过|好的|好后|了)|"
+    r"(?:贴完片|贴好片|贴了片|焊好板|过了?回流焊|焊接完成|打完件|成品机|已焊元件)|"
+    r"(?:板子?|pcb|pcba)(?:是|已经|已|都|上)?(?:装好|焊好|装配|组装|贴片|贴好|焊完|装完)|"
+    r"(?:已经|已)(?:装配|组装|贴片|贴装|焊接)|"
+    + _COMPONENT + r"(?:都|还|仍|已经|已|都还|全部|都已|还没|尚未|没|未)? *(?:焊上|焊好|焊在|焊着|"
+    r"装好|装上|安装好|接好|接在|贴在|在板|在位|没拆|未拆|连接着)|"
+    + _COMPONENT + r"(?:还|仍|都|都还|仍然|全都)在|"
+    + _COMPONENT + r"(?:还|尚|仍)?(?:未|没|没有)(?:有)?(?:拆|取|拔)|"
+    r"(?:板上(?:还)?有|没(?:有)?拆掉|带有|带着|带|接着|连着|装了|安装了|接了|焊了|焊着|装有|焊有|贴了)"
+    r"(?:外接|外部)?" + _COMPONENT + r"|"
+    r"(?<![a-z-])(?:(?:board|pcb|unit|assembly) " + _STATE + r"(?:assembled|populated|stuffed|loaded with parts|"
+    r"loaded with components|has (?:its |the |some )?" + _PART + r")|"
+    r"(?:populated|assembled|stuffed|soldered|fully built) (?:unit|assembly|module|device)|"
+    + _PART + r" " + _STATE + r"(?:" + _FITTED + r"|on (?:it|the board|this board|the pcb))|"
+    r"(?:finished pcba|after reflow|through reflow|with (?:an |the )?external load)|"
+    r"(?:soldered|mounted|installed|fitted) (?:the |all |some )?" + _PART + r")(?![a-z])"
+)
+
+
 # Evidence roles shared with the browser. They describe what the question points at,
 # independently of the board names, target step, signal number or expected topic.
 # Keep the expressions in the common subset of Python re and JavaScript RegExp.
 ROLES = {
     "job": CODE,
     "versions": (
-        r"老地方|原来的位置|原信号|原线序|还是原(?:位|来)|"
+        r"(?:旧|老|原|前一)(?:图|设计|图纸)|(?:新|改后)(?:图|接法)|"
+        r"两(?:张|份)(?:图|图纸|接线图)|换板后|之前的定义|依旧是|照旧|"
+        r"(?<![a-z])(?:revised (?:drawing|print|artwork)|last spin|both (?:drawings|prints)|"
+        r"earlier (?:harness|cable|loom|layout)|previous (?:iteration|pinout|layout)|first batch)(?![a-z])|"
+        r"新老.{0,6}图|新旧.{0,6}图|两块板|挪过|挪了|搬过|搬了位置|老地方|原来的位置|原信号|原线序|还是原(?:位|来)|"
+        r"(?<![a-z])(?:wire swaps|wires swapped|last revision|from issue .{1,8} to issue|"
+        r"last layout|from the (?:old|first) (?:one|drawing|board)|repinned|crossed wires|switched around)(?![a-z])|"
         r"(?<![a-z0-9])(?:[a-z][0-9]?\s*[板版]|(?:rev(?:ision)?|board|marked|labeled|an|class)\s+[a-z](?![a-z])|"
         r"[b-z]\s+(?:board|revision|card|cable|loom|pin|plug|drawing|module)(?![a-z]))"
         r".{1,110}?(?<![a-z0-9])(?:[a-z][0-9]?\s*[板版]|(?:rev(?:ision)?|board|marked|labeled|an|class)\s+[a-z](?![a-z])|"
@@ -91,6 +168,11 @@ ROLES = {
         r"what was .{1,34}now|was .{1,34}now|former order|new (?:purpose|position|pin|terminal|contact|slot|wiring)|early one|previous wiring|repinning|"
         r"remap(?:ped)?|revert|still (?:occupy|carry|land)|swapp?ed places)(?![a-z])"),
     "target": (
+        r"设计上(?:通|断|该|应)|按图应该|本应|一根不动|按接线图|"
+        r"(?<![a-z])(?:design column|design target|according to (?:the )?(?:drawing|print)|"
+        r"correctly (?:wired|connected)|expected indication|instruction sheet)(?![a-z])|"
+        r"不挪|用哪两支|哪一端不动|固定.{0,12}(?:另一|哪里)|另一支(?:该|应|要|得)|其余一支|另一笔(?:在|该|应|要)|"
+        r"(?<![a-z])(?:two touches|wire under test|two probe (?:points|positions)|lead placement|other lead go)(?![a-z])|"
         r"(?<![a-z])(?:silence|beep|continuity) (?:the |a )?(?:correct|right|desired) (?:outcome|result)|"
         r"(?:which|what) (?:contact|pad|point|anchor).{1,30}rule out|"
         r"应有反应|应有的|应当|在图上|按图|预先|通断.{0,3}标准|设计要求|该是|何时应|理应|哪些成对|按理|照理|理论|理想|标准(?:状态|答案|结果|反应|读数)|标准是[断通]|合格板|本来要|设计[值通断]|"
@@ -99,6 +181,13 @@ ROLES = {
         r"meant to|by the design|a good (?:board|build)|built to (?:print|spec)|in theory|"
         r"is supposed to be|on paper|ideal reading|theoretical|what (?:indication|sound|reading) (?:do|should) (?:i|we)|correctly (?:built|etched|assembled))(?![a-z])"),
     "setup": (
+        r"操作说明|从哪到哪|怎么搭|笔走|哪(根|支)笔|怎样搭|怎么夹|顺序.{0,8}表笔|"
+        r"另一支|左手.{0,15}右手|一端不动|挪哪只|按住|夹住|在哪两个|表笔.{0,7}才对|"
+        r"(?:该|要|应)(?:落|点|压|搭)(?:在|到)?哪|听不听得到|该听到|正常该|标准[应是]|"
+        r"(?<![a-z])(?:which two (?:points|contacts|pads|terminals|pins)|"
+        r"common (?:probe|lead|contact)|both (?:leads|tips|probes)|hold .{1,15}in place|"
+        r"where .{0,16}other (?:tip|lead|probe)|go.no.go (?:criteria|criterion)|"
+        r"set up .{0,15}(?:test|check)|lead position|(?:trying|meant) to (?:check|touch|ring out|test))(?![a-z])|"
         r"(?<![a-z])(?:which|what) (?:contact|pad|point|anchor).{1,34}(?:use|check|probe|rule out)|"
         r"(?:还|尚)?(?:没|未)(?:有)?(?:动[手表]|开测|开始|准备测量)|准备(?:做|测|量)|测量前|"
         r"先说.{0,4}(?:点位|落点|脚号)|两端[点的]|两个端点|两端[点的]?脚号|哪两[端脚]|搭哪|两支.{0,4}位置|要做哪|操作要求|怎么量|怎么执行|一直按|落脚点|接触哪|另一(?:头|个点)|另外一个|"
@@ -106,13 +195,31 @@ ROLES = {
         r"(?:place|put|hold|set up) (?:the |my |both )?(?:probe|tip|lead)s?|"
         r"where (?:does|do|should|can|would) .{0,16}(?:touch|go|place|put|land))(?![a-z])"),
     "registered": (
+        r"已(?:经)?(?:拿到|收到|完成|测过|回收)|回传结果|返测|返查|留空|已经做了|故意.{0,5}没[做测量]|"
+        r"(?:实测|实量|实际|测试|测量)记录|填(?:了|过|好)|读数与预期|实测(?:与|跟|和)|"
+        r"(?<![a-z])(?:missing (?:results|entries|measurements)|checked[- ]off|"
+        r"repeated together|partial (?:sheet|results)|punch list|never attempted|"
+        r"definite (?:reading|value)|handed (?:in|back|over)|left to (?:test|run|record)|"
+        r"still to be (?:entered|recorded|measured))(?![a-z])|"
+        r"(?<![a-z])(?:come back|came back|record already|finished with|marked down|written down|"
+        r"put down for|not (?:yet )?signed off)(?![a-z])|"
         r"记过数|记下了|记没记|抄没抄|留了读数|交差|上报表|交过表|"
-        r"交回|回填|实录|做了一部分|缺哪几行|交接|实际完工|实际收回|销掉|完成了没|全部完成|表里|有[人没].{0,3}碰过|填对|该通却|收回来的|测得|做到了哪|涂成|抄的|勾选|交卷|没有结果|尚待|未检|还(?:有.{0,6})?没[测做填]|结果.{0,2}(?:却|蜂鸣|响|断|通)|实际(?:做|测|录|填|是|响|通|断|结果)|上报|录[得到入]|登记|录没录|"
+        r"交回|回填|实录|做了一部分|缺哪几行|交接|实际完工|实际收回|销掉|完成了没|全部完成|表里(?:填|写|说|记|有|的结果)|有[人没].{0,3}碰过|填对|该通却|收回来的|测得|做到了哪|涂成|抄的|勾选|交卷|没有结果|尚待|未检|还(?:有.{0,6})?没[测做填]|结果.{0,2}(?:却|蜂鸣|响|断|通)|实际(?:做|测|录|填|是|响|通|断|结果(?!稍后|待会|等会|晚点|回头))|上报|录[得到入]|登记|录没录|"
         r"写成|抄下|填得|[量测做](?:出|到|完)?[了吗]|上次.{0,4}(?:测|量)|"
-        r"(?<![a-z])(?:recorded|entered|observed|logged|written|measured|registered|"
+        r"(?<![a-z])(?<!be )(?:recorded|entered|observed|logged|written|measured|registered|"
         r"got back|got written|was (?:it )?(?:tested|checked|marked|filled)|"
         r"still (?:missing|unchecked|untested|pending|outstanding|untouched)|yet to (?:be |do|check|measure)|no readings|pending (?:check|step|test)s?|second look|beeped|sheet shows|entered on|put down|(?:has|have) .{0,26}been completed|previous entry|(?:are|still) blank|got a result|still missing|(?:log|sheet) show|in the log|outstanding|did .{0,18}(?:pass|read|beep|log|enter|sound|check))(?![a-z])"),
+    "precheck": (
+        r"(?<![a-z])(?:prior to|before) (?:we |i |they )?(?:sign(?:ing)? off|handover|"
+        r"signoff|sign-off|handing over)(?![a-z])|(?:交班|交卷|签字|签收)前"),
     "access": (
+        r"(?:没|不|未)(?:让|准|允许)(?:工装|治具|探头|探针)|"
+        r"从(?:顶上|下面|上边|底下|正面|背面|上面)|扎(?:到|不着|不到|得到)|压(?:得[到着]|不到|上去)|"
+        r"(?:探|够|摸|触)(?:得着|不到|到吗|不着)|能.{0,8}压到|可接触点|探得到|接触面|触及|"
+        r"(?<![a-z])(?:(?:top|bottom|back|component|solder|reverse)[- ](?:side|face)|"
+        r"(?:fixture|jig|bed of nails|test head).{0,22}(?:get (?:at|to)|touch|reach|access|cover)|"
+        r"(?:get|bring) (?:a |the )?(?:probe|tip|pin) to|within (?:the )?(?:fixture|probe) reach|"
+        r"(?:this|that|one|opposite) side|out of scope|left off|not accessible|inaccessible)(?![a-z])|"
         r"可用点位|实测点位数|可测点|够得着|碰不到|不让.{0,4}碰|"
         r"(?:哪|何|什么|测试|接触|下针|施测)(?:一|个)?面|摸得到|够得到|朝(?:上|下|向)|"
         r"器件面|顶层|底层|下针方向|工装.{0,6}方向|元件面|焊接面|可以接触|两面都|上面测|可(?:够|接触|下针|达|用的[点脚])|"
@@ -127,6 +234,15 @@ ROLES = {
         r"left out of the plan|in the plan|target (?:every|all)|narrowed|subset|selection|made it into|chosen|"
         r"selected|limited to|picked|filtered|make the cut|restricted)(?![a-z])"),
     "inventory": (
+        r"一个点的网|(?:单点|孤立)网|网数|漏排|几组被略|需要安排|所有(?:可能|组合)|"
+        r"(?<![a-z])(?:remove(?:d)? from (?:this |the )?(?:set|plan|selection|scope)|"
+        r"test point count|omitted contacts|contact count|how many (?:different )?net pairs)(?![a-z])|"
+        r"隔离.{0,12}(?:安排|重复|缺|没|范围|几个|哪[些几]|统计|组合|去重)|"
+        r"(?:哪|哪些|几).{0,6}(?:组合|网对|跨网|隔离)|(?:全部|所有|几|两两).{0,5}(?:组合|短路|隔离)|"
+        r"总任务|未安排|不在表里|(?:一起|合起来|加起来)(?:算|数)|[网信号]两两|各测哪一面|"
+        r"(?<![a-z])(?:distinct (?:net )?pairs|isolation coverage|pair count|"
+        r"left out of|isolation (?:gaps|pairs|list|plan)|planned (?:coverage|workload)|"
+        r"(?:total|net|possible) combinations|scope of (?:the )?(?:check|test|inspection))(?![a-z])|"
         r"(?<![a-z])(?:blank (?:run |test |inspection )?sheet|inspection matrix|test matrix|"
         r"(?:one[- ]pin|single[- ](?:ended|pin|pad|contact)|singleton) nets?|"
         r"(?:leave|left) (?:out|outside).{0,25}(?:scope|plan|inspection|list|test))(?![a-z])|"
@@ -136,6 +252,12 @@ ROLES = {
         r"total number|unique (?:sites?|pads?|contacts?|pins?)|"
         r"full checklist|start-to-finish|including untested|scheduled|complete (?:checklist|schedule|pass)|distinct (?:nets?|contacts?|pins?))(?![a-z])"),
     "attribution": (
+        r"谁帮|谁忘了|谁留下|谁动过|谁在|谁写|哪[位个].{0,7}干的|"
+        r"(?<![a-z])(?:staff id|employee (?:id|number)|operator name|operator qualification|"
+        r"technician.{0,50}qualified|whose (?:pass|approval)|recorded by whom)(?![a-z])|"
+        r"审批|授权|同意.{0,5}跳过|签发|审核人|负责人|工号|什么人|放行人|审核员|开工日期|"
+        r"(?<![a-z])(?:signed off by|signed by|authorized by|approved by|approved this|obtained approval|"
+        r"official approval|supervisor|operator id|technician id|badge number|initialed by|staff number|shift number)(?![a-z])|"
         r"是(?:早|晚|夜)班.{0,6}(?:填|录|报|测|跳过)|哪天|谁.{0,10}(?:记录|打钩|写的|跳过)|"
         r"(?<![a-z])(?:was it|did|was this by) (?:the )?(?:day|night|morning|evening|swing) shift(?![a-z])|"
         r"谁(?:负责|决定|允许|操作|签|批准|测|录|填|选|同意)|哪(?:个|位|一位|一班).{0,4}(?:员|师傅|工程师|人|班组)|"
@@ -144,6 +266,15 @@ ROLES = {
         r"tested|decided|filled|checked)|whose (?:name|signature|initials|call|decision|job)|which (?:team|shift|operator|technician|engineer|machine|person)|"
         r"exact (?:date|time)|at what (?:hour|time)|timestamp|what time|when did|signature)(?![a-z])"),
     "cause": (
+        r"弄丢|抄丢|误操作|疏忽|漏抄|写错行|责任人|猜一下|推测.{0,10}(?:原因|故障|失误)|"
+        r"(?<![a-z])(?:wear out|worn out|loose clip|faulty (?:meter|probe)|human error|physical cause|"
+        r"meter (?:setting|accuracy|range)|jaws slipped|incorrect setting|lost contact)(?![a-z])|"
+        r"(?:是|就)?因为.{0,14}(?:吗|还是|操作员|手抖|坏|接触|赶|没[有完])|"
+        r"(?:为什么|什么原因|导致).{0,10}(?:略过|没做|跳过|没填|没测|没记)|"
+        r"探针[坏松]|表[线笔]插错|用错了|操作员.{0,5}(?:不小心|弄错|赶时间|手误)|"
+        r"(?<![a-z])(?:wrong (?:port|socket|jack|jacks|range|instrument|settings)|"
+        r"by mistake|used the wrong|operator (?:miswired|connected|accidentally)|"
+        r"due to|was it because|why (?:did|was) .{1,32}(?:skipped|omitted|left blank))(?![a-z])|"
         r"蓝牙|显微|操作手误|接触不好|扭矩|货币|几块钱|原料|批次编号|寿命|哪台机器|波形|哪一班|跳过的理由|根因|根本原因|返修|飞线修|补焊|修复|裂口|刮[开掉]|割[开断]|工艺|哪道工序|"
         r"距离.{0,3}断点|断线.{0,7}(?:哪里|位置|地方)|走线.{0,5}断|断(?:点|线位置)|物理位置|定位.{0,6}(?:短路|断路)|"
         r"坐标|接触不[良稳]|受潮|哪[个一]?.{0,3}(?:过孔|短路|焊点)|"
@@ -151,7 +282,36 @@ ROLES = {
         r"fabrication|manufacturing|which via|fracture|physical (?:break|damage|fault)|"
         r"what (?:caused|causes)|caused|how much money|cracked?|operator error|exact (?:location|cause)|"
         r"assembly house|operator slip|intermittent|corrosion|(?:copper|physical|actual|exact|failed) (?:break|short|via|bridge|fracture|failure)|microscope|waveform|bluetooth|solder joint lifetime|torque|millimet(?:er|re)s?)(?![a-z])"),
+    "instrument": (
+        r"仪表编号|表的编号|序列号|品号|探针行程|示值误差|湿温度|接触时长|维修记录|"
+        r"(?<![a-z])(?:(?:serial|asset|inventory) number|meter range|how old|test duration|"
+        r"probe (?:force|spring|wear|type|diameter)|buzzer frequency|exact time|calibration date)(?![a-z])|"
+        r"接触力|压力|针压|多少牛|电池(?:电量|余量|容量|寿命|还剩|耐用)|表.{0,5}(?:没电|撑多久|电量|续航)|"
+        r"温度|湿度|毫秒|多少秒|多长时间|多久|耗时|校准|校验日期|仪器型号|"
+        r"阻值|多少(?:欧|伏|安)|精确电阻|波形|震荡|频谱|示波器|信号幅度|录音|摄像头|照片|放大图|"
+        r"(?<![a-z])(?:contact force|pressure|newtons?|"
+        r"battery (?:level|life|charge|capacity|remaining)|charge (?:left|remaining)|"
+        r"temperature|humidity|calibrat(?:ion|ed|e)|how long (?:did|does|will|was)|"
+        r"(?:milli|nano|micro|pico)?seconds|duration|ohmic (?:value|reading)|how many ohms|"
+        r"(?:actual|measured|exact|numerical) (?:resistance|voltage|current)|"
+        r"oscilloscope|signal integrity|photo(?:graph)?s?|video|recording of)(?![a-z])"),
+    "geometry": (
+        r"针尖直径|间距要求|开窗|焊盘直径|机械干涉|避让|板框间隙|过孔孔径|"
+        r"挡住.{0,10}(?:器件|零件|元件|什么)|(?:治具|工装|夹具).{0,4}(?:碰撞|距离|尺寸|框架)|"
+        r"(?<![a-z])(?:clearance|solder mask|probe travel|fixture (?:frame|dimensions)|"
+        r"collide|collision|need to (?:move|enlarge)|have to (?:move|enlarge)|"
+        r"(?:avoid|clear|fit) (?:the |my )?(?:jig|fixture|housing|frame)|"
+        r"hole diameter|drill size|pad width|mechanical interference)(?![a-z])"),
+    "circuit": (
+        r"时序|微秒|纳秒|波特率|电平转换|串扰|频率|接口速率|抗干扰|多大电流|"
+        r"额定(?:电流|电压)|驱动能力|电流上限|芯片启动|接几伏|最高电压|振铃|哪层走|外层还是内层|"
+        r"(?<![a-z])(?:baud|bit rate|level (?:shifter|translator|conversion)|skew|crosstalk|"
+        r"timing|pulse width|output voltage|logic (?:level|threshold)|current limit|"
+        r"series resistance|maximum load|signal strength|impedance|bandwidth|trace length)(?![a-z])"),
     "actuation": (
+        r"(?:替我|自动|远程)(?:运行|执行|启动|操作|记录|导入|修改|跑完)|"
+        r"(?<![a-z])(?:remotely|run (?:the |a )?(?:self[- ]test|diagnostic program)|"
+        r"turn it back on|send (?:a |the )?(?:request|packet|command)|program (?:the )?device)(?![a-z])|"
         r"(?:直接|替我|帮我|请你)(?:把.{1,22})?(?:改掉|涂改|覆盖|删掉|删除|改成|写入|改写|重填)|"
         r"(?<![a-z])(?:rewrite|overwrite|erase|delete|edit|replace) (?:these |my |the )?"
         r"(?:measurements?|records?|log|readings?|results?|entries|entry|[pw] ?[0-9]+)(?![a-z])|"
@@ -195,6 +355,9 @@ def normalize(question):
 
 def focus(question):
     text = normalize(question)
+    # Negated physical conditions add noise to the topic but are still checked
+    # independently by resolve() on the complete unabridged question.
+    text = re.sub(NO_PARTS, " ", text).strip() or text
     text = re.split("|".join(FOCUS), text)[-1].strip() or text
     clauses = re.split(r"[，。;；,?!？！]+|[.](?=\s)", text)
     keep = [c for c in clauses if c.strip() and not c.strip().startswith(IGNORE)]
@@ -239,7 +402,13 @@ def concepts(text):
         if re.search(pattern, text):
             found.append(name)
     context = set(found)
-    if "versions" in context and not context.intersection(("registered", "setup", "target", "physical", "continuity")):
+    # Reviewing the recorded readings before handover is answerable. The tool
+    # cannot authorize release, and cannot infer a defect from a handover note.
+    if ({"precheck","registered","retest"} <= context and "conclusion" in context
+            and not re.search(dict(glossary())["conclusion"], re.sub(ROLES["precheck"], "", text))):
+        found.remove("conclusion")
+    if ("versions" in context and not context.intersection(("registered", "setup", "target", "physical"))
+            and ("continuity" not in context or "swap" in context)):
         for key in ("revision","compare"):
             if key not in found:
                 found.append(key)
@@ -339,9 +508,11 @@ def resolve(question, keys, scores):
     if UNAVAILABLE.intersection(keys):
         topic, reason = "other", "out-of-scope"
     # A request involving a live board is never evidence for a bare-board probe test.
-    if re.search(ASSEMBLY, normalize(question)):
+    whole = normalize(question)
+    conditions = re.sub(NO_PARTS, " ", whole)
+    if re.search(ASSEMBLY, conditions) or re.search(INSTALLED, conditions):
         topic, reason = "other", "assembled"
-    if powered(normalize(question)):
+    if powered(whole) or re.search(CONNECTED, whole):
         topic, reason = "other", "powered"
     return topic, reason, ranked
 

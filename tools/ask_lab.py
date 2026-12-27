@@ -22,6 +22,9 @@ SCENES = (
     ("serial", "串口 · 合成测试数据", "serial-test/S.epcb2", "serial-test/R.epcb2",
      "serial-test/readings.json", dict(skip=["CN1.1","CN2.4"],isolation=3),
      "P010", "serial", ["P013","W001","P010","W002","P004","P012"]),
+    ("bus", "总线 · 双面接点与排除原因", "bus-test/E.epcb2", "bus-test/D.epcb2",
+     "bus-test/readings.json", dict(face="bottom", skip=["X2.5","X1.7"],isolation=4),
+     "P004", "bus", ["P004","W002","P007","W001","P020"]),
 )
 
 
@@ -30,6 +33,7 @@ def scene(name, title, current, old, path, options, start, report_name, shortcut
     now, prior = native.load(base/current),native.load(base/old)
     lock = analysis.freeze(prior)
     report = analysis.report(now, lock, diagnose=True, **options)
+    report["excluded"] = sorted(set(options.get("skip", ())))
     log = json.loads((base/path).read_bytes())
     checks = audit_readings(report["plan"], log, True)
     board = desk.snapshot(report, lock, checks, log["results"], NAMES, VERDICT, name=name, start=start)

@@ -55,7 +55,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 @media(max-width:790px){.lab{grid-template-columns:1fr}.dark,.controls{padding:18px}.diagram{max-width:365px}.deck{grid-template-columns:1fr}.controls{gap:12px}h1{margin-top:20px}.key,.dark small{font-size:13px}}
 @media(max-width:430px){.queue div{padding:8px;font-size:13px}.dark,.controls{padding:14px}.actions button{font-size:15px}.row h2{font-size:18px}.brand{font-size:16px}.switch button{padding:5px 12px}}
 </style>
-<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="entry"><small>离线检查台 1.3</small><a href="models/field.html">五款模型实测</a><a class="ask" href="ask/index.html">自己问一句 ↗</a></div></nav>
+<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="entry"><small>离线检查台 1.4</small><a href="models/field.html">五款模型实测</a><a class="ask" href="ask/index.html">自己问一句 ↗</a></div></nav>
 <header><h1>接到 J5，旧线束还能用吗？</h1>
 <p>两块样板的设计检查都通过了。用 B 版的检查计划，依次对比 A、B 两种线序。</p></header>
 <section class="lab" aria-label="双表笔线序演练">
@@ -106,6 +106,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 <a href="reports/partial/index.html"><small>03 &nbsp; · &nbsp; 底面</small><h3>缩小检查范围 ↗</h3><p>只查 SDA 和 SCL，排除 J1.3。剩余 9 个接点，7 步同网，另有 1 步隔离。</p></a>
 <a href="reports/return/index.html"><small>04 &nbsp; · &nbsp; A 对 B</small><h3>换回备用板 ↗</h3><p>底面两网也加上双参照，合计 10 步。导入 examples/simulated-return.json，找出已跳过的 P002 和一组矛盾记录。</p></a>
 <a href="reports/serial/index.html"><small>05 &nbsp; · &nbsp; 合成串口样例</small><h3>核对收发线 ↗</h3><p>查看 CN4.2 和 CN4.5，再导入 examples/serial-test/readings.json。13 个读数全部相符，为什么还剩 5 步？</p></a>
+<a href="reports/bus/index.html"><small>06 &nbsp; · &nbsp; 合成总线样例</small><h3>找出共用的落点 ↗</h3><p>导入 examples/bus-test/readings.json。22 步都已填，P004 和 W002 却都不符。看看哪只表笔可以留在 X4.3。</p></a>
 </div>
 <div class="links">
  <a href="reports/diagnose/probes.csv">双表笔清单 CSV</a>
@@ -114,12 +115,14 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
  <a href="examples/simulated-conflict.json">模拟矛盾记录</a>
  <a href="examples/simulated-return.json">模拟备用板记录</a>
  <a href="examples/serial-test/readings.json">模拟串口记录</a>
+ <a href="examples/bus-test/readings.json">模拟总线记录</a>
  <a href="docs/cards/R001.svg">换脚图卡</a>
  <a href="examples/README.md">原生样板说明</a>
  <a href="docs/evidence/console.json">运行记录</a>
 </div></section>
 <section><h2>读同一份工程，五个本地模型怎么回答？</h2>
-<p>试着问「P012 应该通吗？」再问「P012 测对了吗？」。模型识别问题，程序核对设计、步骤编号和填报记录。所有题目都可以换个说法再试。</p>
+<p>同一个编号，问预期就查图纸，问结果就核对模拟读数。点开问题，试着用自己的话再问一遍。</p>
+<div class="links"><a href="ask/index.html#forward?question=P012%20应该通吗？">P012 应该通吗？</a><a href="ask/index.html#forward?question=P012%20测对了吗？">P012 测对了吗？</a><a href="ask/index.html#bus?question=X2%40AUX%20被排除了吗？">X2 上的 AUX 为什么没测？</a></div>
 <div class="links"><a href="ask/index.html">用中英文查样板 ↗</a><a href="models/field.html">第三轮 100 题 · 核对具体焊盘和步骤 ↗</a><a href="models/challenge.html">第二轮 100 题 · 正反向换版 ↗</a><a href="models/paired.html">首轮对照 50 题 ↗</a><a href="models/index.html">旧版示例 10 题 ↗</a></div></section>
 <details id="guide"><summary id="guideTitle">用附带程序复核自己的工程</summary>
 <p>进入解压目录，在终端执行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 -X utf8 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>

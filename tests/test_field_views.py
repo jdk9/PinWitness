@@ -3,7 +3,7 @@ import json
 import unittest
 from tools import field_verify as field, serial_fixture, paired_verify as score
 from tests.test_desk import invoke
-from pinwitness import intent
+from pinwitness import intent, lookup, native, analysis
 
 
 class FieldReferenceTests(unittest.TestCase):
@@ -33,6 +33,13 @@ class FieldReferenceTests(unittest.TestCase):
         for scene,lang,q,goal,refs in inputs:
             with self.subTest(word=q):
                 view,extra=field.contexts([(scene,lang,q,goal)],self.fixtures,field.LAST)[0]
+                extra["access_groups"]=lookup.access_groups(self.fixtures[scene][1])
+                # New lookups also explain the side and explicit exclusions. Historical
+                # field records remain tied to the 1.3 pin facts they actually emitted.
+                if extra.get("pins"):
+                    report = self.fixtures[scene][1]
+                    lock = analysis.freeze(native.load(field.field.BOARDS[scene][2]))
+                    extra["pins"] = lookup.points(report,lock,[p["key"] for p in extra["pins"]])
                 raw=invoke(self,"ask",*field.field.BOARDS[scene],"--question",q,"--json")
                 args=("fixture",goal,dict(exit=0,error=None))
                 choice=intent.classify(q).topic

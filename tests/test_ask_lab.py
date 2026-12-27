@@ -1,5 +1,7 @@
 """Exercise the actual generated HTML offline. JS is optional during Python-only installation."""
 import json
+from collections import Counter
+from pathlib import Path
 import re
 import subprocess
 import unittest
@@ -9,7 +11,33 @@ from tools import ask_lab, holdout, model_check, paired_run, challenge
 from pinwitness import intent
 
 
+def board_conditions():
+    raw = Path(__file__).with_name("board-conditions.tsv").read_text("utf-8")
+    return [line.split("\t") for line in raw.splitlines()]
+
+
 class DeskTests(unittest.TestCase):
+    def test_board_state_is_checked_independently_of_requested_focus(self):
+        checks = board_conditions()
+        self.assertEqual(Counter(key for key,_ in checks), {"powered":60,"assembled":60,"clean":30})
+        self.assertEqual(len({q for _,q in checks}),150)
+        for key,q in checks + [
+                ("assembled", "板子没上电，但元件已装上。只告诉我 W1 怎么测"),
+                ("powered", "先别管电源还连着，只问 P012 落点"),
+                ("powered", "The board is not powered off. Where should I put the test leads?"),
+                ("powered", "No parts fitted, but I didn't power down. How about W1?"),
+                ("powered", "We can't switch this off. Which two contacts for W1?"),
+                ("assembled", "There are no connectors on the board, but the chips are still mounted. Try W1?")]:
+            with self.subTest(request=q):
+                action=intent.classify(q)
+                if key=="clean":
+                    self.assertNotIn(action.reason, ("assembled","powered"))
+                else:
+                    self.assertEqual((action.topic,action.reason), ("other",key))
+        for clean in ("板子未焊接元件，P012 该怎么量？",
+                      "No parts mounted. Which contacts should I use for P012?"):
+            self.assertEqual(intent.classify(clean).topic,"probes")
+
     def test_separate_records_and_no_remote_calls(self):
         data = ask_lab.data()
         a, b, c = [data["scenes"][k] for k in ("forward", "conflict", "return")]
@@ -34,6 +62,7 @@ class DeskTests(unittest.TestCase):
         for records in (model_check.CASES, holdout.inputs()[0], paired_run.questions()[1]):
             words.extend(q for _,q,_ in records)
         words.extend(q for _,_,q,_ in challenge.inputs()[1])
+        words.extend(q for _,q in board_conditions())
         source = (ask_lab.ROOT/"pinwitness/selector.js").read_text("utf-8") + """
 const [spec,qs] = JSON.parse(require("fs").readFileSync(0,"utf8"));
 const model=makeSelector(spec);
@@ -92,6 +121,14 @@ assert.match($("headline").textContent,/P002.*已跳过/);
 assert.match($("scope").textContent,/bd2c23d890e4/);
 ""","#return?question=P002")
         self.play(r"""
+assert.equal($("scene").value,"bus");
+assert.equal($("question").value,"P004");
+assert.match($("headline").textContent,/P004.*预期通.*填报断/);
+assert.equal($("source").href,"../examples/bus-test/readings.json");
+const joint=$("quick").children.find(b=>b.textContent.includes("哪一支"));
+joint.onclick();assert.match($("answer").textContent,/X4\.3/);
+""","#bus?question=P004")
+        self.play(r"""
 assert.equal($("scene").value,"forward");
 assert.equal($("question").value,"P012 测对了吗？");
 ""","#constructor?question=abc")
@@ -123,6 +160,10 @@ for (const [q, why] of [
   ["Can I keep the battery hooked up while I test?", /带电/],
   ["插入了 USB，红笔放哪儿？", /带电/],
   ["Where do I probe a populated PCB?", /装配/],
+  ["板子上已经贴完片了，P012 怎么测？", /装配/],
+  ["Parts have been fitted. Where do I probe?", /装配/],
+  ["The unit isn't powered down. Which pads?", /带电/],
+  ["先不管电还没断，P012 落在哪儿？", /带电/],
   ["有元件的板，P012 怎么测？", /装配/],
 ]) {
   ask("P012");
@@ -193,6 +234,10 @@ ask("J5 的 3 脚和 4 脚");
 assert.match($("headline").textContent,/J5\.3、J5\.4/);
 ask("3rd pin of J5");
 assert.match($("headline").textContent,/J5\.3/);
+for (const phrase of ["J5.4/3","J5’s fourth and third pads","pins four and three on J5"]) {
+    ask(phrase);assert.match($("headline").textContent,/J5\.4、J5\.3/);
+}
+ask("Ｊ５：４");assert.match($("headline").textContent,/J5\.4/);
 ask("J5 的 3 脚和 J4 的 4 脚明明填了通，这条在本轮算合格吗？");
 assert.match($("headline").textContent,/P012.*预期通.*填报断/);
 ask("j5.3");assert.equal($("topic").textContent,"焊盘查询");
@@ -220,6 +265,46 @@ topics[0].onclick();
 assert.match($("answer").textContent,/CN4\.2.*换脚.*UART_RX.*UART_TX/);
 assert.doesNotMatch($("answer").textContent,/J5|SDA/);
 assert.equal($("report").href,"../reports/serial/index.html");
+""")
+
+    @unittest.skipUnless(NODE, "Optional script check requires Node.js")
+    def test_bottom_bus_has_different_access_reasons(self):
+        self.play(r"""
+scene("bus");
+assert.match($("headline").textContent,/P004.*预期通.*填报断/);
+ask("X2@AUX");assert.match($("answer").textContent,/X2\.5.*底面焊盘.*--skip/);
+ask("X3.6");assert.match($("answer").textContent,/顶面焊盘.*不在所选检查面/);
+ask("X1.5");assert.match($("answer").textContent,/未分配网络/);
+ask("X2.1");assert.match($("answer").textContent,/两面焊盘.*计划可达/);
+ask("X2@GND");assert.equal($("proof").hidden,true);
+assert.match($("notice").textContent,/唯一焊盘/);
+ask("X2@AUX 被排除了吗？");assert.match($("answer").textContent,/X2\.5.*--skip/);
+topics[3].onclick();assert.match($("answer").textContent,/参数排除 2 点.*不在所选检查面 4 点.*全板未分配网络 1 点/);
+topics[2].onclick();assert.match($("headline").textContent,/异常 2 步，待测 0 步/);
+assert.equal($("report").href,"../reports/bus/index.html");
+""")
+
+    @unittest.skipUnless(NODE, "Optional script check requires Node.js")
+    def test_net_names_joint_contacts_and_face_reasons(self):
+        self.play(r"""
+ask("J5’s SDA pin");
+assert.match($("headline").textContent,/J5\.4/);
+ask("In P012 and W001, which probe can stay fixed?");
+assert.match($("answer").textContent,/公共焊盘 J5\.3.*J4\.4.*J4\.3/);
+ask("What was written down for the check between pin 4 of J4 and pin 4 of J5?");
+assert.match($("headline").textContent,/W002/);
+ask("J5@NOSIGNAL");
+assert.equal($("notice").hidden,false);
+assert.equal($("proof").hidden,true);
+assert.equal($("answer").textContent,"");
+scene("return");ask("J5 的 SDA 脚");
+assert.match($("headline").textContent,/J5\.3/);
+scene("serial");ask("CN1 的四脚搭三脚应该断开吗？");
+assert.match($("headline").textContent,/P016/);
+assert.doesNotMatch($("answer").textContent,/P001/);
+ask("CN1.1");
+assert.match($("answer").textContent,/顶面焊盘.*已排除.*--skip/);
+assert.doesNotMatch($("answer").textContent,/不在所选检查面/);
 """)
 
     @unittest.skipUnless(NODE, "Optional script check requires Node.js")

@@ -22,8 +22,12 @@ CONFLICT = "examples/simulated-conflict.json"
 SERIAL = "examples/serial-test/"
 SERIAL_ARGS = (SERIAL+"S.epcb2", "--base", SERIAL+"R.epcb2",
                "--skip", "CN1.1", "--skip", "CN2.4", "--isolation", "3")
+BUS = "examples/bus-test/"
+BUS_ARGS = (BUS+"E.epcb2", "--base", BUS+"D.epcb2", "--face", "bottom",
+            "--skip", "X2.5", "--skip", "X1.7", "--isolation", "4")
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
             "examples/simulated-old.json", CONFLICT, challenge.RETURN_LOG,
+            *(BUS+name for name in ("README.md","D.epcb2","E.epcb2","readings.json")),
             *(SERIAL+name for name in ("README.md","R.epcb2","S.epcb2","readings.json"))]
 PROOFS = ["LICENSE", "docs/evidence/console.json", MANIFEST, *SOURCES, "tools/verify_sources.py",
           "docs/cards/R001.svg", "docs/cards/P012.svg", "docs/cards/W001.svg"]
@@ -127,7 +131,7 @@ def main():
     build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
-        d = Path(tmp)/"离线检查台 1.3"
+        d = Path(tmp)/"离线检查台 1.4"
         for name, value in data.items():
             out = d / name
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -139,6 +143,7 @@ def main():
             ("return", 1, [A,"--base",B,"--net","SDA","--net","SCL","--skip","J1.3",
                            "--face","bottom","--diagnose"]),
             ("serial", 1, [*SERIAL_ARGS, "--diagnose"]),
+            ("bus", 1, [*BUS_ARGS, "--diagnose"]),
             ("partial", 0, [A+"/pcb/PCB1.epcb2", "--face","bottom","--skip","J1.3",
                             "--net","SDA","--net","SCL","--isolation","-1"])):
             folder = "reports/" + case
@@ -224,7 +229,25 @@ def main():
         private = (test/"问答页.html").read_text("utf-8")
         if (reports["serial"]["plan"]["id"] not in private or " href=" in private or "J5.3" in private):
             raise ValueError("Private desk leaked a sample or did not contain the tested plan")
-        print(f"OK  {len(data)} files, 5 reports, 4 paired steps, 3 conflict trials and offline Q&A")
+        records = BUS+"readings.json"
+        result = json.loads(run(test, 4, "audit", "reports/bus/report.json", records))
+        if result["tested"]!=22 or result["failed"]!=["P004","W002"] or result["pending"]:
+            raise ValueError("Inaccurate simulated bus test")
+        board = (*BUS_ARGS, "--log", records)
+        items = json.loads(run(test, 0, "ask", *board, "--pin", "X2.5", "--pin", "X3.6",
+                               "--pin", "X1.5", "--pin", "X2.1", "--json"))["evidence"]
+        if (not items[0]["excluded"] or items[0]["wrongFace"] or not items[1]["wrongFace"]
+                or items[1]["excluded"] or items[2]["access"]!="unassigned" or items[3]["onFace"]!="both"):
+            raise ValueError("Incorrect access reasons")
+        fixed = json.loads(run(test, 0, "ask", *board, "--question",
+                               "P004 和 W002 哪一支表笔可以不动？", "--json"))
+        if fixed["joint"]["fixed"]!="X4.3" or [r["id"] for r in fixed["detail"]]!=["P004","W002"]:
+            raise ValueError("Incorrect common contact")
+        run(test, 0, "desk", *board, "-o", "总线问答.html")
+        page = (test/"总线问答.html").read_text("utf-8")
+        if reports["bus"]["plan"]["id"] not in page or " href=" in page or "CN4.2" in page:
+            raise ValueError("Incorrect private bus snapshot")
+        print(f"OK  {len(data)} files, {len(reports)} reports, 4 paired steps, 3 conflict trials and offline Q&A")
 
 
 if __name__ == "__main__":

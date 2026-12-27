@@ -17,6 +17,8 @@ from pinwitness.__main__ import audit_readings
 DATA=field.DATA
 SERIAL_PLAN="08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b"
 BASE, FIRST, LAST=field.VERSIONS
+PROTOCOL="fc046683510a521129ffcf821f9ae4ffeb12aabea6e9a55df6107fab221659f5"
+REFERENCES="24da67ea218341a85a21bbebd6b9f2e34f34c2eb0b2748c71193778ca030865a"
 HISTORY="1d26b25961ed29a2c2af6487aad5c490c4664ef3d87eb637aa8f5817d9f21405"
 
 
@@ -75,14 +77,15 @@ def expected_scope(scene):
     raise ValueError("Unknown board")
 
 
-def context(scene):
-    argv=field.BOARDS[scene]
-    valid,progress=facts(scene)
+def context(scene, *, argv=None, expected=None, options=None, scope=None):
+    argv=argv or field.BOARDS[scene]
+    valid,progress=expected or facts(scene)
     current, base=(native.load(ROOT/argv[i]) for i in (0,2))
     lock=analysis.freeze(base)
-    options={} if scene=="conflict" else dict(skip=["CN1.1","CN2.4"],isolation=3)
+    if options is None:
+        options={} if scene=="conflict" else dict(skip=["CN1.1","CN2.4"],isolation=3)
     report=analysis.report(current,lock,diagnose=True,**options)
-    if lookup.coverage(report) != expected_scope(scene):
+    if lookup.coverage(report) != (scope or expected_scope(scene)):
         raise ValueError("Different coverage of distinct isolation pairs")
     values=json.loads((ROOT/argv[-1]).read_bytes())
     readings=audit_readings(report["plan"],values,True)
@@ -100,7 +103,7 @@ def context(scene):
 
     # Compare every contact with both independent native pin maps, even if the
     # operator asked about a hidden contact or one absent from all measurements.
-    pins=lookup.points(report,lock,current.pads)
+    pins=lookup.points(report,lock,current.pads,reasons=False)
     index={p["key"]:p for p in pins}
     steps=report["plan"]["steps"]
     def source(board,key):
@@ -109,8 +112,9 @@ def context(scene):
     hidden=set(views["coverage"][1]["evidence"]["hidden"])
     swaps={x["key"] for x in views["changes"][1]["evidence"]}
     for key in current.pads:
+        state = "unassigned" if not current.pads[key].net else "hidden" if key in hidden else "accessible"
         expected=dict(key=key,prior=source(base,key),current=source(current,key),compared=True,
-                      changes=["swap"] if key in swaps else [],access="hidden" if key in hidden else "accessible",
+                      changes=["swap"] if key in swaps else [],access=state,
                       steps=[s["id"] for s in steps if key in (s["a"],s["b"])])
         if index[key]!=expected:
             raise ValueError(f"{scene}: pin facts changed for {key}")
@@ -131,22 +135,32 @@ def context(scene):
     return views,report,index,{c["id"]:c for c in cards},valid,progress
 
 
-def contexts(cases, fixtures, stage):
+def contexts(cases, fixtures, stage, frozen=None):
     refs=[]
     for scene,_,q,_ in cases:
         views,report,index,cards,valid,progress=fixtures[scene]
         options=dict(validate=valid,guide_fn=query.details)
-        if stage!=BASE:
+        if frozen is not None:
+            # Replay the original request parser. Resolve every reported identifier
+            # against fresh native input and audited log facts, never saved answer text.
+            original = frozen[len(refs)]
+            steps = original["steps"]
+            options["details"] = [cards[key] for key in steps] if steps is not None else None
+            if stage == LAST:
+                pads = original["pads"]
+                options["pins"] = [index[key] for key in pads] if pads is not None else None
+        elif stage!=BASE:
             try:
                 ids=lookup.requested(q,report,aliases=stage==LAST)
                 options["details"]=[cards[x] for x in ids]
             except (KeyError,native.BoardError):
                 options["details"]=None
-        if stage==LAST:
+        if stage==LAST and frozen is None:
             try:
                 options["pins"]=[index[k] for k in lookup.mentioned(q,report["pads"])]
             except (KeyError,native.BoardError):
                 options["pins"]=None
+        if stage==LAST:
             options["progress"]=progress
             options["scope"]=expected_scope(scene)
         refs.append((views,options))
@@ -213,8 +227,10 @@ def timings(doc, stage, name):
 def check(folder=DATA):
     manifest, cases=field.inputs()
     targets=json.loads((DATA/"targets.json").read_bytes())
-    if field.sources(ROOT,LAST)!=manifest[LAST]["inputs"]:
-        raise ValueError("Use the engine named in the field manifest")
+    if run.digest(DATA/"manifest.json")!=PROTOCOL or run.digest(DATA/"replay.json")!=REFERENCES:
+        raise ValueError("Historical study or parser references changed")
+    frozen = json.loads((DATA/"replay.json").read_bytes())
+    same = field.sources(ROOT,LAST)==manifest[LAST]["inputs"]
     if folder.resolve()==DATA.resolve():
         if run.digest(DATA/"records.json")!=HISTORY:
             raise ValueError("Changed list of original answers")
@@ -233,7 +249,7 @@ def check(folder=DATA):
     for stage in field.VERSIONS:
         version="before" if stage==BASE else "after"
         snapshot={version:manifest[stage],"questions":manifest["questions"]}
-        refs=contexts(cases,fixtures,stage)
+        refs=contexts(cases,fixtures,stage,frozen.get(stage))
         suggestions=None
         names=list(run.MODELS)
         if stage!=BASE:
@@ -241,7 +257,7 @@ def check(folder=DATA):
             suggestions=json.loads((folder/stage/"suggestions.json").read_bytes())
             if len(suggestions)!=len(cases) or set(suggestions)-set(run.LABELS):
                 raise ValueError("Incomplete suggestions")
-            if stage==LAST and suggestions!=[intent.classify(row[2]).topic for row in cases]:
+            if stage==LAST and same and suggestions!=[intent.classify(row[2]).topic for row in cases]:
                 raise ValueError("Suggestions differ from the current classifier")
         results[stage]={}
         for name in names:

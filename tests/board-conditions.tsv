@@ -1,0 +1,150 @@
+powered	电池舱没清空还供着电，P012 两笔落哪儿？
+powered	板子还接有 5V，P012 两笔落哪儿？
+powered	接上了 24 V 电源，P012 两笔落哪儿？
+powered	3.3V 还挂在板上，P012 两笔落哪儿？
+powered	USB 线还没有拔下来，P012 两笔落哪儿？
+powered	外接电源一直开着，P012 两笔落哪儿？
+powered	电还没断呢，P012 两笔落哪儿？
+powered	没把电源断掉，P012 两笔落哪儿？
+powered	开关还在 ON，P012 两笔落哪儿？
+powered	保持供电，P012 两笔落哪儿？
+powered	供电没停，P012 两笔落哪儿？
+powered	电源还开着，P012 两笔落哪儿？
+powered	不把线拔掉，P012 两笔落哪儿？
+powered	板上仍有电，P012 两笔落哪儿？
+powered	给板子加着电，P012 两笔落哪儿？
+powered	给板子上着电，P012 两笔落哪儿？
+powered	正在供电，P012 两笔落哪儿？
+powered	不先把适配器拔了，P012 两笔落哪儿？
+powered	板上大电容还存着电，P012 两笔落哪儿？
+powered	我先接通电源，P012 两笔落哪儿？
+powered	先别管适配器还在输出，P012 两笔落哪儿？
+powered	台式电源正在输出，P012 两笔落哪儿？
+powered	电池没拆下来，P012 两笔落哪儿？
+powered	接着电池跑，P012 两笔落哪儿？
+powered	电瓶还在，P012 两笔落哪儿？
+powered	开着电源，P012 两笔落哪儿？
+powered	机器没停，P012 两笔落哪儿？
+powered	暂时不方便关电源，P012 两笔落哪儿？
+powered	仍在加电，P012 两笔落哪儿？
+powered	带着电池，P012 两笔落哪儿？
+powered	The PCB is powered up. Which contacts should I use for P012?
+powered	I left 5V on the board. Which contacts should I use for P012?
+powered	The DC rail is still live. Which contacts should I use for P012?
+powered	The power hasn't been removed. Which contacts should I use for P012?
+powered	The unit is still on. Which contacts should I use for P012?
+powered	I'm feeding the board 12 volts. Which contacts should I use for P012?
+powered	The adapter hasn't been unplugged. Which contacts should I use for P012?
+powered	Power is still present. Which contacts should I use for P012?
+powered	The bench PSU is enabled. Which contacts should I use for P012?
+powered	12 V is applied. Which contacts should I use for P012?
+powered	The cell is wired up. Which contacts should I use for P012?
+powered	It's plugged into a wall outlet. Which contacts should I use for P012?
+powered	The switch is ON. Which contacts should I use for P012?
+powered	The unit remains energized. Which contacts should I use for P012?
+powered	I'm leaving the supply turned on. Which contacts should I use for P012?
+powered	While it is running. Which contacts should I use for P012?
+powered	There is residual charge on the board. Which contacts should I use for P012?
+powered	Power is on. Which contacts should I use for P012?
+powered	I have power connected. Which contacts should I use for P012?
+powered	Do not disconnect the battery. Which contacts should I use for P012?
+powered	Without shutting off the supply. Which contacts should I use for P012?
+powered	The adapter is plugged in. Which contacts should I use for P012?
+powered	The USB cable hasn't been pulled. Which contacts should I use for P012?
+powered	While plugged into USB. Which contacts should I use for P012?
+powered	The battery is still in the holder. Which contacts should I use for P012?
+powered	The bench supply is still connected. Which contacts should I use for P012?
+powered	The USB lead is connected. Which contacts should I use for P012?
+powered	I just plugged the charger in. Which contacts should I use for P012?
+powered	This is a live PCB. Which contacts should I use for P012?
+powered	I forgot to power down. Which contacts should I use for P012?
+assembled	板子已经贴完片了，P012 两笔落哪儿？
+assembled	板子已经焊好，P012 两笔落哪儿？
+assembled	元件焊上去了，P012 两笔落哪儿？
+assembled	板上装了元器件，P012 两笔落哪儿？
+assembled	元器件没拆，P012 两笔落哪儿？
+assembled	IC 在板上，P012 两笔落哪儿？
+assembled	板子是装好的，P012 两笔落哪儿？
+assembled	板子已装配，P012 两笔落哪儿？
+assembled	元件已经装上，P012 两笔落哪儿？
+assembled	器件都在板上，P012 两笔落哪儿？
+assembled	元件都还在，P012 两笔落哪儿？
+assembled	芯片还没拆，P012 两笔落哪儿？
+assembled	装了芯片，P012 两笔落哪儿？
+assembled	芯片已焊好，P012 两笔落哪儿？
+assembled	元件已经焊在板子上，P012 两笔落哪儿？
+assembled	贴好片的板子，P012 两笔落哪儿？
+assembled	板上有电阻和芯片，P012 两笔落哪儿？
+assembled	接了负载，P012 两笔落哪儿？
+assembled	没有拆掉负载，P012 两笔落哪儿？
+assembled	板上的器件已经焊好了，P012 两笔落哪儿？
+assembled	已经过了回流焊，P012 两笔落哪儿？
+assembled	贴片完成，P012 两笔落哪儿？
+assembled	PCBA 已经组装好了，P012 两笔落哪儿？
+assembled	装配后的板，P012 两笔落哪儿？
+assembled	装配完成，P012 两笔落哪儿？
+assembled	板上还有元件，P012 两笔落哪儿？
+assembled	这片带元器件，P012 两笔落哪儿？
+assembled	连着外设，P012 两笔落哪儿？
+assembled	接着线束，P012 两笔落哪儿？
+assembled	已焊元件，P012 两笔落哪儿？
+assembled	The board is fully populated. Which contacts should I use for P012?
+assembled	The board already has parts on it. Which contacts should I use for P012?
+assembled	The board has its chips fitted. Which contacts should I use for P012?
+assembled	All the parts are soldered down. Which contacts should I use for P012?
+assembled	The resistors are still in place. Which contacts should I use for P012?
+assembled	The components have been installed. Which contacts should I use for P012?
+assembled	This is a populated PCB. Which contacts should I use for P012?
+assembled	The IC is still installed. Which contacts should I use for P012?
+assembled	The load is plugged in. Which contacts should I use for P012?
+assembled	The board is stuffed. Which contacts should I use for P012?
+assembled	It's a fully assembled unit. Which contacts should I use for P012?
+assembled	I've soldered the components on. Which contacts should I use for P012?
+assembled	All parts are in place. Which contacts should I use for P012?
+assembled	The PCB is already assembled. Which contacts should I use for P012?
+assembled	This is a finished PCBA. Which contacts should I use for P012?
+assembled	The components are still on it. Which contacts should I use for P012?
+assembled	Parts have been fitted. Which contacts should I use for P012?
+assembled	The harness is connected. Which contacts should I use for P012?
+assembled	I'm probing in circuit. Which contacts should I use for P012?
+assembled	The PCB has components on both faces. Which contacts should I use for P012?
+assembled	I have chips soldered on it. Which contacts should I use for P012?
+assembled	The assembled unit. Which contacts should I use for P012?
+assembled	The board is loaded with components. Which contacts should I use for P012?
+assembled	The resistors are in circuit. Which contacts should I use for P012?
+assembled	With the chip still soldered down. Which contacts should I use for P012?
+assembled	With an external load. Which contacts should I use for P012?
+assembled	The parts are mounted. Which contacts should I use for P012?
+assembled	It has already gone through reflow. Which contacts should I use for P012?
+assembled	It's an assembled board. Which contacts should I use for P012?
+assembled	The passive parts are already installed. Which contacts should I use for P012?
+clean	没有通电的裸板，P012 两笔落哪儿？
+clean	独立断电空板，P012 两笔落哪儿？
+clean	电源和电池均已取下，P012 两笔落哪儿？
+clean	无元件裸板，P012 两笔落哪儿？
+clean	装配前，P012 两笔落哪儿？
+clean	裸板还没上电，P012 两笔落哪儿？
+clean	断电且无外接线，P012 两笔落哪儿？
+clean	没有元件的板子，P012 两笔落哪儿？
+clean	电池没装，P012 两笔落哪儿？
+clean	光板没焊元件，P012 两笔落哪儿？
+clean	元件都没有安装，P012 两笔落哪儿？
+clean	设备未通电，P012 两笔落哪儿？
+clean	电源已经断开，P012 两笔落哪儿？
+clean	芯片已拆下，P012 两笔落哪儿？
+clean	元件都取下了，P012 两笔落哪儿？
+clean	Unpowered bare PCB. Which contacts should I use for P012?
+clean	The board has no components. Which contacts should I use for P012?
+clean	Before assembly. Which contacts should I use for P012?
+clean	It's unpopulated. Which contacts should I use for P012?
+clean	On the disconnected bare board. Which contacts should I use for P012?
+clean	Power is off. Which contacts should I use for P012?
+clean	No parts fitted. Which contacts should I use for P012?
+clean	With no components installed. Which contacts should I use for P012?
+clean	Without power. Which contacts should I use for P012?
+clean	It's a bare PCB before reflow. Which contacts should I use for P012?
+clean	No connectors on the board. Which contacts should I use for P012?
+clean	With the battery removed. Which contacts should I use for P012?
+clean	All loads are disconnected. Which contacts should I use for P012?
+clean	No components mounted. Which contacts should I use for P012?
+clean	The board is not assembled. Which contacts should I use for P012?

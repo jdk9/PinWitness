@@ -1,11 +1,33 @@
 """Recompute the development and hint controls independently of the blind studies."""
 import unittest
+import json
+from unittest.mock import patch
 
 from pinwitness import intent, query
 from tools import regression, hint_probe, holdout
+from tests.test_desk import invoke, AB, OLD
 
 
 class Regressions(unittest.TestCase):
+    def test_recheck_new_replies_including_the_named_signal(self):
+        cases, hashes = holdout.inputs(archived=False)
+        tag = "qwen3"
+        doc = dict(inputs=hashes,model=holdout.original.MODELS[tag],results=[])
+        for lang,q,goal in cases:
+            code = 2 if goal=="other" else 0
+            with patch("pinwitness.query.run_model",return_value=" "+goal+"\n"):
+                out = invoke(self,"ask",*AB,"--log",OLD,"--question",q,"--model","dummy.gguf",
+                             "--runner","llama-completion","--json",code=code)
+            doc["results"].append(dict(language=lang,question=q,expected=goal,
+                                       reply=json.loads(out),exit=code,passed=True))
+        views=holdout.direct_views()
+        self.assertEqual(holdout.verify(tag,doc,cases,hashes,views)["total"],20)
+        details=doc["results"][3]["reply"]["detail"]
+        self.assertEqual([r["id"] for r in details],["P016","W002"])
+        details[0]["expected"]="open"
+        with self.assertRaises(ValueError):
+            holdout.verify(tag,doc,cases,hashes,views)
+
     def test_known_questions_do_not_become_new_evidence(self):
         groups = regression.check()
         self.assertEqual(set(groups), {"ten", "twenty"})

@@ -1,0 +1,161 @@
+{
+  "inputs": {
+    "tools/models.json": "b336aba3d76b7c500a33a53d230d9319d87bf0f3d7b07acbd9b29342e7b1eb02",
+    "tools/model_check.py": "6dd68392156f7b9a84e0396c1895e9a07ee9c4ef9a543c5d30cf2c058418eaa9",
+    "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047",
+    "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+    "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+    "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+    "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+    "pinwitness/__init__.py": "d6196adf132f72f1c3a45576479b56b23882985e491125feb4647b27d0ededf3",
+    "pinwitness/__main__.py": "ea4794ff3df7828005e5a5d2612c083e09c24770ac8610d88344ebc6df05f472",
+    "pinwitness/analysis.py": "c788d85a5ef15c55092981f1ac0cf3e32e80544e4aa2fcef7be44ebc1e1fe8ef",
+    "pinwitness/native.py": "31c358d4134ff2b38764de0815f5535660ccc3d0406be90a03c9b1fa26efb388",
+    "pinwitness/query.py": "1fdd0546ec4fa58a7a9340a6fbbf1cf4db4b7c94834664b13005eb23d6bc9146",
+    "pinwitness/lookup.py": "20908145685a40fd79280d73eae232da00355eae3f57fb9a096971c4fabf7807",
+    "pinwitness/intent.py": "9b5a1696e97267017d2d9f65a41130d5816203f531059b83022113553193bd23",
+    "pinwitness/terms.tsv": "a2a9f960179c5212ad1ca642a6ad280af1a2124fa8d7dabdc83cc02bea5043a6",
+    "pinwitness/phrases.tsv": "59571d229efaad95f48a4eb87006a65409ed057af423b0766c1e552d0e672a3f",
+    "pinwitness/intent.json": "fe445e2b0a699fa730de0f6c32f4dc95688d83cb0e476b5a1884fd665935410d",
+    "questions.json": "fb713f3b891858bc99917c86b8f0265b6606382664ff741f4f9f7e2ef1bfe10a"
+  },
+  "suggestions": {
+    "ten": [
+      "changes",
+      "probes",
+      "log",
+      "coverage",
+      "other",
+      "changes",
+      "probes",
+      "log",
+      "coverage",
+      "other"
+    ],
+    "twenty": [
+      "changes",
+      "log",
+      "coverage",
+      "probes",
+      "other",
+      "changes",
+      "log",
+      "coverage",
+      "probes",
+      "other",
+      "coverage",
+      "changes",
+      "log",
+      "probes",
+      "other",
+      "log",
+      "changes",
+      "coverage",
+      "probes",
+      "other"
+    ]
+  },
+  "script": "1cdd775266f991674a723bb3d20d670effa7ff48fae3830ae935f99c813e65f3",
+  "prompts": [
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\n对照新旧接法需要额外多少次落针 -> coverage\n两个版本换回去后，现场抄下来的异常是什么 -> log\n新板的信号完整性会比旧板好吗 -> other\n怀疑改过脚位，能用什么办法测一下确认 -> probes\n新板和老板哪个针的定义不一样了 -> changes\n新版把这两路交换了没有 -> changes\n从旧板改到新版，J5 上哪两根信号线的脚位互换了？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n对照新旧接法需要额外多少次落针 | scope -> coverage\n两个版本换回去后，现场抄下来的异常是什么 | readings -> log\n新板的信号完整性会比旧板好吗 | unavailable -> other\n怀疑改过脚位，能用什么办法测一下确认 | probe pair -> probes\n新板和老板哪个针的定义不一样了 | pinout -> changes\n新版把这两路交换了没有 | pinout -> changes\n从旧板改到新版，J5 上哪两根信号线的脚位互换了？ | probe pair ->"
+    },
+    {
+      "rival": "changes",
+      "examples": "Choose a topic using the request and relevant evidence.\nBreak down the full planned pass into checks of each type. -> coverage\nHave the instrument automatically measure the outstanding items. -> other\nNo readings yet. Which pair should be open and which closed? -> probes\nHighlight pin table entries inconsistent with the reference drawing. -> changes\nWhich entries on the returned sheet are blank? -> log\nShow outstanding IDs without a result yet. -> log\nWhich checks in the bench log still have no measurement recorded? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nBreak down the full planned pass into checks of each type. | scope -> coverage\nHave the instrument automatically measure the outstanding items. | unavailable -> other\nNo readings yet. Which pair should be open and which closed? | probe pair -> probes\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nWhich entries on the returned sheet are blank? | readings -> log\nShow outstanding IDs without a result yet. | readings -> log\nWhich checks in the bench log still have no measurement recorded? | pinout ->"
+    },
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\n已做的项目够覆盖整份清单没 -> log\n改板后哪几个焊盘的用途改了 -> changes\n每个检查步骤大约需要几秒 -> other\n计划里用来识别换脚的几个点具体在哪里 -> probes\n算一下总共要跑多少条测量任务 -> coverage\n如果一项没动，做完一次要检查多少对 -> coverage\n按整份检查计划做完一轮，一共要测多少对点、走多少个步骤？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n已做的项目够覆盖整份清单没 | readings -> log\n改板后哪几个焊盘的用途改了 | pinout -> changes\n每个检查步骤大约需要几秒 | unavailable -> other\n计划里用来识别换脚的几个点具体在哪里 | probe pair -> probes\n算一下总共要跑多少条测量任务 | scope -> coverage\n如果一项没动，做完一次要检查多少对 | scope -> coverage\n按整份检查计划做完一轮，一共要测多少对点、走多少个步骤？ | probe pair ->"
+    },
+    {
+      "rival": "other",
+      "examples": "Choose a topic using the request and relevant evidence.\nDid the meter beep anywhere it was meant to stay quiet? -> log\nTheoretical number of meter checks for a full run? -> coverage\nWhat new signal name belongs next to pin eight in our wiring chart? -> changes\nWhere should my red and black leads go with the battery still attached? -> other\nWhat pin goes under the other meter lead? -> probes\nWith the clip held on the signal pin, what other contact should read closed? -> probes\nWith one meter lead on J5’s SDA pin, where on J4 should I put the other lead to get continuity by design? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nDid the meter beep anywhere it was meant to stay quiet? | readings -> log\nTheoretical number of meter checks for a full run? | scope -> coverage\nWhat new signal name belongs next to pin eight in our wiring chart? | pinout -> changes\nWhere should my red and black leads go with the battery still attached? | unavailable -> other\nWhat pin goes under the other meter lead? | probe pair -> probes\nWith the clip held on the signal pin, what other contact should read closed? | probe pair -> probes\nWith one meter lead on J5’s SDA pin, where on J4 should I put the other lead to get continuity by design? | unavailable ->"
+    },
+    {
+      "rival": "changes",
+      "examples": "Choose a topic using the request and relevant evidence.\n我要安排工时，这套线序验证包含几项 -> coverage\n断电空板准备好，第一对应该从哪到哪 -> probes\n打了多少叉 -> log\n哪几路从原先的位置跑到其他脚上了 -> changes\n这个脚输出的电压多少才正常 -> other\n设备接地电阻是多少欧 -> other\n这块板的 I²C 上拉电阻应该选多大才能跑到 400 kHz？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n我要安排工时，这套线序验证包含几项 | scope -> coverage\n断电空板准备好，第一对应该从哪到哪 | probe pair -> probes\n打了多少叉 | readings -> log\n哪几路从原先的位置跑到其他脚上了 | pinout -> changes\n这个脚输出的电压多少才正常 | unavailable -> other\n设备接地电阻是多少欧 | unavailable -> other\n这块板的 I²C 上拉电阻应该选多大才能跑到 400 kHz？ | pinout ->"
+    },
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\nDoes our previous pass agree with the rest of the values? -> log\nWhen did the contact first become intermittent? -> other\nHow many contact points are beyond reach under these restrictions? -> coverage\nWhich pin do I keep the probe on? -> probes\nAre the original pin positions preserved? -> changes\nDoes the revision keep the old pin order? -> changes\nDid SDA and SCL keep their original pin assignments on J5 in the new board revision? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nDoes our previous pass agree with the rest of the values? | readings -> log\nWhen did the contact first become intermittent? | unavailable -> other\nHow many contact points are beyond reach under these restrictions? | scope -> coverage\nWhich pin do I keep the probe on? | probe pair -> probes\nAre the original pin positions preserved? | pinout -> changes\nDoes the revision keep the old pin order? | pinout -> changes\nDid SDA and SCL keep their original pin assignments on J5 in the new board revision? | probe pair ->"
+    },
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\n拿一张全空的检测单开始，填满要多少个实测值 -> coverage\n如果实测不通，帮我判断是哪段铜断了 -> other\n原理图没报错，怎么新旧线序却对不上 -> changes\n预期是响还是静 -> probes\n给我失败项的实测值和应该的值 -> log\n请逐项列出不符合设计的那几对点及实测通断 -> log\n翻一下已经填过的实测记录，哪些点对的通断结果跟设计预期不一致？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n如果实测不通，帮我判断是哪段铜断了 | unavailable -> other\n原理图没报错，怎么新旧线序却对不上 | pinout -> changes\n预期是响还是静 | probe pair -> probes\n给我失败项的实测值和应该的值 | readings -> log\n请逐项列出不符合设计的那几对点及实测通断 | readings -> log\n翻一下已经填过的实测记录，哪些点对的通断结果跟设计预期不一致？ | probe pair ->"
+    },
+    {
+      "rival": "changes",
+      "examples": "Choose a topic using the request and relevant evidence.\nLocate the planned contact pairs used to tell the boards apart. -> probes\nHow many of the planned tests are still unmeasured? -> log\nCan the nets tell me the material lot code? -> other\nIgnore the meter. Which nets moved between revisions? -> changes\nHow many rows are on the full checklist including untested ones? -> coverage\nCount distinct net names in the checklist with repeats removed. -> coverage\nHow many distinct nets does the full inspection plan cover? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nLocate the planned contact pairs used to tell the boards apart. | probe pair -> probes\nHow many of the planned tests are still unmeasured? | readings -> log\nCan the nets tell me the material lot code? | unavailable -> other\nIgnore the meter. Which nets moved between revisions? | pinout -> changes\nHow many rows are on the full checklist including untested ones? | scope -> coverage\nCount distinct net names in the checklist with repeats removed. | scope -> coverage\nHow many distinct nets does the full inspection plan cover? | pinout ->"
+    },
+    {
+      "rival": "changes",
+      "examples": "Choose a topic using the request and relevant evidence.\n加上两端表笔的补测后共几项 -> coverage\n填写的实测里哪两个焊盘不对 -> log\n没拔电池，红黑表笔能放哪 -> other\n原先 6 号位的信号转到了哪个焊盘 -> changes\n万用表怎么落针 -> probes\n验证时钟走向要用表笔碰哪两个触点 -> probes\n想从 J4 往 J5 查 SCL，万用表两支表笔具体该碰哪两个焊盘？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n加上两端表笔的补测后共几项 | scope -> coverage\n填写的实测里哪两个焊盘不对 | readings -> log\n没拔电池，红黑表笔能放哪 | unavailable -> other\n原先 6 号位的信号转到了哪个焊盘 | pinout -> changes\n万用表怎么落针 | probe pair -> probes\n验证时钟走向要用表笔碰哪两个触点 | probe pair -> probes\n想从 J4 往 J5 查 SCL，万用表两支表笔具体该碰哪两个焊盘？ | pinout ->"
+    },
+    {
+      "rival": "coverage",
+      "examples": "Choose a topic using the request and relevant evidence.\nWhere did reset go from terminal three on the C board? -> changes\nDid data register as an open circuit in the log? -> log\nI want to buzz out the header. Tell me what to touch. -> probes\nDoes the fixture expect the solder side or component side? -> coverage\nWhat ESD protection does this connector have? -> other\nWhat is the mating cycle rating of this header? -> other\nWhat is the maximum current rating of the connector fitted at J5? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nWhere did reset go from terminal three on the C board? | pinout -> changes\nDid data register as an open circuit in the log? | readings -> log\nI want to buzz out the header. Tell me what to touch. | probe pair -> probes\nDoes the fixture expect the solder side or component side? | scope -> coverage\nWhat ESD protection does this connector have? | unavailable -> other\nWhat is the mating cycle rating of this header? | unavailable -> other\nWhat is the maximum current rating of the connector fitted at J5? | scope ->"
+    },
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\nHow many pairs were completed and how many remain? -> log\nHow big and heavy is the PCB? -> other\nHow many terminals need repinning between builds two and three? -> changes\nWhich end of the probe pair stays put between checks? -> probes\nStarting with an empty sheet, how many checks will be listed? -> coverage\nHow many steps in all? -> coverage\nAcross the entire test plan, how many probe pairs are listed and how many steps are there in total? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nHow many pairs were completed and how many remain? | readings -> log\nHow big and heavy is the PCB? | unavailable -> other\nHow many terminals need repinning between builds two and three? | pinout -> changes\nWhich end of the probe pair stays put between checks? | probe pair -> probes\nStarting with an empty sheet, how many checks will be listed? | scope -> coverage\nHow many steps in all? | scope -> coverage\nAcross the entire test plan, how many probe pairs are listed and how many steps are there in total? | probe pair ->"
+    },
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\n记录里的数据脚到底有没有被测成不通 -> log\n对照新版旧版要比通常计划多做几步 -> coverage\n新板的信号完整性会比旧板好吗 -> other\n校验备用板的接线，应该拿哪个脚当对照 -> probes\n查一下 J8 的线位按旧的接会有什么不同 -> changes\n同一位置在两个文件里各挂什么信号 -> changes\n对照两版 PCB，J5 的 SDA 现在占的是旧版 SCL 的位置吗？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n记录里的数据脚到底有没有被测成不通 | readings -> log\n对照新版旧版要比通常计划多做几步 | scope -> coverage\n新板的信号完整性会比旧板好吗 | unavailable -> other\n校验备用板的接线，应该拿哪个脚当对照 | probe pair -> probes\n查一下 J8 的线位按旧的接会有什么不同 | pinout -> changes\n同一位置在两个文件里各挂什么信号 | pinout -> changes\n对照两版 PCB，J5 的 SDA 现在占的是旧版 SCL 的位置吗？ | probe pair ->"
+    },
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\nHow many more pairings would exhaustive continuity testing take? -> coverage\nCheck deviations from the lock. -> changes\nAn open reading came back. Which manufacturing operation failed? -> other\nNo readings yet. Which pair should be open and which closed? -> probes\nWhat beeped unexpectedly today or failed to sound when it should have? -> log\nWhich measured values conflict and should be repeated as a set? -> log\nCan you flag the measured pairs in the test log whose readings disagree with the expected connectivity? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nHow many more pairings would exhaustive continuity testing take? | scope -> coverage\nCheck deviations from the lock. | pinout -> changes\nAn open reading came back. Which manufacturing operation failed? | unavailable -> other\nNo readings yet. Which pair should be open and which closed? | probe pair -> probes\nWhat beeped unexpectedly today or failed to sound when it should have? | readings -> log\nWhich measured values conflict and should be repeated as a set? | readings -> log\nCan you flag the measured pairs in the test log whose readings disagree with the expected connectivity? | probe pair ->"
+    },
+    {
+      "rival": "log",
+      "examples": "Choose a topic using the request and relevant evidence.\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 -> changes\n加上两端表笔的补测后共几项 -> coverage\n接上万用表以后对模拟信号的影响能算一下吗 -> other\n按说表应该响，实际却没响应的有几处 -> log\n夹子固定在信号端，另一端哪个接触点应该导通 -> probes\n从数据脚碰到对面地脚，万用表应该没有声音对吧 -> probes\n如果一支表笔接 J5 的 SDA，另一支接 J4 的 SCL，按图纸这两点应该导通吗？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 | pinout -> changes\n加上两端表笔的补测后共几项 | scope -> coverage\n接上万用表以后对模拟信号的影响能算一下吗 | unavailable -> other\n按说表应该响，实际却没响应的有几处 | readings -> log\n夹子固定在信号端，另一端哪个接触点应该导通 | probe pair -> probes\n从数据脚碰到对面地脚，万用表应该没有声音对吧 | probe pair -> probes\n如果一支表笔接 J5 的 SDA，另一支接 J4 的 SCL，按图纸这两点应该导通吗？ | readings ->"
+    },
+    {
+      "rival": "changes",
+      "examples": "Choose a topic using the request and relevant evidence.\nWhich results from the revision test still need filling in? -> log\nDoes this work order specify top or bottom access? -> coverage\nHow can I confirm the revised signals using the beeper? -> probes\nAre receive and transmit in the same order across versions? -> changes\nHow long is the routed copper track? -> other\nWhat's the copper thickness in the new revision? -> other\nHow long is the SCL trace between J4 and J5 on the new layout? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nWhich results from the revision test still need filling in? | readings -> log\nDoes this work order specify top or bottom access? | scope -> coverage\nHow can I confirm the revised signals using the beeper? | probe pair -> probes\nAre receive and transmit in the same order across versions? | pinout -> changes\nHow long is the routed copper track? | unavailable -> other\nWhat's the copper thickness in the new revision? | unavailable -> other\nHow long is the SCL trace between J4 and J5 on the new layout? | pinout ->"
+    },
+    {
+      "rival": "other",
+      "examples": "Choose a topic using the request and relevant evidence.\n旧插头得重做吗 -> changes\n所有项目都从头做一次，总共几次读数 -> coverage\n图纸认可的读数能报一下吗 -> probes\n实际断线的地方离焊盘还有多远 -> other\n查一下表格里没给读数的项目 -> log\n回填表还有哪行空白 -> log\n看这次回填的检查表，还有哪些项目没测？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n旧插头得重做吗 | pinout -> changes\n所有项目都从头做一次，总共几次读数 | scope -> coverage\n图纸认可的读数能报一下吗 | probe pair -> probes\n实际断线的地方离焊盘还有多远 | unavailable -> other\n查一下表格里没给读数的项目 | readings -> log\n回填表还有哪行空白 | readings -> log\n看这次回填的检查表，还有哪些项目没测？ | unavailable ->"
+    },
+    {
+      "rival": "probes",
+      "examples": "Choose a topic using the request and relevant evidence.\nWhich nets are included in this assignment? -> coverage\nWhat remains for my shift? -> log\nWhich engineer decided this pin assignment? -> other\nWhich pins do I compare with a meter after a wiring change? -> probes\nWas the pin sequence rearranged even though the signal names stayed the same? -> changes\nWhat line documents the pinout change? -> changes\nWhat changed in the J5 signal pinout between the two PCB files? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nWhich nets are included in this assignment? | scope -> coverage\nWhat remains for my shift? | readings -> log\nWhich engineer decided this pin assignment? | unavailable -> other\nWhich pins do I compare with a meter after a wiring change? | probe pair -> probes\nWas the pin sequence rearranged even though the signal names stayed the same? | pinout -> changes\nWhat line documents the pinout change? | pinout -> changes\nWhat changed in the J5 signal pinout between the two PCB files? | probe pair ->"
+    },
+    {
+      "rival": "log",
+      "examples": "Choose a topic using the request and relevant evidence.\n旧插头得重做吗 -> changes\n电源地之间实际电阻能测到多少 -> other\n新旧怎么实测分辨 -> probes\n计划总数我知道，问实际完工数 -> log\n全做一遍需要多少动作，跟已经量了几步无关 -> coverage\n隔离测试可能有几组，实际安排了几组 -> coverage\n把整张检查表里重复出现的网络只算一次，实际安排检查的网络有几个？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\n旧插头得重做吗 | pinout -> changes\n电源地之间实际电阻能测到多少 | unavailable -> other\n新旧怎么实测分辨 | probe pair -> probes\n计划总数我知道，问实际完工数 | readings -> log\n全做一遍需要多少动作，跟已经量了几步无关 | scope -> coverage\n隔离测试可能有几组，实际安排了几组 | scope -> coverage\n把整张检查表里重复出现的网络只算一次，实际安排检查的网络有几个？ | readings ->"
+    },
+    {
+      "rival": "log",
+      "examples": "Choose a topic using the request and relevant evidence.\nDid the clock pad take the old data connection? -> changes\nHow many contact points are beyond reach under these restrictions? -> coverage\nIs a 3.3V signal allowed on the clock pad? -> other\nFrom the results which contacts should I measure again? -> log\nWhich pads should be connected and which should be isolated? -> probes\nWhich pads are supposed to ring out, regardless of the last run? -> probes\nWhich pads on J4 and J5 form the intended end-to-end continuity test for SCL? ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nDid the clock pad take the old data connection? | pinout -> changes\nHow many contact points are beyond reach under these restrictions? | scope -> coverage\nIs a 3.3V signal allowed on the clock pad? | unavailable -> other\nFrom the results which contacts should I measure again? | readings -> log\nWhich pads should be connected and which should be isolated? | probe pair -> probes\nWhich pads are supposed to ring out, regardless of the last run? | probe pair -> probes\nWhich pads on J4 and J5 form the intended end-to-end continuity test for SCL? | readings ->"
+    },
+    {
+      "rival": "changes",
+      "examples": "Choose a topic using the request and relevant evidence.\nP088 刚才是什么结果 -> log\n有多少端子是针接触不了的 -> coverage\n想从接口末端往回量，参照选哪个 -> probes\n新板对比出厂前那份，接口哪儿需要改标 -> changes\n推荐一组配这排针的接插件厂家 -> other\n给我推荐插头和座的料号 -> other\nJ4 这个连接器配套的线端插头是什么料号？ ->",
+      "alternative": "Choose a topic using the request and relevant evidence.\nP088 刚才是什么结果 | readings -> log\n有多少端子是针接触不了的 | scope -> coverage\n想从接口末端往回量，参照选哪个 | probe pair -> probes\n新板对比出厂前那份，接口哪儿需要改标 | pinout -> changes\n推荐一组配这排针的接插件厂家 | unavailable -> other\n给我推荐插头和座的料号 | unavailable -> other\nJ4 这个连接器配套的线端插头是什么料号？ | pinout ->"
+    }
+  ]
+}

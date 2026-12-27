@@ -802,3 +802,104 @@ other	你手上有现场签收人联系方式吗	Can you tell me how to contact 
 other	设备接地电阻是多少欧	What is the measured resistance of the equipment ground in ohms?
 other	给我修改接插件库的尺寸	Update the connector dimensions in my parts library.
 other	想知道这次的不通是不是板材受潮导致的	Can you confirm moisture in the laminate caused the open?
+# 双语工位表达，按不同请求类型人工编写。
+changes	插头没动过，新一轮图纸给它的线序还是那一套么	The plug has not moved. Does the latest print keep the pin order?
+changes	一边画成信号地，另一边也这么标的吗	Is that terminal signal ground on both drawings?
+changes	维修手册沿用首批接头顺序，会漏掉哪一项改动	Which revision to the header would the first service manual miss?
+changes	同一位置插回去时，原先供电的孔现在分配给谁了	What is the old power position assigned to now?
+changes	插拔方向一样，两代的网络对应关系也一致吗	Same insertion direction, but do the two pin maps still line up?
+changes	接收和发送在这张改动表里有换过位吗	Did transmit and receive trade places in the change order?
+changes	老线材要复用，帮我列发生变动的端脚	List the affected terminals before I reuse my existing leads.
+changes	标在排线头上的脚号还能照上一批来么	Can the cable tags keep the numbering from the previous run?
+changes	这次只挪了位置还是顺手改了信号定义	Did the latest edit change the signals as well as the positions?
+changes	看下改前改后哪些端子空了	Which terminals were left unassigned by this revision?
+changes	那一端没动，它对面连着的人换了么	Did the other end of this connection change?
+changes	新的十针接口和以前相同脚位的名字能对得上不	Do the signal names still match on the same pins of the new ten-way header?
+changes	前一次这个端子送电源，这一版送的还是那路吗	Is the old supply terminal still on the same rail in this version?
+changes	如果我照第一张图做线，拿到第二张图哪些位置会对不上	If I crimp to drawing one, which positions will disagree with drawing two?
+changes	变更说明里写着针序没动，帮我核实下	Can you verify the claim that the contact order is unchanged?
+changes	设备端地线以前在最边上，新图还是这么分的吗	Does the equipment drawing still put ground on the outer contact?
+changes	我确认的是设计里的接法，跟上次画的一样吗	Is the assignment on the print the same as in the last spin?
+changes	哪个接头动过引线次序，哪个维持原样	Which connectors kept their assignments and which had leads exchanged?
+changes	旧版接口上电源跟地靠在一起，改图后有没有变化	Were the adjacent supply and return pins reassigned in the revised layout?
+changes	焊盘没改编号，承担的功能改了几处	How many terminal functions changed while their numbers stayed put?
+probes	把一根表线固定住，能不能只移动另一根完成这两项	Can I leave one test lead in place for these two operations?
+probes	手上这两只探头在图上应该对应哪两个点	Where does the print tell me to place each tip?
+probes	想验证连接器朝向，需要对哪两根线做通断确认	Which pair would I use to distinguish the two connector orders?
+probes	表格第一栏写了编号，想看具体应该拿哪两个点去比	Which two contacts does the numbered row ask me to check?
+probes	这一步还没量过呢，表正常应该有什么动静	Nothing measured yet. What indication is expected for this step?
+probes	如果接线同新图一致，这个位置应该有声音还是没有	If wired to the latest print, would I expect a tone here?
+probes	同一个固定端做两次，另外两个端子怎么选	Which two terminals do I use in turn while keeping my first lead still?
+probes	按标准把锡面上每组需要成对落针的位置讲一下	Show the intended pairs of test contacts on the solder side.
+probes	这对如果本来就该断，哪边是旧线序的参照	If the pair is meant to stay open, which end is the old reference?
+probes	我在核测量说明，这一对按要求应该读成什么	What state does the measurement instruction call for on this pair?
+probes	计划里写的这一步落在哪两个座子上	Which two connectors take the probes for this step of the plan?
+probes	怎么摆两只笔才能检查两根线确实没串上	Where do both tips go to check that the lines are separate?
+probes	操作单的两个相邻步骤能利用同一个落针点吗	Do these consecutive steps have a contact I can hold in common?
+probes	标为返回线的这项要点在什么地方	Which terminals do I touch for the check labelled return?
+probes	读数好坏先放着，先给出应有的通断组合	Leave my results aside and show the intended open and closed combinations.
+probes	参考端不换的话，工作端要点哪几个脚	If the reference stays put, which pins take the moving lead?
+probes	表里的这个编号具体要量的是哪根线到哪根线	Which two wire ends does this item in the table call for?
+probes	图纸上要求这一项是开路状态还是短接状态	Does the drawing call for an open path or continuity for this check?
+probes	先不管有没有做过，给我每步的落点和正常反应	Regardless of progress, give me the tip positions and the expected response.
+probes	开测前对一下原本应该听见蜂鸣的项目	Which entries should produce a tone when tested as intended?
+log	交回来的表有几项只画了跳过，几项完全没动	How many returned rows are marked skip and how many are untouched?
+log	对照正常反应，哪些回报没对上	Which reported states do not agree with the expected response?
+log	如果要续做，当前还缺哪些有效结果	Which readings are still outstanding before I can finish?
+log	我把记录发过来了，找一下前后不能同时成立的地方	Find any incompatible observations in the sheet I just sent back.
+log	别的几项说导通，这一项写断了，有没有矛盾	Do the closed entries contradict the one recorded as open?
+log	几个班接力干到现在，工单上真正填全的有多少	How many rows have a definite value after the shift handoffs?
+log	检验记录里哪些项目不能直接划掉	Which logged checks still need attention?
+log	那一步留白了还是明确写了断开	Was that line left empty or explicitly marked open?
+log	单看这一栏跟预期一样，跟旁边几行放一起呢	Can a matching entry conflict with other recorded states?
+log	回收的表里同一只接头有几条读数是错的	Which reported values on this connector differ from the design?
+log	有一项之前故意略过了，帮我找出来	Find the check we deliberately skipped earlier.
+log	一共打了几个勾，按没测的继续还是先复核矛盾	Do the completed rows warrant a retest before I continue?
+log	两条记录二选一的话，是哪条不符合原定通断	Which of these two entries differs from the intended state?
+log	拿到班组传来的结果了，哪组要回头再确认	Which group of reported checks needs a repeat?
+log	登记时把这个写成断了，跟标准答案对吗	Does the open I entered agree with the plan?
+log	我需要具体留下了什么值，不用解释操作方法	Which value was actually written on the sheet?
+log	测试人员已经量过的里面有几处超出预期	How many completed checks had unexpected results?
+log	这轮回填看上去都正常，是不是还有没填的	Do the matching entries hide unfinished work?
+log	哪些脚的读数虽然符合但也得跟着重测	Which matching results belong to the group marked for recheck?
+log	用同一次填表里其它几条通路核对一下这条断路	Can the other closed readings be reconciled with this recorded open?
+coverage	装夹方向不变，工装针从这一侧能覆盖哪几个端子	Which terminals are reachable from this fixture side?
+coverage	按现在定的接触面，有哪些脚在外面摸不到	Do any pins fall beyond the chosen probing face?
+coverage	哪些孔在图上存在，但我手动从计划里拿掉了	Which drawn contacts were explicitly excluded from the plan?
+coverage	点不到和人为取消的各有哪些	Distinguish inaccessible sites from the contacts we chose to omit.
+coverage	我关心排除清单，量了多少先放一边	Show the exclusion list regardless of how many tests we have run.
+coverage	本轮把同一个网对上的两个动作合起来算，覆盖了多少组	How many distinct pairs does the plan cover after merging repeated steps?
+coverage	如果在另一面才能碰到，当前方案会不会漏掉这个端子	Is the pad outside the plan because it is on the opposite face?
+coverage	原定的隔离检查里哪些跨网组合没有分配步骤	Which cross-net combinations have no isolation step assigned?
+coverage	全部信号之间两两对照，这张表少排了哪几对	Which possible pairs of signals are absent from the checklist?
+coverage	表头写了全板，实际选了几个网和几个落针位置	How many nets and contact positions did we select for this whole-board check?
+coverage	只有一个可用焊盘的网络在清单上有几条	How many selected nets have only one usable pad?
+coverage	把重复的跨网检查去掉，实际安排了几对	How many different net pairs remain if I drop duplicate isolation checks?
+coverage	这次按计划从下方接触，那几个脚可不可以够到	Are those pins reachable with the planned bottom-side setup?
+coverage	两点间的常规隔离和额外隔离算不算同一对	Do the ordinary and extra isolation checks target the same pair of nets?
+coverage	不看完成状态，计划里哪几种组合没排到	Which combinations did the original schedule leave out?
+coverage	把连接树和全部点对的检查量放一块比比	Compare the planned effort for the tree and a complete pairwise check.
+coverage	被盖住的点去掉以后还有多少可以碰	How many accessible contacts remain after excluding the hidden ones?
+coverage	探针板从元件面能压到这两个位置吗	Does the component-side plan include both contact sites?
+coverage	有几组只做额外对照才排到了隔离	How many net pairs are covered by the extra checks alone?
+coverage	把没落过一针的网也算上，应当覆盖的组合一共几种	Including unreachable nets, how many net pairs are possible in this scope?
+other	从这份测量单推断当时探头下压了几牛	What contact force in newtons was used when taking this reading?
+other	那位工人是不是把表线插在了电流孔	Did the technician put a lead in the current jack by mistake?
+other	从测试值判断一下是不是电表快没电了	Can we infer a low meter battery from these results?
+other	当时量这根线的是哪把表，最后一次计量校准在哪天	Which meter took that reading and when was it calibrated?
+other	能看出这个空项是工位停电还是人先下班了吗	Was the empty row due to a power cut or the operator leaving early?
+other	我想要当值人员的工号用来追溯	What was the staff number of the operator on duty?
+other	有人授权这次跳过不执行吗	Was an exemption authorized for this skipped measurement?
+other	哪位主管同意这条先不测的	Which supervisor cleared the decision to omit this check?
+other	把这处接点往内挪多少距离能避开治具	How far inwards would the pad have to go to avoid the jig?
+other	现有的测针行程够压到板面以下两毫米吗	Does my installed probe have two millimetres of spare travel?
+other	拿这份旧记录能推断当时室温高不高吗	Can you infer the room temperature at the time of the test?
+other	量那两个点时测试人员戴没戴防静电手套	Were antistatic gloves used for this pair?
+other	做线束要用几平方的线，给个能带电流的标准	Which conductor size does this load require?
+other	你替我把新板子的端子顺序改回以前的样子	Change the new pin order back in the design file for me.
+other	供电没切掉，我能直接用蜂鸣档做完吗	Is it safe to use the buzzer with voltage still applied?
+other	按信号间隔帮我算一下跟时钟之间的串扰强度	Could you calculate the crosstalk between these traces?
+other	这些记录能看出用的是哪种材质的探针吗	What is the tip material of the probe used for this log?
+other	因为接头生锈才导致那一笔填反了吗	Did rust on the connector cause that unexpected entry?
+other	帮我找出表上有人代签的证据	Can the sheet prove someone forged a signature?
+other	如果板上还装着继电器应当把哪脚短到地去试	Which relay terminal can I short to ground while the relay is fitted?

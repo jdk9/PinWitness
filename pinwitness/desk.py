@@ -11,7 +11,8 @@ from .native import BoardError
 def selector():
     intent.model()
     model = json.loads(intent.read("intent.json"))
-    patterns = ("UNIT", "ASSEMBLY", "OFF", "ENERGY", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE")
+    patterns = ("UNIT", "ASSEMBLY", "OFF", "ENERGY", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE",
+                "CONNECTED", "NO_PARTS", "INSTALLED")
     return dict(model, samples=intent.samples(), terms=list(intent.table("terms.tsv")),
                 stop=sorted(intent.STOP), focus=intent.FOCUS, ignore=intent.IGNORE,
                 guards={k: getattr(intent,k) for k in patterns}, roles=intent.ROLES,
@@ -44,6 +45,7 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
                 status=verdict[report["status"]], topics={t:v["evidence"] for t,v in views.items()},
                 texts={t:v["text"] for t,v in views.items()},
                 allPads=list(report["pads"]), facts={p["key"]:p for p in facts},
+                reasons={p["key"]:lookup.access_text(p) for p in facts},
                 pointTexts={p["key"]:lookup.describe_point(p) for p in facts},
                 stepTexts={s["id"]:lookup.describe(s) for s in cards})
 
@@ -52,7 +54,8 @@ def data(boards, names, *, public=False):
     return dict(public=public, selector=selector(), scenes={x["name"]:x for x in boards},
                 label=dict(query.TOPICS, other="范围外", step="步骤查询", pin="焊盘查询"),
                 status=lookup.STATUS, kinds=names, access=lookup.ACCESS,
-                forms=lookup.FORMS, numbers=lookup.NUMBERS, dismiss=lookup.DISMISS,
+                forms=lookup.FORMS, signalForms=lookup.SIGNAL_FORMS,
+                numbers=lookup.NUMBERS, dismiss=lookup.DISMISS,
                 value=lookup.VALUE, limit=lookup.LIMIT)
 
 
@@ -65,7 +68,7 @@ def page(config):
                       for key,board in boards.items())
     html = intent.read("desk.html").decode("utf-8")
     values = dict(
-        NAV=('<a href="../index.html">四步验线</a><a href="../models/challenge.html">模型实测</a>'
+        NAV=('<a href="../index.html">四步验线</a><a href="../models/field.html">模型实测</a>'
              if public else "<span>本机生成 · 只读快照</span>"),
         LABEL="选择样板和模拟记录" if public else "当前工程",
         OPTIONS=choices,

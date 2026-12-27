@@ -27,27 +27,73 @@ LIMIT = "仅限断电、未装元件、无外接线的独立裸板。通断预�
 NUMBERS = dict(zip(("零","一","二","三","四","五","六","七","八","九","十",
                     "zero","one","two","three","four","five","six","seven","eight","nine","ten"),
                    [str(n) for n in range(11)] * 2))
+ORDINALS = "first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth"
+NUMBERS.update({w: str(i) for i,w in enumerate(ORDINALS.split("|"), 1)})
+for _i in range(11, 100):
+    _digits = "零一二三四五六七八九"
+    _tens, _ones = divmod(_i,10)
+    NUMBERS[(_digits[_tens] if _tens>1 else "")+"十"+(_digits[_ones] if _ones else "")] = str(_i)
 _REF = r"(?<![a-z0-9_])([a-z]+[0-9]+)(?![0-9])"
-_NUMBER = r"([0-9]+|十|[一二三四五六七八九零]|zero|one|two|three|four|five|six|seven|eight|nine|ten)"
+_NUMBER = (r"([0-9]+|[二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九零]|"
+           r"zero|one|two|three|four|five|six|seven|eight|nine|ten)")
 _EN_PIN = r"(?:pin|terminal|contact|pad)"
 _ZH_PIN = r"(?:号(?:脚|针|引脚|焊盘|管脚)?|脚|针|引脚|焊盘|管脚)"
 # Each pattern captures the designator, first number and optionally a second
 # number. Reverse English forms put the numeral first. The web UI imports these.
 FORMS = (
-    (_REF + r"\s*#\s*" + _NUMBER + r"(?![a-z0-9_])", False),
+    (_REF + r"\s*[#:]\s*" + _NUMBER + r"(?![a-z0-9_])", False),
+    (_REF + r"[.]\s*([0-9]+)\s*[/&、]\s*([0-9]+)(?![a-z0-9_.])", False),
     (_REF + r"\s*的?\s*(?:针脚|管脚|引脚|脚|焊盘)\s*" + _NUMBER +
      r"(?![a-z0-9_])(?:\s*[、,和及与/]\s*(?:针脚|管脚|引脚|脚|焊盘)?\s*" +
      _NUMBER + r"(?![a-z0-9_]))?", False),
-    (_REF + r"\s*的?\s*第?\s*" + _NUMBER + r"\s*(?:(?:" + _ZH_PIN + r")?\s*[、,和及与/]\s*第?\s*" +
+    (_REF + r"\s*的?\s*第?\s*" + _NUMBER + r"\s*(?:(?:" + _ZH_PIN +
+     r")?\s*(?:[、,和及与/]|搭|对|跟|到|连到|连着|接到|碰|配|比|接|至)\s*第?\s*" +
      _NUMBER + r"\s*(?:两[个只]?)?\s*)?" + _ZH_PIN, False),
     (_REF + r"(?:'s)?\s+" + _EN_PIN + r"s?\s*#?\s*" + _NUMBER +
-     r"(?![a-z0-9_])(?:\s*(?:,|and|&)\s*" + _NUMBER + r"(?![a-z0-9_]))?", False),
+     r"(?![a-z0-9_])(?:\s*(?:,|and|&|to|versus|against|with|vs\.?)\s*(?:" +
+     _EN_PIN + r"\s*)?" + _NUMBER + r"(?![a-z0-9_]))?", False),
     (r"(?<![a-z])" + _EN_PIN + r"\s*#?\s*" + _NUMBER + r"\s+(?:of|at|on|for)\s+" +
      _REF + r"(?![a-z0-9_])", True),
     (_REF + r"(?:'s)?\s+" + _NUMBER + r"(?:st|nd|rd|th)\s+" + _EN_PIN + r"(?![a-z])", False),
+    (r"(?<![a-z])" + _EN_PIN + r"s?\s*#?\s*" + _NUMBER + r"\s*(?:and|&|to|/)\s*"
+     r"(?:" + _EN_PIN + r"\s*)?#?\s*" + _NUMBER + r"\s+(?:of|at|on|for)\s+" +
+     _REF + r"(?![a-z0-9_])", True),
+    (_REF + r"(?:'s)?\s+(" + ORDINALS + r")(?:\s+and\s+(" + ORDINALS +
+     r"))?\s+" + _EN_PIN + r"s?(?![a-z])", False),
+    (r"(?<![a-z])(" + ORDINALS + r")(?:\s+and\s+(" + ORDINALS + r"))?\s+" +
+     _EN_PIN + r"s?\s+(?:of|at|on|for)\s+" + _REF + r"(?![a-z0-9_])", True),
     (r"(?<![a-z0-9_])" + _NUMBER + r"(?:st|nd|rd|th)\s+" + _EN_PIN +
      r"\s+(?:of|at|on|for)\s+" + _REF + r"(?![a-z0-9_])", True),
 )
+
+# Only explicit connector + net constructions. Never substitute SDA for DATA,
+# assume a particular supply voltage, or choose between duplicate ground pads.
+_SIGNAL = r"([a-z0-9_+#/-]{1,64})"
+_EN_SIGNAL = (r"(?!(?:a|an|and|or|but|any|which|what|whose|this|that|the|on|to|vs|of|for|"
+              r"with|against|at|other|next|old|new|another|second|each|every|same|one|first|last) +)"
+              + _SIGNAL)
+SIGNAL_FORMS = (
+    (_REF + r"(?:'s)? +" + _EN_SIGNAL + r" +(?:pin|pad|contact|terminal)(?![a-z0-9_])", False),
+    (r"(?<![a-z0-9_])" + _EN_SIGNAL + r" +(?:pin|pad|contact|terminal) +(?:on|of|at) +" +
+     _REF + r"(?![a-z0-9_])", True),
+    (_REF + r" *(?:的|上|上的|那边的)? *" + _SIGNAL + r" *(?:信号)?(?:脚|端子|焊盘|引脚|针)", False),
+    (_REF + r" *@ *" + _SIGNAL + r"(?![a-z0-9_])", False),
+)
+
+
+def signals(words, pool):
+    """Return positions and keys only when exactly one pad carries that net on that connector."""
+    for pattern, reverse in SIGNAL_FORMS:
+        for m in re.finditer(pattern, words, re.I | re.ASCII):
+            ref, net = m.groups()[::-1] if reverse else m.groups()
+            if net.lower() in NUMBERS or re.fullmatch(r"[0-9]+(?:st|nd|rd|th)?",net,re.I):
+                continue
+            matches = [key for key,p in pool.items()
+                       if key.rsplit(".",1)[0].lower()==ref.lower()
+                       and (p["net"] or "").lower()==net.lower()]
+            if len(matches)!=1:
+                raise BoardError(f"{ref} 不能按当前网名 {net} 确定唯一焊盘，请改用明确脚号")
+            yield m.start(), matches[0]
 
 
 def step_id(text):
@@ -94,17 +140,19 @@ def canonical(key, pool):
     return matches[0]
 
 
-def pin_expression(text, pool):
+def pin_expression(text, pool, board=None):
     """A standalone contact expression is a direct lookup. Never discard extra words."""
     raw = unicodedata.normalize("NFKC", text).replace("’", "'")
     if PAD.fullmatch(raw):
         return [canonical(raw, pool)]
     if any(re.fullmatch(pattern, raw, re.I | re.ASCII) for pattern, _ in FORMS):
         return mentioned(raw, pool)
+    if board and any(re.fullmatch(pattern, raw, re.I | re.ASCII) for pattern, _ in SIGNAL_FORMS):
+        return mentioned(raw, board, networks=True)
     return []
 
 
-def mentioned(text, pool, *, aliases=True):
+def mentioned(text, pool, *, aliases=True, networks=False):
     words = references(text) if aliases else unicodedata.normalize("NFKC", text)
     hits = [(m.start(), m[1]) for m in PAD.finditer(words)
             if m[1] in pool or not re.fullmatch(r"[vV][0-9]+\.[0-9]+", m[1])]
@@ -113,15 +161,17 @@ def mentioned(text, pool, *, aliases=True):
             for item in re.finditer(pattern, words, re.I | re.ASCII):
                 groups = item.groups()
                 if reverse:
-                    groups = groups[::-1]
+                    groups = (groups[-1], *groups[:-1])
                 for num in groups[1:]:
                     if num:
                         hits.append((item.start(), groups[0] + "." + NUMBERS.get(num.lower(), num)))
+        if networks:
+            hits.extend(signals(words, pool))
     hits.sort(key=lambda hit:hit[0])
     return list(dict.fromkeys(canonical(key, pool) for _, key in hits))
 
 
-def points(doc, baseline, ids):
+def points(doc, baseline, ids, *, reasons=True):
     """Return only verifiable facts for each pin, including excluded and removed pins."""
     pool = doc["pads"]
     prior = baseline["pins"] if baseline is not None else {}
@@ -144,6 +194,11 @@ def points(doc, baseline, ids):
     summary = doc["plan"]["summary"]
     selected = set(summary["selected"])
     hidden = set(summary["hidden"])
+    omitted = set(doc.get("excluded", ()))
+    if "excluded" not in doc:
+        # A report without the original CLI flags can only imply an exclusion
+        # for hidden pads that would have been reachable on the requested face.
+        omitted.update(k for k in hidden if pool[k]["face"] in ("both",doc["plan"]["face"]))
     for key in names:
         p, old = pool.get(key), prior.get(key)
         if p is None:
@@ -161,11 +216,30 @@ def points(doc, baseline, ids):
         facts.append(dict(key=key, current=ref(doc,p), prior=ref(baseline,old),
                           compared=compared, changes=issues[key], access=state,
                           steps=collection[key]))
+        if reasons:
+            facts[-1]["onFace"] = p["face"] if p else None
+            facts[-1]["excluded"] = key in omitted
+            facts[-1]["wrongFace"] = bool(p and p["face"] not in ("both",doc["plan"]["face"]))
+            if (state == "hidden") != (state in {"accessible","hidden"}
+                                      and (key in omitted or facts[-1]["wrongFace"])):
+                raise BoardError("焊盘的排除条件与计划不符")
     return facts
 
 
 ACCESS = {"accessible":"计划可达", "hidden":"已排除或本面不可达", "filtered":"网络未选中",
           "unassigned":"未分配网络", "missing":"当前板无此焊盘"}
+
+
+def access_text(fact):
+    if "onFace" not in fact or not fact["onFace"]:
+        return ACCESS[fact["access"]]
+    side = {"top":"顶面", "bottom":"底面", "both":"两面"}[fact["onFace"]]
+    why = [] if fact["access"] == "hidden" else [ACCESS[fact["access"]]]
+    if fact["excluded"]:
+        why.append("已排除（--skip 指定）")
+    if fact["wrongFace"]:
+        why.append("不在所选检查面")
+    return side + "焊盘 · " + "，".join(why)
 
 
 def describe_point(fact):
@@ -177,7 +251,32 @@ def describe_point(fact):
     prior = side(fact["prior"]) if fact["compared"] else "无对照或不在锁定范围"
     work = "、".join(fact["steps"]) or "没有对应步骤"
     return (f"{fact['key']}  基准 {prior} → 当前 {side(fact['current'])} · "
-            f"{ACCESS[fact['access']]} · {work}")
+            f"{access_text(fact)} · {work}")
+
+
+def access_groups(doc):
+    """Keep overlapping causes visible. A pad can be excluded and on the opposite face."""
+    plan = doc["plan"]
+    pads = doc["pads"]
+    hidden = set(plan["summary"]["hidden"])
+    wrong = {k for k in hidden if pads[k]["face"] not in ("both",plan["face"])}
+    skipped = hidden.intersection(doc["excluded"]) if "excluded" in doc else hidden-wrong
+    if skipped|wrong != hidden:
+        raise BoardError("无法从排除项与检查面复核不可达焊盘")
+    return dict(excluded=sorted(skipped),wrongFace=sorted(wrong),
+                unassigned=sorted(k for k,p in pads.items() if not p["net"]))
+
+
+def describe_access(groups):
+    lines = []
+    for key,title in (("excluded","参数排除"),("wrongFace","不在所选检查面"),("unassigned","全板未分配网络")):
+        pads=groups[key]
+        if pads:
+            suffix = " … 完整清单见 --json 的 accessGroups" if len(pads)>20 else ""
+            lines.append(f"{title} {len(pads)} 点　"+"、".join(pads[:20])+suffix)
+    if set(groups["excluded"]).intersection(groups["wrongFace"]):
+        lines.append("有些焊盘同时符合两种排除条件，统计可达点时只减一次。")
+    return lines
 
 
 def by_pin(doc, facts):
@@ -192,7 +291,7 @@ def by_pin(doc, facts):
 def requested(text, doc, *, aliases=True):
     """Resolve explicit steps, one pad or a unique pair of numbered pads in either order."""
     words = references(text) if aliases else unicodedata.normalize("NFKC", text)
-    pads = mentioned(text, doc["pads"], aliases=aliases)
+    pads = mentioned(text, doc["pads"], aliases=aliases, networks=aliases)
     steps = (steps_in(words, doc["pads"], pads) if aliases
              else list(dict.fromkeys(x.upper() for x in STEP.findall(words))))
     if len(pads) == 1 and not steps:
@@ -257,13 +356,44 @@ def describe(card):
             f"{STATUS[card['result']]}{warn}")
 
 
+def shared_contact(rows):
+    """Find a physical contact shared by every requested step, never merely a shared net."""
+    if len(rows) < 2:
+        return None
+    joint = {p["key"] for p in rows[0]["pins"]}
+    for row in rows[1:]:
+        joint.intersection_update(p["key"] for p in row["pins"])
+    if len(joint) != 1:
+        return dict(fixed=None, sequence=[])
+    key, = joint
+    sequence = []
+    for row in rows:
+        other, = [p["key"] for p in row["pins"] if p["key"] != key]
+        sequence.append(dict(id=row["id"], other=other, expected=row["expected"]))
+    return dict(fixed=key, sequence=sequence)
+
+
+def describe_shared(joint):
+    if not joint["fixed"]:
+        return "这几步没有唯一的公共焊盘。请按各步的两个实际脚号复核。"
+    sequence = " → ".join(f"{s['other']}（{s['id']} 应{VALUE[s['expected']]}）"
+                          for s in joint["sequence"][:12])
+    if len(joint["sequence"])>12:
+        sequence += " …"
+    return f"公共焊盘 {joint['fixed']}。按所列顺序，另一端依次为 {sequence}。"
+
+
 def exact(doc, rows):
     lines = [f"{doc['name']} · {doc['plan']['face']} · 计划 {doc['plan']['id'][:12]}", LIMIT]
+    joint = shared_contact(rows)
+    if joint:
+        lines.append(describe_shared(joint))
     lines.extend(map(describe, rows))
     lines.extend("提示  " + n for n in doc["notes"])
     lines.append("单步查询不能代替整份记录的审核，不能证明实板质量。")
+    extra = {"joint":joint} if joint else {}
     return dict(topic="step", status=doc["status"], plan=doc["plan"]["id"], board=doc["digest"],
-                baseline=doc["baseline"], evidence=rows, text="\n".join(lines))
+                baseline=doc["baseline"], evidence=rows, text="\n".join(lines), **extra)
 
 
 def coverage(doc):

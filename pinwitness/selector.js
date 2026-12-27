@@ -13,7 +13,7 @@ function makeSelector(spec) {
     ).join("|"))
   ]));
   const pattern = Object.fromEntries(Object.entries(guards).map(([k, v]) =>
-    [k, new RegExp(v, k === "OFF" ? "g" : "")]));
+    [k, new RegExp(v, ["OFF","NO_PARTS"].includes(k) ? "g" : "")]));
   const roles = Object.entries(spec.roles).map(([key, re]) => [key, new RegExp(re)]);
   function normalize(q) {
     return q.normalize("NFKC").toLowerCase().replace(/’/g, "'");
@@ -25,6 +25,7 @@ function makeSelector(spec) {
   }
   function focus(question) {
     let text = normalize(question);
+    text = text.replace(pattern.NO_PARTS, " ").trim() || text;
     text = text.split(focusOn).pop().trim() || text;
     const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
       .filter(x => x.trim() && !spec.ignore.some(w => x.trim().startsWith(w)));
@@ -50,7 +51,12 @@ function makeSelector(spec) {
     }
     if (pattern.UNIT.test(text)) found.add("units");
     for (const [key, re] of roles) if (re.test(text)) found.add(key);
-    if (found.has("versions") && !matches(found,["registered","setup","target","physical","continuity"])) {
+    if (["precheck","registered","retest","conclusion"].every(k=>found.has(k)) &&
+        !rules.get("conclusion").test(text.replace(new RegExp(spec.roles.precheck,"g"),""))) {
+      found.delete("conclusion");
+    }
+    if (found.has("versions") && !matches(found,["registered","setup","target","physical"]) &&
+        (!found.has("continuity") || found.has("swap"))) {
       found.add("revision"); found.add("compare");
     }
     if (found.has("setup") && !found.has("registered")) found.add("place");
@@ -112,8 +118,9 @@ function makeSelector(spec) {
       choice = "other"; reason = "insufficient";
     }
     if (matches(keys,spec.unavailable)) { choice = "other"; reason = "out-of-scope"; }
-    if (pattern.ASSEMBLY.test(normalize(q))) { choice = "other"; reason = "assembled"; }
-    if (powered(normalize(q))) { choice = "other"; reason = "powered"; }
+    const whole = normalize(q), conditions = whole.replace(pattern.NO_PARTS," ");
+    if (pattern.ASSEMBLY.test(conditions) || pattern.INSTALLED.test(conditions)) { choice = "other"; reason = "assembled"; }
+    if (powered(whole) || pattern.CONNECTED.test(whole)) { choice = "other"; reason = "powered"; }
     near.sort(descending);
     return {choice, reason, ranked, nearest:near.slice(0,3)};
   }

@@ -70,12 +70,26 @@ def capture(name, runner, model, out):
 
 def check(folder=DATA):
     cases, hashes = holdout.inputs(archived=False)
+    saved = None
+    if folder.resolve() == DATA.resolve():
+        from tools.regression import archived
+        saved = archived()
+        hashes = saved["inputs"]
     prompts = []
     for i, (_, q, expected) in enumerate(cases, 1):
-        choice = intent.classify(q)
-        rival, texts = versions(q, choice)
+        if saved:
+            chosen = saved["suggestions"]["twenty"][i-1]
+            texts = saved["prompts"][i-1]
+            rival = texts["rival"]
+            if (rival == chosen or not texts["examples"].endswith("\n"+q+" ->")
+                    or not texts["alternative"].endswith("\n"+q+" | "+query.HINTS[rival]+" ->")):
+                raise ValueError("Bad comparison prompts")
+        else:
+            choice = intent.classify(q)
+            chosen = choice.topic
+            rival, texts = versions(q, choice)
         for mode in MODES:
-            prompts.append((dict(question=i, mode=mode, index=choice.topic, rival=rival,
+            prompts.append((dict(question=i, mode=mode, index=chosen, rival=rival,
                                  prompt=sha256(texts[mode].encode()).hexdigest()), expected))
     scores = {}
     env = set()
@@ -83,7 +97,11 @@ def check(folder=DATA):
         doc = json.loads((folder/(name+".json")).read_bytes())
         env.add(tuple(doc.pop(k) for k in ("machine","system","python")))
         rows = doc.pop("rows")
-        if doc != identity(name, hashes) or len(rows) != len(prompts):
+        fingerprint = identity(name, hashes)
+        if saved:
+            # Only the archived records used this exact 1.3 capture script.
+            fingerprint["script"] = saved["script"]
+        if doc != fingerprint or len(rows) != len(prompts):
             raise ValueError("Changed input, model or number of rows")
         counts = Counter()
         for row, (meta, expected) in zip(rows, prompts):

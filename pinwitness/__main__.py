@@ -71,6 +71,10 @@ def parser():
     route.add_argument("--question", help="内置分类器可直接提问，另可同时指定 --runner 和 --model")
     ask.add_argument("--runner", type=Path, help="受信任的本地 llama-completion 可执行文件")
     ask.add_argument("--model", type=Path, help="本地 GGUF 文件")
+    ask.add_argument("--no-hint", action="store_true",
+                     help="外部模型只看问题和按相似度检索的例句，不告知内置分类器的选择")
+    ask.add_argument("--trace-choice", action="store_true",
+                     help="按自然语言选题后，在查询具体证据前将选题记录写入标准错误流")
     ask.add_argument("--log", type=Path, help="同一计划导出的测量记录")
     ask.add_argument("--explain", action="store_true", help="附加待测编号、网名或内置分类器选择依据")
     ask.add_argument("--json", action="store_true", help="以 JSON 输出主题和证据")
@@ -134,6 +138,9 @@ def execute(args):
                     skip=args.skip,nets=args.net,diagnose=args.diagnose)
     if args.cmd in ("ask", "desk"):
         from .query import respond
+        # Metadata for the lookup only. Keep the existing plan and readings
+        # compatible even if a skipped site also lies on the opposite face.
+        result["excluded"] = sorted(set(args.skip))
         log = jsonfile(args.log) if args.log else None
         readings = audit_readings(result["plan"], log, True) if args.log else None
         recorded = log["results"] if args.log else None

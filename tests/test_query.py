@@ -143,6 +143,34 @@ class QueryCLI(Workspace):
         self.process.assert_called_once()
         self.assertFalse(Path(self.process.call_args.kwargs["cwd"]).exists())
 
+    def test_no_hint_uses_only_neighbors_and_preserves_raw_output(self):
+        from dataclasses import replace
+        from pinwitness import query, intent
+        text = "Which pads should be touched?"
+        choice = intent.classify(text)
+        altered = replace(choice, topic="other", reason="out-of-scope", scores=())
+        plain = query.prompt(text, choice, no_hint=True)
+        self.assertEqual(plain, query.prompt(text, altered, no_hint=True))
+        self.assertNotIn(" | ", plain)
+        self.assertTrue(plain.endswith(text + " ->"))
+        self.assertEqual(plain.splitlines()[1:-1],
+                         [f"{q} -> {tag}" for _,q,tag in choice.neighbors[:7][::-1]])
+        self.assertLess(len(plain.encode()), 2021)
+        def inspect(cmd, **opts):
+            actual = Path(cmd[cmd.index("-f")+1]).read_text("utf-8")
+            self.assertEqual(actual, plain)
+            return subprocess.CompletedProcess(cmd, 0, b" changes\n", b"")
+        self.process.side_effect = inspect
+        doc = json.loads(self.cli("ask", *AB, "--question", text, *self.model_args(),
+                                  "--json", "--explain", "--no-hint"))
+        self.assertIsNone(doc["route"]["modelHint"])
+        self.assertEqual(doc["route"]["modelPrompt"], plain)
+        self.assertEqual(doc["raw"], " changes\n")
+        self.assertEqual(doc["disagreement"],dict(index="probes", model="changes"))
+        self.process.assert_called_once()
+        for params in (("--question",text), ("--topic","log"), ("--step","P012"), ("--pin","J5.4")):
+            self.cli("ask", *AB, *params, "--no-hint", code=2)
+
     def test_explicit_other_refuses_with_raw_label_and_null_evidence(self):
         args = ("ask", *AB, "--question", "How much does it cost?", *self.model_args())
         self.process.side_effect = None

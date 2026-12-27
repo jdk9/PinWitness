@@ -5,6 +5,7 @@ import os
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 from .native import BoardError
@@ -32,17 +33,26 @@ def examples(choice):
     return list(reversed(support + contrast))
 
 
-def prompt(question, choice):
+def neutral_examples(neighbors):
+    """The closest seven in the request's language. Nearest last, no class quotas or scores."""
+    return [(text, tag) for _, text, tag in neighbors[:7][::-1]]
+
+
+def prompt(question, choice, *, no_hint=False):
     lines = ["Choose a topic using the request and relevant evidence."]
-    lines.extend(f"{text} | {HINTS[tag]} -> {tag}" for text, tag in examples(choice))
-    lines.append(f"{question.strip()} | {HINTS[choice.topic]} ->")
+    if no_hint:
+        lines.extend(f"{text} -> {tag}" for text, tag in neutral_examples(choice.neighbors))
+        lines.append(f"{question.strip()} ->")
+    else:
+        lines.extend(f"{text} | {HINTS[tag]} -> {tag}" for text, tag in examples(choice))
+        lines.append(f"{question.strip()} | {HINTS[choice.topic]} ->")
     request = "\n".join(lines)
     if len(request.encode("utf-8")) > 2020:
         raise BoardError("问题过长，请缩短或直接指定 --topic")
     return request
 
 
-def run_model(question, runner, model, choice):
+def run_model(question, runner, model, choice, *, no_hint=False):
     """Run one trusted local binary with no report, board, log or shell arguments."""
     if not runner or runner.name not in ("llama-completion", "llama-completion.exe") or not runner.is_file():
         raise BoardError("请用 --runner 指定本地 llama-completion 程序")
@@ -53,7 +63,7 @@ def run_model(question, runner, model, choice):
     with tempfile.TemporaryDirectory(prefix="pw-query-") as folder:
         env.update(HOME=folder, USERPROFILE=folder, TMPDIR=folder, TEMP=folder, TMP=folder)
         request = Path(folder) / "question.txt"
-        request.write_bytes(prompt(question, choice).encode("utf-8"))
+        request.write_bytes(prompt(question, choice, no_hint=no_hint).encode("utf-8"))
         cmd = [str(runner.resolve()), "-m", str(model.resolve()), *FLAGS, "-f", str(request)]
         try:
             proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True,
@@ -65,7 +75,7 @@ def run_model(question, runner, model, choice):
     return proc.stdout.decode("utf-8")
 
 
-def choose(topic, question, runner, model):
+def choose(topic, question, runner, model, *, no_hint=False):
     if topic:
         if runner or model:
             raise BoardError("--topic 无需模型。使用模型时改用 --question")
@@ -76,7 +86,7 @@ def choose(topic, question, runner, model):
     choice = intent.classify(question)
     if not runner and not model:
         return choice.topic, None, choice
-    raw = run_model(question, runner, model, choice)
+    raw = run_model(question, runner, model, choice, no_hint=no_hint)
     label = raw.strip()
     if label != "other" and label not in TOPICS:
         raise BoardError("未识别到可查的主题。请用 --topic 指定 " + " / ".join(TOPICS))
@@ -182,12 +192,16 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
     """Resolve the requested view. A failed external run cannot silently become a local win."""
     pins = args.pin
     exact = args.step
+    if args.no_hint and not (args.question and args.runner and args.model):
+        raise BoardError("--no-hint 需要同时指定 --question、--runner 和 --model")
+    if args.trace_choice and not args.question:
+        raise BoardError("--trace-choice 只用于 --question 选题，直接按编号查询无需选题")
     if args.question and not args.model and not args.runner:
         raw = intent.validate(args.question)
         pool = set(result["pads"])
         if baseline:
             pool.update(baseline["pins"])
-        pins = lookup.pin_expression(raw, pool)
+        pins = lookup.pin_expression(raw, pool, result["pads"])
         if not pins and lookup.STEP_WORD.fullmatch(intent.normalize(raw)):
             exact = lookup.steps_in(intent.normalize(raw), result["pads"], ())
     if pins:
@@ -203,7 +217,13 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         reply = lookup.exact(result, rows)
         print(json.dumps(reply, ensure_ascii=False) if args.json else reply["text"])
         return 0
-    topic, raw, choice = choose(args.topic, args.question, args.runner, args.model)
+    topic, raw, choice = choose(args.topic, args.question, args.runner, args.model, no_hint=args.no_hint)
+    # Log the decision before resolving an identifier. Never copy the question,
+    # board data, local paths or the log into this optional record.
+    if args.trace_choice:
+        trace = dict(schema="pinwitness/choice-1",index=choice.topic,reason=choice.reason,
+                     raw=raw,hint=HINTS[choice.topic] if raw and not args.no_hint else None)
+        print(json.dumps(trace,ensure_ascii=True,separators=(",",":")),file=sys.stderr,flush=True)
     conflict = choice is not None and choice.topic != topic
     blocked = conflict and choice.topic == "other"
     refused = topic == "other" or blocked
@@ -224,7 +244,8 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
             pool = set(result["pads"])
             if baseline and topic == "changes":
                 pool.update(baseline["pins"])
-            pads = lookup.mentioned(args.question, pool)
+            pads = (lookup.mentioned(args.question, result["pads"], networks=True)
+                    if topic == "coverage" else lookup.mentioned(args.question, pool))
             if pads:
                 reply["pins"] = lookup.points(result, baseline, pads)
     if raw is not None:
@@ -234,7 +255,8 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
     if args.explain and choice:
         reply["route"] = choice.explanation()
         if raw is not None:
-            reply["route"]["modelHint"] = HINTS[choice.topic]
+            reply["route"]["modelHint"] = None if args.no_hint else HINTS[choice.topic]
+            reply["route"]["modelPrompt"] = prompt(args.question, choice, no_hint=args.no_hint)
     if refused:
         if args.json:
             print(json.dumps(reply, ensure_ascii=False))
@@ -255,9 +277,15 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         if topic == "coverage":
             reply["scope"] = lookup.coverage(result)
             lines.insert(0,lookup.describe_coverage(reply["scope"]))
+            reply["accessGroups"] = lookup.access_groups(result)
+            lines = lookup.describe_access(reply["accessGroups"]) + lines
         if "pins" in reply:
             lines = [*map(lookup.describe_point, reply["pins"]), *lines]
         if "detail" in reply:
+            joint = lookup.shared_contact(rows) if topic == "probes" else None
+            if joint:
+                reply["joint"] = joint
+                lines.insert(0,lookup.describe_shared(joint))
             lines = [lookup.LIMIT, *map(lookup.describe, rows), *lines]
         if conflict:
             lines.insert(0, f"选题有分歧。模型选择 {topic}，内置分类器建议 {choice.topic}。请核对主题。")
@@ -265,7 +293,8 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
             sample = choice.neighbors[0][1]
             lines.append(f"内置模型建议 {choice.topic} · 相近例句「{sample}」")
             if raw is not None:
-                lines.append(f"外部模型收到的证据提示「{HINTS[choice.topic]}」· 原始选择 {topic}")
+                hint = "未给外部模型类别提示" if args.no_hint else f"外部模型收到的证据提示「{HINTS[choice.topic]}」"
+                lines.append(f"{hint} · 原始选择 {topic}")
         if lines:
             reply["guide"] = lines
     if args.json:

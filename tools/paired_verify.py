@@ -53,7 +53,8 @@ def inputs():
 
 
 def verify_answer(who, expected, row, output, views, local=None, builtin=False, *,
-                  validate=fixtures.valid, guide_fn=query.guide, details=None, progress=None, pins=(), scope=None):
+                  validate=fixtures.valid, guide_fn=query.guide, details=None, progress=None, pins=(), scope=None,
+                  cover_pins=(), joint=None, access_groups=None):
     """Grade the literal selection. Never credit a wrong raw answer caught by the guard."""
     error = row["error"]
     if error:
@@ -95,6 +96,12 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
                 if reply.pop("scope", None) != scope:
                     raise ValueError(f"{who}: wrong isolation scope or missing pairs")
                 guide.insert(0,lookup.describe_coverage(scope))
+                if access_groups is not None:
+                    if reply.pop("accessGroups",None)!=access_groups:
+                        raise ValueError(f"{who}: wrong exclusion reasons")
+                    guide = lookup.describe_access(access_groups) + guide
+            if cover_pins and selected == "coverage":
+                pins = cover_pins
             if selected in ("changes", "coverage") and pins:
                 from pinwitness import lookup
                 if reply.pop("pins", None) != pins:
@@ -104,6 +111,10 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
                 if reply.pop("detail", None) != details:
                     raise ValueError(f"{who}: wrong point pair or reading")
                 from pinwitness import lookup
+                if joint is not None and selected=="probes":
+                    if reply.pop("joint",None)!=joint:
+                        raise ValueError(f"{who}: wrong shared contact")
+                    guide.insert(0,lookup.describe_shared(joint))
                 guide = [lookup.LIMIT, *map(lookup.describe, details), *guide]
             if conflict:
                 guide.insert(0, f"选题有分歧。模型选择 {chosen}，内置分类器建议 {local}。请核对主题。")

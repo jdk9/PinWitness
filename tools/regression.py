@@ -13,6 +13,7 @@ from tools import holdout, model_check, paired_verify
 
 DATA = ROOT / "docs/evidence/regression"
 RECORDS = "0b53f2b2491064e8896948467d6ab2779c5a4ba6eabc8f37a4b43abe8e586b86"
+REPLAY = "66e08aa348dc4b83eef57961d390cf71ca61f4587c9ea7cdba5baa51cf29d441"
 
 
 def check_records():
@@ -26,10 +27,29 @@ def check_records():
         raise ValueError("An original answer or control run changed")
 
 
+def archived():
+    """v1.3 suggested labels and exact control prompts, captured before the next refit."""
+    check_records()
+    path = DATA / "replay.json"
+    if model_check.sha(path) != REPLAY:
+        raise ValueError("The 1.3 reproduction inputs changed")
+    doc = json.loads(path.read_bytes())
+    cases, _ = holdout.inputs()
+    if (doc["inputs"]["questions.json"] != holdout.FROZEN or len(cases) != len(doc["prompts"])
+            or len(doc["suggestions"]["ten"]) != len(model_check.CASES)
+            or len(doc["suggestions"]["twenty"]) != len(cases)):
+        raise ValueError("Wrong regression questions or count")
+    for path, digest in doc["inputs"].items():
+        if path.startswith(("examples/", "tools/")) and model_check.sha(ROOT / path) != digest:
+            raise ValueError("A regression fixture changed")
+    return doc
+
+
 def check(folder=DATA):
-    if folder.resolve() == DATA.resolve():
-        check_records()
+    saved = archived() if folder.resolve() == DATA.resolve() else None
     cases, current = holdout.inputs(archived=False)
+    if saved:
+        current = saved["inputs"]
     _, historic = holdout.inputs()
     views = holdout.direct_views()
     tables = {}
@@ -46,7 +66,8 @@ def check(folder=DATA):
                 expect = hashes.copy()
                 if key == "ten":
                     del expect["questions.json"]
-                holdout.verify(model, doc, records, expect, views)
+                hints = saved["suggestions"][key] if saved and hashes is current else None
+                holdout.verify(model, doc, records, expect, views, suggestions=hints)
             counts = Counter()
             for i, (before,after) in enumerate(zip(*(d["results"] for d in docs))):
                 a,b = before["passed"],after["passed"]

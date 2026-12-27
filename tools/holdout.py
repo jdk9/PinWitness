@@ -40,12 +40,40 @@ def direct_views():
     return views
 
 
-def verify(name, doc, cases, hashes, views):
+def current_options(views):
+    """Provide fresh pin and step checks for a new run, independent of archived 1.3 outputs."""
+    from pinwitness import analysis, native, lookup, query
+    from pinwitness.__main__ import audit_readings
+    board = native.load(ROOT / original.B)
+    base = analysis.freeze(native.load(ROOT / original.A))
+    report = analysis.report(board,base,diagnose=True)
+    log = json.loads((ROOT / original.LOG).read_bytes())
+    audit = audit_readings(report["plan"],log,True)
+    if audit != views["log"][1]["evidence"]:
+        raise ValueError("The direct log differs from the supplied record")
+    def options(question, selected):
+        opts = dict(guide_fn=query.details,progress=lookup.progress(audit,log["results"]),
+                    scope=lookup.coverage(report),access_groups=lookup.access_groups(report))
+        if selected in ("probes","log"):
+            ids = lookup.requested(question, report)
+            details = lookup.cards(report,ids,audit,log["results"])
+            opts.update(details=details,joint=lookup.shared_contact(details))
+        elif selected in ("coverage","changes"):
+            keys = lookup.mentioned(question,report["pads"],networks=selected=="coverage")
+            opts.update(pins=lookup.points(report,base,keys))
+        return opts
+    return options
+
+
+def verify(name, doc, cases, hashes, views, *, suggestions=None):
     current = "pinwitness/intent.json" in hashes
     if current:
         if str(ROOT) not in sys.path:
             sys.path.insert(0, str(ROOT))
         from pinwitness import intent, query
+        if suggestions is None:
+            from tools import paired_verify
+            fresh = current_options(views)
     rows = doc["results"]
     if doc["inputs"] != hashes or doc["model"] != original.MODELS[name] or len(rows) != len(cases):
         raise ValueError(f"{name}: mismatched source, model or count")
@@ -62,10 +90,18 @@ def verify(name, doc, cases, hashes, views):
         # Check the actual returned view even when the selection was wrong.
         selected = chosen
         if current:
-            index = intent.classify(case[1]).topic
+            index = intent.classify(case[1]).topic if suggestions is None else suggestions[i-1]
             conflict = index != chosen
             if index == "other":
                 selected = "other"
+            if suggestions is None:
+                result = paired_verify.verify_answer(f"{name} Q{i}", expected, dict(exit=row["exit"],error=None),
+                    json.dumps(output), views, index, **fresh(case[1],selected))
+                if result.passed is not row["passed"] or original.score(case,row) is not result.passed:
+                    raise ValueError(f"{name} Q{i}: score mismatch")
+                if result.passed:
+                    counts.update([lang,expected,"total"])
+                continue
             disagreement = dict(index=index, model=chosen) if conflict else None
             if reply.pop("disagreement", None) != disagreement:
                 raise ValueError(f"{name} Q{i}: disagreement differs")
