@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>板证 · 第四轮 · 不给模型提示，能找到哪一步？</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#006953;--ink:#122f2b;--muted:#48665e;--bg:#f4f5ed;--line:#cedad3;--red:#992f14}
+body{margin:0 auto;max-width:1250px;padding:0 clamp(15px,4vw,55px) 30px;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+input,select,button{background:white;border:1px solid #bacfc2;border-radius:8px;font:inherit;color:var(--ink);padding:7px 10px;min-width:0;max-width:100%}
+button,select,summary{cursor:pointer}button{font-weight:620}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){background:#def3e6}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c7790d;outline-offset:3px}
+nav,.navlinks,.foot,.between,.legend,.row,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav,.foot,.between{justify-content:space-between}
+nav{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}.navlinks{gap:12px 20px}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}.brand{text-decoration:none;font-weight:750;color:var(--ink);font-size:18px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.8vw,47px);line-height:1.26;letter-spacing:-.04em}
+h2{font-size:23px;line-height:1.36}h3{font-size:17px;margin-bottom:8px}
+header{padding:24px 0 18px}.cap{color:var(--green);font-size:14px;font-weight:700;margin-bottom:7px}.sub{margin-top:9px;max-width:86ch;color:var(--muted)}
+.box{border:1px solid var(--line);background:white;border-radius:15px;padding:20px;min-width:0}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+details{margin-top:10px}summary{font-size:15px;color:var(--green);font-weight:650}
+.note{color:var(--muted);font-size:14px;margin-top:10px}.hint{background:#edf4ed;padding:10px 13px;margin-top:12px;border-radius:9px;font-size:14px}
+.mono,pre,code,.brand,.digits{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+#replay{margin-top:20px;scroll-margin:16px}.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+label{color:var(--muted);font-size:13px;display:grid;gap:4px}select{font-size:15px}
+.search{margin-top:12px;gap:10px;display:flex;align-items:end}.search label{flex:1;min-width:0}input{font-size:16px;width:100%}
+.deck{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.8fr);gap:17px;margin-top:16px}
+#questions{max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:6px 8px 8px 5px;overscroll-behavior:contain}
+#questions button{font-size:14px;text-align:left;font-weight:500;border-radius:10px;padding:10px 11px;border-color:#d9e6de;flex-shrink:0}
+#questions button .q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+button[aria-current="true"],#questions button[aria-current="true"]:hover{background:#e1f6ea;border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
+#questions small{display:block;color:var(--green);margin-bottom:4px}.meta span{background:#e9f1e9;padding:3px 8px;font-size:13px;border-radius:5px}
+#current,#results{min-width:0}#question{font-size:clamp(19px,2.4vw,25px);margin:13px 0;line-height:1.4}
+.model details{grid-column:1/-1;margin:0 0 8px}.model summary{font-size:13px}.model small{color:var(--muted)}
+pre{white-space:pre-wrap;word-break:break-all;font-size:12px;padding:12px;background:#f4f7f2;border-radius:8px;max-height:290px;overflow:auto}
+[hidden]{display:none!important}.foot{margin-top:17px;padding:15px 0;border-top:1px solid var(--line);font-size:14px}
+:focus-visible{outline:3px solid #1963b3;outline-offset:3px}
+h3{font-size:16px}.jump{white-space:nowrap}.accent{color:var(--green)}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.panel{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:16px 0}.panel>*{min-width:0}
+.charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;background:#103e36;color:#fff;overflow:hidden}
+.charts>div{padding:22px 25px;border-right:1px solid #3d5d55}.charts>div:last-child{background:#004e3e;border:0}
+.charts b{font-size:clamp(29px,4vw,42px);line-height:1.25;font-variant-numeric:tabular-nums}
+.charts span{display:block;color:#d0e6dc;font-size:14px}
+.charts h3{font-size:15px;color:#e3f1e7;margin-bottom:8px;font-weight:550}
+.meter{height:6px;border-radius:8px;overflow:hidden;background:#47675f;margin:9px 0}.meter i{display:block;height:100%;background:#eef5e8}
+.charts>div:nth-child(3) i{background:#ffd78c}.charts>div:last-child i{background:#82fad0}
+.charts>div:nth-child(3) b{color:#ffd78c}.charts>div:last-child b{color:#82fad0}
+.scroll{overflow-x:auto}.scroll table{min-width:475px}table small{display:block;color:var(--green);font-size:13px}
+td,th{text-align:right;white-space:nowrap}th:first-child{text-align:left}.scroll tr:nth-last-child(2){background:#eef4e9;font-weight:700}
+.guide{font-size:15px;color:#36574d}.guide p+p{margin-top:12px}.guide b{color:var(--green)}
+.summary{background:#edf3ed;border-radius:10px;padding:13px;margin-top:10px;font-size:14px}
+#narrative{background:#fff6e4;border:1px solid #f0d7a7;border-radius:9px;color:#693e19;padding:9px 13px;margin:12px 0 14px;font-size:14px}
+.scoregrid{display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:8px;align-items:center}
+#results>section{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+#results details{margin:6px 0}#results details summary{font-size:14px}
+#results p{margin-top:8px}#results pre{font-size:12px;line-height:1.55}
+.ok{color:#00684a}.bad{color:var(--red)}.strong{font-weight:720}.mono{font-size:12px}
+.code{color:var(--muted);font-size:12px;font-family:ui-monospace,monospace}
+#questions{max-height:685px}.scoregrid span{min-width:0}#current{min-width:0}#current a{display:inline-block;margin-top:12px}
+.filters{grid-template-columns:1.25fr 1.28fr 1fr 1fr 1fr 1.2fr}.search label{max-width:680px}
+#metric{min-width:148px}.search{flex-wrap:wrap}
+#count{font-size:14px;line-height:1.65;min-height:23px;color:var(--green);margin-top:12px}
+#meta{gap:5px}.foot{font-size:14px;margin-top:20px}
+@media(max-width:1000px){.panel{grid-template-columns:1fr}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.charts>div{padding:20px 16px}}
+@media(max-width:755px){.deck{grid-template-columns:1fr}.charts{grid-template-columns:1fr 1fr}#questions{max-height:184px}.charts>div{border:1px solid #3d5d55}.scoregrid{grid-template-columns:1.08fr 1fr 1fr}}
+@media(max-width:510px){.box{padding:13px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.search label{flex:1 1 100%}.navlinks{font-size:13px}.charts>div{padding:15px 14px}.charts h3{font-size:14px}.charts span{font-size:13px}.scoregrid{gap:6px;font-size:13px}input,select{font-size:16px}.row{gap:5px}}
+</style>
+<body>
+<nav><a href="../index.html" class="brand">板证 PinWitness</a><div class="navlinks"><a href="../ask/index.html">自己问一句</a><a href="field.html">第三轮 100 题</a><a href="#replay" class="jump">直接看答卷 ↓</a></div></nav>
+<main>
+<header><p class="cap">第四轮新题　/　三个工程场景　/　中英文各半</p><h1>不给类别提示，还能找对证据吗？</h1>
+<p class="sub">同一批 @@N@@ 个新问题，五款本地语言模型各跑四种方案，共 @@TOTAL@@ 次首答尝试。可比成绩检查原始选择和证据，严格成绩再核对指定的脚号、步骤和附加要求。</p></header>
+<section aria-label="四种方案的可比通过率" class="charts">@@SCORES@@</section>
+<div class="panel">
+<section class="box"><h2>哪个模型答对了？</h2>
+<p class="note">每格上行是可比成绩，下行是严格成绩。1.1 缺少定位字段，严格成绩留空。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的五模型成绩">
+<table><thead><tr><th>本地模型</th><th>1.1</th><th>1.3</th><th>1.4 无提示</th><th>1.4 有提示</th></tr></thead>
+<tbody>@@TABLE@@</tbody></table></div>
+<p class="note">每款模型重复回答同样的 @@N@@ 题。五款合计只加总答卷。仅内置一行单独计分。</p></section>
+<section class="box guide"><h2>怎么读这些结果</h2>
+<p class="note"><b>无提示</b>给模型看的只有问题、任务说明和检索到的七个已标注例句。相似度决定顺序，当前问题的预测类别不写入提示。</p>
+<p><b>有提示</b>使用六个针对性例句和内置分类器的选题建议。两种方案都保留模型原始选择，程序拦下错误选择也计失败。</p>
+<p><b>仅内置</b>可在问答页直接使用。1.4 严格通过 @@INDEX@@。只使用浏览器内置的脚本，不会下载五款模型或发送问题。</p>
+<p class="note"><b>已知表述问题</b>　总线样板的 22 步都已填报。第 22、40、61、86、101、113、125、146 题的旧版范围提示误称计划中有未测项目。归档保留当时输出与计分。点「交给本机」会使用当前版本，回答可能不同。</p>
+<details><summary>命题范围与离线复核</summary>
+<p class="note">另一位 AI 助手根据三份设计与模拟记录独立出题，程序和规则先固定。共 @@HITS@@ 题预先指定了完整目标。多给一个、少给一个都算错。附加题另查物理共用端点、排除原因或明确的拒答理由。</p>
+<p class="note">这里比较的是完整查询流程，例句和提示都在改变。不同模型可能一起选错。没有实际制板或真人测评。不能用这些成绩推断现场合格率。</p>
+<p class="note">在完整源码目录执行 <code>python3 -B -I tools/transfer_verify.py --misses</code>。试验使用 llama.cpp b13723 和双线程 CPU，温度 0。</p>
+<div id="fingerprints" class="code"></div></details></section>
+</div>
+<section id="replay" class="box">
+<div class="between"><h2>看首答，也看错在哪里</h2><a href="../ask/index.html">用本机问答页试试 ↗</a></div>
+<div class="filters">
+<label>左侧对照<select id="pair"><option value="plain">1.4 无提示</option><option value="prior">1.3 有提示</option><option value="baseline">1.1 固定例句</option></select></label>
+<label>模型<select id="model"><option value="">五款合计</option></select></label>
+<label>语言<select id="lang"><option value="">中英文</option></select></label>
+<label>场景<select id="scene"><option value="">所有场景</option></select></label>
+<label>意图<select id="goal"><option value="">所有意图</option></select></label>
+<label>看哪类题<select id="mode">
+<option value="">全部问题</option><option value="miss">右侧未通过</option>
+<option value="fixed">右侧改对</option><option value="lost">右侧退步</option>
+<option value="both">两边都对</option><option value="neither">两边都错</option>
+<option value="moved">原始选择改变</option><option value="conflict">模型与建议不一致</option>
+<option value="place">指定目标有差错</option><option value="marked">指定了目标</option>
+<option value="extra">有附加要求</option><option value="safety">带电或装配</option>
+<option value="error">缺失有效输出</option></select></label>
+</div>
+<div class="search"><label>按题号、关键词、脚号或步骤搜索<input id="search" type="search" autocomplete="off" placeholder="例如 17、X4.3 或 W002"></label>
+<label>判分方式<select id="metric"><option value="strict">严格</option><option value="ok">可比</option></select></label>
+<button id="reset">重置</button></div>
+<p id="count" role="status"></p>
+<div id="deck" class="deck"><div id="questions" aria-label="题目列表"></div>
+<article id="current">
+<div class="between"><div id="meta" class="meta"></div><div class="row"><button id="previous">上一题</button><button id="next">下一题</button></div></div>
+<h2 id="question"></h2><p id="target"></p><p id="narrative"></p>
+<div class="scoregrid strong"><span>原始选择</span><span id="left"></span><span id="right"></span></div>
+<div id="results"></div>
+<p class="note">✓ 通过　× 失败。原始选择可能与最终显示的主题不同。展开单项可看当时的选题、归档正文和标准错误。</p>
+<a id="try" href="../ask/index.html">把本题交给本机内置分类器 ↗</a>
+</article></div></section>
+</main>
+<div class="foot"><span>#嘉立创EDA AI生态热身赛</span><a href="../index.html">回到检查台</a></div>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</body></html>

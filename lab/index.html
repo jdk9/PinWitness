@@ -55,7 +55,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 @media(max-width:790px){.lab{grid-template-columns:1fr}.dark,.controls{padding:18px}.diagram{max-width:365px}.deck{grid-template-columns:1fr}.controls{gap:12px}h1{margin-top:20px}.key,.dark small{font-size:13px}}
 @media(max-width:430px){.queue div{padding:8px;font-size:13px}.dark,.controls{padding:14px}.actions button{font-size:15px}.row h2{font-size:18px}.brand{font-size:16px}.switch button{padding:5px 12px}}
 </style>
-<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="entry"><small>离线检查台 1.4</small><a href="models/field.html">五款模型实测</a><a class="ask" href="ask/index.html">自己问一句 ↗</a></div></nav>
+<nav><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.8" stroke="#006d57" aria-hidden="true"><path d="M6 8V17Q6 25 15 25H22M10 6H17Q26 6 26 15V23"/><circle cx="6" cy="6" r="4"/><circle cx="26" cy="26" r="4"/><circle cx="16" cy="16" r="3.3" stroke="#c37716"/></svg>板证 PinWitness</span><div class="entry"><small>离线检查台 1.4</small><a href="models/transfer.html">五款模型实测</a><a class="ask" href="ask/index.html">自己问一句 ↗</a></div></nav>
 <header><h1>接到 J5，旧线束还能用吗？</h1>
 <p>两块样板的设计检查都通过了。用 B 版的检查计划，依次对比 A、B 两种线序。</p></header>
 <section class="lab" aria-label="双表笔线序演练">
@@ -123,7 +123,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 0}.sep{colo
 <section><h2>读同一份工程，五个本地模型怎么回答？</h2>
 <p>同一个编号，问预期就查图纸，问结果就核对模拟读数。点开问题，试着用自己的话再问一遍。</p>
 <div class="links"><a href="ask/index.html#forward?question=P012%20应该通吗？">P012 应该通吗？</a><a href="ask/index.html#forward?question=P012%20测对了吗？">P012 测对了吗？</a><a href="ask/index.html#bus?question=X2%40AUX%20被排除了吗？">X2 上的 AUX 为什么没测？</a></div>
-<div class="links"><a href="ask/index.html">用中英文查样板 ↗</a><a href="models/field.html">第三轮 100 题 · 核对具体焊盘和步骤 ↗</a><a href="models/challenge.html">第二轮 100 题 · 正反向换版 ↗</a><a href="models/paired.html">首轮对照 50 题 ↗</a><a href="models/index.html">旧版示例 10 题 ↗</a></div></section>
+<div class="links"><a href="ask/index.html">用中英文查样板 ↗</a><a href="models/transfer.html">第四轮 150 题 · 移除类别提示 ↗</a><a href="models/field.html">第三轮 100 题 · 核对具体焊盘和步骤 ↗</a><a href="models/challenge.html">第二轮 100 题 · 正反向换版 ↗</a><a href="models/paired.html">首轮对照 50 题 ↗</a><a href="models/index.html">旧版示例 10 题 ↗</a></div></section>
 <details id="guide"><summary id="guideTitle">用附带程序复核自己的工程</summary>
 <p>进入解压目录，在终端执行下方示例。需要 Python 3.9 或更高版本，仅使用标准库。Windows 可以用 py -3 -X utf8 替换 python3。第一条命令会生成完整报告并以 1 结束，第二条以 4 结束。两者均符合本例预期，请分别执行。</p>
 <pre>python3 pinwitness.pyz check examples/LineCheck-B --base examples/LineCheck-A --diagnose -o my-report

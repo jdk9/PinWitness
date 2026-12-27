@@ -189,6 +189,7 @@ python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --top
 | [第一轮 50 题](docs/paired.md) | 108/250 | 201/250 | 用相近例句检索代替固定例句 |
 | [第二轮 100 题](docs/challenge.md) | 177/500 | 357/500 | 反向换版、换表面、换记录 |
 | [第三轮 100 题](docs/field.md) | 139/500 | 435/500 | 加入合成串口和矛盾记录。要求脚位、步骤也准确为 430/500 |
+| [第四轮 150 题](docs/transfer.md) | 240/750 | 653/750 | 新增双面总线。严格通过 648/750，去掉类别提示为 623/750 |
 
 第三轮有 490 份答卷可见原始选择，其中 489 份与内置建议一致。单用内置分类器也有 86/100 严格通过，建议先用这个免费入口。打开检查台的 `models/field.html`，选「定位有误」，可复核第 91 题多返回一步的反例。详见[分类、查询和证据的分工](docs/intent.md)。
 
@@ -198,6 +199,7 @@ python3 -m pinwitness ask examples/LineCheck-B --base examples/LineCheck-A --top
 python3 -B -I tools/paired_verify.py
 python3 -B -I tools/challenge.py --verify
 python3 -B -I tools/field_verify.py
+python3 -B -I tools/transfer_verify.py
 python3 -B -I tools/regression.py
 python3 -B -I tools/hint_probe.py --verify
 ```
