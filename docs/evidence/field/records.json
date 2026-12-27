@@ -1,0 +1,22 @@
+{
+  "baseline/qwen3.json": "df55e31e8a81211308c9b9a61eb29ee22062d459de28734bca0a68ffbe4bc520",
+  "baseline/smol.json": "47288b41a450fa365d7c81cae7d545bfd0df3521e2677237ccdcaa91bc0aecf4",
+  "baseline/granite.json": "4c2628db2e4f673190c51f11200a56c6651ab3ad07b9dee22167b7fe02ccf317",
+  "baseline/mini.json": "4346f1d5e4d058414324bb49cefe147ba25d973dd161ee60645101875dbdc4e8",
+  "baseline/olmo.json": "ed4bdb05e2abde89b00756fa4041b15aac68ef3d984ab3908a249cdf874af918",
+  "retrieval/qwen3.json": "83e6db566545902f6cccf9bf4aff5cc7c717111ec4eb6cc1cf97dbb9202fa873",
+  "retrieval/smol.json": "66b587fcc7ebff257ad76174a5a1a171a2094140444ce7cb9435363a9a513594",
+  "retrieval/granite.json": "68ddf28f043e2c5f9389c87b79a0aa6df905511aaca80ee4fb5743c72198f151",
+  "retrieval/mini.json": "bb70cbc072c24740f99c4fefdaa639022cb4813ed4fa5d594c0876dd175ee4ed",
+  "retrieval/olmo.json": "5923e8f136489eaae3b3ef27eeb3e34e4832942fb764a99426f4efee880f74dd",
+  "retrieval/index.json": "cd6faa99d6b2ca928daa59dbce9b4cd30735481bcbdef2a6cf6d28bcb60934d1",
+  "retrieval/suggestions.json": "9ee6b83348608d92a67a90890cbab34863bd281b702b37fa32081c43a122e39c",
+  "current/qwen3.json": "fa499233b4d0a94894f9e51e2280ff64d338889fa6328b335bad713178e72dc7",
+  "current/smol.json": "77f9dd0abcbab8d6bfc0a1eb8ebed8664bbcf539e6af7937d46ad73cc0519a24",
+  "current/granite.json": "abc76df5ddabb1127bb2d631c2bae0f3ee5948b9f0895460e2c8a202fb8f1642",
+  "current/mini.json": "387b772ab53d68c16b3edd5bd5d06f6de8752ab39432c06ec4f2f0e0a16523eb",
+  "current/olmo.json": "68269b733757bcb6c73451ad6fa8ec6f039e347f558f4c91a1d4fb1628394bd3",
+  "current/index.json": "9ae98bcea1ccebcc5340732c9bc28fb9f78ac50bc4eb64303bf3763888a4c012",
+  "current/suggestions.json": "3a5e8ef87f3089b36be95c14d48fdd814c2ea37e46803fde55f89d15747005b8",
+  "manifest.json": "fc046683510a521129ffcf821f9ae4ffeb12aabea6e9a55df6107fab221659f5"
+}

@@ -1,0 +1,728 @@
+{
+  "commit": "ed409f8d900a3fdfa96a63532db03efa91d3c5c7",
+  "questions": "5c0afc0c3d7488dd3e808989870553f3abd3e3bd3d29b2c886659cc2573d9163",
+  "model": {
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "file": "smollm2-360m-instruct-q8_0.gguf",
+    "revision": "2633adad3eb0aec759aec7f41db367d974571ecf",
+    "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201"
+  },
+  "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
+  "python": "3.9.6",
+  "system": "Darwin",
+  "machine": "arm64",
+  "responses": {
+    "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" changes\\n\\n\\n\"}\n",
+    "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" coverage\\n\\n\\n\"}\n",
+    "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949": "{\"topic\": \"other\", \"raw\": \" other\\n\\n\\n\", \"evidence\": null}\n",
+    "4de395990498200702f286044acae91107a62f89b7245e860b5f01fb6d007e99": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" log\\n\\n\\n\"}\n",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": "",
+    "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"raw\": \" probes\\n\\n\\n\"}\n",
+    "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"raw\": \" changes\\n\\n\\n\"}\n",
+    "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"raw\": \" coverage\\n\\n\\n\"}\n",
+    "d2d7507552ab8362fffc5a34fb8ca44ea5ac6a7fff9d3dde88a5d6750489ff41": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"raw\": \" log\\n\\n\\n\"}\n"
+  },
+  "runs": [
+    {
+      "id": 1,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 757.401
+    },
+    {
+      "id": 2,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 984.334
+    },
+    {
+      "id": 3,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 992.557
+    },
+    {
+      "id": 4,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 1313.925
+    },
+    {
+      "id": 5,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 782.622
+    },
+    {
+      "id": 6,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 952.034
+    },
+    {
+      "id": 7,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 789.227
+    },
+    {
+      "id": 8,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 1013.729
+    },
+    {
+      "id": 9,
+      "exit": 0,
+      "sha256": "4de395990498200702f286044acae91107a62f89b7245e860b5f01fb6d007e99",
+      "error": null,
+      "elapsed_ms": 1040.209
+    },
+    {
+      "id": 10,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 987.299
+    },
+    {
+      "id": 11,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 782.245
+    },
+    {
+      "id": 12,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 1027.122
+    },
+    {
+      "id": 13,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 793.141
+    },
+    {
+      "id": 14,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 1073.031
+    },
+    {
+      "id": 15,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 818.053
+    },
+    {
+      "id": 16,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 751.841
+    },
+    {
+      "id": 17,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 979.91
+    },
+    {
+      "id": 18,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 812.64
+    },
+    {
+      "id": 19,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 812.685
+    },
+    {
+      "id": 20,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 1055.838
+    },
+    {
+      "id": 21,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 1020.004
+    },
+    {
+      "id": 22,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 835.209
+    },
+    {
+      "id": 23,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 879.473
+    },
+    {
+      "id": 24,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 808.775
+    },
+    {
+      "id": 25,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 780.643
+    },
+    {
+      "id": 26,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 786.156
+    },
+    {
+      "id": 27,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 1059.569
+    },
+    {
+      "id": 28,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 980.897
+    },
+    {
+      "id": 29,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 1079.206
+    },
+    {
+      "id": 30,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 1025.573
+    },
+    {
+      "id": 31,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 816.444
+    },
+    {
+      "id": 32,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 1016.802
+    },
+    {
+      "id": 33,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 775.525
+    },
+    {
+      "id": 34,
+      "exit": 0,
+      "sha256": "4de395990498200702f286044acae91107a62f89b7245e860b5f01fb6d007e99",
+      "error": null,
+      "elapsed_ms": 1000.161
+    },
+    {
+      "id": 35,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 805.704
+    },
+    {
+      "id": 36,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 1002.847
+    },
+    {
+      "id": 37,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 1030.297
+    },
+    {
+      "id": 38,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 797.407
+    },
+    {
+      "id": 39,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 774.622
+    },
+    {
+      "id": 40,
+      "exit": null,
+      "error": "no output",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_ms": null,
+      "interruption": "KeyboardInterrupt"
+    },
+    {
+      "id": 41,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 759.655
+    },
+    {
+      "id": 42,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 760.681
+    },
+    {
+      "id": 43,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 732.95
+    },
+    {
+      "id": 44,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 981.296
+    },
+    {
+      "id": 45,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 964.529
+    },
+    {
+      "id": 46,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 700.22
+    },
+    {
+      "id": 47,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 730.901
+    },
+    {
+      "id": 48,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 778.51
+    },
+    {
+      "id": 49,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "elapsed_ms": 949.886
+    },
+    {
+      "id": 50,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "elapsed_ms": 992.062
+    },
+    {
+      "id": 51,
+      "exit": 0,
+      "sha256": "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0",
+      "error": null,
+      "elapsed_ms": 917.072
+    },
+    {
+      "id": 52,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 997.214
+    },
+    {
+      "id": 53,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 974.691
+    },
+    {
+      "id": 54,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 878.862
+    },
+    {
+      "id": 55,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 725.538
+    },
+    {
+      "id": 56,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 688.594
+    },
+    {
+      "id": 57,
+      "exit": 0,
+      "sha256": "d2d7507552ab8362fffc5a34fb8ca44ea5ac6a7fff9d3dde88a5d6750489ff41",
+      "error": null,
+      "elapsed_ms": 1325.044
+    },
+    {
+      "id": 58,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 1262.277
+    },
+    {
+      "id": 59,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 815.098
+    },
+    {
+      "id": 60,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 958.212
+    },
+    {
+      "id": 61,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 952.834
+    },
+    {
+      "id": 62,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 755.34
+    },
+    {
+      "id": 63,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 733.94
+    },
+    {
+      "id": 64,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 796.793
+    },
+    {
+      "id": 65,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 936.826
+    },
+    {
+      "id": 66,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 927.183
+    },
+    {
+      "id": 67,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 770.122
+    },
+    {
+      "id": 68,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 988.468
+    },
+    {
+      "id": 69,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 1099.171
+    },
+    {
+      "id": 70,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 1778.421
+    },
+    {
+      "id": 71,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 855.854
+    },
+    {
+      "id": 72,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 833.759
+    },
+    {
+      "id": 73,
+      "exit": 0,
+      "sha256": "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0",
+      "error": null,
+      "elapsed_ms": 1358.882
+    },
+    {
+      "id": 74,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 868.369
+    },
+    {
+      "id": 75,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 866.912
+    },
+    {
+      "id": 76,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 777.032
+    },
+    {
+      "id": 77,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 734.499
+    },
+    {
+      "id": 78,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 759.274
+    },
+    {
+      "id": 79,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 911.919
+    },
+    {
+      "id": 80,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 809.09
+    },
+    {
+      "id": 81,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 798.453
+    },
+    {
+      "id": 82,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 942.194
+    },
+    {
+      "id": 83,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 779.801
+    },
+    {
+      "id": 84,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 794.85
+    },
+    {
+      "id": 85,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 1056.334
+    },
+    {
+      "id": 86,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 978.8
+    },
+    {
+      "id": 87,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 720.428
+    },
+    {
+      "id": 88,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 807.169
+    },
+    {
+      "id": 89,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 896.878
+    },
+    {
+      "id": 90,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 987.58
+    },
+    {
+      "id": 91,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 993.609
+    },
+    {
+      "id": 92,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 697.257
+    },
+    {
+      "id": 93,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 713.142
+    },
+    {
+      "id": 94,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 966.922
+    },
+    {
+      "id": 95,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 1002.815
+    },
+    {
+      "id": 96,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "elapsed_ms": 757.15
+    },
+    {
+      "id": 97,
+      "exit": 0,
+      "sha256": "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0",
+      "error": null,
+      "elapsed_ms": 959.996
+    },
+    {
+      "id": 98,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 957.962
+    },
+    {
+      "id": 99,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "elapsed_ms": 973.251
+    },
+    {
+      "id": 100,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "elapsed_ms": 946.292
+    }
+  ]
+}

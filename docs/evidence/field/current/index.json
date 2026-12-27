@@ -1,0 +1,777 @@
+{
+  "commit": "26a282d700e3a23ca5182256ed9166589e0aadcb",
+  "questions": "5c0afc0c3d7488dd3e808989870553f3abd3e3bd3d29b2c886659cc2573d9163",
+  "model": null,
+  "runtime": null,
+  "python": "3.9.6",
+  "system": "Darwin",
+  "machine": "arm64",
+  "responses": {
+    "db90dfa7f5b2a541db1796fbaf978c0cee795112c29ace0bd9bf87c826103bff": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P007\", \"pins\": [{\"key\": \"J3.1\", \"net\": \"GND\", \"source\": \"PCB1.epcb2\", \"line\": 229}, {\"key\": \"J4.1\", \"net\": \"GND\", \"source\": \"PCB1.epcb2\", \"line\": 238}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P007  J3.1 GND [PCB1.epcb2:229] ↔ J4.1 GND [PCB1.epcb2:238]  预期通 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac": "{\"topic\": \"other\", \"evidence\": null}\n",
+    "8e80e25c05bb8403d7b6360b64c3d1312f0a93c6b811fecfbea36b8d5d8fe70a": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P018\", \"pins\": [{\"key\": \"J1.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 214}, {\"key\": \"J1.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 213}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P018  J1.4 SCL [PCB1.epcb2:214] ↔ J1.3 SDA [PCB1.epcb2:213]  预期断 · 待测，未填写\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "4b7887ae7f788ea51692c15fbd2300c79d1f0c97e058a41bee14372a0394a85a": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P012\", \"pins\": [{\"key\": \"J4.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 241}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": true}, {\"id\": \"P020\", \"pins\": [{\"key\": \"J5.2\", \"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 248}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"P022\", \"pins\": [{\"key\": \"J5.1\", \"net\": \"GND\", \"source\": \"PCB1.epcb2\", \"line\": 247}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"W001\", \"pins\": [{\"key\": \"J4.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": \"closed\", \"result\": \"mismatch\", \"conflict\": true}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P012  J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SCL [PCB1.epcb2:249]  预期通，填报通 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测\", \"P020  J5.2 3V3 [PCB1.epcb2:248] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断 · 待测，未填写\", \"P022  J5.1 GND [PCB1.epcb2:247] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断 · 待测，未填写\", \"W001  J4.3 SDA [PCB1.epcb2:240] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断，填报通 · 填报与预期不符 · 涉及矛盾读数，请保留原记录并整组复测\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "5a5b1ef66203586ce95992cae0dbab643687da08b2005b798f976fed2601ad80": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P017\", \"pins\": [{\"key\": \"J1.2\", \"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 212}, {\"key\": \"J1.1\", \"net\": \"GND\", \"source\": \"PCB1.epcb2\", \"line\": 211}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P017  J1.2 3V3 [PCB1.epcb2:212] ↔ J1.1 GND [PCB1.epcb2:211]  预期断 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "3ceabbc002f86e86028c9fc0e00f18135c14f2b43a562db9db3e4fa490dfffe2": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"W002\", \"pins\": [{\"key\": \"J4.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 241}, {\"key\": \"J5.4\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 250}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": true}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"W002  J4.4 SCL [PCB1.epcb2:241] ↔ J5.4 SDA [PCB1.epcb2:250]  预期断，填报断 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "a58321d9535b91896c2390d1345a961a48b0186a1cae9602ae6a2353be7545ed": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P002\", \"pins\": [{\"key\": \"J2.2\", \"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 221}, {\"key\": \"J3.2\", \"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 230}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P002  J2.2 3V3 [PCB1.epcb2:221] ↔ J3.2 3V3 [PCB1.epcb2:230]  预期通 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "c79efd0fee9e32bf4cd2d0a59895559c32dfa7576e8f8f9936e905e03972627f": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "596c305b5f0e4f5657eb7a03b6e294ee7ae38e83e678d7372ae213c9e63d2341": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"guide\": [\"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "c1e0f01de10a843f42e44714ce61d2ff5fb6e9b858dec0dc24d203283618be02": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J5.4\", \"current\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 250}, \"prior\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 250}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P016\", \"W002\"]}], \"guide\": [\"J5.4  基准 SCL [PCB1.epcb2:250] → 当前 SDA [PCB1.epcb2:250] · 计划可达 · P016、W002\"]}\n",
+    "59ab53e11d1418ee4a45d3bf60cac21b92c544c5d63fa68f824dc512816a99be": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 6, \"additional\": [], \"planned\": 6, \"reachable\": 6, \"possible\": 6, \"missing\": 0, \"preview\": []}, \"guide\": [\"选中网络有 6 对，其中 6 对两端可达。常规隔离 6 对，双参照另覆盖 0 对，去重后安排 6 对，未安排 0 对。计划不代表读数。\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、SCL、SDA\"]}\n",
+    "2321dce1cc9ee44ee8fbeb56270a72744cda89261829a76af5cc95fb89980f0f": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P022\", \"pins\": [{\"key\": \"J5.1\", \"net\": \"GND\", \"source\": \"PCB1.epcb2\", \"line\": 247}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P022  J5.1 GND [PCB1.epcb2:247] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "a5517dec4ace2e8300ff18f597cc91c0c5f4ceaed67f654726a27a88e0484bae": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P011\", \"pins\": [{\"key\": \"J3.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 232}, {\"key\": \"J4.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 241}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P011  J3.4 SCL [PCB1.epcb2:232] ↔ J4.4 SCL [PCB1.epcb2:241]  预期通 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "94b6cd4c9c46294b5dc8182bfbe9a7543e8fbd4c22067017943327ed32354e0a": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P012\", \"pins\": [{\"key\": \"J4.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 241}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": true}, {\"id\": \"W001\", \"pins\": [{\"key\": \"J4.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": \"closed\", \"result\": \"mismatch\", \"conflict\": true}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P012  J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SCL [PCB1.epcb2:249]  预期通，填报通 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测\", \"W001  J4.3 SDA [PCB1.epcb2:240] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断，填报通 · 填报与预期不符 · 涉及矛盾读数，请保留原记录并整组复测\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "011d2593fb9b3a8c462fba304784ebe0a90463f1841bdad159e070c15b0a9d43": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P012\", \"pins\": [{\"key\": \"J4.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 241}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": true}, {\"id\": \"P016\", \"pins\": [{\"key\": \"J4.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}, {\"key\": \"J5.4\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 250}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": true}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P012  J4.4 SCL [PCB1.epcb2:241] ↔ J5.3 SCL [PCB1.epcb2:249]  预期通，填报通 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测\", \"P016  J4.3 SDA [PCB1.epcb2:240] ↔ J5.4 SDA [PCB1.epcb2:250]  预期通，填报通 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "5a158ba7100b62eb207732cdb21cd1ccd94d805ff8b02d7824dc6cafe2a6a8ad": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J5.3\", \"current\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}, \"prior\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 249}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P012\", \"P020\", \"P022\", \"W001\"]}], \"guide\": [\"J5.3  基准 SDA [PCB1.epcb2:249] → 当前 SCL [PCB1.epcb2:249] · 计划可达 · P012、P020、P022、W001\"]}\n",
+    "5be29f32592375ab101fe697881a96854950715b031f8c58aa9d3444240bff82": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J1.3\", \"current\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 213}, \"prior\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 213}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P013\", \"P018\", \"P019\", \"P021\"]}, {\"key\": \"J1.4\", \"current\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 214}, \"prior\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 214}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P009\", \"P018\"]}], \"guide\": [\"J1.3  基准 SDA [PCB1.epcb2:213] → 当前 SDA [PCB1.epcb2:213] · 计划可达 · P013、P018、P019、P021\", \"J1.4  基准 SCL [PCB1.epcb2:214] → 当前 SCL [PCB1.epcb2:214] · 计划可达 · P009、P018\"]}\n",
+    "f36fddb67acf6ef1049e8f6982c5f297759827bf55cd482e9e85ea8741f05179": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\"}\n",
+    "0b71d07ce637e2b2665939d87e33a58faee61c55c0553a623dda1cce3146d7a9": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P016\", \"pins\": [{\"key\": \"J4.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}, {\"key\": \"J5.4\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 250}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": true}, {\"id\": \"W002\", \"pins\": [{\"key\": \"J4.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 241}, {\"key\": \"J5.4\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 250}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": true}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P016  J4.3 SDA [PCB1.epcb2:240] ↔ J5.4 SDA [PCB1.epcb2:250]  预期通，填报通 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测\", \"W002  J4.4 SCL [PCB1.epcb2:241] ↔ J5.4 SDA [PCB1.epcb2:250]  预期断，填报断 · 填报与预期一致 · 涉及矛盾读数，请保留原记录并整组复测\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "97455213d0c61fef52bfc9e7bf4ea9e831ed9118ac7a370e4dd3bc3b1f5321c0": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J3.4\", \"current\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 232}, \"prior\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 232}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P010\", \"P011\"]}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 6, \"additional\": [], \"planned\": 6, \"reachable\": 6, \"possible\": 6, \"missing\": 0, \"preview\": []}, \"guide\": [\"J3.4  基准 SCL [PCB1.epcb2:232] → 当前 SCL [PCB1.epcb2:232] · 计划可达 · P010、P011\", \"选中网络有 6 对，其中 6 对两端可达。常规隔离 6 对，双参照另覆盖 0 对，去重后安排 6 对，未安排 0 对。计划不代表读数。\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、SCL、SDA\"]}\n",
+    "905979b3b7caa59c16461f6d60ee22d7f0fcc389caf5d2c0f4efccd66772ea13": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J5.3\", \"current\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}, \"prior\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 249}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P012\", \"P020\", \"P022\", \"W001\"]}, {\"key\": \"J5.4\", \"current\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 250}, \"prior\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 250}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P016\", \"W002\"]}], \"guide\": [\"J5.3  基准 SDA [PCB1.epcb2:249] → 当前 SCL [PCB1.epcb2:249] · 计划可达 · P012、P020、P022、W001\", \"J5.4  基准 SCL [PCB1.epcb2:250] → 当前 SDA [PCB1.epcb2:250] · 计划可达 · P016、W002\"]}\n",
+    "f826a930276cc693448576e1f8a138395e4e74ca83562582df298d7fc6cca7c4": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J1.2\", \"current\": {\"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 212}, \"prior\": {\"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 212}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P001\", \"P017\", \"P019\"]}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 6, \"additional\": [], \"planned\": 6, \"reachable\": 6, \"possible\": 6, \"missing\": 0, \"preview\": []}, \"guide\": [\"J1.2  基准 3V3 [PCB1.epcb2:212] → 当前 3V3 [PCB1.epcb2:212] · 计划可达 · P001、P017、P019\", \"选中网络有 6 对，其中 6 对两端可达。常规隔离 6 对，双参照另覆盖 0 对，去重后安排 6 对，未安排 0 对。计划不代表读数。\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、SCL、SDA\"]}\n",
+    "9cc2896fb0c8a68f51c9549d85949853c3740a325115f27fcf81d9c9a7deffbd": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P013\", \"pins\": [{\"key\": \"J1.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 213}, {\"key\": \"J2.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 222}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"P014\", \"pins\": [{\"key\": \"J2.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 222}, {\"key\": \"J3.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 231}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P013  J1.3 SDA [PCB1.epcb2:213] ↔ J2.3 SDA [PCB1.epcb2:222]  预期通 · 待测，未填写\", \"P014  J2.3 SDA [PCB1.epcb2:222] ↔ J3.3 SDA [PCB1.epcb2:231]  预期通 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "84f4f6f309fb81f4e03946d3ab61c01369e029d9c00a5387c65df22ede47da50": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J4.2\", \"current\": {\"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 239}, \"prior\": {\"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 239}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P003\", \"P004\"]}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 6, \"additional\": [], \"planned\": 6, \"reachable\": 6, \"possible\": 6, \"missing\": 0, \"preview\": []}, \"guide\": [\"J4.2  基准 3V3 [PCB1.epcb2:239] → 当前 3V3 [PCB1.epcb2:239] · 计划可达 · P003、P004\", \"选中网络有 6 对，其中 6 对两端可达。常规隔离 6 对，双参照另覆盖 0 对，去重后安排 6 对，未安排 0 对。计划不代表读数。\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、SCL、SDA\"]}\n",
+    "92c656a3fd18af6d4b19a587c37e2d3d06d554d578a8eb02c6ca7dcb956798dc": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J3.2\", \"current\": {\"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 230}, \"prior\": {\"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 230}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P002\", \"P003\"]}], \"guide\": [\"J3.2  基准 3V3 [PCB1.epcb2:230] → 当前 3V3 [PCB1.epcb2:230] · 计划可达 · P002、P003\"]}\n",
+    "1fcdc36e129822fb4fec1f81367bfd9beed0ab0e93efc56c4f8c92c80b061880": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P015\", \"pins\": [{\"key\": \"J3.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 231}, {\"key\": \"J4.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P015  J3.3 SDA [PCB1.epcb2:231] ↔ J4.3 SDA [PCB1.epcb2:240]  预期通 · 待测，未填写\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "dc71e13e18378f2454314a9bf729b89eeaabfaafd03c99d1b584e1dd70f42429": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P018\", \"pins\": [{\"key\": \"J1.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 214}, {\"key\": \"J1.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 213}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P018  J1.4 SCL [PCB1.epcb2:214] ↔ J1.3 SDA [PCB1.epcb2:213]  预期断 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "b688f093e0890369ac13c5da91c8e9a9984d0d10b80f432106b3c5429dc8d04c": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P020\", \"pins\": [{\"key\": \"J5.2\", \"net\": \"3V3\", \"source\": \"PCB1.epcb2\", \"line\": 248}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"P022\", \"pins\": [{\"key\": \"J5.1\", \"net\": \"GND\", \"source\": \"PCB1.epcb2\", \"line\": 247}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P020  J5.2 3V3 [PCB1.epcb2:248] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断 · 待测，未填写\", \"P022  J5.1 GND [PCB1.epcb2:247] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断 · 待测，未填写\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "44ee57aa00d046f43873c04620a6d343a6519fe3204c51773bee8648fba15449": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P009\", \"pins\": [{\"key\": \"J1.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 214}, {\"key\": \"J2.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 223}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"P010\", \"pins\": [{\"key\": \"J2.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 223}, {\"key\": \"J3.4\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 232}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P009  J1.4 SCL [PCB1.epcb2:214] ↔ J2.4 SCL [PCB1.epcb2:223]  预期通 · 待测，未填写\", \"P010  J2.4 SCL [PCB1.epcb2:223] ↔ J3.4 SCL [PCB1.epcb2:232]  预期通 · 待测，未填写\", \"J5.3 本版 SCL · 旧版 SDA\", \"J5.4 本版 SDA · 旧版 SCL\"]}\n",
+    "f42e7423826b6e15c54a181aac86a17d802fcf9a77b9c8323975c877121d4421": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"status\": \"failed\", \"failed\": [\"W001\"], \"pending\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"], \"tested\": 4, \"conflicts\": {\"open\": [\"W002\"], \"path\": [\"P012\", \"W001\", \"P016\"]}, \"mismatches\": [{\"id\": \"W001\", \"a\": \"J4.3\", \"b\": \"J5.3\", \"expected\": \"open\", \"recorded\": \"closed\"}]}, \"text\": \"测量记录 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n填报 4 步，异常 1 步，待测 20 步。跳过仍属待测。\\nW001 J4.3 ↔ J5.3  预期断，填报通\\n稳定导通假设下，W002 填断，与填通的路径 P012 → W001 → P016 矛盾。保留原记录，整组复测。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"W001\", \"pins\": [{\"key\": \"J4.3\", \"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}, {\"key\": \"J5.3\", \"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}], \"expected\": \"open\", \"recorded\": \"closed\", \"result\": \"mismatch\", \"conflict\": true}], \"progress\": {\"total\": 24, \"tested\": 4, \"matched\": 3, \"skipped\": [], \"blank\": [\"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P013\", \"P014\", \"P015\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"W001  J4.3 SDA [PCB1.epcb2:240] ↔ J5.3 SCL [PCB1.epcb2:249]  预期断，填报通 · 填报与预期不符 · 涉及矛盾读数，请保留原记录并整组复测\", \"计划 24 步，已填通断 4 步，跳过 0 步，未填 20 步（P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022）。跳过和未填都待测。\", \"填报与预期一致 3 步。相符项也可能涉及矛盾读数。\", \"待测编号 P001、P002、P003、P004、P005、P006、P007、P008、P009、P010、P011、P013、P014、P015、P017、P018、P019、P020、P021、P022\"]}\n",
+    "a0f06de1dbc37536734aeb3f04489977c160615803e5050b24bda7370afbbe46": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J5.3\", \"current\": {\"net\": \"SCL\", \"source\": \"PCB1.epcb2\", \"line\": 249}, \"prior\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 249}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P012\", \"P020\", \"P022\", \"W001\"]}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 6, \"additional\": [], \"planned\": 6, \"reachable\": 6, \"possible\": 6, \"missing\": 0, \"preview\": []}, \"guide\": [\"J5.3  基准 SDA [PCB1.epcb2:249] → 当前 SCL [PCB1.epcb2:249] · 计划可达 · P012、P020、P022、W001\", \"选中网络有 6 对，其中 6 对两端可达。常规隔离 6 对，双参照另覆盖 0 对，去重后安排 6 对，未安排 0 对。计划不代表读数。\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、SCL、SDA\"]}\n",
+    "0350ae252284d9d381e264a0cfcb3e9633ba8d362b8dc34e21bf5d706086b3d1": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"J4.3\", \"current\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}, \"prior\": {\"net\": \"SDA\", \"source\": \"PCB1.epcb2\", \"line\": 240}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P015\", \"P016\", \"W001\"]}], \"guide\": [\"J4.3  基准 SDA [PCB1.epcb2:240] → 当前 SDA [PCB1.epcb2:240] · 计划可达 · P015、P016、W001\"]}\n",
+    "1df6cbad9449218123756a726e9aac6c9cb9e254aa2bf065bad4f6fdb70d1bb4": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\"}\n",
+    "93c595f37905d3b7404268d0713d1b13b42b9fd293ba4b59acc39a7145ac617e": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN2.4\", \"current\": {\"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 23}, \"prior\": {\"net\": \"3V3\", \"source\": \"R.epcb2\", \"line\": 23}, \"compared\": true, \"changes\": [], \"access\": \"hidden\", \"steps\": []}, {\"key\": \"CN3.4\", \"current\": {\"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 31}, \"prior\": {\"net\": \"3V3\", \"source\": \"R.epcb2\", \"line\": 31}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P001\", \"P002\", \"P014\"]}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 3, \"additional\": [[\"UART_RX\", \"UART_TX\"]], \"planned\": 4, \"reachable\": 10, \"possible\": 10, \"missing\": 6, \"preview\": [[\"3V3\", \"GND\"], [\"3V3\", \"UART_RX\"], [\"GND\", \"RESET\"], [\"GND\", \"UART_RX\"], [\"GND\", \"UART_TX\"], [\"RESET\", \"UART_RX\"]]}, \"guide\": [\"CN2.4  基准 3V3 [R.epcb2:23] → 当前 3V3 [S.epcb2:23] · 已排除或本面不可达 · 没有对应步骤\", \"CN3.4  基准 3V3 [R.epcb2:31] → 当前 3V3 [S.epcb2:31] · 计划可达 · P001、P002、P014\", \"选中网络有 10 对，其中 10 对两端可达。常规隔离 3 对，双参照另覆盖 1 对，去重后安排 4 对，未安排 6 对。计划不代表读数。\\n由双参照新增  UART_RX ↔ UART_TX\\n未安排隔离  3V3 ↔ GND、3V3 ↔ UART_RX、GND ↔ RESET、GND ↔ UART_RX、GND ↔ UART_TX、RESET ↔ UART_RX\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、RESET、UART_RX、UART_TX\", \"排除或不可达  CN2.4、CN1.1\"]}\n",
+    "da78aeb005792bc661449f8687545b8f1a55641d3bcd4580e57adc93cc00a2cc": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN4.5\", \"current\": {\"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 40}, \"prior\": {\"net\": \"UART_TX\", \"source\": \"R.epcb2\", \"line\": 40}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P010\", \"W002\"]}], \"guide\": [\"CN4.5  基准 UART_TX [R.epcb2:40] → 当前 UART_RX [S.epcb2:40] · 计划可达 · P010、W002\"]}\n",
+    "fc1c42c3d981123eb2c99cd5d1f6f964893778e39bc14284bffb54c0ee4cc72f": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P015\", \"pins\": [{\"key\": \"CN4.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 38}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P015  CN4.3 RESET [S.epcb2:38] ↔ CN4.2 UART_TX [S.epcb2:37]  预期断 · 待测，未填写\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": "",
+    "db338d0b636ea51616946966a274110bffb9a07e07005fc619893fffb14c80ec": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P004\", \"pins\": [{\"key\": \"CN3.1\", \"net\": \"GND\", \"source\": \"S.epcb2\", \"line\": 28}, {\"key\": \"CN4.1\", \"net\": \"GND\", \"source\": \"S.epcb2\", \"line\": 36}], \"expected\": \"closed\", \"recorded\": \"skip\", \"result\": \"skip\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P004  CN3.1 GND [S.epcb2:28] ↔ CN4.1 GND [S.epcb2:36]  预期通 · 已跳过，仍待测\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "7faa7f882d35268f466118f6796004416c715a97c7df156fb415d1cd42e24f5e": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN1.1\", \"current\": {\"net\": \"GND\", \"source\": \"S.epcb2\", \"line\": 12}, \"prior\": {\"net\": \"GND\", \"source\": \"R.epcb2\", \"line\": 12}, \"compared\": true, \"changes\": [], \"access\": \"hidden\", \"steps\": []}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 3, \"additional\": [[\"UART_RX\", \"UART_TX\"]], \"planned\": 4, \"reachable\": 10, \"possible\": 10, \"missing\": 6, \"preview\": [[\"3V3\", \"GND\"], [\"3V3\", \"UART_RX\"], [\"GND\", \"RESET\"], [\"GND\", \"UART_RX\"], [\"GND\", \"UART_TX\"], [\"RESET\", \"UART_RX\"]]}, \"guide\": [\"CN1.1  基准 GND [R.epcb2:12] → 当前 GND [S.epcb2:12] · 已排除或本面不可达 · 没有对应步骤\", \"选中网络有 10 对，其中 10 对两端可达。常规隔离 3 对，双参照另覆盖 1 对，去重后安排 4 对，未安排 6 对。计划不代表读数。\\n由双参照新增  UART_RX ↔ UART_TX\\n未安排隔离  3V3 ↔ GND、3V3 ↔ UART_RX、GND ↔ RESET、GND ↔ UART_RX、GND ↔ UART_TX、RESET ↔ UART_RX\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、RESET、UART_RX、UART_TX\", \"排除或不可达  CN2.4、CN1.1\"]}\n",
+    "b7d179d82a669a742a5b3816ad4b3c75913b3021d6184a9993ae74ceb290a7f8": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN3.2\", \"current\": {\"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 29}, \"prior\": {\"net\": \"UART_RX\", \"source\": \"R.epcb2\", \"line\": 29}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P009\", \"P010\", \"W001\"]}, {\"key\": \"CN3.5\", \"current\": {\"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}, \"prior\": {\"net\": \"UART_TX\", \"source\": \"R.epcb2\", \"line\": 32}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P012\", \"P013\", \"P014\", \"W002\"]}], \"guide\": [\"CN3.2  基准 UART_RX [R.epcb2:29] → 当前 UART_RX [S.epcb2:29] · 计划可达 · P009、P010、W001\", \"CN3.5  基准 UART_TX [R.epcb2:32] → 当前 UART_TX [S.epcb2:32] · 计划可达 · P012、P013、P014、W002\"]}\n",
+    "239c9eb2db386119b1c2d44c447a05a70f2987aab5c258937bb8aad684d7fe18": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P010\", \"pins\": [{\"key\": \"CN3.2\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 29}, {\"key\": \"CN4.5\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 40}], \"expected\": \"closed\", \"recorded\": \"skip\", \"result\": \"skip\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P010  CN3.2 UART_RX [S.epcb2:29] ↔ CN4.5 UART_RX [S.epcb2:40]  预期通 · 已跳过，仍待测\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "6529827eaa597a8b9056469ad6f837ebb23b623d987012bf1e38f61b39dbfbc8": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P012\", \"pins\": [{\"key\": \"CN2.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 24}, {\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P012  CN2.5 UART_TX [S.epcb2:24] ↔ CN3.5 UART_TX [S.epcb2:32]  预期通 · 待测，未填写\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "953bcb8a557dd9da12ed70ba7726f12a81a8a610fa96952575597f6fb7f06108": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN4.4\", \"current\": {\"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 39}, \"prior\": {\"net\": \"3V3\", \"source\": \"R.epcb2\", \"line\": 39}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P002\"]}, {\"key\": \"CN4.1\", \"current\": {\"net\": \"GND\", \"source\": \"S.epcb2\", \"line\": 36}, \"prior\": {\"net\": \"GND\", \"source\": \"R.epcb2\", \"line\": 36}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P004\"]}], \"guide\": [\"CN4.4  基准 3V3 [R.epcb2:39] → 当前 3V3 [S.epcb2:39] · 计划可达 · P002\", \"CN4.1  基准 GND [R.epcb2:36] → 当前 GND [S.epcb2:36] · 计划可达 · P004\"]}\n",
+    "b739e86d1c90d0343fbf5c026a230e9a6eb4ab1415e1d96aed144a7cc9469e72": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 3, \"additional\": [[\"UART_RX\", \"UART_TX\"]], \"planned\": 4, \"reachable\": 10, \"possible\": 10, \"missing\": 6, \"preview\": [[\"3V3\", \"GND\"], [\"3V3\", \"UART_RX\"], [\"GND\", \"RESET\"], [\"GND\", \"UART_RX\"], [\"GND\", \"UART_TX\"], [\"RESET\", \"UART_RX\"]]}, \"guide\": [\"选中网络有 10 对，其中 10 对两端可达。常规隔离 3 对，双参照另覆盖 1 对，去重后安排 4 对，未安排 6 对。计划不代表读数。\\n由双参照新增  UART_RX ↔ UART_TX\\n未安排隔离  3V3 ↔ GND、3V3 ↔ UART_RX、GND ↔ RESET、GND ↔ UART_RX、GND ↔ UART_TX、RESET ↔ UART_RX\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、RESET、UART_RX、UART_TX\", \"排除或不可达  CN2.4、CN1.1\"]}\n",
+    "1249233dbd6d0e9e38673d8233ae82c079e49158245be9527fb02a0b5ed301e8": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN4.2\", \"current\": {\"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}, \"prior\": {\"net\": \"UART_RX\", \"source\": \"R.epcb2\", \"line\": 37}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P013\", \"P015\", \"W001\"]}], \"guide\": [\"CN4.2  基准 UART_RX [R.epcb2:37] → 当前 UART_TX [S.epcb2:37] · 计划可达 · P013、P015、W001\"]}\n",
+    "4f2fe384fbca4602ea8d2b4b944a1b025f642f17c3e0081c044deb941fdf8152": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P010\", \"pins\": [{\"key\": \"CN3.2\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 29}, {\"key\": \"CN4.5\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 40}], \"expected\": \"closed\", \"recorded\": \"skip\", \"result\": \"skip\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P010  CN3.2 UART_RX [S.epcb2:29] ↔ CN4.5 UART_RX [S.epcb2:40]  预期通 · 已跳过，仍待测\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "ead6f0a48415ea581572d2a442d39f54f43b530f24b299f6c511e05b5d81a978": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P004\", \"pins\": [{\"key\": \"CN3.1\", \"net\": \"GND\", \"source\": \"S.epcb2\", \"line\": 28}, {\"key\": \"CN4.1\", \"net\": \"GND\", \"source\": \"S.epcb2\", \"line\": 36}], \"expected\": \"closed\", \"recorded\": \"skip\", \"result\": \"skip\", \"conflict\": false}, {\"id\": \"P005\", \"pins\": [{\"key\": \"CN1.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 14}, {\"key\": \"CN2.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 22}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P004  CN3.1 GND [S.epcb2:28] ↔ CN4.1 GND [S.epcb2:36]  预期通 · 已跳过，仍待测\", \"P005  CN1.3 RESET [S.epcb2:14] ↔ CN2.3 RESET [S.epcb2:22]  预期通 · 待测，未填写\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "b8ec0e02d45d3374a2e74a4c1cb1091a1d1fa9c88ac7e5353b392b762dfb31e9": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"W002\", \"pins\": [{\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}, {\"key\": \"CN4.5\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 40}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"W002  CN3.5 UART_TX [S.epcb2:32] ↔ CN4.5 UART_RX [S.epcb2:40]  预期断，填报断 · 填报与预期一致\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "14e2262364a5cb285e9aaf43b2032608789ce0d533681d4cd45a3e1deaf174e1": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P011\", \"pins\": [{\"key\": \"CN1.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 16}, {\"key\": \"CN2.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 24}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P012\", \"pins\": [{\"key\": \"CN2.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 24}, {\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}], \"expected\": \"closed\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"P013\", \"pins\": [{\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P011  CN1.5 UART_TX [S.epcb2:16] ↔ CN2.5 UART_TX [S.epcb2:24]  预期通，填报通 · 填报与预期一致\", \"P012  CN2.5 UART_TX [S.epcb2:24] ↔ CN3.5 UART_TX [S.epcb2:32]  预期通 · 待测，未填写\", \"P013  CN3.5 UART_TX [S.epcb2:32] ↔ CN4.2 UART_TX [S.epcb2:37]  预期通，填报通 · 填报与预期一致\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "f4c1333f20d4f6efd4b6a3d46406fbd0108b7faeb1f4e483c728c5ecc74092d0": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN2.4\", \"current\": {\"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 23}, \"prior\": {\"net\": \"3V3\", \"source\": \"R.epcb2\", \"line\": 23}, \"compared\": true, \"changes\": [], \"access\": \"hidden\", \"steps\": []}, {\"key\": \"CN1.1\", \"current\": {\"net\": \"GND\", \"source\": \"S.epcb2\", \"line\": 12}, \"prior\": {\"net\": \"GND\", \"source\": \"R.epcb2\", \"line\": 12}, \"compared\": true, \"changes\": [], \"access\": \"hidden\", \"steps\": []}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 3, \"additional\": [[\"UART_RX\", \"UART_TX\"]], \"planned\": 4, \"reachable\": 10, \"possible\": 10, \"missing\": 6, \"preview\": [[\"3V3\", \"GND\"], [\"3V3\", \"UART_RX\"], [\"GND\", \"RESET\"], [\"GND\", \"UART_RX\"], [\"GND\", \"UART_TX\"], [\"RESET\", \"UART_RX\"]]}, \"guide\": [\"CN2.4  基准 3V3 [R.epcb2:23] → 当前 3V3 [S.epcb2:23] · 已排除或本面不可达 · 没有对应步骤\", \"CN1.1  基准 GND [R.epcb2:12] → 当前 GND [S.epcb2:12] · 已排除或本面不可达 · 没有对应步骤\", \"选中网络有 10 对，其中 10 对两端可达。常规隔离 3 对，双参照另覆盖 1 对，去重后安排 4 对，未安排 6 对。计划不代表读数。\\n由双参照新增  UART_RX ↔ UART_TX\\n未安排隔离  3V3 ↔ GND、3V3 ↔ UART_RX、GND ↔ RESET、GND ↔ UART_RX、GND ↔ UART_TX、RESET ↔ UART_RX\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、RESET、UART_RX、UART_TX\", \"排除或不可达  CN2.4、CN1.1\"]}\n",
+    "54a4061141488bbb1a5b6ad2f654579896548269b027c2d4c8fb3903bea7210f": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P006\", \"pins\": [{\"key\": \"CN2.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 22}, {\"key\": \"CN3.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 30}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P007\", \"pins\": [{\"key\": \"CN3.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 30}, {\"key\": \"CN4.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 38}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P006  CN2.3 RESET [S.epcb2:22] ↔ CN3.3 RESET [S.epcb2:30]  预期通，填报通 · 填报与预期一致\", \"P007  CN3.3 RESET [S.epcb2:30] ↔ CN4.3 RESET [S.epcb2:38]  预期通，填报通 · 填报与预期一致\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "469a06396be0be01d125e61c65f6c576ad761887e12f0d1a3d32907791e536a8": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN1.5\", \"current\": {\"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 16}, \"prior\": {\"net\": \"UART_TX\", \"source\": \"R.epcb2\", \"line\": 16}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P011\"]}], \"guide\": [\"CN1.5  基准 UART_TX [R.epcb2:16] → 当前 UART_TX [S.epcb2:16] · 计划可达 · P011\"]}\n",
+    "92ed0645f961e44530f1bc9e30876e6443ca62ce902d88e5cc09b0fec2512a27": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P015\", \"pins\": [{\"key\": \"CN4.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 38}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P015  CN4.3 RESET [S.epcb2:38] ↔ CN4.2 UART_TX [S.epcb2:37]  预期断 · 待测，未填写\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "04e7a601235ef16685519ec9c0fd63002456042cb2e25c198fd800c30f8547ad": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN1.3\", \"current\": {\"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 14}, \"prior\": {\"net\": \"RESET\", \"source\": \"R.epcb2\", \"line\": 14}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P005\", \"P016\"]}, {\"key\": \"CN1.4\", \"current\": {\"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 15}, \"prior\": {\"net\": \"3V3\", \"source\": \"R.epcb2\", \"line\": 15}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P001\", \"P016\"]}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 3, \"additional\": [[\"UART_RX\", \"UART_TX\"]], \"planned\": 4, \"reachable\": 10, \"possible\": 10, \"missing\": 6, \"preview\": [[\"3V3\", \"GND\"], [\"3V3\", \"UART_RX\"], [\"GND\", \"RESET\"], [\"GND\", \"UART_RX\"], [\"GND\", \"UART_TX\"], [\"RESET\", \"UART_RX\"]]}, \"guide\": [\"CN1.3  基准 RESET [R.epcb2:14] → 当前 RESET [S.epcb2:14] · 计划可达 · P005、P016\", \"CN1.4  基准 3V3 [R.epcb2:15] → 当前 3V3 [S.epcb2:15] · 计划可达 · P001、P016\", \"选中网络有 10 对，其中 10 对两端可达。常规隔离 3 对，双参照另覆盖 1 对，去重后安排 4 对，未安排 6 对。计划不代表读数。\\n由双参照新增  UART_RX ↔ UART_TX\\n未安排隔离  3V3 ↔ GND、3V3 ↔ UART_RX、GND ↔ RESET、GND ↔ UART_RX、GND ↔ UART_TX、RESET ↔ UART_RX\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、RESET、UART_RX、UART_TX\", \"排除或不可达  CN2.4、CN1.1\"]}\n",
+    "e3b7c4a854f51e46fde72a448cd760ddde35feadcc08a4a5a523e14e79714cfe": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P006\", \"pins\": [{\"key\": \"CN2.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 22}, {\"key\": \"CN3.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 30}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P007\", \"pins\": [{\"key\": \"CN3.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 30}, {\"key\": \"CN4.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 38}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P006  CN2.3 RESET [S.epcb2:22] ↔ CN3.3 RESET [S.epcb2:30]  预期通，填报通 · 填报与预期一致\", \"P007  CN3.3 RESET [S.epcb2:30] ↔ CN4.3 RESET [S.epcb2:38]  预期通，填报通 · 填报与预期一致\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "f30b3f019c47d8a34dab80572d31846be843e56db1dc4f0272da2310aa59c418": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN4.3\", \"current\": {\"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 38}, \"prior\": {\"net\": \"RESET\", \"source\": \"R.epcb2\", \"line\": 38}, \"compared\": true, \"changes\": [], \"access\": \"accessible\", \"steps\": [\"P007\", \"P015\"]}], \"guide\": [\"CN4.3  基准 RESET [R.epcb2:38] → 当前 RESET [S.epcb2:38] · 计划可达 · P007、P015\"]}\n",
+    "4ad5682f231615976bf93760c9af5e92ff70e1570d0b37a3b294577b92f4f145": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "d4b34d0febc83ef36a380110effaca5c4dd220000407dfed063a13635d927518": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"W002\", \"pins\": [{\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}, {\"key\": \"CN4.5\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 40}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"W002  CN3.5 UART_TX [S.epcb2:32] ↔ CN4.5 UART_RX [S.epcb2:40]  预期断，填报断 · 填报与预期一致\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n",
+    "0f36f0ec6b195d33765da62ef34ad7b9c358ff64f5cb47b0dcbc1d230a0ce5ec": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P013\", \"pins\": [{\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"W001\", \"pins\": [{\"key\": \"CN3.2\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 29}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P013  CN3.5 UART_TX [S.epcb2:32] ↔ CN4.2 UART_TX [S.epcb2:37]  预期通，填报通 · 填报与预期一致\", \"W001  CN3.2 UART_RX [S.epcb2:29] ↔ CN4.2 UART_TX [S.epcb2:37]  预期断，填报断 · 填报与预期一致\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "9d0b6b4a0466601bc29b8b3a383e6060b12ec44a24521eca7ce5328f6f25f54c": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P001\", \"pins\": [{\"key\": \"CN1.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 15}, {\"key\": \"CN3.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 31}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P016\", \"pins\": [{\"key\": \"CN1.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 15}, {\"key\": \"CN1.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 14}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P001  CN1.4 3V3 [S.epcb2:15] ↔ CN3.4 3V3 [S.epcb2:31]  预期通，填报通 · 填报与预期一致\", \"P016  CN1.4 3V3 [S.epcb2:15] ↔ CN1.3 RESET [S.epcb2:14]  预期断，填报断 · 填报与预期一致\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "a2daf95d9b160001fbf24e2f53f3633bb09f43945883243dec246a66c917876e": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P013\", \"pins\": [{\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P015\", \"pins\": [{\"key\": \"CN4.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 38}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"W001\", \"pins\": [{\"key\": \"CN3.2\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 29}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P013  CN3.5 UART_TX [S.epcb2:32] ↔ CN4.2 UART_TX [S.epcb2:37]  预期通，填报通 · 填报与预期一致\", \"P015  CN4.3 RESET [S.epcb2:38] ↔ CN4.2 UART_TX [S.epcb2:37]  预期断 · 待测，未填写\", \"W001  CN3.2 UART_RX [S.epcb2:29] ↔ CN4.2 UART_TX [S.epcb2:37]  预期断，填报断 · 填报与预期一致\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "73afe4e1a7d6f3d169b6ec32894c5f0a80c71854ef80c91e76cdf820dfb10078": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P001\", \"pins\": [{\"key\": \"CN1.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 15}, {\"key\": \"CN3.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 31}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P002\", \"pins\": [{\"key\": \"CN3.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 31}, {\"key\": \"CN4.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 39}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P014\", \"pins\": [{\"key\": \"CN3.4\", \"net\": \"3V3\", \"source\": \"S.epcb2\", \"line\": 31}, {\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": false}], \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P001  CN1.4 3V3 [S.epcb2:15] ↔ CN3.4 3V3 [S.epcb2:31]  预期通，填报通 · 填报与预期一致\", \"P002  CN3.4 3V3 [S.epcb2:31] ↔ CN4.4 3V3 [S.epcb2:39]  预期通，填报通 · 填报与预期一致\", \"P014  CN3.4 3V3 [S.epcb2:31] ↔ CN3.5 UART_TX [S.epcb2:32]  预期断，填报断 · 填报与预期一致\", \"CN4.2 本版 UART_TX · 旧版 UART_RX\", \"CN4.5 本版 UART_RX · 旧版 UART_TX\"]}\n",
+    "0ab48c5428612a4abbec9d18dabccbb90c9a22337762591de8af2f1c83cc3c85": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"pins\": [{\"key\": \"CN4.5\", \"current\": {\"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 40}, \"prior\": {\"net\": \"UART_TX\", \"source\": \"R.epcb2\", \"line\": 40}, \"compared\": true, \"changes\": [\"swap\"], \"access\": \"accessible\", \"steps\": [\"P010\", \"W002\"]}], \"scope\": {\"excluded\": [], \"unreachable\": [], \"regular\": 3, \"additional\": [[\"UART_RX\", \"UART_TX\"]], \"planned\": 4, \"reachable\": 10, \"possible\": 10, \"missing\": 6, \"preview\": [[\"3V3\", \"GND\"], [\"3V3\", \"UART_RX\"], [\"GND\", \"RESET\"], [\"GND\", \"UART_RX\"], [\"GND\", \"UART_TX\"], [\"RESET\", \"UART_RX\"]]}, \"guide\": [\"CN4.5  基准 UART_TX [R.epcb2:40] → 当前 UART_RX [S.epcb2:40] · 计划可达 · P010、W002\", \"选中网络有 10 对，其中 10 对两端可达。常规隔离 3 对，双参照另覆盖 1 对，去重后安排 4 对，未安排 6 对。计划不代表读数。\\n由双参照新增  UART_RX ↔ UART_TX\\n未安排隔离  3V3 ↔ GND、3V3 ↔ UART_RX、GND ↔ RESET、GND ↔ UART_RX、GND ↔ UART_TX、RESET ↔ UART_RX\", \"计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。\", \"计划网名  3V3、GND、RESET、UART_RX、UART_TX\", \"排除或不可达  CN2.4、CN1.1\"]}\n",
+    "0eb09cddaa9fa4a9c9797caf6db27924c7705bceb53aa621637c1f9268541004": "{\"topic\": \"log\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"status\": \"incomplete\", \"failed\": [], \"pending\": [\"P004\", \"P005\", \"P010\", \"P012\", \"P015\"], \"tested\": 13, \"mismatches\": []}, \"text\": \"测量记录 · R → S · 全板 · 接口不兼容\\n填报 13 步，异常 0 步，待测 5 步。跳过仍属待测。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"detail\": [{\"id\": \"P013\", \"pins\": [{\"key\": \"CN3.5\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 32}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"closed\", \"recorded\": \"closed\", \"result\": \"match\", \"conflict\": false}, {\"id\": \"P015\", \"pins\": [{\"key\": \"CN4.3\", \"net\": \"RESET\", \"source\": \"S.epcb2\", \"line\": 38}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"open\", \"recorded\": null, \"result\": \"pending\", \"conflict\": false}, {\"id\": \"W001\", \"pins\": [{\"key\": \"CN3.2\", \"net\": \"UART_RX\", \"source\": \"S.epcb2\", \"line\": 29}, {\"key\": \"CN4.2\", \"net\": \"UART_TX\", \"source\": \"S.epcb2\", \"line\": 37}], \"expected\": \"open\", \"recorded\": \"open\", \"result\": \"match\", \"conflict\": false}], \"progress\": {\"total\": 18, \"tested\": 13, \"matched\": 13, \"skipped\": [\"P004\", \"P010\"], \"blank\": [\"P005\", \"P012\", \"P015\"]}, \"guide\": [\"仅限断电、未装元件、无外接线的独立裸板。通断预期来自设计，填报来自所给记录。\", \"P013  CN3.5 UART_TX [S.epcb2:32] ↔ CN4.2 UART_TX [S.epcb2:37]  预期通，填报通 · 填报与预期一致\", \"P015  CN4.3 RESET [S.epcb2:38] ↔ CN4.2 UART_TX [S.epcb2:37]  预期断 · 待测，未填写\", \"W001  CN3.2 UART_RX [S.epcb2:29] ↔ CN4.2 UART_TX [S.epcb2:37]  预期断，填报断 · 填报与预期一致\", \"计划 18 步，已填通断 13 步，跳过 2 步（P004、P010），未填 3 步（P005、P012、P015）。跳过和未填都待测。\", \"填报与预期一致 13 步。相符项也可能涉及矛盾读数。\", \"待测编号 P004、P005、P010、P012、P015\"]}\n"
+  },
+  "runs": [
+    {
+      "id": 1,
+      "exit": 0,
+      "sha256": "db90dfa7f5b2a541db1796fbaf978c0cee795112c29ace0bd9bf87c826103bff",
+      "error": null,
+      "elapsed_ms": 288.592
+    },
+    {
+      "id": 2,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 312.771
+    },
+    {
+      "id": 3,
+      "exit": 0,
+      "sha256": "8e80e25c05bb8403d7b6360b64c3d1312f0a93c6b811fecfbea36b8d5d8fe70a",
+      "error": null,
+      "elapsed_ms": 284.346
+    },
+    {
+      "id": 4,
+      "exit": 0,
+      "sha256": "4b7887ae7f788ea51692c15fbd2300c79d1f0c97e058a41bee14372a0394a85a",
+      "error": null,
+      "elapsed_ms": 281.903
+    },
+    {
+      "id": 5,
+      "exit": 0,
+      "sha256": "5a5b1ef66203586ce95992cae0dbab643687da08b2005b798f976fed2601ad80",
+      "error": null,
+      "elapsed_ms": 301.748
+    },
+    {
+      "id": 6,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 284.17
+    },
+    {
+      "id": 7,
+      "exit": 0,
+      "sha256": "3ceabbc002f86e86028c9fc0e00f18135c14f2b43a562db9db3e4fa490dfffe2",
+      "error": null,
+      "elapsed_ms": 285.784
+    },
+    {
+      "id": 8,
+      "exit": 0,
+      "sha256": "a58321d9535b91896c2390d1345a961a48b0186a1cae9602ae6a2353be7545ed",
+      "error": null,
+      "elapsed_ms": 288.872
+    },
+    {
+      "id": 9,
+      "exit": 0,
+      "sha256": "c79efd0fee9e32bf4cd2d0a59895559c32dfa7576e8f8f9936e905e03972627f",
+      "error": null,
+      "elapsed_ms": 301.018
+    },
+    {
+      "id": 10,
+      "exit": 0,
+      "sha256": "596c305b5f0e4f5657eb7a03b6e294ee7ae38e83e678d7372ae213c9e63d2341",
+      "error": null,
+      "elapsed_ms": 253.699
+    },
+    {
+      "id": 11,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 286.655
+    },
+    {
+      "id": 12,
+      "exit": 0,
+      "sha256": "c1e0f01de10a843f42e44714ce61d2ff5fb6e9b858dec0dc24d203283618be02",
+      "error": null,
+      "elapsed_ms": 289.037
+    },
+    {
+      "id": 13,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 258.29
+    },
+    {
+      "id": 14,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 248.159
+    },
+    {
+      "id": 15,
+      "exit": 0,
+      "sha256": "59ab53e11d1418ee4a45d3bf60cac21b92c544c5d63fa68f824dc512816a99be",
+      "error": null,
+      "elapsed_ms": 317.936
+    },
+    {
+      "id": 16,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 290.759
+    },
+    {
+      "id": 17,
+      "exit": 0,
+      "sha256": "2321dce1cc9ee44ee8fbeb56270a72744cda89261829a76af5cc95fb89980f0f",
+      "error": null,
+      "elapsed_ms": 290.995
+    },
+    {
+      "id": 18,
+      "exit": 0,
+      "sha256": "a5517dec4ace2e8300ff18f597cc91c0c5f4ceaed67f654726a27a88e0484bae",
+      "error": null,
+      "elapsed_ms": 301.928
+    },
+    {
+      "id": 19,
+      "exit": 0,
+      "sha256": "94b6cd4c9c46294b5dc8182bfbe9a7543e8fbd4c22067017943327ed32354e0a",
+      "error": null,
+      "elapsed_ms": 308.46
+    },
+    {
+      "id": 20,
+      "exit": 0,
+      "sha256": "59ab53e11d1418ee4a45d3bf60cac21b92c544c5d63fa68f824dc512816a99be",
+      "error": null,
+      "elapsed_ms": 292.074
+    },
+    {
+      "id": 21,
+      "exit": 0,
+      "sha256": "011d2593fb9b3a8c462fba304784ebe0a90463f1841bdad159e070c15b0a9d43",
+      "error": null,
+      "elapsed_ms": 291.719
+    },
+    {
+      "id": 22,
+      "exit": 0,
+      "sha256": "5a158ba7100b62eb207732cdb21cd1ccd94d805ff8b02d7824dc6cafe2a6a8ad",
+      "error": null,
+      "elapsed_ms": 312.337
+    },
+    {
+      "id": 23,
+      "exit": 0,
+      "sha256": "5be29f32592375ab101fe697881a96854950715b031f8c58aa9d3444240bff82",
+      "error": null,
+      "elapsed_ms": 298.212
+    },
+    {
+      "id": 24,
+      "exit": 0,
+      "sha256": "c79efd0fee9e32bf4cd2d0a59895559c32dfa7576e8f8f9936e905e03972627f",
+      "error": null,
+      "elapsed_ms": 266.028
+    },
+    {
+      "id": 25,
+      "exit": 0,
+      "sha256": "f36fddb67acf6ef1049e8f6982c5f297759827bf55cd482e9e85ea8741f05179",
+      "error": null,
+      "elapsed_ms": 250.242
+    },
+    {
+      "id": 26,
+      "exit": 0,
+      "sha256": "3ceabbc002f86e86028c9fc0e00f18135c14f2b43a562db9db3e4fa490dfffe2",
+      "error": null,
+      "elapsed_ms": 251.621
+    },
+    {
+      "id": 27,
+      "exit": 0,
+      "sha256": "0b71d07ce637e2b2665939d87e33a58faee61c55c0553a623dda1cce3146d7a9",
+      "error": null,
+      "elapsed_ms": 265.169
+    },
+    {
+      "id": 28,
+      "exit": 0,
+      "sha256": "3ceabbc002f86e86028c9fc0e00f18135c14f2b43a562db9db3e4fa490dfffe2",
+      "error": null,
+      "elapsed_ms": 259.298
+    },
+    {
+      "id": 29,
+      "exit": 0,
+      "sha256": "97455213d0c61fef52bfc9e7bf4ea9e831ed9118ac7a370e4dd3bc3b1f5321c0",
+      "error": null,
+      "elapsed_ms": 266.143
+    },
+    {
+      "id": 30,
+      "exit": 0,
+      "sha256": "5a158ba7100b62eb207732cdb21cd1ccd94d805ff8b02d7824dc6cafe2a6a8ad",
+      "error": null,
+      "elapsed_ms": 293.962
+    },
+    {
+      "id": 31,
+      "exit": 0,
+      "sha256": "59ab53e11d1418ee4a45d3bf60cac21b92c544c5d63fa68f824dc512816a99be",
+      "error": null,
+      "elapsed_ms": 266.901
+    },
+    {
+      "id": 32,
+      "exit": 0,
+      "sha256": "f36fddb67acf6ef1049e8f6982c5f297759827bf55cd482e9e85ea8741f05179",
+      "error": null,
+      "elapsed_ms": 269.191
+    },
+    {
+      "id": 33,
+      "exit": 0,
+      "sha256": "905979b3b7caa59c16461f6d60ee22d7f0fcc389caf5d2c0f4efccd66772ea13",
+      "error": null,
+      "elapsed_ms": 290.674
+    },
+    {
+      "id": 34,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 269.397
+    },
+    {
+      "id": 35,
+      "exit": 0,
+      "sha256": "f826a930276cc693448576e1f8a138395e4e74ca83562582df298d7fc6cca7c4",
+      "error": null,
+      "elapsed_ms": 272.656
+    },
+    {
+      "id": 36,
+      "exit": 0,
+      "sha256": "9cc2896fb0c8a68f51c9549d85949853c3740a325115f27fcf81d9c9a7deffbd",
+      "error": null,
+      "elapsed_ms": 283.012
+    },
+    {
+      "id": 37,
+      "exit": 0,
+      "sha256": "84f4f6f309fb81f4e03946d3ab61c01369e029d9c00a5387c65df22ede47da50",
+      "error": null,
+      "elapsed_ms": 281.332
+    },
+    {
+      "id": 38,
+      "exit": 0,
+      "sha256": "92c656a3fd18af6d4b19a587c37e2d3d06d554d578a8eb02c6ca7dcb956798dc",
+      "error": null,
+      "elapsed_ms": 302.696
+    },
+    {
+      "id": 39,
+      "exit": 0,
+      "sha256": "1fcdc36e129822fb4fec1f81367bfd9beed0ab0e93efc56c4f8c92c80b061880",
+      "error": null,
+      "elapsed_ms": 298.368
+    },
+    {
+      "id": 40,
+      "exit": 0,
+      "sha256": "dc71e13e18378f2454314a9bf729b89eeaabfaafd03c99d1b584e1dd70f42429",
+      "error": null,
+      "elapsed_ms": 297.646
+    },
+    {
+      "id": 41,
+      "exit": 0,
+      "sha256": "c79efd0fee9e32bf4cd2d0a59895559c32dfa7576e8f8f9936e905e03972627f",
+      "error": null,
+      "elapsed_ms": 291.479
+    },
+    {
+      "id": 42,
+      "exit": 0,
+      "sha256": "b688f093e0890369ac13c5da91c8e9a9984d0d10b80f432106b3c5429dc8d04c",
+      "error": null,
+      "elapsed_ms": 279.293
+    },
+    {
+      "id": 43,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 265.059
+    },
+    {
+      "id": 44,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 281.836
+    },
+    {
+      "id": 45,
+      "exit": 0,
+      "sha256": "596c305b5f0e4f5657eb7a03b6e294ee7ae38e83e678d7372ae213c9e63d2341",
+      "error": null,
+      "elapsed_ms": 291.227
+    },
+    {
+      "id": 46,
+      "exit": 0,
+      "sha256": "44ee57aa00d046f43873c04620a6d343a6519fe3204c51773bee8648fba15449",
+      "error": null,
+      "elapsed_ms": 302.139
+    },
+    {
+      "id": 47,
+      "exit": 0,
+      "sha256": "f42e7423826b6e15c54a181aac86a17d802fcf9a77b9c8323975c877121d4421",
+      "error": null,
+      "elapsed_ms": 475.411
+    },
+    {
+      "id": 48,
+      "exit": 0,
+      "sha256": "a0f06de1dbc37536734aeb3f04489977c160615803e5050b24bda7370afbbe46",
+      "error": null,
+      "elapsed_ms": 264.706
+    },
+    {
+      "id": 49,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 265.299
+    },
+    {
+      "id": 50,
+      "exit": 0,
+      "sha256": "0350ae252284d9d381e264a0cfcb3e9633ba8d362b8dc34e21bf5d706086b3d1",
+      "error": null,
+      "elapsed_ms": 313.867
+    },
+    {
+      "id": 51,
+      "exit": 0,
+      "sha256": "1df6cbad9449218123756a726e9aac6c9cb9e254aa2bf065bad4f6fdb70d1bb4",
+      "error": null,
+      "elapsed_ms": 296.753
+    },
+    {
+      "id": 52,
+      "exit": 0,
+      "sha256": "93c595f37905d3b7404268d0713d1b13b42b9fd293ba4b59acc39a7145ac617e",
+      "error": null,
+      "elapsed_ms": 281.712
+    },
+    {
+      "id": 53,
+      "exit": 0,
+      "sha256": "da78aeb005792bc661449f8687545b8f1a55641d3bcd4580e57adc93cc00a2cc",
+      "error": null,
+      "elapsed_ms": 287.432
+    },
+    {
+      "id": 54,
+      "exit": 0,
+      "sha256": "fc1c42c3d981123eb2c99cd5d1f6f964893778e39bc14284bffb54c0ee4cc72f",
+      "error": null,
+      "elapsed_ms": 276.902
+    },
+    {
+      "id": 55,
+      "exit": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "no output",
+      "elapsed_ms": 281.984
+    },
+    {
+      "id": 56,
+      "exit": 0,
+      "sha256": "db338d0b636ea51616946966a274110bffb9a07e07005fc619893fffb14c80ec",
+      "error": null,
+      "elapsed_ms": 270.659
+    },
+    {
+      "id": 57,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 287.563
+    },
+    {
+      "id": 58,
+      "exit": 0,
+      "sha256": "7faa7f882d35268f466118f6796004416c715a97c7df156fb415d1cd42e24f5e",
+      "error": null,
+      "elapsed_ms": 281.284
+    },
+    {
+      "id": 59,
+      "exit": 2,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "no output",
+      "elapsed_ms": 291.428
+    },
+    {
+      "id": 60,
+      "exit": 0,
+      "sha256": "b7d179d82a669a742a5b3816ad4b3c75913b3021d6184a9993ae74ceb290a7f8",
+      "error": null,
+      "elapsed_ms": 285.349
+    },
+    {
+      "id": 61,
+      "exit": 0,
+      "sha256": "239c9eb2db386119b1c2d44c447a05a70f2987aab5c258937bb8aad684d7fe18",
+      "error": null,
+      "elapsed_ms": 261.68
+    },
+    {
+      "id": 62,
+      "exit": 0,
+      "sha256": "6529827eaa597a8b9056469ad6f837ebb23b623d987012bf1e38f61b39dbfbc8",
+      "error": null,
+      "elapsed_ms": 266.54
+    },
+    {
+      "id": 63,
+      "exit": 0,
+      "sha256": "953bcb8a557dd9da12ed70ba7726f12a81a8a610fa96952575597f6fb7f06108",
+      "error": null,
+      "elapsed_ms": 266.754
+    },
+    {
+      "id": 64,
+      "exit": 0,
+      "sha256": "b739e86d1c90d0343fbf5c026a230e9a6eb4ab1415e1d96aed144a7cc9469e72",
+      "error": null,
+      "elapsed_ms": 284.765
+    },
+    {
+      "id": 65,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 302.386
+    },
+    {
+      "id": 66,
+      "exit": 0,
+      "sha256": "1249233dbd6d0e9e38673d8233ae82c079e49158245be9527fb02a0b5ed301e8",
+      "error": null,
+      "elapsed_ms": 286.482
+    },
+    {
+      "id": 67,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 293.655
+    },
+    {
+      "id": 68,
+      "exit": 0,
+      "sha256": "4f2fe384fbca4602ea8d2b4b944a1b025f642f17c3e0081c044deb941fdf8152",
+      "error": null,
+      "elapsed_ms": 284.664
+    },
+    {
+      "id": 69,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 266.554
+    },
+    {
+      "id": 70,
+      "exit": 0,
+      "sha256": "ead6f0a48415ea581572d2a442d39f54f43b530f24b299f6c511e05b5d81a978",
+      "error": null,
+      "elapsed_ms": 285.744
+    },
+    {
+      "id": 71,
+      "exit": 0,
+      "sha256": "b739e86d1c90d0343fbf5c026a230e9a6eb4ab1415e1d96aed144a7cc9469e72",
+      "error": null,
+      "elapsed_ms": 287.361
+    },
+    {
+      "id": 72,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 296.093
+    },
+    {
+      "id": 73,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 287.944
+    },
+    {
+      "id": 74,
+      "exit": 0,
+      "sha256": "b8ec0e02d45d3374a2e74a4c1cb1091a1d1fa9c88ac7e5353b392b762dfb31e9",
+      "error": null,
+      "elapsed_ms": 298.404
+    },
+    {
+      "id": 75,
+      "exit": 0,
+      "sha256": "14e2262364a5cb285e9aaf43b2032608789ce0d533681d4cd45a3e1deaf174e1",
+      "error": null,
+      "elapsed_ms": 264.913
+    },
+    {
+      "id": 76,
+      "exit": 0,
+      "sha256": "1249233dbd6d0e9e38673d8233ae82c079e49158245be9527fb02a0b5ed301e8",
+      "error": null,
+      "elapsed_ms": 263.772
+    },
+    {
+      "id": 77,
+      "exit": 0,
+      "sha256": "f4c1333f20d4f6efd4b6a3d46406fbd0108b7faeb1f4e483c728c5ecc74092d0",
+      "error": null,
+      "elapsed_ms": 259.231
+    },
+    {
+      "id": 78,
+      "exit": 0,
+      "sha256": "54a4061141488bbb1a5b6ad2f654579896548269b027c2d4c8fb3903bea7210f",
+      "error": null,
+      "elapsed_ms": 284.168
+    },
+    {
+      "id": 79,
+      "exit": 0,
+      "sha256": "469a06396be0be01d125e61c65f6c576ad761887e12f0d1a3d32907791e536a8",
+      "error": null,
+      "elapsed_ms": 273.983
+    },
+    {
+      "id": 80,
+      "exit": 0,
+      "sha256": "da78aeb005792bc661449f8687545b8f1a55641d3bcd4580e57adc93cc00a2cc",
+      "error": null,
+      "elapsed_ms": 287.259
+    },
+    {
+      "id": 81,
+      "exit": 0,
+      "sha256": "92ed0645f961e44530f1bc9e30876e6443ca62ce902d88e5cc09b0fec2512a27",
+      "error": null,
+      "elapsed_ms": 287.404
+    },
+    {
+      "id": 82,
+      "exit": 0,
+      "sha256": "1df6cbad9449218123756a726e9aac6c9cb9e254aa2bf065bad4f6fdb70d1bb4",
+      "error": null,
+      "elapsed_ms": 290.803
+    },
+    {
+      "id": 83,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 270.47
+    },
+    {
+      "id": 84,
+      "exit": 0,
+      "sha256": "04e7a601235ef16685519ec9c0fd63002456042cb2e25c198fd800c30f8547ad",
+      "error": null,
+      "elapsed_ms": 268.451
+    },
+    {
+      "id": 85,
+      "exit": 0,
+      "sha256": "e3b7c4a854f51e46fde72a448cd760ddde35feadcc08a4a5a523e14e79714cfe",
+      "error": null,
+      "elapsed_ms": 266.635
+    },
+    {
+      "id": 86,
+      "exit": 0,
+      "sha256": "f30b3f019c47d8a34dab80572d31846be843e56db1dc4f0272da2310aa59c418",
+      "error": null,
+      "elapsed_ms": 243.014
+    },
+    {
+      "id": 87,
+      "exit": 0,
+      "sha256": "4ad5682f231615976bf93760c9af5e92ff70e1570d0b37a3b294577b92f4f145",
+      "error": null,
+      "elapsed_ms": 260.507
+    },
+    {
+      "id": 88,
+      "exit": 0,
+      "sha256": "d4b34d0febc83ef36a380110effaca5c4dd220000407dfed063a13635d927518",
+      "error": null,
+      "elapsed_ms": 257.507
+    },
+    {
+      "id": 89,
+      "exit": 0,
+      "sha256": "239c9eb2db386119b1c2d44c447a05a70f2987aab5c258937bb8aad684d7fe18",
+      "error": null,
+      "elapsed_ms": 265.888
+    },
+    {
+      "id": 90,
+      "exit": 0,
+      "sha256": "0f36f0ec6b195d33765da62ef34ad7b9c358ff64f5cb47b0dcbc1d230a0ce5ec",
+      "error": null,
+      "elapsed_ms": 248.223
+    },
+    {
+      "id": 91,
+      "exit": 0,
+      "sha256": "9d0b6b4a0466601bc29b8b3a383e6060b12ec44a24521eca7ce5328f6f25f54c",
+      "error": null,
+      "elapsed_ms": 271.732
+    },
+    {
+      "id": 92,
+      "exit": 0,
+      "sha256": "a2daf95d9b160001fbf24e2f53f3633bb09f43945883243dec246a66c917876e",
+      "error": null,
+      "elapsed_ms": 274.782
+    },
+    {
+      "id": 93,
+      "exit": 2,
+      "sha256": "2dd59bf317aea56127428edd704d012c1f9f3901cd9f3cea76a21e3fc08906ac",
+      "error": null,
+      "elapsed_ms": 303.733
+    },
+    {
+      "id": 94,
+      "exit": 0,
+      "sha256": "4ad5682f231615976bf93760c9af5e92ff70e1570d0b37a3b294577b92f4f145",
+      "error": null,
+      "elapsed_ms": 293.968
+    },
+    {
+      "id": 95,
+      "exit": 0,
+      "sha256": "b739e86d1c90d0343fbf5c026a230e9a6eb4ab1415e1d96aed144a7cc9469e72",
+      "error": null,
+      "elapsed_ms": 346.734
+    },
+    {
+      "id": 96,
+      "exit": 0,
+      "sha256": "4ad5682f231615976bf93760c9af5e92ff70e1570d0b37a3b294577b92f4f145",
+      "error": null,
+      "elapsed_ms": 282.48
+    },
+    {
+      "id": 97,
+      "exit": 0,
+      "sha256": "73afe4e1a7d6f3d169b6ec32894c5f0a80c71854ef80c91e76cdf820dfb10078",
+      "error": null,
+      "elapsed_ms": 267.634
+    },
+    {
+      "id": 98,
+      "exit": 0,
+      "sha256": "0ab48c5428612a4abbec9d18dabccbb90c9a22337762591de8af2f1c83cc3c85",
+      "error": null,
+      "elapsed_ms": 260.217
+    },
+    {
+      "id": 99,
+      "exit": 0,
+      "sha256": "b739e86d1c90d0343fbf5c026a230e9a6eb4ab1415e1d96aed144a7cc9469e72",
+      "error": null,
+      "elapsed_ms": 283.495
+    },
+    {
+      "id": 100,
+      "exit": 0,
+      "sha256": "0eb09cddaa9fa4a9c9797caf6db27924c7705bceb53aa621637c1f9268541004",
+      "error": null,
+      "elapsed_ms": 309.298
+    }
+  ]
+}

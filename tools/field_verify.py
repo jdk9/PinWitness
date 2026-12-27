@@ -17,6 +17,7 @@ from pinwitness.__main__ import audit_readings
 DATA=field.DATA
 SERIAL_PLAN="08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b"
 BASE, FIRST, LAST=field.VERSIONS
+HISTORY="1d26b25961ed29a2c2af6487aad5c490c4664ef3d87eb637aa8f5817d9f21405"
 
 
 def facts(scene):
@@ -191,12 +192,32 @@ def strict(rows, checks):
     return [row.passed and checks.get(i, True) for i, row in enumerate(rows, 1)]
 
 
+def timings(doc, stage, name):
+    """A stopped subprocess has neither a measured duration nor an observed exit code."""
+    times = []
+    for r in doc["runs"]:
+        elapsed = r["elapsed_ms"]
+        if "interruption" in r:
+            if ((stage,name,r["id"]) != (BASE,"smol",40) or elapsed is not None
+                    or r["interruption"]!="KeyboardInterrupt" or r["exit"] is not None
+                    or r["error"]!="no output" or doc["responses"][r["sha256"]]!=""):
+                raise ValueError("Unexpected interruption record")
+            continue
+        if (type(elapsed) not in (float,int) or not math.isfinite(elapsed) or elapsed < 0
+                or type(r["exit"]) is not int):
+            raise ValueError("Invalid timing or exit")
+        times.append(elapsed)
+    return times
+
+
 def check(folder=DATA):
     manifest, cases=field.inputs()
     targets=json.loads((DATA/"targets.json").read_bytes())
     if field.sources(ROOT,LAST)!=manifest[LAST]["inputs"]:
         raise ValueError("Use the engine named in the field manifest")
     if folder.resolve()==DATA.resolve():
+        if run.digest(DATA/"records.json")!=HISTORY:
+            raise ValueError("Changed list of original answers")
         digests=json.loads((DATA/"records.json").read_bytes())
         if (set(digests)!=set(paths()+["manifest.json"]) or
                 any(run.digest(DATA/name)!=h for name,h in digests.items())):
@@ -227,10 +248,7 @@ def check(folder=DATA):
             doc=json.loads((folder/stage/(name+".json")).read_bytes())
             env.add(tuple(doc[k] for k in ("machine","system","python")))
             rows=verify.verify_document(name,version,doc,snapshot,[x[1:] for x in cases],None,suggestions,refs)
-            durations=[r["elapsed_ms"] for r in doc["runs"]]
-            if any(not math.isfinite(x) or x<0 for x in durations):
-                raise ValueError("Invalid timing")
-            times[(stage,name)]=durations
+            times[(stage,name)]=timings(doc,stage,name)
             for i, (row,(_, opts)) in enumerate(zip(rows,refs),1):
                 if ((row.selected in ("log","probes") and opts.get("details",()) is None) or
                         (row.selected in ("coverage","changes") and opts.get("pins",()) is None)):
