@@ -16,7 +16,7 @@ from tools.shift_capture import digest, load, sources
 from tools.shift_study import FILES, PAPER, pairs, paired_results, transcript, report, summary
 
 DATA = ROOT/"docs/evidence/handoff"
-RECORDS = None
+RECORDS = "52e410e7eb13c7e90e2efbc49e096aea4cb998762110d2eefc317038e8d737a8"
 
 
 def preset():
