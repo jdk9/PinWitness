@@ -6,8 +6,8 @@ from pathlib import Path
 import sys
 
 from . import __version__
-from .analysis import audit, freeze, report, _hash
-from .native import BoardError, _read, _decode, load
+from .analysis import LOG, audit, freeze, report, _hash
+from .native import BoardError, _read, _decode, load, revision_labels
 
 NAMES = dict(swap="换脚", disconnect="漏接", disconnected="漏接", connected="新增连接",
              rerouted="换网", moved="位置变化", side="面别变化", size="焊盘尺寸变化",
@@ -109,6 +109,25 @@ def audit_readings(plan, log, explain):
     return result
 
 
+def _query_readings(plan, log, other_plan=None):
+    """Offer a retry only when the complete log passes the alternative plan's audit."""
+    try:
+        return audit_readings(plan, log, True)
+    except BoardError as error:
+        if (other_plan is None or not isinstance(log, dict) or log.get("schema") != LOG
+                or not isinstance(log.get("plan"), str) or len(log["plan"]) != 64
+                or log["plan"] == plan["id"]):
+            raise
+        try:
+            alternative = other_plan()
+            audit(alternative, log)
+        except BoardError:
+            raise error from None
+        action = "移除" if "diagnosis" in alternative else "加上"
+        raise BoardError(f"{error}。已核对另一种双参照设置，记录与计划 {alternative['id'][:12]} 匹配。"
+                         f"请{action} --no-diagnose 后重试，本次未导入") from None
+
+
 def execute(args):
     if args.cmd == "audit":
         repro = jsonfile(args.report)
@@ -132,20 +151,31 @@ def execute(args):
         return 0
     if args.base_board and not args.base:
         raise BoardError("--base-board 需配合 --base")
-    lock = freeze(load(args.base,args.base_board)) if args.base else jsonfile(args.lock) if args.lock else None
+    if args.base:
+        lock = freeze(load(args.base, args.base_board, baseline=True))
+    else:
+        lock = jsonfile(args.lock) if args.lock else None
     if args.lock and not isinstance(lock, dict):
         raise BoardError("基准文件无效")
     if args.cmd in ("ask", "desk") and lock is None:
         args.diagnose = False
-    result = report(board,lock,args.tolerance,face=args.face,isolation=args.isolation,
-                    skip=args.skip,nets=args.net,diagnose=args.diagnose)
+
+    def build(diagnose):
+        return report(board, lock, args.tolerance, face=args.face, isolation=args.isolation,
+                      skip=args.skip, nets=args.net, diagnose=diagnose)
+
+    result = build(args.diagnose)
+    old_label, new_label = revision_labels(result)
+    if new_label != board.name:
+        result["notes"] = [f"同名 PCB · 基准 {old_label} → 当前 {new_label}", *result["notes"]]
+    # Keep explicit exclusions outside the plan so existing readings still match.
+    if args.skip or args.cmd in ("ask", "desk"):
+        result["excluded"] = sorted(set(args.skip))
     if args.cmd in ("ask", "desk"):
         from .query import respond
-        # Metadata for the lookup only. Keep the existing plan and readings
-        # compatible even if a skipped site also lies on the opposite face.
-        result["excluded"] = sorted(set(args.skip))
         log = jsonfile(args.log) if args.log else None
-        readings = audit_readings(result["plan"], log, True) if args.log else None
+        alternative = (lambda: build(not args.diagnose)["plan"]) if lock is not None else None
+        readings = _query_readings(result["plan"], log, alternative) if args.log else None
         recorded = log["results"] if args.log else None
         if args.cmd == "desk":
             from .desk import export
@@ -159,7 +189,7 @@ def execute(args):
     if args.lock and args.lock.resolve() in [(output/n).resolve() for n in ("report.json","index.html","probes.csv")]:
         raise BoardError("输出路径与基准文件冲突")
     summary = result["plan"]["summary"]
-    print(f"{board.name} · {len(board.pads)} 个焊盘 / {summary['totalNets']} 个网络 · {VERDICT[result['status']]}")
+    print(f"{new_label} · {len(board.pads)} 个焊盘 / {summary['totalNets']} 个网络 · {VERDICT[result['status']]}")
     for it in result["issues"]:
         old, new = it["old"], it["new"]
         e = new or old
@@ -170,8 +200,8 @@ def execute(args):
         source = board.source if new else lock.get("source","基准")
         print(f"  {NAMES[it['kind']]}  {it['key']}  {_desc(old)} → {_desc(new)}{extra}  [{source}:{e.get('evidence',{}).get('mapping','?')}]")
         if args.explain:
-            for label, pin, origin in (("基准", old, lock), ("新版", new, result)):
-                where = (f"{origin['name']} / {origin['source']}:{pin['evidence']['mapping']}"
+            for label, pin, origin, title in (("基准", old, lock, old_label), ("新版", new, result, new_label)):
+                where = (f"{title} / {origin['source']}:{pin['evidence']['mapping']}"
                          if pin else "无该物理脚")
                 print(f"    {label}  {where}")
     print(f"同网检查 {summary['naive']} → {summary['joins']} 次 · 跨网隔离 {summary['isolate']}/{summary['possible']} 对 · 实物未测")

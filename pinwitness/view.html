@@ -24,6 +24,9 @@
 .conflict button[aria-current=step]{background:#8a391c;color:white;border-color:#8a391c}
 .conflict button:focus-visible{outline-offset:-3px}
 @media(max-width:380px){.steps button{padding:9px 5px}.steps{gap:4px}}
+.accessKey:not([hidden]){display:flex;gap:8px 18px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid #dce5e0;background:#f5f8f6;color:#334c46;font-size:13px}
+.accessKey span{white-space:nowrap}.accessKey b{display:inline-block;width:1.45em;font:700 16px var(--mono)}
+.accessNotice{display:block;margin:6px 0 2px;color:#88410e;font-weight:650}
 </style></head>
 <body>
 <header class="nav"><div class="wrap">
@@ -40,6 +43,7 @@
 <div class="dashboard"><div>
 <section class="panel"><div class="panelbar"><h2 id="boardTitle">物理焊盘图</h2><div class="row"><button id="trace" aria-pressed="true">走线</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="focus">聚焦</button><button id="fit">全板</button><button id="card" title="导出当前视图的离线 SVG 图卡">导出图卡</button></div></div>
 <div class="board"><svg id="map" viewBox="0 0 900 420" aria-label="焊盘位置与选中网络"></svg><div class="corner" id="axes"></div><div class="legend" id="legend"></div></div>
+<div id="accessKey" class="accessKey" hidden></div>
 <div class="info" id="pinInfo" aria-live="polite"></div></section>
 <section class="panel metrics" id="stats"></section></div>
 <aside class="panel inspector" id="detail"></aside></div>
@@ -87,15 +91,49 @@ const factor=Math.min(790/plateWidth,296/plateHeight),flip=p.face==='bottom'?-1:
 const tx=x=>450+flip*factor*(x-(maxx+minx)/2),ty=y=>210-factor*(y-(maxy+miny)/2);
 const xy=([x,y])=>[tx(x),ty(y)].join(',');
 const tones=['#f6b450','#66ead7'];
+const onSide={top:'顶面',bottom:'底面',both:'双面'};
+const allowedNets=new Set(s.selected),hiddenPads=new Set(s.hidden),manualOmissions=new Set(d.excluded||[]);
+// Preserve each separate cause. In older exports a wrong-side pad can
+// also have been excluded, and the plan alone does not tell us that.
+function contactState(q){
+ const wrong=q.face!=='both' && q.face!==p.face;
+ const omitted=manualOmissions.has(q.key)||(!d.excluded&&!wrong&&hiddenPads.has(q.key));
+ const why=[];
+ if(!q.net)why.push('未分配网络');
+ else if(!allowedNets.has(q.net))why.push('网络未选');
+ if(wrong)why.push('与'+onSide[p.face]+'检查面不符');
+ if(omitted)why.push('手动排除');
+ if(!why.length&&hiddenPads.has(q.key))why.push('本计划不可达');
+ return {wrong,omitted,available:!why.length,description:(onSide[q.face]||'未知面')+'焊盘 · '+
+    (why.length?why.join('、'):'本计划可达')};
+}
+const contacts=new Map(pads.map(q=>[q.key,contactState(q)]));
+const keyItems=[
+ ['╱','检查面不符',item=>item.wrong],
+ ['×','手动排除',item=>item.omitted],
+ ['○','无网络或不在本次范围',item=>!item.available&&!item.wrong&&!item.omitted]
+];
+for(const [mark,reason,when] of keyItems){
+ const count=[...contacts.values()].filter(when).length;
+ if(count){
+  $('accessKey').hidden=false;
+  const item=el('span');
+  item.append(el('b','',mark),document.createTextNode(reason+' '+count));
+  $('accessKey').append(item);
+ }
+}
 function pinInfo(a){
  let info=$('pinInfo');info.replaceChildren();
  if(!a){info.append(el('span','sub','点击焊盘查看坐标、网络及文件行号。支持拖动和滚轮缩放。'));return}
  const f=a.evidence,head=el('div','row apart');
+ const contact=contacts.get(a.key);
  head.append(el('b','',a.key+'   ·   '+label(a)),el('span','mono muted',coords(a)));
- info.append(head,el('span','sub',d.source+'   /   元件行 '+f.component+'   ·   焊盘行 '+f.pad+'   ·   网络映射行 '+f.mapping+(a.hole?'   ·   孔径 '+fmt(a.hole)+' mm':'')));
+ info.append(head,el('span',contact.available?'sub':'accessNotice',contact.description),
+    el('span','sub',d.source+'   /   元件行 '+f.component+'   ·   焊盘行 '+f.pad+'   ·   网络映射行 '+f.mapping+(a.hole?'   ·   孔径 '+fmt(a.hole)+' mm':'')));
 }
-function draw(){
+function draw(returnTo=null){
  map.replaceChildren();
+ let nextFocus=null;
  let it=d.issues[change],st=steps[cur],a=mode==='review'?it?.key:st?.a,b=mode==='review'?it?.partner:st?.b;
  const active=choice||a,net=pin(active)?.net,focus=[a,b].filter(Boolean);
  const layer=shape('g',{id:'world'});
@@ -110,16 +148,34 @@ function draw(){
  const refs=new Map(),labels=[];
  for(const q of pads){
   const x=tx(q.x),y=ty(q.y),r=Math.max(2.6,Math.min(15,q.diameter*factor/2)),sel=focus.indexOf(q.key),bright=choice===q.key;
-  const g=shape('g',{'data-key':q.key,role:'button',tabindex:'0','aria-label':q.key+' '+label(q),transform:'translate('+x+' '+y+')'},layer);
-  shape('title',{},g,q.key+' · '+label(q)+' · '+coords(q));
-  const color=sel>=0?tones[sel]:q.net&&q.net===net?'#a4efb6':!q.net?'#66857f':'#d9bf8c';
+  const state=contacts.get(q.key),desc=q.key+' · '+label(q)+' · '+state.description;
+  const g=shape('g',{'data-key':q.key,role:'button',tabindex:'0','aria-label':desc,transform:'translate('+x+' '+y+')'},layer);
+  shape('title',{},g,desc+' · '+coords(q));
+  const color=!state.available?'#82968f':sel>=0?tones[sel]:q.net&&q.net===net?'#a4efb6':'#d9bf8c';
   if(sel>=0||bright)shape('circle',{r:r+5,fill:'none',stroke:bright?'white':color,'stroke-width':2},g);
   if(q.num==='1')shape('rect',{x:-r,y:-r,width:2*r,height:2*r,rx:r*.22,fill:color},g);
   else shape('circle',{r,fill:color},g);
   if(q.hole)shape('circle',{r:Math.min(r*.72,q.hole*factor/2),fill:'#0b2828'},g);
+  if(!state.available){
+   const edge=Math.max(3,r*.8);
+   const slash='M'+(-edge)+' '+edge+'L'+edge+' '+(-edge);
+   const cross=slash+'M'+(-edge)+' '+(-edge)+'L'+edge+' '+edge;
+   if(state.wrong||state.omitted){
+    const path=state.omitted?cross:slash;
+    for(const [color,width] of [['#092725',4],['#fff4ca',2]])
+     shape('path',{d:path,stroke:color,'stroke-width':width,'stroke-linecap':'round'},g);
+   }
+   if(state.wrong===state.omitted)
+    shape('circle',{r:r+1.8,fill:'none',stroke:'#fff4ca','stroke-width':1.5,'stroke-dasharray':state.wrong?'3 2':'none'},g);
+  }
   shape('circle',{r:Math.max(r,6),fill:'transparent'},g);
   g.onclick=()=>{if(dragged)return;choice=q.key;draw()};
-  g.onkeydown=ev=>{if(ev.key==='Enter'){choice=q.key;draw()}};
+  g.onkeydown=ev=>{
+   if(ev.key==='Enter'||ev.key===' '){
+    ev.preventDefault();choice=q.key;draw(q.key);
+   }
+  };
+  if(q.key===returnTo)nextFocus=g;
   const prior=refs.get(q.ref);if(!prior||y<prior[1])refs.set(q.ref,[x,y,r]);
   if(sel>=0)labels.push({q,x,y,r,c:color,i:sel});
  }
@@ -133,6 +189,7 @@ function draw(){
   const z=el('span'), dot=el('i');dot.style.background=color;z.append(dot,document.createTextNode(item));legend.append(z);
  }
  pinInfo(pin(active));
+ if(nextFocus)nextFocus.focus({preventScroll:true});
 }
 let callouts=[],follow=false;
 function resetView(){zoom=1;dx=dy=0;follow=false}
@@ -419,12 +476,37 @@ function card(){
  download(new XMLSerializer().serializeToString(root),'image/svg+xml;charset=utf-8','PinWitness-'+p.id.slice(0,10)+'-'+id+'.svg');
 }
 $('card').onclick=card;
+// Validate the grammar with the native parser. Its object result alone
+// cannot distinguish repeated names. Scan original key tokens per object
+// and decode escapes so e.g. two spellings of the same step also fail.
+function readLog(text){
+ const value=JSON.parse(text),objects=[];
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(ch==='{'){objects.push(new Set());continue}
+  if(ch==='}'){objects.pop();continue}
+  if(ch!=='"')continue;
+  const start=i++;
+  for(;i<text.length&&text[i]!=='"';i++)if(text[i]==='\\')i++;
+  let next=i+1;
+  while(next<text.length&&/\s/.test(text[next]))next++;
+  if(text[next]!==':')continue;
+  const key=JSON.parse(text.slice(start,i+1)),scope=objects[objects.length-1];
+  if(scope.has(key))throw Error('记录字段重复，请核对原始文件中的 '+key.slice(0,64));
+  scope.add(key);
+ }
+ return value;
+}
+let uploadNumber=0;
 $('upload').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
+ const token=++uploadNumber;
  try{
   if(file.size>2000000)throw Error('文件超过 2 MB');
-  const o=JSON.parse(await file.text());
-  if(o.schema!=='pinwitness/log-1'||o.plan!==p.id)throw Error('计划指纹不符，不可跨版本或跨范围导入');
+  const text=await file.text();
+  if(token!==uploadNumber)return;
+  const o=readLog(text);
+  if(!o||o.schema!=='pinwitness/log-1'||o.plan!==p.id)throw Error('计划指纹不符，不可跨版本或跨范围导入');
   if(!o.results||typeof o.results!=='object'||Array.isArray(o.results)||!Object.entries(o.results).every(([k,v])=>byId.has(k)&&['open','closed','skip'].includes(v)))throw Error('记录中存在未知步骤或非法值');
   if(Object.keys(results).length&&!confirm('用所选记录替换当前页的测量记录？'))return;
   results={...o.results};
@@ -435,7 +517,8 @@ $('upload').onchange=async e=>{
    steps.length?'全部已测，未见异常。':'计划没有可测点对。';
   feedback('已导入 '+Object.keys(results).length+' 条记录。'+note);
   if(steps.length)$('reading').focus({preventScroll:true});
- }catch(error){feedback('导入失败 · '+error.message)}finally{e.target.value=''}
+ }catch(error){if(token===uploadNumber)feedback('导入失败 · '+error.message)}
+ finally{if(token===uploadNumber)e.target.value=''}
 };
 function paper(){
  let page=$('paper');page.replaceChildren(el('h2','','板证  /  '+d.name+'  ·  '+status[d.status]),el('small','',p.id));

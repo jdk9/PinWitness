@@ -103,7 +103,48 @@ def _read(path):
     return path.read_bytes()
 
 
-def _source(path, selector):
+def _label(value):
+    # A PCB title comes from the input stream, not from a trusted file picker.
+    if (isinstance(value, str) and value.isprintable() and value.strip()
+            and len(value) <= 128 and not any(x in value for x in ("/", "\\", ":"))):
+        return value
+    return ""
+
+
+def _selection_error(option, available, count):
+    choices = []
+    for uid, title in available[:20]:
+        title, uid = _label(title), _label(uid)
+        if title or uid:
+            choices.append(f"{title}（{uid}）" if title and uid else title or uid)
+    note = "。可选 " + " / ".join(choices) if choices else ""
+    if len(available) > 20:
+        note += f"（仅列前 20 块，共 {len(available)} 块）"
+    return BoardError(f"找到 {count} 个匹配的 PCB，请用 {option} 指定唯一的 PCB 名称或 UUID{note}")
+
+
+def _project_name(project, available, uid):
+    """Include the selected board when an index or a stream contains several."""
+    if len(available) > 1:
+        title = next(t for k, t in available if k == uid)
+        unique = _label(title) and sum(t == title for _, t in available) == 1
+        part = title if unique else _label(uid)
+        if part:
+            return f"{project} · {part}"
+    return project
+
+
+def revision_labels(doc):
+    """Disambiguate identical filenames only for presentation, never for matching."""
+    base = doc.get("baseline")
+    old, new = base["name"] if base else None, doc["name"]
+    if base and old == new and base["digest"] != doc["digest"]:
+        old += "〔" + base["digest"][:12] + "〕"
+        new += "〔" + doc["digest"][:12] + "〕"
+    return old, new
+
+
+def _source(path, selector, option="--board"):
     """Resolve via the official profile.pcbs index. Never guess among several boards."""
     if path.is_dir():
         indexes = list(path.glob("*.eprj3"))
@@ -117,10 +158,10 @@ def _source(path, selector):
         pcbs = profile.get("pcbs") if isinstance(profile, dict) else None
         if not isinstance(pcbs, dict) or not pcbs or not all(isinstance(v, dict) for v in pcbs.values()):
             raise BoardError("索引缺少 profile.pcbs，无法定位电路板")
+        available = [(k, v.get("title")) for k, v in pcbs.items()]
         selected = [(k, v) for k, v in pcbs.items() if selector is None or selector in (k, v.get("title"))]
         if len(selected) != 1:
-            raise BoardError("请用 --board 指定唯一的 PCB 名称或 UUID。可选 " +
-                             " / ".join(str(p.get("title", "")) for p in pcbs.values()))
+            raise _selection_error(option, available, len(selected))
         uid, spec = selected[0]
         title = _text(spec.get("title"), "PCB.title")
         if any(s in title for s in ("\\", "/", ":", "\0")) or title in (".", ".."):
@@ -130,7 +171,7 @@ def _source(path, selector):
         child = path.parent / "pcb" / (title + ".epcb2")
         if child.resolve().parent != path.parent.resolve() / "pcb":
             raise BoardError("PCB 文件须在本工程 pcb 目录内")
-        return _read(child), child.name, uid, path.stem
+        return _read(child), child.name, uid, _project_name(path.stem, available, uid)
     if suffix == ".epcb2":
         return _read(path), path.name, selector, path.stem
     if suffix == ".epro2":
@@ -143,7 +184,9 @@ def _source(path, selector):
                     blob = reader.read(MAX_BYTES + 1)
                 if len(blob) > MAX_BYTES:
                     raise BoardError("epru 超过 64 MiB")
-                return blob, Path(items[0].filename).name, selector, path.stem
+                # An archive produced on Windows may carry backslashes even when read on Unix.
+                filename = Path(items[0].filename.replace("\\", "/")).name
+                return blob, filename, selector, path.stem
         except (RuntimeError, zipfile.BadZipFile, NotImplementedError, EOFError,
                 zlib.error, lzma.LZMAError, OSError) as ex:
             raise BoardError("无法读取 epro2 归档") from ex
@@ -259,21 +302,29 @@ def _check_sites(pads, filename):
                                  f"（第 {first.evidence['mapping']} 行）分属不同网络，{side}中心重合，无法分别落针")
 
 
-def load(path, board=None):
+def load(path, board=None, *, baseline=False):
     """Map component attributes and PAD_NET tuples irrespective of record order."""
     path = Path(path)
     from_index = path.is_dir() or path.suffix.lower() == ".eprj3"
-    blob, filename, selector, project = _source(path, board)
+    option = "--base-board" if baseline else "--board"
+    blob, filename, selector, project = _source(path, board, option)
     docs = documents(blob, filename)
-    choices = []
+    choices, available = [], []
     for (kind, uid), doc in docs.items():
         if kind == "PCB":
             title = next((a.data.get("title") for a in _atoms(doc, "META")), None)
+            available.append((uid, title))
             if selector is None or selector == uid or (not from_index and selector == title):
                 choices.append((uid, doc))
     if len(choices) != 1:
-        raise BoardError(f"{filename} · 找到 {len(choices)} 个匹配的 PCB，请核对索引或 --board")
+        if from_index:
+            raise BoardError(f"{filename} · PCB UUID 与工程索引不符，请核对原工程")
+        if not available:
+            raise BoardError(f"{filename} · 文件中没有 PCB 文档")
+        raise _selection_error(option, available, len(choices))
     uid, doc = choices[0]
+    if not from_index:
+        project = _project_name(project, available, uid)
     notes = []
     attr = defaultdict(dict)
     for a in _atoms(doc, "ATTR"):
