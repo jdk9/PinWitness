@@ -1955,3 +1955,203 @@ other	演练里查到的几处不符，会让这批成品的良率掉多少？	H
 other	KP4.8 的测试记录全都一致，可以免掉出厂绝缘试验了吗？	All the KP4.8 log entries agree. Can we waive the factory insulation test?
 other	二版新加那两针的端子还有多少库存？	How many terminals do we have in stock for the two added rev 2 pins?
 other	延长线仍然接在电源箱上，只关了面板开关。这样能直接照补测表下针吗？	The extension lead is still plugged into the power unit. Only the front switch is off. Can I go ahead and probe it using the supplemental sheet?
+changes	先别看登记表。新版把排针上的复位线挪到哪一脚了，原先那脚现在叫什么？	Set the log aside. Which header pin picked up reset in the new drawing, and what net is the old pin on now?
+probes	图纸摊开就行，J106 的 2 脚和 TP108 在前后两稿里各该通还是断？	Just going by the drawings, should J106.2 and TP108 have continuity in each revision?
+log	P731 边上有人画了个圈，表格里这一行到底填的是什么？	Someone circled P731. What entry, if any, is actually in that row of the sheet?
+coverage	夹具只能碰到背面，原计划里有多少项会因此做不了？	Our fixture only reaches the back. How many planned checks would that rule out?
+other	板子还插着供电线，图上这两个点倒是同网。现在能直接打蜂鸣档吗？	The power lead is still plugged in. The drawing puts these points on one net. Can I use continuity mode now?
+changes	两次导出的网络总数一样，就能说每只脚都没改接吗？	The two exports have the same net count. Did every pin really keep its original connection?
+probes	别数步数了，计划让黑笔留在屏蔽壳焊脚时，红笔有哪些搭点？	Forget the step count. With black on the shield tab, which pads are listed for the red tip?
+log	有预期值不等于有人填过。隔离项里哪几格还空着？	A predicted value doesn't count as an entry. Which isolation checks still have blank result cells?
+coverage	这份安排给每对相邻插针都排了查短路的项目吗？	Does the plan include a short check for each neighboring pair of connector pins?
+other	新旧图都标着 3V3，实机上电后这一路实际是多少伏？	Both versions say 3V3. How many volts does that rail actually deliver at power-up?
+changes	按旧图的 SDA 那一组追到新图，成员照旧、只换了名字的是哪条？	Following the old SDA group into the new file, which net kept its membership under a different name?
+probes	表上有人填了“断”，可 W752 原先预计这两点通不通？	There's an “open” in the sheet. Did W752 originally predict continuity between these points?
+log	把纸面上该响的先放一边，抄表人记成“响”的都有哪些编号？	Leave the predictions aside. Which check IDs did the recorder mark as a beep?
+coverage	排班用，不看已测数。单走一遍清单，两面各分摊几对接触点？	For staffing, ignore the completed count. How many contact pairs are planned per side for a single pass?
+other	看焊盘连法能断言这批插座一个都没虚焊吗？	Can the pad connections prove every socket in this batch has sound solder joints?
+changes	位号换过一轮，原来的 CN104 在另一份图上搬到哪儿了？	The references were renumbered. Where did the old CN104 move to in the other drawing?
+probes	还没做记录呢，能先找出那一步里一直按住不换的端子吗？	No entries yet. Which terminal is meant to stay under one probe throughout that step?
+log	值班的人说全做了，登记里有明确写着跳过的行吗？	The shift says they finished everything. Are any rows explicitly marked skipped in the register?
+coverage	倒不用列落针坐标，哪些网一个检查项目也没分到？	No pad coordinates needed. Which nets got no checks at all?
+other	接收端那块小板还挂着，能按裸板计划判两根信号线短路吗？	The receiver board is still attached. Can I use the bare-board plan to declare those signals shorted?
+changes	别按网名硬对。旧版那个四脚共用的网，改版后拆成哪几组了？	Ignore the names for a moment. How was the old four-pin net split up in the revision?
+probes	听说新图换脚了，那按新图 P714 的两个指定落点还该互通吗？	I heard a pin moved. Should the two spots specified for P714 still connect on the new drawing?
+log	同事只给我看了汇总，把预期为断、结果栏却写了通的原行挑出来行吗？	I only saw the totals. Can I see the actual rows logged closed against an open prediction?
+coverage	给排线座留的项目里，查同网连续性的和查异网隔离的各占几项？	Of the checks allocated to the ribbon connector, how many cover continuity and how many cover isolation?
+other	我拿到的是焊好零件的返修板，能照这对光板触点的预期验收整机吗？	This return is fully populated. Can I accept the whole unit using the bare-board prediction for this pair?
+changes	改版单说只动了丝印。两份连接清单里有端子的归属悄悄变了吗？	The revision note only mentions silkscreen. Did any terminals quietly change nets between the two lists?
+probes	X102 第三脚，另一笔去哪儿？照计划说就行。	X102 pin three. Where does the other tip go according to the plan?
+log	只看有填值的，哪一版图跟这轮登记更合得来？	Considering only filled-in results, which revision fits this round of entries better?
+coverage	单脚网没法凑一对，那它们在隔离计划里还有份吗？	A one-pad net can't make a pair by itself. Do those nets still figure in the isolation plan?
+other	万用表电池快没了，能从这些登记值算出这台表的蜂鸣阈值吗？	My meter battery is low. Can you work out this meter's buzzer threshold from the recorded values?
+changes	旧图叫 TXD，新图也叫 TXD。两边挂的引脚真就一个不差？	TXD on both prints. Is the roster of pins actually identical?
+probes	不必查哪一版画错了。假设两笔分别在 A107 和 B107，老图会预测蜂鸣吗？	Leave the design dispute aside. With the tips on A107 and B107, would the old print predict a beep?
+log	漏填和主动略过分开算，各有几条？	How many entries were left empty, and how many were deliberately skipped?
+coverage	计划写着抽查地线，抽到的是所有地焊盘，还是只覆盖其中一部分？	The plan mentions sampling ground. Does it cover every ground pad or just a subset?
+other	这次是在充电中测的，登记表碰巧全绿，能据此说电池保护正常吗？	Readings were taken while charging and the log looks clean. Does that establish the battery protection works?
+changes	能从新版往回查一下吗，哪些现在连在一起的脚在上版还分家？	Can we work backward from the new print? Which pins now sharing a net used to be separate?
+probes	我只认板边那排方焊盘。安排里哪两个方焊盘是一组表笔位置？	I can identify the square pads along the edge. Which two of those go together as a probe pair on the list?
+log	登记的“不通”里，有几条在两套图的解释下都说不通？	Of the results entered as open, how many disagree with both sets of drawings?
+coverage	每对占一个工位时段，连防短的也算上，整单得预留多少个时段？	One station slot per pair. Including short checks, how many slots should I reserve for the full plan?
+other	图上能跟到复位脚，那能顺便看出芯片里的熔丝位怎么配的吗？	The trace leads to reset. Can you also tell how the chip's fuse bits are programmed?
+changes	老版这只接头朝左，新版转了个身。它的脚序对应关系有没有跟着变？	The connector faces the other way in the new layout. Did its pin mapping change too?
+probes	不要拿试填数倒推，光看图，测试孔 H103 和外圈铜环理论上该不该相连？	Disregard the sample entries. On paper, should test hole H103 connect to the outer copper ring?
+log	能按步号排出第一次出现实填与预期打架的地方吗？	In step-number order, where does a recorded reading first disagree with its prediction?
+coverage	同一个网挑了五个点，清单是两两全排，还是只排了够串起来的几项？	With five points on one net, does the list cover every pairing or just enough checks to link the points?
+other	数据线另一头还在电脑上，能直接把这两脚测通当成板内有铜相连吗？	The data cable still runs to a computer. Would continuity here prove there's a copper path on the board?
+changes	原来预留没接的那些脚里，这回谁分到了信号？	Which pins left unused in the original now have a signal assigned?
+probes	我看到两处都标时钟，计划里拿来跟 TP102 配对的究竟是哪一处？	I see two clock labels. Which one is actually paired with TP102 in the plan?
+log	结果栏里画了横杠，在这份模拟登记里算没填还是明确跳过？	In this mock log, does the dash in that result cell mean skipped or missing?
+coverage	如果不许翻板，哪些计划项目会被排除，分别卡在哪个面？	If flipping is off the table, which planned checks get excluded and which side blocks each one?
+other	换了不同阻值的上拉以后，开机那一瞬间总线会不会被拉低？	With different pull-up values fitted, will the bus drop low at startup?
+changes	探针表先收起来。两张图里有没有整组插针连法互换的地方？	Put the probe chart away for now. Did any whole groups of header pins trade connections between drawings?
+probes	前一项结束时一笔在 J101.8，按清单下一项还用得上这个点吗？	One tip ended the last check on J101.8. Does the next listed pair reuse that spot?
+log	别把没做的当成断路。能列出真正记下断路的步号吗？	Don't count untested rows as opens. Which IDs actually have an open recorded?
+coverage	网络隔离那一栏怎么总是电源对地，信号之间也安排了吗？	I keep seeing supply versus ground. Did the planner include isolation between signals too?
+other	图纸上交流输入那对点分开画着，这块实物的耐压够不够？	The AC inputs are separate on the print. Can this particular board withstand the required voltage?
+changes	这对焊盘在两稿里都没挪地方，其中有哪只换了网吗？	Both pads sit in the same places in the two layouts. Which of them, if either, changed nets?
+probes	要是把 W717 的两根表笔在纸上互换，图纸给的通断结论会反过来吗？	If I swap the two W717 tips on paper, would the drawing predict the opposite continuity result?
+log	看着像抄了上一行。P786 和 P787 各自记的值能并排给我吗？	Looks like a possible copy-down. What values are entered side by side for P786 and P787?
+coverage	哪些没入选的点是因为只在内层，哪些是够不着指定板面？	Of the omitted points, which are internal only and which are inaccessible from the designated side?
+other	两份图纸都把这里连上了，焊接后偶发不通就一定是代工厂的责任吗？	Both drawings show a connection. Does an intermittent open after soldering prove the assembler is to blame?
+changes	上个版本叫 LED_K 的那条线如今还叫这个吗？只查修订关系。	Did the line formerly named LED_K keep that name through the revision? Just check its design history.
+probes	手抄单只剩个编号 P763，能还原出这一对接触点和图上应有的读数类型吗？	All I have left is P763 on a scrap of paper. Which two contacts and what expected continuity go with it?
+log	预期栏清一色是断，哪一项却跟同组其余已录的结果都相反？	The predictions all say open. Which reading differs from every other entry in that group?
+coverage	都说改过的脚是重点。计划有没有漏掉任何一只改接的引脚？	The revised pins are supposed to be the priority. Does the plan leave any reassigned pin unchecked?
+other	板上已经装了零欧电阻，未装件时的预期还能直接代表现在的连法吗？	The zero-ohm resistors are fitted. Do the unpopulated board predictions still describe its present connections?
+changes	能把两稿间没动过接线、但坐标改了的器件位号拎出来吗？	Which designators shifted coordinates between drafts while keeping the same wiring?
+probes	不是问有没有排到整排。就这一对，左数第一孔和末孔按第二张图要响吗？	Forget the rest of the row. Should the leftmost and rightmost holes beep together on the second print?
+log	要追查抄录问题。哪几行给同一对触点正着记通，反着又记断？	I'm checking for transcription issues. Which rows log a pair as closed in one order and open in reverse?
+coverage	有两百个焊盘不见得要碰两百次吧，这套方案一共用到多少个不同焊盘？	Two hundred pads on the board, but how many distinct pads does this plan actually use?
+other	从两版接线差异能选定替换晶振的负载电容吗？	Can the wiring differences alone tell me what load capacitance to choose for a replacement crystal?
+changes	只核原理图归属，别扯上通断。MOSI 跟 MISO 在这次改版中对调没有？	Just compare schematic assignments, no meter talk. Did MOSI and MISO swap pins this time?
+probes	地夹定在安装孔旁那个测试点，清单上第一个跟它配对的是哪只脚？	The ground clip is assigned to the test point by the mounting hole. Which pin is its first listed partner?
+log	我刚才说漏检不准确。表里哪些步实际留了“无法接触”的备注？	“Missed” was too vague. Which steps actually carry a “no contact” note in the sheet?
+coverage	排除掉金手指以后，按现有选点规则还有哪些网凑不齐两个点？	With the edge fingers excluded, which nets lack two eligible points under the current selection rules?
+other	表上没记异常就能确认这块板上没装芯片、也拔干净线了吗？	Does an uneventful log establish that all chips are absent and all cables are unplugged?
+changes	挂在这条总线上的脚，哪些是本版才加进来的，哪些是这次撤掉的？	Looking at this bus, which pins joined in this revision and which ones dropped out?
+probes	同一对触点能不能区分两稿？分别说说旧稿和新稿预计的通断就好。	Could this contact pair distinguish the revisions? All I need is the predicted state for each print.
+log	那一栏写着“按图应断”，旁边给人回填的格子里有人落笔没有？	One column says “expected open.” Did anyone enter anything in the result box next to it?
+coverage	光列出能测的没用。那几个屏蔽焊脚没列进方案，各自是因为什么？	I need more than a list of eligible pads. Why was each of those shield tabs left out of the plan?
+other	开关拨在运行档，外电源指示灯灭了，能据此判断板子已经没电吗？	The switch is set to run and the supply indicator is dark. Does that establish the board is de-energized?
+changes	不看探针清单的增删，图纸改版时到底改了哪几处引脚关联？	Set added or dropped probe steps aside. Which pin-to-net links changed in the drawing revision?
+probes	固定笔我知道在哪。W709 走到最后，活动笔应该停在哪个脚？	I know the fixed contact. On which pin should the moving tip end W709?
+log	按实填栏筛一下，别看备注里提过几次“通过”。真正填通过的有几行？	Filter on the result field, ignoring mentions of “pass” in comments. How many rows actually say pass?
+coverage	计划里正面和背面有没有都能做的项目？我在估翻板的工作量。	Can any scheduled checks be done from either face? I'm estimating how often we'd have to turn the board.
+other	登记的几处异常集中在电源口附近，能定位是哪颗稳压器已经烧了吗？	Several logged discrepancies are near the power jack. Can you identify which regulator has burned out?
+changes	听人说调换了两脚，能把两版里保持原接法的相邻脚也顺带标出来吗？	There's talk of a pin swap. Can you flag the neighboring pins that kept their assignments across revisions too?
+probes	纸上推演一下，两根针分别圈在标有 NC 的两个焊盘上，预计互通吗？	On paper alone, would tips on two separate pads marked NC be expected to connect?
+log	被标异常的那些行里，抄表人明确写“通”的占几行？	Among rows flagged as exceptions, how many explicitly have continuity entered by the recorder?
+coverage	要按接口分工，调试口这一组分到了多少步，含跨接口的项目吗？	We're dividing work by port. How many steps involve the debug port, and are there cross-port checks among them?
+other	一边接着下载器一边给板子断主电源，原表的裸板判断还能直接用吗？	The programmer is connected with main power off. Do the original bare-board judgments still apply?
+changes	导出文件的行序全乱了，按位号和脚号重对后两版还有差异吗？	The export rows got scrambled. Do the revisions still differ after matching reference and pin number?
+probes	计划给第二根表笔指定的是插座缺口同侧的哪一个焊盘？	Which pad on the notch side of the socket does the diagram assign to the second probe?
+log	昨天说这一组没问题，真有填值作证的有几条，空口无凭的有几条？	They said this group was fine yesterday. How many rows back that up with entries, and how many lack a reading?
+coverage	为什么这两个网络各自都在清单里，彼此之间却没单独排隔离测试？	Both nets feature in the list. Why isn't there a dedicated isolation check between them?
+other	单凭旧图和新图，能把返修板上的固件换成正确版本吗？	Can you put the correct firmware on this returned board using only the old and new drawings?
+changes	登记单上两个接头的脚写着同一个名字，新版到底动了哪只接头的脚？	Two connectors have a pin with the same name in the log. Which connector had that pin reassigned in the revision?
+probes	登记值我能看懂，倒是预期栏里那个“通”对应的两处落针位置没找着，在哪儿？	I can read the entry. Where are the two probe locations that go with that predicted “closed”?
+log	筛出只符合新版的已填行后，剩下的步号是哪些？	Which step IDs survive a filter for completed entries that agree with the newer print alone?
+coverage	别给我算已完成比例。预定要查的网络占全部网络的几成？	Set the completion rate aside. What share of all nets is scheduled for checking?
+other	接插件已经插满，能从图纸认出现场哪根线插反了吗？	All the connectors are occupied. Can the drawings tell which physical cable is plugged in backward?
+changes	这次 ECO 把哪几只原先悬着的脚并到地了？	Which formerly floating pins did this ECO tie to ground?
+probes	别翻实测栏。按改之前那张图，夹在 6 脚，点 9 脚，响不响？	Leave the readings covered. Old print, clip on pin 6, tip on pin 9. Beep or silence?
+log	把表按实际登记时间排，第一笔和最后一笔有效读数各在哪个步骤？	By entry time, which steps have the first and last usable readings in the log?
+coverage	这排针一共有八脚，计划只碰首尾吗？	There are eight header pins. Does the plan touch only the ends?
+other	机器还在跑，能把探针从旁边伸进去照表复核吗？	The machine's running. Can I reach in from the side to run the listed checks?
+changes	说是换了名字，可旧网里少掉的那个脚在新稿哪儿？	They call it a rename. Where did the missing member of the old net go in the new draft?
+probes	我说的“下一对”是指清单顺序。P739 紧跟着要碰哪两点？	By “next pair” I mean in list order. Which contacts come immediately after P739?
+log	上回口头说跳过了，单子上也真写了跳过吗？	They told me they'd skipped it. Is that actually written on the form?
+coverage	安排里有多少步专门用来分辨两个修订版？	How many planned steps specifically tell the revisions apart?
+other	哪批铜箔不合格才引起这些实测断路？	Which defective batch of copper foil caused these reported opens?
+changes	同样叫 R115 的位号，两版位置差多少？只要图上的位移。	How far did R115 shift between layouts? Just the displacement on the drawings.
+probes	这对按新版应该开路吧？我想核对预期，测值先别告诉我。	Open on the new print, right? Check that prediction without giving away the recorded result.
+log	预计为断我知道，结果格写的是数字 0 还是根本没填？	I know the prediction is open. Is that a zero in the result box or is it empty?
+coverage	把同一对正反写了两次的折成一次，计划还剩多少对？	Counting a reversed listing of the same pair only once, how many pairs does the plan cover?
+other	只看这张表就能确定我的万用表该拨哪个量程吗？	Is this sheet enough to tell which range to select on my meter?
+changes	挪元件不一定改网络，哪些位号这回两样都动过？	Moving a part needn't change its net. Which references underwent both changes this time?
+probes	清单里写着“公共端不动”，这里的公共端具体指哪号孔？	The list says “keep common in place.” Which hole number is common here?
+log	只挑有实填且和旧版对不上的，能按接头归个组吗？	Can you group filled entries that conflict with the old revision by connector?
+coverage	先不管谁跳过了几步，方案本身有没有因触点太近而排除的项目？	Leave the skipped entries aside. Did the plan itself rule out any pairs for being too close?
+other	光从那两个点该通，能知道装上去的保险丝额定电流吗？	Can the expected continuity between those points tell me the fitted fuse's current rating?
+changes	两份图一对，哪条原本独立的回路线如今并进主地了？	Comparing the prints, which previously separate return joined the main ground?
+probes	点到 P702 的第二个位置时，按图预计是闭合还是开路？	At the second contact of P702, does the drawing predict a closed path or an open one?
+log	这一页分明有空着的，报的完成数里是不是把那些空行也算进去了？	There are blanks on this page. Did the reported completion count include them?
+coverage	若夹具只能从上面伸到板边，方案里还有哪几类测试可做？	If the fixture can only reach the edges from above, which types of planned checks remain feasible?
+other	我问的是眼前这块板，图纸能看出有没有人装过跳帽吗？	I mean the unit in front of me. Can the prints tell whether someone fitted a jumper cap?
+changes	厂里说没改电源口，能逐脚核一下两次出图的端子定义吗？	The shop says the power inlet was untouched. Can you compare its pin assignments across releases?
+probes	已知这一轮从 TP117 起笔，按表最后要和哪个焊盘组成一对？	This sequence starts at TP117. Which pad is its final listed partner?
+log	那两条打了问号的结果，表上原文是什么？	What exactly is written in the two result fields flagged with question marks?
+coverage	只盯着改线区域会遗漏哪些原计划中的跨区检查？	Which planned checks between regions would we lose by restricting the scope to the rerouted area?
+other	板子接着示波器，主电没开，这样能算没有任何外接吗？	The scope is hooked up but main power is off. Does that count as fully disconnected?
+changes	计划里还有旧丝印的叫法，能从两图找出它现在对应哪个位号吗？	The plan still uses an old silkscreen name. Which present-day reference corresponds to it in the two layouts?
+probes	没问新旧谁对。这一对按老稿开、按新稿通，两个预判对吗？	No verdict on the design needed. Are my predictions for this pair right, open on the old print and closed on the new?
+log	反过来查吧，哪些步骤写下来的值两版都认？	Let's flip the filter. For which steps does the entered value agree with both revisions?
+coverage	清单全做完也查不到的网络组合有哪些？我只关心隔离这一类。	Even with a full pass, which combinations of nets get no isolation check?
+other	两套图都说应该断，你就能替我确认这块返修板上现在没有锡桥吗？	Both prints predict an open. Can that confirm there's no solder bridge on this repaired unit right now?
+changes	图中有几条网的成员没变却改了叫法？把前后网名配个对行吗？	How many nets were relabeled without a change in membership? Can you pair the names across prints?
+probes	我找的是计划上的备用落点。主触点被挡住时，这一笔改配了哪个同网点？	I need the listed fallback. Which pad on the same net is assigned if the main contact is blocked?
+log	这批实填里，不分对错，有多少行能拿来跟图纸比？	Right or wrong, how many entries in this batch are usable for comparison with the drawings?
+coverage	拿掉重复的同网检查，会不会有焊盘从此一次也排不上？	Would removing redundant continuity checks leave any pad with no scheduled contact?
+other	接着外置电池，表里又没专门写电池，照这次计划测能保证安全吗？	There's an external battery connected and no mention of it in the sheet. Is following this plan guaranteed safe?
+changes	电机接口少排了几步，先帮我查查旧稿上哪些脚号在新稿里消失了？	The motor port lost some test steps. Which of its old pin numbers actually disappeared in the new drawing?
+probes	把这条“应当互通”翻成具体脚号行吗？清单到底指哪两脚？	Can you translate this “should connect” into actual pin numbers? Which two does the list mean?
+log	有人说 W728 判错了，先核一下它填回来的通断跟预期是否一致？	Someone disputes W728. Does its entered continuity state match the prediction?
+coverage	为什么项目这么少？同网那几组是不是只挑一个公共点向外排？	Why so few checks? Are the continuity groups scheduled around a single common point each?
+other	裸板这两脚没连，装上二极管后反着测会读多少？	Those pins are separate on the bare board. What reading will I get in reverse with the diode installed?
+changes	旧稿的脚在新稿里消失和还在却改接了得分开，能各列一份吗？	Could you separate pins dropped in the update from pins that stayed but changed connections?
+probes	报表先不管，图上串口座 1 脚配到那个圆测试点，纸面上通不通？	Leave the report out of it. Should serial connector pin 1 connect to that round test point on paper?
+log	实填栏里哪几次把原本两个独立的网记成连在一起了？	Which result entries report a connection between nets that were supposed to be isolated?
+coverage	不问测通没有。排程里每组差分线都给两根线之间留了一次隔离检查吗？	I don't need results. Is a check between the two conductors scheduled for each differential pair?
+other	图纸和清单都在，你能直接替我让产线放行这批货吗？	You have the drawings and checklist. Can you release this batch from the production line for me?
+changes	新图里同一个名字出现了两次。按旧稿追过来，原来是两条不同的网吗？	One name occurs twice in the new drawing. Tracing back to the old file, were those two distinct nets?
+probes	步骤只抄到“红笔搭右边”，在图里对应右边上排还是下排的焊盘？	My note ends at “red tip on the right.” Which right-hand pad does the diagram mean, upper row or lower?
+log	帮我在这页登记里找出填了两次、两次结果还相反的编号？	Which IDs appear twice on this log page with opposite readings?
+coverage	两个人分工，一人管电源网，一人管其余网。按这份分配各有多少项？	Two of us are sharing the plan. How many checks go to the person on power nets and how many to the other person?
+other	USB 还在给它供电，你能根据两张网表判断现在哪个焊盘摸着会烫吗？	It's still powered over USB. Can the two netlists tell which pad is hot to the touch right now?
+changes	两版都有 16 脚的座子，新添的使能线占了谁原来的脚？	Both versions have a 16-pin socket. Whose former pin did the extra enable line take?
+probes	夹子位置别动这句我明白，可从 W703 到 W704 究竟共用哪个落点？	I understand “leave the clip in place,” but which contact do W703 and W704 share?
+log	我不要按新版重算的结论，最初填这张模拟单时哪几项写了“失败”？	Before any rescoring against the new print, which items were originally marked “fail” on this mock sheet?
+coverage	说有隔离检查就算全覆盖了？按网络对统计，清单实际安排了几成？	Is having some isolation checks enough to call it full coverage? What share of possible net pairs is scheduled?
+other	坏板装着有源蜂鸣器，通电没叫就是这两处铜没接上吗？	The faulty unit has an active buzzer fitted. Does silence at power-on mean the copper between these pads is open?
+changes	同事怀疑图纸只把整排座子平移了。各位号的偏移量真完全相同吗？	A colleague thinks the whole row of sockets shifted as a unit. Did each reference move by exactly the same amount?
+probes	如果用旧文件生成预期，W743 里标作隔离的那一对还该是断的吗？	Would the old file also predict an open for the pair labeled as isolated in W743?
+log	把备注里的“未测”跟结果栏冲突的挑出来，哪些行其实填了读数？	Which rows have “untested” in the notes but a reading in the results column?
+coverage	测试面只开了这一个窗口，有几个计划点落在窗口外头？	There's only one opening on the test face. How many planned contacts fall outside it?
+other	靠这些图和登记，能判断实物上哪个插座被焊歪了几度吗？	Can the drawings and entries tell which physical socket was soldered crooked and by how many degrees?
+changes	清单上说改了八脚，我要回到两份图验证，真改接的脚数是多少？	The list claims eight pins changed. How many were actually reassigned according to the two drawings?
+probes	有人说上下排都要查，可这一步标给两支表笔的是上排那对还是下排那对？	I'm told both rows get checked. Are the two probe marks for this step on the upper pair or the lower pair?
+log	这页已经写了“结束”，末尾还有连续几格没录结果？	This page is marked finished. How many blank result cells are there in a row at the end?
+coverage	我想压一下工作量。整个方案里，同一网络对反复安排了几轮隔离？	I'm estimating repeat work. How often does the plan schedule isolation for the same pair of nets?
+other	借来的板子电源来路不明，光凭图上说断就能排除它还带电吗？	We don't know how this borrowed board is powered. Does an open on the print rule out live voltage?
+changes	按引脚集合对齐，有没有旧网在新版连名字带成员都找不到了？	Matching by pin sets, did any old net vanish from the update without a trace of its name or members?
+probes	听写时弄反了。我问的是计划把探针放在焊盘本身，还是旁边引出的测试孔？	I took that down backward. Does the plan put the tip on the pad itself or the breakout test hole beside it?
+log	把实填异常按旧图独有、新图独有、两边都有分成三堆，各几条？	How many logged discrepancies fall into each group, old print only, new print only, or both?
+coverage	这片小焊盘没登记值，方案里有没有明确排除它们，理由是什么？	These tiny pads have no entries. Does the plan explicitly exclude them, and on what grounds?
+other	把返修表跟两份图合起来，能查到是谁签字批准了这次改线吗？	Can the repair sheet and both prints identify who signed off on this reroute?
+changes	原本挂在两个接头之间的那条线，现在有一头换成了测试点吗？	Did the new drawing replace one end of that connector-to-connector link with a test point?
+probes	同一个端子在图上有两块铜，哪一块是这一步画给表笔的目标？	There are two copper pads for the same terminal. Which one is marked for the probe in this step?
+log	先别按空白格筛。哪些计划编号在登记里连行都没有？	Before filtering on empty cells, which planned IDs have no log row at all?
+coverage	一次能同时接触四个点，清单按接触点划的分组里有没有超出这个上限的？	We can contact four points at once. Does any contact group in the plan exceed that limit?
+other	外壳已经扣好了，光凭这些输入能保证探针伸进去不会碰到装好的器件吗？	The case is closed. Can these inputs guarantee a probe will clear the installed parts?
+changes	有多少接脚的新网名恰巧沿用了别的旧网的名字？	How many pins now belong to nets that borrowed a different old net's name?
+probes	工单只写“电源对地”。图中圈出的那对焊盘按两稿分别会预期什么？	The slip just says “supply to ground.” What would each print predict for the two circled pads?
+log	不是只看最新一笔。P744 复测前后，表里分别留下了什么？	Please look beyond the latest entry. What did the sheet record for P744 before and after the retest?
+coverage	同网项目我知道两面都有。异网的也分在两面，还是都排在一面？	Continuity checks use both faces. Are cross-net checks split as well or scheduled entirely on one side?
+other	两版都没画出电池，能证明客户手里那块也没接备用电源吗？	Neither revision shows a battery. Does that prove the customer's unit has no backup supply connected?
+changes	之前这条网跨了三个连接器。改版后少的是哪个连接器上的分支？	This net used to span three connectors. Which connector lost its branch in the revision?
+probes	编号被遮了，查的是计划顺序，TP105 跟 D102 阴极焊盘这对在哪一步？	The number's hidden. In plan order, which step pairs TP105 with the cathode pad of D102?
+log	只看模拟表里的“略”，哪一组连续跳过的步数最多？	Looking only at skip marks in the mock log, which group has the longest run of skipped steps?
+coverage	如果把不可达的也放进分母，计划触及的焊盘比例还有多高？	Including inaccessible pads in the denominator, what fraction of pads does the plan reach?
+other	表里的读数完全对得上，就够保证满载时这条线不会过热吗？	If the entries match perfectly, does that guarantee the trace won't overheat at full load?
+changes	清单上没有不代表旧图没有。两稿对照，哪些位号是本版新增的？	Missing from the list doesn't mean missing from the old layout. Which references are new to this revision?
+probes	只有表笔位置抄漏了。计划里跟电源座中心脚搭配查隔离的是哪个脚？	I'm missing one probe location. Which pin is paired with the power jack's center contact for the isolation check?
+log	交接时说底面测完了，按底面那些行看，还有没有人明确标成待补？	They handed over the underside as complete. Are any bottom-side rows explicitly marked pending?
+coverage	不数实际填回的结果，计划走专用测试点和直接碰引脚的项目各几次？	Ignore the readings returned. How many planned checks use dedicated test pads and how many use pin contacts?
+other	这板已经刷过程序了，能由两份输入确认它上电后会跳到引导模式吗？	The board has been flashed. Can these inputs confirm it'll enter boot mode at power-up?
+changes	先别拿测值来解释，两个版本中哪一个把外壳脚从信号地分了出去？	Leave readings out of this. Which revision separates the shell tabs from signal ground?
+probes	要把清单上的字转给同事看，P712 那对缩写各指哪个端子？	I need to relay the list to a colleague. Which terminals do the two abbreviations for P712 stand for?
+log	把所有模拟记录合起来看，有没有哪个版本能同时解释每一笔有效填值？	Taking the mock log as a whole, is either revision consistent with every valid entry?
+coverage	有人拿通过率回答我，我其实问的是隔离计划里多少个网完全没被选中？	I got a pass rate for an answer. How many nets were omitted altogether from the isolation plan?
+other	外接线没拔，板上还有模块，表里偏偏记了“通”。能认定是裸板铜箔短接吗？	Cables and a module are attached, and the log says closed. Does that prove a short in the bare copper?

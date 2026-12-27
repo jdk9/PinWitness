@@ -150,14 +150,14 @@ class FieldConditions(unittest.TestCase):
     def test_browser_and_python_reasons(self):
         # Keep the application's selector, normalizer and complete veto expressions.
         # Empty sample arrays make this check independent of the fitted coefficients.
-        keys = ("UNIT", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE", "DEFERRED")
+        from pinwitness.desk import selector_conditions
         spec = dict(labels=["probes", "other"], scale=1, samples=[], features=[], conditions=[], weights=[],
                     retrieval=dict(weights=intent.MATCH_WEIGHT,default=intent.MATCH_DEFAULT,percent=intent.MATCH_PERCENT),
                     kernel=intent.KERNEL_WEIGHTS,
                     stop=[], focus=["^$"], roles={"address": "(?!)"}, ignore=[], frames=[],
                     outside=[], unavailable=[], context=[], minScore=-1, minGap=0,
                     terms=[row for row in intent.table("terms.tsv") if row[0] == "live"],
-                    guards={**bench.patterns(), **{k: getattr(intent, k) for k in keys}})
+                    **selector_conditions())
         path = Path(bench.__file__).with_name("selector.js")
         script = path.read_text(encoding="utf-8") + """
 const {spec, questions} = JSON.parse(require("fs").readFileSync(0, "utf8"));

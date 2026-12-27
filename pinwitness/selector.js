@@ -28,6 +28,13 @@ function makeSelector(spec) {
   }
   function focus(question) {
     let text = normalize(question);
+    const revised=text.split(pattern.RESTART);
+    for(let i=revised.length-1;i>0;i--) {
+      if(pattern.NEW_REQUEST.test(revised[i].replace(/[ ?？]+$/,""))){
+        text=revised.slice(i).join(" ").trim();
+        break;
+      }
+    }
     if (pattern.CONDITION_NOTE.test(text)) {
       const parts=text.split(/[。;；,，]|[.](?=\s)/);
       const last=parts.pop(), context=parts.join(" ");
@@ -117,7 +124,7 @@ function makeSelector(spec) {
     const values = new Map();
     for (const word of text.match(/[a-z]{2,}|[\u3400-\u9fff]+/g) || []) {
       if (word[0] > "z") {
-        for (const [n, weight] of [[1, .65], [2, 1.4], [3, .8]]) {
+        for (const [n, weight] of spec.hanWeights) {
           for (let i = 0; i <= word.length - n; i++) values.set(word.slice(i,i+n), weight);
         }
       } else if (!stop.has(word)) {
@@ -137,7 +144,19 @@ function makeSelector(spec) {
   // contribute to the matching profile. Keep actual example text monolingual.
   const match = spec.retrieval;
   const weight = key => match.weights[key] ?? match.default;
+  const auxiliaries=spec.auxiliaries.map(([source,value])=>[new RegExp(source,"g"),value]);
   function attributes(whole) {
+    const result=conditionTerms(whole);
+    if (whole.includes("'")) {
+      let expanded=whole;
+      for (const [re,value] of auxiliaries) expanded=expanded.replace(re,value);
+      if (expanded!==whole) {
+        for (const name of conditionTerms(expanded)) if (!result.includes(name)) result.push(name);
+      }
+    }
+    return result;
+  }
+  function conditionTerms(whole) {
     const result=[];
     // These expressions have a global flag for replacement. Never let their
     // previous lastIndex affect the next question.

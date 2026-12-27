@@ -5,19 +5,26 @@ from html import escape
 import json
 
 from . import intent, lookup, placement, query
-from .native import BoardError
+from .native import BoardError, revision_labels
+
+
+def selector_conditions():
+    """Keep the coefficient-free safety tests on the same grammar as the desk."""
+    patterns = ("UNIT", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE", "DEFERRED",
+                "RESTART", "NEW_REQUEST")
+    return dict(auxiliaries=intent.bench.AUXILIARIES, hanWeights=intent.HAN_WEIGHTS,
+                guards={**intent.bench.patterns(), **{k:getattr(intent,k) for k in patterns}})
 
 
 def selector():
     intent.model()
     model = json.loads(intent.read("intent.json"))
-    patterns = ("UNIT", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE", "DEFERRED")
-    return dict(model, samples=intent.samples(), terms=list(intent.table("terms.tsv")),
+    return dict(model, **selector_conditions(), samples=intent.samples(), terms=list(intent.table("terms.tsv")),
                 kernel=intent.KERNEL_WEIGHTS,
                 retrieval=dict(weights=dict(sorted(intent.MATCH_WEIGHT.items())),
                                default=intent.MATCH_DEFAULT, percent=intent.MATCH_PERCENT),
                 stop=sorted(intent.STOP), focus=intent.FOCUS, ignore=intent.IGNORE,
-                guards={**intent.bench.patterns(), **{k:getattr(intent,k) for k in patterns}}, roles=intent.ROLES,
+                roles=intent.ROLES,
                 frames=intent.FRAMES, outside=sorted(intent.OUTSIDE), unavailable=sorted(intent.UNAVAILABLE),
                 context=sorted(intent.CONTEXT), minGap=intent.MIN_GAP, minScore=intent.MIN_SCORE)
 
@@ -41,7 +48,8 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
         start = cards[0]["id"]
     scope = lookup.coverage(report)
     work = lookup.workload(report,readings)
-    return dict(name=name, title=report["name"], current=report["name"],
+    old, current = revision_labels(report)
+    return dict(name=name, title=current, current=current,
                 scope=scope, scopeText=lookup.describe_coverage(scope),
                 work=work, workText=lookup.workload_text(work), pairKeys=lookup.pair_keys(work),
                 consistency=lookup.consistency(work["measurements"]),
@@ -49,7 +57,7 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
                 designNote=lookup.DESIGN_NOTE, positionNote=placement.NOTE,
                 positions={p["key"]:p for p in placement.positions(report, baseline, keys)},
                 visitTexts={p["key"]:lookup.visit_text(work,p["key"]) for p in facts},
-                old=baseline["name"] if baseline else None, partial=bool(baseline and baseline.get("refs")),
+                old=old, partial=bool(baseline and baseline.get("refs")),
                 plan=plan["id"], face=plan["face"],
                 notes=report["notes"], cards=cards, start=start,
                 supplemental=[s["id"] for s in plan["steps"] if s.get("supplemental")],

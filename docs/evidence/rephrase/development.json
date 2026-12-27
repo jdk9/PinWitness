@@ -1,0 +1,1002 @@
+[
+ [
+  "changes",
+  "zh",
+  "J6 的 2、3 脚对调了没？"
+ ],
+ [
+  "changes",
+  "zh",
+  "保留原来的座子编号看，之前落在 P8.9 的 WAKE 现在跑哪儿了？"
+ ],
+ [
+  "changes",
+  "zh",
+  "先别管怎么下表，我得给改板单补一句，CN4 右下角那颗焊盘过去和现在分别叫什么网？"
+ ],
+ [
+  "changes",
+  "zh",
+  "新版只把 nRST 改写成 RESET_B，还是连带换了出口？"
+ ],
+ [
+  "changes",
+  "zh",
+  "把扩展排针里原先接地、这次被挪作别用的挑出来。"
+ ],
+ [
+  "changes",
+  "zh",
+  "哪几个信号整体错开了一位？就看 J19 这排新旧分配。"
+ ],
+ [
+  "changes",
+  "zh",
+  "我把旧 pinout 上标 AUX_TX 的地方圈红了，照新版这个圈还圈得准吗？"
+ ],
+ [
+  "changes",
+  "zh",
+  "P5 第五孔还是空脚吗？"
+ ],
+ [
+  "changes",
+  "zh",
+  "同名同脚的省略。两个版本的键盘排线座，剩下几处要重印标签？"
+ ],
+ [
+  "changes",
+  "zh",
+  "版本 B 比 A 多出来的那几针里，有没有从别的接头迁来的老网？"
+ ],
+ [
+  "changes",
+  "zh",
+  "上次说看 U3，说错了，看 J3。它靠缺口那一排新旧网名按脚号给我排在一块儿。"
+ ],
+ [
+  "changes",
+  "zh",
+  "DETECT 从单独一根变成跟 ID 共用，是这轮改的吗？"
+ ],
+ [
+  "changes",
+  "zh",
+  "老设计上的串口握手线有哪条在新接插件里找不到了？"
+ ],
+ [
+  "changes",
+  "zh",
+  "图纸换版后，J10 奇数列的布置原样保留了多少？"
+ ],
+ [
+  "changes",
+  "zh",
+  "CN7 不是全翻了吧，帮忙找找哪两根刚好互换去向。"
+ ],
+ [
+  "changes",
+  "zh",
+  "只数原来标 NC 的，rev3 填上了几个？"
+ ],
+ [
+  "changes",
+  "zh",
+  "之前有人管 J2.11 叫风扇转速反馈，这说的是上版还是这版的定义？"
+ ],
+ [
+  "changes",
+  "zh",
+  "我说的顺序是按版本来，先旧图再新图，列一下 SDA、SCL 这两根各自的脚号。同一张图里哪个排在前面不用管。"
+ ],
+ [
+  "changes",
+  "zh",
+  "从老 J4 拆到两个小座子之后，原来的 6 号信号分到了哪个脚位？"
+ ],
+ [
+  "changes",
+  "zh",
+  "焊盘号锁定在 X1-14，换了图纸它的归属还一样不？"
+ ],
+ [
+  "changes",
+  "en",
+  "Did the boot strap stay put across the respin?"
+ ],
+ [
+  "changes",
+  "en",
+  "The harness print says pin 12 was a return. What took its place on the latest drawing, if anything?"
+ ],
+ [
+  "changes",
+  "en",
+  "I have room for three edits on the legend. How many positions on H2 actually need new names since proto?"
+ ],
+ [
+  "changes",
+  "en",
+  "Which end of the ribbon gained a spare when we went from D to E?"
+ ],
+ [
+  "changes",
+  "en",
+  "Set aside the meter worksheet. Was CS1 ever on a different pin in the two files I sent?"
+ ],
+ [
+  "changes",
+  "en",
+  "Find the contacts that kept their signal names but traded connector numbers in the new layout."
+ ],
+ [
+  "changes",
+  "en",
+  "Is the second bank a mirror of what we shipped in the first rev, going by net order?"
+ ],
+ [
+  "changes",
+  "en",
+  "Before I sign off on the new pin list, can you line up the old and current assignments for the four corners of JX?"
+ ],
+ [
+  "changes",
+  "en",
+  "Any OUT_ labels drop off the connector list entirely between spins?"
+ ],
+ [
+  "changes",
+  "en",
+  "The schematic guys say SYNC moved over two slots. Do the two pin maps back that up?"
+ ],
+ [
+  "changes",
+  "en",
+  "P3.1 then vs now?"
+ ],
+ [
+  "changes",
+  "en",
+  "Ignore my note about a swap. I meant to ask which pins carried the same net in both releases."
+ ],
+ [
+  "changes",
+  "en",
+  "In A the label was plain INT. Does that same pad now say INT0 or INT1?"
+ ],
+ [
+  "changes",
+  "en",
+  "What did the extra GND on the debug header displace from the earlier build?"
+ ],
+ [
+  "changes",
+  "en",
+  "Has either side of the differential pair landed on a different contact since the ECO?"
+ ],
+ [
+  "changes",
+  "en",
+  "The new drawing has a lot of unrelated edits, and all I own is the little section between J5.8 and J5.16 inclusive. Which of those pins would I have to relabel if I reused my old drawing?"
+ ],
+ [
+  "changes",
+  "en",
+  "Two old enables, one new EN_ALL. Where did the individual enables end up in the revised pinout?"
+ ],
+ [
+  "changes",
+  "en",
+  "Our old table jumps straight from 6 to 8. Is that hole in the numbering still there in the replacement?"
+ ],
+ [
+  "changes",
+  "en",
+  "Keep the list to labels that disappeared from the card edge but turn up elsewhere on the next revision."
+ ],
+ [
+  "changes",
+  "en",
+  "Was it already called VBUS_SENSE before this update, or is the name new?"
+ ],
+ [
+  "probes",
+  "zh",
+  "第 8 项，两头在哪？"
+ ],
+ [
+  "probes",
+  "zh",
+  "图上 P6.2 跟 P6.7 这对，老版和新版各该响不响？"
+ ],
+ [
+  "probes",
+  "zh",
+  "黑笔已经定在 J1 的 1 号孔了，要照第 13 步做，红的该往哪个孔去？"
+ ],
+ [
+  "probes",
+  "zh",
+  "我不找谁漏填了，想知道表格里 S09 那格本来要求验通还是验断。"
+ ],
+ [
+  "probes",
+  "zh",
+  "从 21 做到 23 时有没有一端可以始终压在原处？报脚号就行。"
+ ],
+ [
+  "probes",
+  "zh",
+  "CN2 的 5 脚要跟哪个点配成第一个检查对？"
+ ],
+ [
+  "probes",
+  "zh",
+  "问的是裸板图纸预期，两个版本里 TP7 到 TP9 应该都不连吧？"
+ ],
+ [
+  "probes",
+  "zh",
+  "第 4 行写着要换一头，留下的那头是哪颗焊盘？"
+ ],
+ [
+  "probes",
+  "zh",
+  "拿 J8.6 当参照，按计划下一个和它碰对的是谁？"
+ ],
+ [
+  "probes",
+  "zh",
+  "我只抄到了第 17 条的终点 X3-2，开头那个点劳驾补一下。"
+ ],
+ [
+  "probes",
+  "zh",
+  "先不做总数统计。单看编号 K12，两个触点和各版的预期关系是什么？"
+ ],
+ [
+  "probes",
+  "zh",
+  "按旧稿，AUX 那个孔和旁边的地孔有没有铜路相通？也带上新稿的判断。"
+ ],
+ [
+  "probes",
+  "zh",
+  "第六步用的还是上一行那颗公共脚吗，还是两根表笔都得挪？"
+ ],
+ [
+  "probes",
+  "zh",
+  "小工单要画两个圈，最后一项该圈哪两个位号的哪一脚？"
+ ],
+ [
+  "probes",
+  "zh",
+  "不是问 03，是 30。那条拿什么点作基准？"
+ ],
+ [
+  "probes",
+  "zh",
+  "这一对就定为 J11-9 和 J12-9，分别照两张设计，蜂鸣才对还是安静才对？"
+ ],
+ [
+  "probes",
+  "zh",
+  "帮我读一下步骤 15 的要求，模拟那栏先遮着。"
+ ],
+ [
+  "probes",
+  "zh",
+  "P2 上两枚标 SHIELD 的脚，两个版本都把它们算作同一点吗？"
+ ],
+ [
+  "probes",
+  "zh",
+  "照检查单 B07，红黑两端各落哪儿，通断怎么判才符合新版图？"
+ ],
+ [
+  "probes",
+  "zh",
+  "把第 1、2 项放一起看，能共用哪根针脚？"
+ ],
+ [
+  "probes",
+  "en",
+  "For pass 5, where do the tips go?"
+ ],
+ [
+  "probes",
+  "en",
+  "In the design files, should J13 pin 2 have a path to TP_CLK on either board revision?"
+ ],
+ [
+  "probes",
+  "en",
+  "I'm setting up a sketch for row 11. Which contact gets the stationary clip?"
+ ],
+ [
+  "probes",
+  "en",
+  "Forget what the trainee entered for D3. What does that step call for on each print?"
+ ],
+ [
+  "probes",
+  "en",
+  "Could I leave one lead parked through the three checks starting at 26, and if so, on what?"
+ ],
+ [
+  "probes",
+  "en",
+  "Read me just the far end of the pair in item 04."
+ ],
+ [
+  "probes",
+  "en",
+  "On paper is P1.4 supposed to be open to P2.4 for A, B, or both?"
+ ],
+ [
+  "probes",
+  "en",
+  "Which two pads take the meter tips on the line immediately after C8?"
+ ],
+ [
+  "probes",
+  "en",
+  "Take the pair shown in step 40. Is a beep the expected result under the earlier drawing?"
+ ],
+ [
+  "probes",
+  "en",
+  "The jig drawing needs dots at both ends of check Q2. Give me connector and pin numbers for each dot."
+ ],
+ [
+  "probes",
+  "en",
+  "I meant the pair for the short check at 19, not a list of every short check in the run."
+ ],
+ [
+  "probes",
+  "en",
+  "If tip A is already resting on the shell tab, what's the matching point in the first instruction?"
+ ],
+ [
+  "probes",
+  "en",
+  "Does the plan tell me to move the near lead or the far one between tests 7 and 8?"
+ ],
+ [
+  "probes",
+  "en",
+  "Looking at each layout separately, do the two contacts marked COM on X9 belong together electrically?"
+ ],
+ [
+  "probes",
+  "en",
+  "What's the target state for F06? Leave the practice answers out."
+ ],
+ [
+  "probes",
+  "en",
+  "Where's the common end for the block that starts with the reset line?"
+ ],
+ [
+  "probes",
+  "en",
+  "For H7-3 to H7-6, give me an open or a closed for each revision as drawn."
+ ],
+ [
+  "probes",
+  "en",
+  "Step ten has a sense pad at one end. Which pin on the edge strip is the other end meant to touch?"
+ ],
+ [
+  "probes",
+  "en",
+  "Can you translate the last row of the probe card into two pin IDs and an expected yes or no for continuity?"
+ ],
+ [
+  "probes",
+  "en",
+  "Are we meant to touch the same two points on both boards for item 32?"
+ ],
+ [
+  "log",
+  "zh",
+  "演练里第 5 格填了啥？"
+ ],
+ [
+  "log",
+  "zh",
+  "练习单上画横杠的几条，能分清哪些是明确跳过、哪些根本没写吗？"
+ ],
+ [
+  "log",
+  "zh",
+  "我记得模拟时有次该响没响，是哪行来着？"
+ ],
+ [
+  "log",
+  "zh",
+  "不看夹子该夹哪儿，只看小林交回来的那份模拟表，他在 B14 勾的是哪边？"
+ ],
+ [
+  "log",
+  "zh",
+  "把试填结果跟旧图能对上、跟新图对不上的项给我。"
+ ],
+ [
+  "log",
+  "zh",
+  "演练单上还剩几个问号？"
+ ],
+ [
+  "log",
+  "zh",
+  "演示记录中间那段从 12 到 20，哪一条最先出现跟预期相反的值？"
+ ],
+ [
+  "log",
+  "zh",
+  "这次模拟是不是把 P9 相关的全标成略过了？"
+ ],
+ [
+  "log",
+  "zh",
+  "我问“断”是说练习时写了断的那些，不用解释图上为什么要断。都有哪些？"
+ ],
+ [
+  "log",
+  "zh",
+  "找一下虚拟验板单里，同一对点前面填通、后面又填不通的情况。"
+ ],
+ [
+  "log",
+  "zh",
+  "模拟第 6 项是没做，还是做了但填成了错的结果？"
+ ],
+ [
+  "log",
+  "zh",
+  "从那份演练回执看，有没有写了备注却没勾读数的？"
+ ],
+ [
+  "log",
+  "zh",
+  "助教说只看有明确答案的，空格和标记待定的都先不算。那张模拟回执剩下的部分，照第二版的图去批，能不能拿满分？"
+ ],
+ [
+  "log",
+  "zh",
+  "计划我看过了。现在只差确认演习表末尾三行有没有人填。"
+ ],
+ [
+  "log",
+  "zh",
+  "假测数据里，复位那对最后记成开路还是短接？"
+ ],
+ [
+  "log",
+  "zh",
+  "那张 demo 单算完成几条？跳过的不计。"
+ ],
+ [
+  "log",
+  "zh",
+  "看岔行了，查模拟编号 A31，别查 A13。它填的值有没有和两版都冲突？"
+ ],
+ [
+  "log",
+  "zh",
+  "模拟表上写“不确定”的只在左排针附近出现过吗？"
+ ],
+ [
+  "log",
+  "zh",
+  "练习记录里哪些答案即使换成另一版作标准也还是错？"
+ ],
+ [
+  "log",
+  "zh",
+  "帮我抄出试跑时填在 R02 的原话，不用替它纠正。"
+ ],
+ [
+  "log",
+  "en",
+  "Anything left unanswered in the mock run?"
+ ],
+ [
+  "log",
+  "en",
+  "The example sheet has a few skips. Which one comes first in sequence?"
+ ],
+ [
+  "log",
+  "en",
+  "Did our dry run say closed for the two lugs on X6, or am I remembering the drawing?"
+ ],
+ [
+  "log",
+  "en",
+  "How many ticks in the training copy disagree with the spec for rev C? Count actual selections only."
+ ],
+ [
+  "log",
+  "en",
+  "I only need the comment attached to the simulated reading at T08."
+ ],
+ [
+  "log",
+  "en",
+  "From the practice return, list the pin pairs that got opposite answers on repeat visits."
+ ],
+ [
+  "log",
+  "en",
+  "What did they put down for the second ground check in the demo?"
+ ],
+ [
+  "log",
+  "en",
+  "Does the pretend run favor the old design anywhere the prints disagree?"
+ ],
+ [
+  "log",
+  "en",
+  "For J4 alone, give me the rows marked couldn't reach in the rehearsal notes."
+ ],
+ [
+  "log",
+  "en",
+  "In the sample responses, is a blank the only issue with item 17?"
+ ],
+ [
+  "log",
+  "en",
+  "No instructions please. I want the values as entered in the mock-up for the top row of the header."
+ ],
+ [
+  "log",
+  "en",
+  "How far into the exercise did we get before someone recorded an open where a connection was expected?"
+ ],
+ [
+  "log",
+  "en",
+  "Was the final entry on the simulated checklist marked pass, fail, or deferred?"
+ ],
+ [
+  "log",
+  "en",
+  "Someone circled a whole column on the example sheet, but the last line is crossed out and the first is just a heading. How many actual beeps were recorded in that column during the exercise?"
+ ],
+ [
+  "log",
+  "en",
+  "Any exercise results that neither set of files can explain?"
+ ],
+ [
+  "log",
+  "en",
+  "The training sheet calls one reading flaky. Which contacts does that entry refer to?"
+ ],
+ [
+  "log",
+  "en",
+  "Out of the ones we left for later in the drill, did any get a value farther down the page?"
+ ],
+ [
+  "log",
+  "en",
+  "Which boxes on the practice card contain a number instead of a yes or a no?"
+ ],
+ [
+  "log",
+  "en",
+  "Ignore the planned count. Did the sample operator log anything at all for the shield tabs?"
+ ],
+ [
+  "log",
+  "en",
+  "I thought 22 was a miss in the simulation. Check that against the expected answer for the newer board."
+ ],
+ [
+  "coverage",
+  "zh",
+  "全套得碰几对？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "J5 最角落那两个脚，在计划里是不是一次也没被点到？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "别念步骤。只想知道 USB 的正负两条线之间安排了防短路检查没。"
+ ],
+ [
+  "coverage",
+  "zh",
+  "按现在这份清单，哪些网因为只露出一个可用焊盘，想查通路也没法查？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "只做前半张，后半张独有的检查对象会漏多少？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "按接头拆开算工作量，哪个座子占的条目最多？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "有没有两项其实查的是同一对，只是正反写了两遍？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "改动过的脚里，哪些在验板方案中完全没有对应动作？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "说的是预计要验多少次隔离，演练做了几次不用算。"
+ ],
+ [
+  "coverage",
+  "zh",
+  "把电源类的网拿掉，剩下哪些网之间还排了互相查短的活？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "这份安排有没有把每条回流支路都顾到？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "为什么标了不可查？我指的是计划里那根 CLK_OUT 缺了什么条件。"
+ ],
+ [
+  "coverage",
+  "zh",
+  "CN2 到 CN3 的跨座项目和只在 CN2 上做的项目，各有几条？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "整轮下来得接触多少个不同的孔，重复压同一个算一次。"
+ ],
+ [
+  "coverage",
+  "zh",
+  "清单里通路和断路两种任务，哪种更占份量？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "我以为老版独有的脚都进了计划，帮我找反例。"
+ ],
+ [
+  "coverage",
+  "zh",
+  "哪些信号只安排了跟地查隔离，没安排跟相邻信号查？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "这套用例能分清新旧版所有接线差别吗，有哪几处靠它分不出来？"
+ ],
+ [
+  "coverage",
+  "zh",
+  "先前问落点是我没说清，我要统计的是整张表总共要挪多少回表笔。"
+ ],
+ [
+  "coverage",
+  "zh",
+  "把没有可触达端点的网和有端点但没排上检查的网分开列。"
+ ],
+ [
+  "coverage",
+  "en",
+  "How long is the checklist?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Are both rails ever checked against each other for an accidental tie in this plan?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Does every accessible finger on the edge get at least one turn under a tip?"
+ ],
+ [
+  "coverage",
+  "en",
+  "We budgeted for 24 checks. How far over or under is the proposed set?"
+ ],
+ [
+  "coverage",
+  "en",
+  "What kept the spare address lines out of the test list?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Show me only planned pairings that cross from the audio section into the digital section."
+ ],
+ [
+  "coverage",
+  "en",
+  "If we drop everything involving H3, which nets lose their sole check?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Does the schedule actually exercise each branch of that three-way sense connection?"
+ ],
+ [
+  "coverage",
+  "en",
+  "How many of the planned opens are between neighbors on the same socket?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Any renamed pins with no test assigned at all?"
+ ],
+ [
+  "coverage",
+  "en",
+  "I don't need a route for the leads. How often is the case lug used across the whole plan?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Pick out the signals with no second exposed point available for a continuity test."
+ ],
+ [
+  "coverage",
+  "en",
+  "Which possible mix-ups between TX, RX and RTS would the current checklist miss?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Count unique pairings in the proposed sweep, treating A to B and B to A as one."
+ ],
+ [
+  "coverage",
+  "en",
+  "The right bank looks short on the draft. Is the whole bank missing from the planned checks or just a couple of contacts?"
+ ],
+ [
+  "coverage",
+  "en",
+  "For the checks we've lined up, how many have a different expected answer depending on revision?"
+ ],
+ [
+  "coverage",
+  "en",
+  "Do we have anything in the procedure to catch a bridge between adjacent data bits?"
+ ],
+ [
+  "coverage",
+  "en",
+  "What fraction of nets have a connection check but no isolation check in the draft?"
+ ],
+ [
+  "coverage",
+  "en",
+  "I'm after gaps in the plan, particularly the inaccessible ones. Can you group them by reason?"
+ ],
+ [
+  "coverage",
+  "en",
+  "We may split the job into two batches and let the first person have plug A to themselves. Would stopping at item ten leave them with any untested pins on that plug?"
+ ],
+ [
+  "other",
+  "zh",
+  "排针已经焊上去了，其余都是空的，这样第 3 项两支笔碰哪里？"
+ ],
+ [
+  "other",
+  "zh",
+  "主电源没插，倒是下载器还挂着。P4 对地该不该响？"
+ ],
+ [
+  "other",
+  "zh",
+  "机器在跑自检，趁它亮着能把表里那几项接着量吗？"
+ ],
+ [
+  "other",
+  "zh",
+  "板上就贴了两颗零欧，要照原来裸板单验通断，哪些读数还算数？"
+ ],
+ [
+  "other",
+  "zh",
+  "这块我接手时就在夹具里，后头连没连设备看不见，先给我挑一对能测的吧？"
+ ],
+ [
+  "other",
+  "zh",
+  "以为电池摘了，刚发现背面还有枚纽扣电池。黑笔能继续留在刚才那个孔吗？"
+ ],
+ [
+  "other",
+  "zh",
+  "小板跟母板还插一起，但都关机了。我现在量到两条线是通的，能判小板有连锡吗？"
+ ],
+ [
+  "other",
+  "zh",
+  "交班的人只说指示灯已经灭了。我没看到他断电，也不清楚那边的夹具是不是还接着电源。要是现在就按表往下做，轮到哪两个点？"
+ ],
+ [
+  "other",
+  "zh",
+  "这块只差没装外壳，想直接照裸板的检查单过一遍，第一步该怎么落笔？"
+ ],
+ [
+  "other",
+  "zh",
+  "它还拖着一条悬空的排线没拔，能按你给的那组点查短路吗？"
+ ],
+ [
+  "other",
+  "zh",
+  "这次把 SPI 口弄反的责任该记在画图的还是审图的头上？"
+ ],
+ [
+  "other",
+  "zh",
+  "靠这两份 pin 表能给出接口持续过 3 安时的温升吗？"
+ ],
+ [
+  "other",
+  "zh",
+  "板子是独立空板，我手里这台表的蜂鸣阈值调到多少欧合适？"
+ ],
+ [
+  "other",
+  "zh",
+  "实物 P7 那个孔刚才忽响忽不响，究竟是孔铜裂了还是我没压好？"
+ ],
+ [
+  "other",
+  "zh",
+  "固件里要把哪个 GPIO 配成上拉才适配新图？"
+ ],
+ [
+  "other",
+  "zh",
+  "给我定一下这批板是全退厂还是挑好的发出去。"
+ ],
+ [
+  "other",
+  "zh",
+  "光看网名你能不能判这路差分阻抗做到 90 欧了？"
+ ],
+ [
+  "other",
+  "zh",
+  "J2 这个座子买哪个厂家的料能跟现有线束严丝合缝？"
+ ],
+ [
+  "other",
+  "zh",
+  "模拟全过就能证明我桌上这块没有内层开路吗？"
+ ],
+ [
+  "other",
+  "zh",
+  "有办法从这俩版本还原客户当初为什么临时要求改定义吗？"
+ ],
+ [
+  "other",
+  "en",
+  "The LED is pulsing on the unit in front of me. Which pad should take the common lead for check 9?"
+ ],
+ [
+  "other",
+  "en",
+  "Only the decoupling caps made it through placement. Can I still use the expected opens to judge this particular board?"
+ ],
+ [
+  "other",
+  "en",
+  "It's unplugged from the wall but still on the scope. Where do I start the continuity sweep?"
+ ],
+ [
+  "other",
+  "en",
+  "I've got a loose PCB in an opaque carrier and can't tell if the underside has parts. Can you walk me through row four anyway?"
+ ],
+ [
+  "other",
+  "en",
+  "Bench supply's set to 1 V with the output enabled. Is that low enough to do the buzzer checks now?"
+ ],
+ [
+  "other",
+  "en",
+  "The radio module is soldered down, no antenna yet. Should its two grounds read as joined on this unit?"
+ ],
+ [
+  "other",
+  "en",
+  "Do the isolation checks apply as written while the board is mated to a passive backplane?"
+ ],
+ [
+  "other",
+  "en",
+  "I was told this was bare stock. Turns out someone fitted the protection diodes. Which pair is safe to try first?"
+ ],
+ [
+  "other",
+  "en",
+  "Can we test the return pins in situ? I have no way to tell what's feeding the rack."
+ ],
+ [
+  "other",
+  "en",
+  "Nothing fitted on the board itself, but a USB cable runs from the test pads to my laptop. Is the first step good to go?"
+ ],
+ [
+  "other",
+  "en",
+  "What torque should the terminal screws take?"
+ ],
+ [
+  "other",
+  "en",
+  "Our supplier blames fab. Can these files prove who caused the intermittent fault on lot 62?"
+ ],
+ [
+  "other",
+  "en",
+  "Will the revised bus still meet timing at 80 MHz over a meter of ribbon?"
+ ],
+ [
+  "other",
+  "en",
+  "The meter buzz lasted half a second on my actual bare sample. Does that tell us the plating is bad?"
+ ],
+ [
+  "other",
+  "en",
+  "Which calibration profile should I load into the fixture controller for this job?"
+ ],
+ [
+  "other",
+  "en",
+  "Can you get the replacement connector's order code from those two net lists?"
+ ],
+ [
+  "other",
+  "en",
+  "How many boards in the unopened carton will fail if the example run missed two checks?"
+ ],
+ [
+  "other",
+  "en",
+  "What's the correct value for the pull-down on BOOT_SEL?"
+ ],
+ [
+  "other",
+  "en",
+  "Do I need to flip the polarity bit in the driver when I build firmware for B?"
+ ],
+ [
+  "other",
+  "en",
+  "Can you tell which engineer signed off the pad numbering from the before and after pin assignments alone?"
+ ]
+]

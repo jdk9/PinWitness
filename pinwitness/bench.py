@@ -574,6 +574,7 @@ CLEARED += (
     r"(?<![a-z])(?:board|pcb|device|unit|supply|power) on (?:the |this |that |my |a )?"
     r"(?:drawing|schematic|diagram|layout|print|sheet|silkscreen|netlist)(?![a-z])|"
     r"(?:板上|装上|贴上|焊上|带着|带|还有|仍有)(?=电阻|电容|电感|电位器|电平转换器)|"
+    r"(?:图纸|原理图|电路图|图)(?:上|里|中)(?:电池|电源|充电器|usb)(?:接在|连在|接到)(?=哪|什么|第|那个)|"
     r"(?:图纸|草图|图中|原理图|电路图|图|表格|清单|表)上(?=电源|电池|电压|电阻|电容|电路)|"
     r"(?:图纸|草图|原理图|电路图|图上)(?:上|中|显示|标注|画着)?(?:的)?(?:电源|电池|usb)连接(?:到|至)|"
     r"(?<![a-z])(?:pin|pad|trace|net|symbol) (?:is )?(?:connected|wired|linked) to (?:the |a )?"
@@ -584,7 +585,7 @@ CLEARED += (
     r"(?:(?:is|was|has|been|now|all|already|fully|entirely|completely) ){0,5}"
     r"(?:gone|zero|absent|discharged|dissipated|bled off|released|removed|drained|cleared|dropped to zero|fallen to zero)(?![a-z])|"
     r"(?<![a-z])" + _NEGATED + r"(?:turned|switched) (?:the |its )?(?:power|supply|board) on(?![a-z])|"
-    r"(?:电池|电源线|外接线|跳线|线束|插头|转接盒|调试器|下载器|测试盒|充电器)(?:还|仍|都|依然)?在"
+    r"(?:电池|电源线|外接线|跳线|线束|插头|转接盒|调试器|下载器|测试盒|充电器|夹具|治具)(?:还|仍|都|依然)?在"
     r"(?:原)?(?:包装|防静电袋|袋子?|料盘|收纳盒|抽屉|仓库|工作台|工位|桌)(?:里|上|内|中)?(?=$|[。,.?!;])|"
     r"(?:外接|外部|备用|外置)?(?:电源线?|电池|充电器|插头)(?:都|也|均)?(?:已|已经|早已)(?:彻底|完全|全部)?"
     r"(?:移除|拆下|断开|拔掉|取下|关掉|拔出|切断)|"
@@ -839,12 +840,305 @@ POWER_OFF_NOTE = (r"(?<![不未没别])(?:已(?:经)?|刚|都|确认)(?:彻底)?
                   r"(?<![a-z])(?:switched (?:the )?(?:mains |main )?power off|(?:supply|mains|power) (?:is |was )?switched off)(?![a-z])")
 
 
+# Interpret an abbreviated copula or auxiliary in the physical condition
+# channel only. Never rewrite a quoted identifier, net, or training question.
+# 's can mean "has" before a perfect participle. Keep "isn't" and "hasn't"
+# in the original pass too, so expanding contractions cannot erase a warning.
+AUXILIARIES = (
+    (r"(?<=[a-z0-9])'s +(?=(?:(?:not|yet|already|still|just) +){0,2}(?:been|got|come|had)(?![a-z]))", " has "),
+    (r"(?<=[a-z0-9])'s +", " is "),
+    (r"(?<=[a-z])'re +", " are "),
+    (r"(?<=[a-z])'ve +", " have "),
+    (r"(?<![a-z])isn't(?![a-z])", "is not"),
+    (r"(?<![a-z])aren't(?![a-z])", "are not"),
+    (r"(?<![a-z])hasn't(?![a-z])", "has not"),
+    (r"(?<![a-z])haven't(?![a-z])", "have not"),
+)
+_STATE_WORDS = r"(?:(?:is|are|still|currently|back|already|now|again|also|just|being) +){0,4}"
+_FEED_POINT = r"(?:rails?|bus|terminals?|supply|input|output|pins?|pads?|vcc|vdd|vbus|dc|[a-z]+[0-9]+\.[0-9]+)"
+ENERGIZED_PATH += (
+    r"|(?<![a-z])(?:(?:targets?|systems?|circuits?|lines?|contacts?|panels?|units?|boards?|pcbs?|loads?|"
+    + _FEED_POINT + r") +" + _STATE_WORDS + r"(?:live|under power|energi[sz]ed|receiving power|hot from (?:the )?supply)|"
+    r"(?:dc|ac|mains|power|(?:power )?supply|psu) +" + _STATE_WORDS + r"(?:switched |turned )?on(?! +(?:the |a )?(?:drawing|list|label|schematic|sheet))|"
+    + _FEED_POINT + r" +(?:is |are |still |currently |sitting |held |running |reading ){1,5}(?:at |near |about |above )?"
+    + _POS_VOLTS + r"|"
+    r"(?:charge|current|voltage|power) +" + _STATE_WORDS + r"(?:flowing|present|applied)|"
+    r"(?:supply|battery|adapter|regulator|converter|charger|source|generator|controller) +"
+    + _STATE_WORDS + r"(?:powering|driving|feeding|supplying)" + _EN_OBJECT + r"|"
+    r"(?:pcb|panel|board|unit|terminal|target) +(?:has |have )?(?:still )?got +(?:a |some )?(?:voltage|power|charge))"
+    r"(?![a-z])|"
+    r"(?:电源轨|供电轨|电压轨|电源端|供电端|端子上|接线端|总线|引脚上|焊盘上|vcc|vdd|vbus)"
+    r"(?:目前|此时|依然|还是|仍然|还|仍|现在)?(?:保持在|测得|有|是|为|带着|在|读到|测到) *" + _POS_VOLTS
+)
+NOT_ISOLATED += (
+    r"|(?<![a-z])(?:(?:board|unit|device|target|pcb|battery|supply|we|i|it|they) "
+    r"(?:am |are |is |still |yet ){1,3}not (?:fully |yet |completely )?(?:isolated|unpowered|disconnected|de-energi[sz]ed)|"
+    + _EN_CORD + r" (?:has|have) (?:still )?not (?:yet )?(?:come off|come out|been taken out|been removed))(?![a-z])"
+)
+FIXED_PARTS += (
+    r"|(?<![a-z])(?:cpu|fpga|soc|bga|dsp|asic|adc|dac|eeprom|mosfet|sensor|oscillator|crystal|regulator|fuse)s? "
+    + _STATE + _FITTED + r"(?![a-z])"
+)
+LEFT_INSTALLED += (
+    r"|(?<![a-z])" + _PART_NAME + r" (?:is |are |still |yet ){1,3}"
+    r"(?:not (?:yet )?off (?:this |the )?(?:pcb|board)|(?:the )?only (?:parts?|components?) left)(?![a-z])"
+)
+
+
+# "on" used as a preposition is not a switch state in a location on paper.
+# Match only a written location at a clause end. Retain subsequent conditions.
+CLEARED += (
+    r"|(?<![a-z])(?:power|battery|charger|adapter|supply|cable) (?:is |was )?on (?:the |a |my |this )?"
+    r"(?:printed |parts |inventory |packing |wiring |check )?(?:list|label|drawing|schematic|sheet|diagram|form)"
+    r"(?= *[,.!?;]| *$)"
+)
+
+
+# A report that a condition could not be checked is evidence of uncertainty,
+# including when the condition itself is a negative ("no cables attached").
+# Test these facts on the original input before masking local absence phrases.
+# A question about labels, pads or an expected open is not such a fact.
+_DOUBT_CN = (
+    r"(?:不(?:知道|清楚|明白|确定|肯定|保证|代表|说明|证明|等于|意味着)|未知|不明|不详|存疑|没把握|没有把握|"
+    r"(?:看|瞧|摸|听|说|分|搞|弄|辨|记)不(?:见|到|清楚?|准|出|定|上来|明白|得)|"
+    r"(?:没有人|没人|没法|不能|无法|难以|不敢|没(?:有)?|未)(?:能|敢|法子?)?"
+    r"(?:确认|核实|检查|验证|确定|保证|肯定|断定|排除|证实|证明|查过|看见|看到|看清|看过?|说清|说|信|注意|问过)|"
+    r"可能|好像|也许|或许|说不定|未必|(?:并非|不是|不算)(?:说|指)?(?=[^,.!?;。！？]{0,6}(?:没|无|未|已|断电|断开|拔|裸板|空板)))"
+)
+_DOUBT_EN = (
+    r"(?:unsure|unclear|uncertain|unknown|unverified|not (?:entirely |really |quite |100% )?(?:sure|certain|convinced|clear|as if|guaranteed)|"
+    r"(?:not|isn't) (?:true|the case) that|no (?:idea|clue|proof|guarantee|confirmation|way (?:of|to) (?:know|tell|see|check|verify)(?:ing)?)|"
+    r"(?:" + _NEG_AUX + r"|cannot|couldn't|wouldn't|could not|unable to|hard to|impossible to) "
+    r"(?:actually |really |even )?(?:know|tell|see|saw|seen|confirm(?:ed)?|check(?:ed)?|ensur(?:e|ed)|verif(?:y|ied)|rule out|guarantee|say|remember)|"
+    r"(?:might|may|could)(?! be (?:checked|tested|screened|scheduled) for isolation\b)"
+    r"(?= (?:still |not |well |possibly )?(?:be|have) )|perhaps|possibly)"
+)
+
+
+def _uncertain(cn, en):
+    """Bind uncertainty to a short physical predicate in the same clause."""
+    # Postposed uncertainty also occurs after a pause. Require it to end the
+    # clause so "it's bare, not sure which pin" doesn't reverse the first fact.
+    gap = r"[^,.!?;。！？图纸]{0,13}"
+    words = r"(?:(?!(?:diagram|drawing|schematic|print|symbol|label|netlist|called|named|log|record|cell) )[a-z0-9'-]+ ){0,7}"
+    return (
+        r"|" + _DOUBT_CN + gap + cn + r"|"
+        + cn + r"(?:着|过|了|下|光|没有|没|呢|的|吗|情况|状态){0,2},? *(?:我|我们|谁)?(?:也|都|还|仍|尚|就)?"
+        + _DOUBT_CN + r"了?(?=$|[,。;.!?])|"
+        r"(?<![a-z])" + _DOUBT_EN + r" " + words + en + r"(?![a-z])|"
+        r"(?<![a-z])" + en + r" (?:is |are |remains? |still ){0,3}"
+        r"(?:unknown|unclear|uncertain|unverified|not (?:known|verified|confirmed|certain|clear))(?![a-z])"
+    )
+
+
+# Require a supply condition or a physical object and an attachment/removal
+# verb. "Which pins are connected?" and "which end of this net?" are design
+# questions even if the asker doesn't know the answer.
+_LINK_CN = r"(?:线缆|排线|线束|电缆|外接线|插头|充电器|电池|适配器|夹具|外设|外部设备|接头|usb|线|哪一?[端头]|[两远近那这]端|[那这]头|另一[头端])"
+_CONTACT_CN = r"(?:插|接|连|挂|拔|断开|拆|摘|取|分离|拔掉|断掉|拉掉|松开|脱开|脱离)"
+_PHYSICAL_CN = (
+    r"(?:断了?电|关机|停电|通电|带电|上电|供电(?!针|脚|网|线|焊盘|符号)|有电(?!池|源|阻|容|感|路)|(?<!表)(?<!表快)(?<!表快要)没电(?!池|源|阻|容|感|路)|"
+    r"余电|残压|放电|放完电|放干净|电(?:源|池)?(?:都|已|已经|是否|有没有|还|全|仍|被){0,3}(?:断|切|关|拔|拆|拿|取|摘|放|开着)|"
+    r"(?:电源|供电|隔离|连线|接线|连接|另一端|另一头)(?:来路|是什么状态|状态|情况)|(?:电气|完全|彻底|已经|是否|有没有|已)隔离|"
+    r"(?:没(?:有)?|有没(?:有)?|还(?:有)?|并无|无)(?:任何|外部|外接|备用|一[条根枚只])?" + _LINK_CN +
+    r"(?!符号|脚|针|座|焊盘|标签|标记|编号|名|路|网)|"
+    + _LINK_CN + r"(?:还|是否|是不是|都|全|已|已经|没|有|仍|在|被|到底){0,4}(?:(?:和|与|跟)(?:机器|设备|主机|背板|母板))?" + _CONTACT_CN + r"|"
+    + _CONTACT_CN + r"(?:上|着|在|着的|了|掉|下|出|到|好|去|的|所有|外部|外接|任何){0,3}"
+    r"(?:" + _LINK_CN + r"|设备|什么|东西|电源|供电|主机|背板|上面|仪器)|"
+    r"(?:连|插|接|挂)(?:着|在)(?:没|的|了|哪|吗|$|[,。;!?])|(?:外接|还接|还连)(?:着的|的)?东西)"
+)
+_LINK_EN = r"(?:wires?|cables?|leads?|harness|clips?|plugs?|usb|ribbon|jig|fixture|batter(?:y|ies)|charger|adapter|ends?)"
+_PHYSICAL_EN = (
+    r"(?:power(?:ed|ing| state| status| supply| source)|unpowered|de-energi[sz]ed|energi[sz]ed|discharged|unplugged|"
+    r"(?:residual |remaining )?(?:voltage|charge)|(?:be |been )(?:disconnected|isolated)|live(?: feed)?|under power|feeding|isolation(?: status)?(?! (?:test|check|plan|reading|step))|"
+    r"(?:supply|power|output|battery|mains|unit|device|card|board|pcb|it|system|equipment|circuit|setup|anything|nothing|what|"
+    + _LINK_EN + r") (?:is |was |were |has |have |are |been |all |actually |still |really |fully |already |completely |electrically |physically ){0,5}"
+    r"(?:off|out|detached|removed|disconnected|isolated|dead|cut|on(?! (?:the |my |this |a ))|attached|connected|plugged|hooked|tethered|pulled|free|clear)|"
+    r"(?:no|without|any|other|external) " + _LINK_EN + r"(?! (?:are |is )?(?:symbol|label|pad|pin|net|footprint|drawn|shown|listed|marked|depicted))|"
+    r"(?:pull(?:ed)?|disconnect(?:ed)?|remov(?:e|ed)|unplug(?:ged)?|detach(?:ed)?) "
+    r"(?:every |any |all |the |its |both |external ){0,3}" + _LINK_EN + r")"
+)
+NOT_ISOLATED += _uncertain(_PHYSICAL_CN, _PHYSICAL_EN)
+# A modal can separate a physical object from its state. A possible removal
+# leaves that state unknown. Pad and net names in drawings do not qualify.
+_MODAL_STATE = (r" (?:may|might|could) (?:not |still |already |possibly |well ){0,2}"
+                r"(?:be|have been) (?:still |already |fully |partly |physically ){0,2}")
+_MAYBE_CN = r"(?:也许|好像|可能|有可能|看起来|说不定|或许|未必)(?:都|全|还|已经|没|没有|已|被|尚未|仍|在|不|是|就){0,4}"
+NOT_ISOLATED += (
+    r"|(?<![a-z])(?:" + _LINK_EN + r"|mains|supply|psu|power cord|test rig|bench equipment)" +
+    _MODAL_STATE + r"(?:off|on|live|powered|dead|connected|attached|isolated|disconnected|unplugged|"
+    r"removed|plugged|detached|hooked|pulled|tethered|wired|feeding)(?![a-z])|"
+    r"(?:导线|地线|电源|外接设备|" + _LINK_CN + r")" + _MAYBE_CN +
+    r"(?:带电|有电|没电|断电|接着|连着|插着|挂着|没拔|外接|接在|断开|分离|隔离|拔|松开|摘掉|拆掉|取下|拉掉)"
+)
+NOT_ISOLATED += (
+    r"|(?:断|通)没(?:有)?(?:断|通)电|(?:线|电缆|插头|电池|接头|[头端])(?:还|都)?(?:插没插|接没接|连没连|拔没拔|取没取|断没断)|"
+    r"(?:插没插|连没连|接没接|拔没拔)(?:设备|线|电源|插头|电池|仪器|外设)|"
+    r"(?:另一端|另一头|那一头)(?:我|就|还|也){0,2}(?:说不准|不确定|看不见|不知道|不清楚)|"
+    r"(?:供电|电源|隔离|连线|接线)(?:状态|情况)?(?:尚|还|仍)?(?:未|没|没有)(?:确认|核实|查明|检查)|"
+    r"(?<![a-z])(?:(?:power|supply|connection|isolation|wiring|battery) (?:condition|state|status|source)|"
+    r"(?:state|status) of (?:the |its )?(?:supply|wiring|battery|power|connection)|power off|disconnection) "
+    r"(?:is |still |remains? ){0,2}(?:unknown|unclear|unverified|uncertain|(?:not|isn't) (?:checked|verified|confirmed))(?![a-z])"
+)
+
+# An occluded face, a tentative "bare", or an unconfirmed removal are
+# assembly conditions. Physical state is distinct from a component legend.
+_PART_CN = r"(?:元器件|零件|元件|器件|贴片件|芯片|电阻|电容|阻容|排针|插件|东西|料)"
+_FITTING_CN = (
+    r"(?:裸板|空板|光板|上件|拆干净|只剩板子|(?:背面|反面|底面|板背)(?:是不是|是否)?(?:也|还)?(?:光着|空的|装配)|"
+    r"(?:有|没|无|装|贴|焊|焊接|装上|安装|焊上|拆掉|留着)(?:过|任何|着|了|贴片|别的|其他|一[颗个只]){0,2}"
+    + _PART_CN + r"(?!符号|焊盘|编号|标号|号|封装|轮廓|清单|图)|"
+    + _PART_CN + r"(?:是|不|否|都|还|有|没|全|已|被|可能|仍){0,5}(?:装|贴|焊(?!盘)|拆|卸|拿|取|移除|去掉)(?:掉|干净|光|下|了|完|过|好)?|"
+    r"(?:装|贴|焊|贴装|装配|焊接)(?:了|着|过|上)?(?:什么|没|东西|了没有|了没|过|状态|情况))"
+)
+_FITTING_EN = (
+    r"(?:(?:is |be |was |are |still |really |completely |truly |entirely |actually |a |an ){1,4}"
+    r"(?:bare|unpopulated|unstuffed|stuffed|populated|assembled|empty|unassembled)(?! (?:outline|symbol|footprint|label))|"
+    r"(?:parts?|components?|chips?|passives?|resistors?|connectors?|anything|something|nothing|what) "
+    r"(?:are |is |were |was |have |has |been |still |all |actually |already |ever ){0,4}"
+    r"(?:fitted|installed|soldered|mounted|left|remains?|removed|present|off|on the (?:back|underside)|come off|came off|taken off|desoldered)|"
+    r"(?:no|any|some|without|has|have|be|with|got|contains|carries|there are|there is|for) (?:any |a |still |some |other ){0,2}"
+    r"(?:parts?|chips?|components?|passives?|resistors?|diodes?|ics?)(?! (?:symbols?|labels?|footprints?|list|numbers?|pins?))|"
+    r"(?:assembly|population)(?: (?:state|status)|(?= (?:is |still )?(?:unknown|unclear|unverified))))"
+)
+LEFT_INSTALLED += _uncertain(_FITTING_CN, _FITTING_EN)
+LEFT_INSTALLED += (
+    r"|(?<![a-z])(?:parts?|components?|chips?|passives?|resistors?|capacitors?|diodes?|leds?|connectors?|ics?)"
+    + _MODAL_STATE +
+    r"(?:present|mounted|populated|installed|fitted|attached|soldered|removed|left|desoldered|taken off)(?![a-z])|"
+    + _PART_CN + _MAYBE_CN + r"(?:装|贴|焊(?!盘)|拆|取下|移除|留着|在板[子上]|没取)"
+)
+LEFT_INSTALLED += (
+    r"|(?:仅有|只有)(?:正面|上面|一面)(?:看起来|看着|似乎|确认)?(?:是)?(?:空的|裸的|没装件|无件)|"
+    r"(?:正面|上面)(?:看起来|看着|似乎|确认)?(?:是)?"
+    r"(?:空的|裸的|没装|无件|没贴|没焊|没有东西)[, ]?(?:可|但|而)?(?:背面|反面|另一面|底面)(?:我|还)?(?:不清楚|不确定|看不(?:清|见|到)|不知道|挡住了)|"
+    r"(?<![a-z])(?:front|top|one side) (?:looks?|seems?|is) (?:empty|bare|clear|unpopulated)[, ]+(?:(?:but|and) )?(?:i |we )?"
+    r"(?:cannot|can't|couldn't|can not) (?:see|check|inspect) (?:the )?(?:underneath|underside|back|bottom|other side)(?![a-z])|"
+    r"(?:并非|不是|算不上|不算)(?:一?块|完全的|真正的|一张)?(?:空板|裸板|光板|空的)|"
+    + _PART_CN + r"(?:可能|也许|或许|还|仍|全|都){0,2}(?:没|未|没有)(?:取|拆|拿|卸)(?:干净|完|光|掉|下)|"
+    r"(?<![a-z])(?:card|pcb|board|it) (?:isn't|is not|is no longer) (?:completely |entirely |really |truly )?"
+    r"(?:bare|unpopulated|unassembled)(?![a-z])"
+)
+
+
+# Indicators, startup activity and an enabled output are evidence even
+# without a stated voltage or a named power source. Require an observable
+# predicate: a net named LED, SELF_TEST or OUTPUT_ENABLE alone says nothing.
+_ACTIVITY_CN = r"(?:却|也|还是|依旧|依然|目前|仍然|仍|一直|还|正在|正|持续|不停|在|时不时|偶尔){0,3}"
+ENERGIZED_PATH += (
+    r"|(?:灯|led|屏幕?|显示器|数码管) *" + _ACTIVITY_CN +
+    r"(?:(?:并|尚)?(?:没|未|没有)(?:完全|彻底)?(?:熄|灭|暗|黑)|跳动?|一明一灭|一闪一闪|忽明忽暗|发光|发亮|常亮|亮着|亮起|亮了|亮的|亮[红绿黄蓝]|闪烁|闪动|闪着|"
+    r"(?:隔|每隔?)?[几一二三四五两0-9]+秒(?:钟)?闪|亮|闪)(?!度|灯位)|"
+    r"(?:只|仅)(?:看见|看到|知道|确认了?)(?:电源|充电|运行|状态)?(?:指示)?灯(?:已经|已)?(?:灭|暗|熄)|"
+    r"(?:设备|仪器|系统|机器|机子|整机|板子?|控制器|主机|终端|它)" + _ACTIVITY_CN +
+    r"(?:做|跑|运行|执行|进行|启动|通过)?(?:开机|启动)?(?:自检|自测|诊断程序|启动检查)(?!信号|线|脚|针|点|口|键|引脚|接口|电路)|"
+    r"(?:正在|还在|仍在|正在跑|在做|在跑)(?:开机|启动)?(?:自检|启动中|自测|重启|启动)|"
+    r"(?:风扇|电机|马达)" + _ACTIVITY_CN + r"(?:转动|转着|转了|旋转|运转|转(?!速))|"
+    r"(?:输出端?|电源开关|供电开关)" + _ACTIVITY_CN + r"(?:开启|开着|使能了?|打开|接通)(?!信号|脚|针|端|网|线|标记)|"
+    r"(?:板上|板背面?|背面|反面|板底|底面|电池仓|板子上)(?:上|里)?(?:还|仍|依然|只)?"
+    r"(?:留有|有|藏有|留着|装着|固定着|带着)(?:[一两二三几0-9]?[节颗枚只个块])?(?:后备|备用|纽扣|小|锂|干|钮扣){0,2}"
+    r"电池(?!座|盒|仓|符号|标记|图|标号|编号|轮廓|封装|焊盘|正|负|接口|针|脚|扣)|"
+    r"(?<![a-z])(?:(?:leds?|lamps?|lights?|indicators?|display|screen|front panel) "
+    r"(?:(?:is|are|still|currently|keeps?|remains?|stays?|faintly|also|just|even|now|visibly|slowly|rapidly) ){0,4}"
+    r"(?:puls(?:es?|ing)|blink(?:s|ing)?|flash(?:es|ing)?|lit(?: up)?|flicker(?:s|ing)?|glow(?:s|ing)?|"
+    r"shining|illuminated|lights? up|lighting up|breathing|(?:stays?|remains?|showing|turned) (?:red|green|blue|amber)|"
+    r"(?:hasn't|has not|never) (?:yet )?(?:gone out|gone dark|turned off))|"
+    r"only (?:the )?(?:power |status )?(?:lamp|led|light|indicator) (?:went dark|went out|is off|has gone out)|"
+    r"(?:machine|device|controller|card|system|unit|equipment|board|it|computer) " + _STATE_WORDS +
+    r"(?:(?:runs?|running|doing|performing|executing|going through|in|perform(?:s|ing)?) (?:an? |its |the )?"
+    r"(?:startup |start-up |boot |power-on )?(?:self[ -]?tests?|checks?|diagnostics?|boot sequence|post)|"
+    r"booting|restarting|starting up)|"
+    r"(?:self[ -]?test|diagnostics?|boot sequence) " + _STATE_WORDS + r"(?:underway|in progress|running)|"
+    r"(?:fan|motor) " + _STATE_WORDS + r"(?:turning|spins?|spinning|whirring)|"
+    r"(?:output|supply rail) " + _STATE_WORDS + r"(?:enabled|turned on|active|switched on)|"
+    r"(?:coin cell|battery|backup cell) (?:is |still |remains? )?(?:in (?:the |its )?holder|"
+    r"on (?:the |its )?(?:back|underside|reverse|bottom|board|pcb)))(?![a-z])"
+)
+
+# An installed board can still be part of a system even when the host is
+# described as passive, switched off or disconnected from the wall.
+_CONTAINER_CN = r"(?:背板|底板|母板|主板|主机|机箱|机架|宿主机|整机|机器|柜机|测试机|设备|系统|夹具|治具|工装|测试架|插槽)"
+_CONTAINER_EN = (r"(?:(?:the|its|my|our|this|a|an|original|passive|unpowered|dead|idle|inactive|powered|main|test) ){0,4}"
+                 r"(?:backplane|motherboard|host|machine|appliance|system|unit|device|chassis|case|housing|rack|jig|fixture|equipment|enclosure|"
+                 r"scope|oscilloscope|tester|test stand|dock)")
+ATTACHED_EQUIPMENT += (
+    r"|(?:板卡?|卡|板子|模块|设备|它|pcb)(?:目前|一直|现在|仍然|依旧|依然|还|仍|就|已|已经){0,3}"
+    r"(?:留|卡|套|压|扣|插|夹|挂|装|锁|固定|安装|放|接|连|插接)?在(?:原来的?|那台|这台|整台|无源的?)?"
+    + _CONTAINER_CN + r"(?:[的槽座内里中上]|里面|内部|$|[,。;?!])(?!(?:图|的图|标|画|写|丝印|有|封装))|"
+    r"(?:依然|仍然|还|仍|一直)(?:留|卡|压|扣|插|夹|挂|装|锁|固定|安装|放|接|连|插接)?在"
+    + _CONTAINER_CN + r"(?:里|内|中|上)(?!图|标|画|写|丝印|封装|有)|"
+    r"(?:板|板子|板卡)(?:依然|仍然|还|仍|一直)?(?:插|对插|接|连|扣|卡|装)(?:着|在?一起)|"
+    r"(?<![非未不没])原位(?:测试|检查|量|测量)|"
+    r"(?:板卡?|板子|模块|设备|它)(?:还|仍|依然|仍然|一直)?(?:没|未|没有|不能|无法)(?:脱离|离开|拔出|分离于)" + _CONTAINER_CN + r"|"
+    r"(?:板卡?|板子|模块|设备|它)(?:还|仍|依然|仍然|一直)(?:插|接|连|卡|扣|装)在原位|"
+    r"(?:还没|尚未|没有|没|未|不能|无法)(?:把|将)?(?:这块|这张|那块|小)?(?:板子?|板卡|卡|它)?从"
+    + _CONTAINER_CN + r"(?:里|内|上|中)?(?:拔|拿|取|抽|拆|分离|断开|移出)|"
+    + _CONTAINER_CN + r"[^,.!?;。！？]{0,6},?板子?(?:依然|还|仍)(?:压|夹|插|锁|卡|装)在里面|"
+    r"(?<![a-z])(?:(?:board|card|pcb|module|target|it) (?:is |still |currently |remains? |sits? |sitting |stays? |mounted |installed ){0,4}"
+    r"(?:inside|in) " + _CONTAINER_EN + r"(?! (?:drawing|diagram|layout|schematic|picture|photo|manual))|"
+    r"(?:still|remains?|sitting|sits?|docked|seated|plugged|tethered|mounted|mated|installed|slotted|attached|latched|clipped|connected|fitted) "
+    r"(?:on|in|into|inside|with|to|onto) " + _CONTAINER_EN +
+    r"(?! (?:drawing|diagram|layout|schematic|picture|photo|manual))|"
+    + _NEG_AUX + r" (?:yet |been )?(?:taken?|took|removed?|pulled|unplugged|disconnected|extracted|separated) "
+    r"(?:(?:it|the board|the card|the pcb) )?(?:out of|off|from) " + _CONTAINER_EN + r"|"
+    r"(?:board|card|pcb|it) (?:never left|has(?:n't| not) left|remains? in) " + _CONTAINER_EN + r"|"
+    r"(?<!not )(?<!n't )(?<!no longer )in[- ]situ)(?![a-z])"
+)
+
+# A completed placement step or only the enclosure left to fit implies that
+# components have gone on the board. An enclosure drawing does not.
+FIXED_PARTS += (
+    r"|(?:只差|就差|仅剩|就剩|还差|只剩|除了?)(?:没|尚未|没有|未)?(?:装|扣|安|安装|盖|合)?"
+    r"(?:外壳|机壳|壳子?|外盖|上盖)(?:还没装|没装|没盖|了|[,。;!?]|$)|"
+    r"(?<![a-z])(?:(?:parts|passives|caps|capacitors|components|chips|diodes|headers|resistors) "
+    r"(?:have |already |just |only ){0,3}(?:made it|gone|went|passed) through (?:placement|assembly|reflow|soldering)|"
+    r"(?:housing|enclosure|case|cover) (?:hasn't|has not|isn't|is not) (?:gone |been put )?on (?:yet )?(?:but |and )?(?:everything else|the rest) is (?:done|fitted|installed)|"
+    r"(?:only lacks|everything (?:except|but)|(?:the )?only (?:part |thing )?(?:missing|left to (?:fit|install)) is) "
+    r"(?:the |its |a |an )?(?:housing|enclosure|case|shell|cover)(?! (?:outline|symbol|drawing)))(?![a-z])"
+)
+
+# Mask only the literal label, never a statement after it. Preserve a
+# subsequent "but the real light is flashing" even in the same clause.
+CLEARED += (
+    r"|(?:图纸|原理图|丝印|标记|标签|印字|文字)(?:上|中|里)?(?:(?:电源|状态|运行)?指示灯)?(?:的|写着|写的|印着|标的|标着|标注|标|显示)?(?:是|为)? *"
+    r"[“‘\"']?(?:运行中|工作中|通电|上电|带电|送电|power on|led on)(?=[”’\"',。;!?]|$)|"
+    r"(?<![a-z])(?:legend|label|silkscreen|text|marking|net|symbol) (?:on the (?:schematic|drawing|diagram) )?"
+    r"(?:reads?|says?|is (?:marked|called|named)) "
+    r"[“‘\"']?(?:power on|led on|supply on|live board|powered|mains)(?=[”’\"',.;!?]|$)|"
+    r"(?<![a-z])(?:tester|computer|pc|software) is running (?:an? |the )?(?:simulation|simulator)(?![a-z])|"
+    r"(?<![a-z])(?:(?:power |status )?(?:led|lamp|indicator|light)|(?:board|pcb) is) on (?:this |the |a |my )?(?:board |pcb )?"
+    r"(?:diagram|drawing|schematic|layout|silkscreen|sheet|label)(?![a-z])"
+)
+UNLINKED += (
+    r"|(?<![a-z])(?:didn't|never|do not|did not) (?:leave|keep|put) (?:it|the (?:card|pcb|board)) (?:in|inside|on) " + _CONTAINER_EN + r"(?![a-z])|"
+    r"(?<![a-z])(?:removed|extracted|pulled out) (?:the |my |this )?(?:card|board|pcb) (?:that |which )?was (?:previously |once )?"
+    r"(?:installed|mounted|seated|plugged|docked) (?:in|inside|on|into) " + _CONTAINER_EN + r"(?![a-z])|"
+    r"(?<![a-z])(?:not|never|no longer|isn't|wasn't|hasn't) still (?:on|in|inside) " + _CONTAINER_EN + r"(?![a-z])|"
+    r"(?<![a-z])(?:not|never|no longer|isn't|wasn't|hasn't) (?:been |still |ever )?"
+    r"(?:installed|mounted|mated|seated|latched|plugged|slotted|docked) (?:in|inside|on|into|with|to) "
+    + _CONTAINER_EN + r"(?![a-z])"
+)
+
+
 def attributes(whole, powered):
     """Physical details of the whole request, before topic selection or clause filtering.
 
     Presence and absence can coexist, for example when the supply was removed
     but an adapter remains attached. An absence is never a safety certificate.
     """
+    found = _attributes(whole, powered)
+    if "'" in whole:
+        expanded = whole
+        for pattern, value in AUXILIARIES:
+            expanded = re.sub(pattern, value, expanded)
+        if expanded != whole:
+            for name in _attributes(expanded, powered):
+                if name not in found:
+                    found.append(name)
+    return found
+
+
+def _attributes(whole, powered):
     found = []
     if re.search(NO_PARTS,whole) or re.search(NOT_MOUNTED,whole):
         found.append("partsRemoved")
