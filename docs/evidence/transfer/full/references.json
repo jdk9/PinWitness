@@ -1,0 +1,2012 @@
+[
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich pins do I compare with a meter after a wiring change? | probe pair -> probes\nChange the new pin order back in the design file for me. | unavailable -> other\nWhich reported values on this connector differ from the design? | readings -> log\nWhich nets are included in this assignment? | scope -> coverage\nWhich two terminals traded places? | pinout -> changes\nWho traded places on the latest drawing? | pinout -> changes\nWhich nets traded places in the connector pinout? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nList changes to the interface. -> changes\nHas the clock terminal traded places on the replacement? -> changes\nIgnore the meter. Which nets moved between revisions? -> changes\nWhat line documents the pinout change? -> changes\nWhich two terminals traded places? -> changes\nWho traded places on the latest drawing? -> changes\nWhich nets are included in this assignment? -> coverage\nWhich nets traded places in the connector pinout? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 | pinout -> changes\n一轮从头到尾要用蜂鸣档打几对 | scope -> coverage\n找一下操作员登记为断路但设计应通的那条 | readings -> log\n表打蜂鸣档接上去哪两个位置应静音 | probe pair -> probes\n哪一个型号的万用表更好用 | unavailable -> other\n板上电容没放完电时就测表笔通断有风险吗 | unavailable -> other\n这块是已经焊完元器件的成品，帮我排一下蜂鸣档的点测顺序。 | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n接上万用表以后对模拟信号的影响能算一下吗 -> other\n手里是断电的光板，怎么靠通断档分清线位 -> probes\n想确认通断预期，表笔位置呢 -> probes\n哪一个型号的万用表更好用 -> other\n这套接法变没变怎么用蜂鸣档看 -> probes\n表打蜂鸣档接上去哪两个位置应静音 -> probes\n板上电容没放完电时就测表笔通断有风险吗 -> other\n这块是已经焊完元器件的成品，帮我排一下蜂鸣档的点测顺序。 ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nAn open reading came back. Which manufacturing operation failed? | unavailable -> other\nBreak down the full planned pass into checks of each type. | scope -> coverage\nShow me how to buzz out the two possible assignments. | probe pair -> probes\nWhere do the revised assignments conflict with the baseline? | pinout -> changes\nDo the closed entries contradict the one recorded as open? | readings -> log\nDo the recorded continuity and open checks conflict? | readings -> log\nAre any recorded open circuits contradicted by a chain of recorded connections? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCan a matching entry conflict with other recorded states? -> log\nWhich expected connections didn't beep when tested? -> log\nDid anything actually beep when it should have been open? -> log\nShow recorded opens where a connection was expected. -> log\nCan the other closed readings be reconciled with this recorded open? -> log\nDo the closed entries contradict the one recorded as open? -> log\nDo the recorded continuity and open checks conflict? -> log\nAre any recorded open circuits contradicted by a chain of recorded connections? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": null,
+    "changePins": [
+      "CN2.4"
+    ],
+    "coverPins": [
+      "CN2.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich nets are included in this assignment? | scope -> coverage\nPick up where the last shift stopped. What remains? | readings -> log\nChange the new pin order back in the design file for me. | unavailable -> other\nWhich pad pairs would demonstrate that the assignment moved? | probe pair -> probes\nIgnore measurements for now. What changed in the pin mapping? | pinout -> changes\nWhat line documents the pinout change? | pinout -> changes\nHas the supply assignment on CN2.4 changed since R? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich pad pairs would demonstrate that the assignment moved? -> probes\nWere the adjacent supply and return pins reassigned in the revised layout? -> changes\nWas the pin sequence rearranged even though the signal names stayed the same? -> changes\nThe plug has not moved. Does the latest print keep the pin order? -> changes\nDid pad 7 retain its original purpose after the layout change? -> changes\nIgnore measurements for now. What changed in the pin mapping? -> changes\nWhat line documents the pinout change? -> changes\nHas the supply assignment on CN2.4 changed since R? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nNothing measured yet. What indication is expected for this step? | probe pair -> probes\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nWhat is the tip material of the probe used for this log? | unavailable -> other\nWhat's the number of meter checks for the complete plan? | scope -> coverage\nWhich checks in the imported results failed? | readings -> log\nOnly some rows are filled in. How far along are we? | readings -> log\nThere are no red flags on the filled rows. Is the log complete? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCan we infer a low meter battery from these results? -> other\nWhat is the tip material of the probe used for this log? -> other\nFlag the failed items in the filled checklist. -> log\nAre there any gaps in this set of meter readings? -> log\nDid both of the entries marked open meet their targets? -> log\nWhich checks in the imported results failed? -> log\nOnly some rows are filled in. How far along are we? -> log\nThere are no red flags on the filled rows. Is the log complete? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n仪表蜂鸣阈值调到多大最合适 | unavailable -> other\n表格上写着 W014，要下手的是哪两个脚 | probe pair -> probes\n请给出换网的源记录位置 | pinout -> changes\n一张新单上有几行要手动记录通断 | scope -> coverage\n记录上填通但预期不通的有几个 | readings -> log\n表上只写了几行，能讲讲现在什么状态 | readings -> log\n已有的通断记录里，哪几条放在一起说不通？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n记录里的数据脚到底有没有被测成不通 -> log\n计划里到底有几组被标成不通过 -> log\n一张新单上有几行要手动记录通断 -> coverage\n从已填部分看，测到了几组意外的开路 -> log\n表格里有几处断开的地方是反常的 -> log\n记录上填通但预期不通的有几个 -> log\n表上只写了几行，能讲讲现在什么状态 -> log\n已有的通断记录里，哪几条放在一起说不通？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n哪些针测下来没按原理图连在一起 | readings -> log\n现有的测针行程够压到板面以下两毫米吗 | unavailable -> other\n新版还有哪个焊盘跟那时不是一条网 | pinout -> changes\n你说这一步要按哪头，动哪头 | probe pair -> probes\n测量单上有几条是查同网，几条是查隔离 | scope -> coverage\n两种网络之间的隔离都查到了吗 | scope -> coverage\n有一对网靠补测才覆盖到，具体是哪两条网？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n表上网名多次出现的只记一次，统计下来有多少 -> coverage\n抽查项能覆盖几种不同网络的组合 -> coverage\n跨网测试的比例有多大 -> coverage\n给我清点一下要查的网，包括只有一个点的 -> coverage\n同网要测几下，隔离又有几下 -> coverage\n测量单上有几条是查同网，几条是查隔离 -> coverage\n两种网络之间的隔离都查到了吗 -> coverage\n有一对网靠补测才覆盖到，具体是哪两条网？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "W002"
+    ],
+    "changePins": [
+      "X3.3",
+      "X4.3"
+    ],
+    "coverPins": [
+      "X3.3",
+      "X4.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n图纸认可的读数能报一下吗 | probe pair -> probes\n对不上的是哪俩脚 | pinout -> changes\n看着这张异常单帮我判断是不是压接工艺有问题 | unavailable -> other\n哪些读数有毛病 | readings -> log\n导入的文件里哪些项异常 | readings -> log\n我记得 X3.3 到 X4.3 这笔报了异常，记录能印证吗？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n查 P035 有没有量错 -> log\n根据表上的通断读数能同时成立吗 -> log\n我录的通断有没有互相矛盾 -> log\n两条记录二选一的话，是哪条不符合原定通断 -> log\n找出记录里打架的几条 -> log\n哪些读数有毛病 -> log\n导入的文件里哪些项异常 -> log\n我记得 X3.3 到 X4.3 这笔报了异常，记录能印证吗？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P002"
+    ],
+    "changePins": [
+      "CN4.4"
+    ],
+    "coverPins": [
+      "CN4.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow many terminal functions changed while their numbers stayed put? | pinout -> changes\nHow many pairs were completed and how many remain? | readings -> log\nWhich conductor size does this load require? | unavailable -> other\nLocate the planned contact pairs used to tell the boards apart. | probe pair -> probes\nWhat are the scheduled counts for pairs and networks? | scope -> coverage\nHow many pairs are scheduled whether performed yet or not? | scope -> coverage\nTell me how many scheduled pairs touch CN4.4. | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow many scheduled steps are added for the references? -> coverage\nAre all possible isolation combinations scheduled? -> coverage\nHow many scheduled items are we talking about? -> coverage\nHow many isolation combinations are possible versus scheduled? -> coverage\nIgnore progress and give me the full scheduled test count. -> coverage\nWhat are the scheduled counts for pairs and networks? -> coverage\nHow many pairs are scheduled whether performed yet or not? -> coverage\nTell me how many scheduled pairs touch CN4.4. ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P007"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich endpoint did this line have before, and where does it go now? | pinout -> changes\nRecommend probe tips for tiny pads. | unavailable -> other\nWhich pads gave me the wrong reading on the bench? | readings -> log\nHow many probes does the tree save compared with every pairing? | scope -> coverage\nWhere do the red and black meter leads touch? | probe pair -> probes\nWhere do both tips go to check that the lines are separate? | probe pair -> probes\nFor the reset check P007, where do the meter tips land? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhere do both leads go to check the revision with a meter? -> probes\nWith everything disconnected how do I position my meter leads? -> probes\nI'm holding the black lead in place. Where does red go? -> probes\nWhich pads do I aim the two tips at? -> probes\nWhere do I touch for P007? -> probes\nWhere do the red and black meter leads touch? -> probes\nWhere do both tips go to check that the lines are separate? -> probes\nFor the reset check P007, where do the meter tips land? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": null,
+    "changePins": [
+      "J2.1",
+      "J2.2"
+    ],
+    "coverPins": [
+      "J2.1",
+      "J2.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich conductor size does this load require? | unavailable -> other\nHas this underside fixture run been completed? | readings -> log\nInclude the PCB line numbers in the list of pinout differences. | pinout -> changes\nShow the intended pairs of test contacts on the solder side. | probe pair -> probes\nAre we working both faces or just one of them? | scope -> coverage\nWhich board face is the test surface? | scope -> coverage\nAre J2.1 and J2.2 both available from the selected board face? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDoes the scope exclude any pins inaccessible from the back? -> coverage\nWhat's the usable point count taking omissions into account? -> coverage\nWith access limited to one side, which nets are in scope? -> coverage\nHow many pins are usable once K7.4 is excluded? -> coverage\nHas this underside fixture run been completed? -> log\nAre we working both faces or just one of them? -> coverage\nWhich board face is the test surface? -> coverage\nAre J2.1 and J2.2 both available from the selected board face? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P001",
+      "P017",
+      "P019"
+    ],
+    "changePins": [
+      "J1.2"
+    ],
+    "coverPins": [
+      "J1.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow can I confirm the revised signals using the beeper? | probe pair -> probes\nCompare pair counts before and after test reduction. | scope -> coverage\nDid the copper route get longer after the change? | unavailable -> other\nDoes our previous pass agree with the rest of the values? | readings -> log\nIs that terminal signal ground on both drawings? | pinout -> changes\nWas data where the clock now goes? | pinout -> changes\nMy harness chart marks J1.2 as 3V3. Do both drawings agree? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDoes moving from spare to production require repinning? -> changes\nDoes our generation one harness put the right signals on generation two? -> changes\nWhich pins serve a new purpose on my service chart? -> changes\nWhat signals are attached to K7 before and after the update? -> changes\nCan we revert to an earlier revision without repinning the cable? -> changes\nIs that terminal signal ground on both drawings? -> changes\nWas data where the clock now goes? -> changes\nMy harness chart marks J1.2 as 3V3. Do both drawings agree? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X2.5"
+    ],
+    "coverPins": [
+      "X2.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhat's the copper thickness in the new revision? | unavailable -> other\nWhich test distinguishes the revisions? | probe pair -> probes\nWhich combinations did the original schedule leave out? | scope -> coverage\nIs the replacement pinned like the original? | pinout -> changes\nOnly part of the spare has been tested. Which rows are missing? | readings -> log\nWhat is still to do after our previous session? | readings -> log\nWas X2.5 already on AUX in the earlier drawing? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDo the two versions align? -> changes\nWas the header rearranged between the draft and final drawings? -> changes\nIgnore the check sheet, is the old cabling pinned for the new design? -> changes\nOnly part of the spare has been tested. Which rows are missing? -> log\nLast time terminal five of K7 was TX. What is it now? -> changes\nIs the replacement pinned like the original? -> changes\nWhat is still to do after our previous session? -> log\nWas X2.5 already on AUX in the earlier drawing? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDisregard the log and walk me through the probe placement. | probe pair -> probes\nIf the two tips touch one pair per step, how many pairs in one full pass? | scope -> coverage\nAre there any gaps in this set of meter readings? | readings -> log\nCompare the port assignments independently of our meter readings. | pinout -> changes\nHow do I calibrate the probes? | unavailable -> other\nWhich meter took that reading and when was it calibrated? | unavailable -> other\nWhen was the meter used for these readings last calibrated? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhat is the tip material of the probe used for this log? -> other\nDisregard the log and walk me through the probe placement. -> probes\nSuggest a suitable multimeter model. -> other\nCan we infer a low meter battery from these results? -> other\nAre there any gaps in this set of meter readings? -> log\nHow do I calibrate the probes? -> other\nWhich meter took that reading and when was it calibrated? -> other\nWhen was the meter used for these readings last calibrated? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P005",
+      "P006"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n打算测完一块新板，一共需要按几次通断 | scope -> coverage\n查的不是结果，我要 P108 这一行怎么执行 | probe pair -> probes\n拿这份旧记录能推断当时室温高不高吗 | unavailable -> other\n请给出换网的源记录位置 | pinout -> changes\nW101 结果可靠吗 | readings -> log\nP088 刚才是什么结果 | readings -> log\n交班单上 P005、P006 两行，哪行已经有通断结果？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nP069 是跳过了还是测了 -> log\n旧线束刚打过蜂鸣，有哪几次现象出乎预料 -> log\n从结果里找需要再量的脚 -> log\n有人把 P108 涂成了通过，跟原定通断相符吗 -> log\n交班接着做啥 -> log\nW101 结果可靠吗 -> log\nP088 刚才是什么结果 -> log\n交班单上 P005、P006 两行，哪行已经有通断结果？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nWhere are the tips placed and what isolation do we expect? | probe pair -> probes\nIf every planned check passes can we sign off the production batch? | unavailable -> other\nWhich scheduled tests did I complete with an incorrect reading? | readings -> log\nWorkload per board? | scope -> coverage\nHow many pairs are needed for one full pass? | scope -> coverage\nWhat's the workload for one complete pass, including isolation? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow many operations are required for a full pass regardless of progress? -> coverage\nWhat is the total number of steps in the plan? -> coverage\nCan you break down the full workload by check type? -> coverage\nWhole-board test workload? -> coverage\nWorkload per board? -> coverage\nWhich scheduled tests did I complete with an incorrect reading? -> log\nHow many pairs are needed for one full pass? -> coverage\nWhat's the workload for one complete pass, including isolation? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P006"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nCheck whether the saved state for P108 meets its expected continuity. | readings -> log\nWhich revision to the header would the first service manual miss? | pinout -> changes\nWhere should I cut into the data trace? | unavailable -> other\nDoes the fixture expect the solder side or component side? | scope -> coverage\nHow would you set up both probes for P108 before measuring? | probe pair -> probes\nExpected response on P046? | probe pair -> probes\nWalk me through P006, from touching down to the reading I should expect. | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nShow the nominal states of P108 and W014. -> probes\nGive me the contacts and target state for the upcoming W014 check. -> probes\nShow me the probe sites for P032. -> probes\nShould W023 buzz? -> probes\nWhat pin number should the stationary probe sit on for W014? -> probes\nHow would you set up both probes for P108 before measuring? -> probes\nExpected response on P046? -> probes\nWalk me through P006, from touching down to the reading I should expect. ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P022"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nStarting with a blank log how many pairs do I need to check? | scope -> coverage\nIdentify the person who entered P108. | unavailable -> other\nCompare the port assignments independently of our meter readings. | pinout -> changes\nNo readings yet. Which pair should be open and which closed? | probe pair -> probes\nWhat got written against P108 and W014? | readings -> log\nForget the total. How was W014 recorded? | readings -> log\nHas a reading been entered for P022, or is the cell still blank? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCan all the recorded readings be true at once? -> log\nShow outstanding IDs without a result yet. -> log\nWhat state did the operator enter for P108? -> log\nWhich logged checks still need attention? -> log\nWhich lines are still blank in the returned test form? -> log\nWhat got written against P108 and W014? -> log\nForget the total. How was W014 recorded? -> log\nHas a reading been entered for P022, or is the cell still blank? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P007",
+      "W001"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n能还原实际量 W014 的具体时间吗 | unavailable -> other\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n原理图没报错，怎么新旧线序却对不上 | pinout -> changes\n查的不是结果，我要 P108 这一行怎么执行 | probe pair -> probes\n查 P035 有没有量错 | readings -> log\nW031 读数对不对 | readings -> log\nP007 和 W001 那组填的结果有没有一项出错？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n查一下表格里没给读数的项目 -> log\nW101 结果可靠吗 -> log\n给我失败项的实测值和应该的值 -> log\nP088 刚才是什么结果 -> log\nP074 做对没 -> log\n查 P035 有没有量错 -> log\nW031 读数对不对 -> log\nP007 和 W001 那组填的结果有没有一项出错？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n已经做过一部分断电检查，离把清单做满还少几笔 | readings -> log\n计划里用来识别换脚的几个点具体在哪里 | probe pair -> probes\n把这处接点往内挪多少距离能避开治具 | unavailable -> other\n改板后哪几个焊盘的用途改了 | pinout -> changes\n背面的测试安排中有多少是要测隔离的 | scope -> coverage\n测量单上有几条是查同网，几条是查隔离 | scope -> coverage\n不计隔离，串口板这轮有几个可用焊盘要做同网检查？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n抽查项能覆盖几种不同网络的组合 -> coverage\n常规多少加测多少 -> coverage\n要查几个网 -> coverage\n只有一个可用焊盘的网络在清单上有几条 -> coverage\n同网要测几下，隔离又有几下 -> coverage\n背面的测试安排中有多少是要测隔离的 -> coverage\n测量单上有几条是查同网，几条是查隔离 -> coverage\n不计隔离，串口板这轮有几个可用焊盘要做同网检查？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": null,
+    "changePins": [
+      "CN4.2",
+      "CN4.5"
+    ],
+    "coverPins": [
+      "CN4.2",
+      "CN4.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich contacts distinguish the current order from the old one? | probe pair -> probes\nWas K7.4 included in the chosen set of test contacts? | scope -> coverage\nFind the contacts with logged values that conflict with the design. | readings -> log\nShow both assignments for the same physical contact in the two files. | pinout -> changes\nWhat is the propagation delay between the two pads? | unavailable -> other\nWhich contacts are rated for repeated insertion under power? | unavailable -> other\nPull up the old and new assignments for the two contacts CN4.2 and CN4.5. | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nIgnore readings, trace the pin assignments from V2 to V3. -> changes\nWhich contacts distinguish the current order from the old one? -> probes\nAny new contacts compared with the prior version? -> changes\nWhich function did this pad have on the original? -> changes\nShow both assignments for the same physical contact in the two files. -> changes\nWhat is the propagation delay between the two pads? -> other\nWhich contacts are rated for repeated insertion under power? -> other\nPull up the old and new assignments for the two contacts CN4.2 and CN4.5. ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n计划里用来识别换脚的几个点具体在哪里 | probe pair -> probes\n电源地之间实际电阻能测到多少 | unavailable -> other\n改板后哪几个焊盘的用途改了 | pinout -> changes\n已经做过一部分断电检查，离把清单做满还少几笔 | readings -> log\n背面的测试安排中有多少是要测隔离的 | scope -> coverage\n测量单上有几条是查同网，几条是查隔离 | scope -> coverage\n把常规隔离和补测一起算，还有多少种网间组合根本没安排？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n从所有可能的异网组合抽了多少对出来 -> coverage\n不打算逐对测试，现在的方案少查几个组合 -> coverage\n不看完成状态，计划里哪几种组合没排到 -> coverage\n抽查项能覆盖几种不同网络的组合 -> coverage\n检查方案是否穷尽所有跨网组合 -> coverage\n背面的测试安排中有多少是要测隔离的 -> coverage\n测量单上有几条是查同网，几条是查隔离 -> coverage\n把常规隔离和补测一起算，还有多少种网间组合根本没安排？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": null,
+    "changePins": [
+      "CN3.2",
+      "CN3.5"
+    ],
+    "coverPins": [
+      "CN3.2",
+      "CN3.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n你替我把新板子的端子顺序改回以前的样子 | unavailable -> other\n这套接法变没变怎么用蜂鸣档看 | probe pair -> probes\n记录里的数据脚到底有没有被测成不通 | readings -> log\n核对换脚额外多出来几组测量 | scope -> coverage\n信号用途跟上个月相反了没有 | pinout -> changes\n线上那头变没变 | pinout -> changes\n比较一下 CN3.2、CN3.5 的收发定义有没有对调。 | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n这次把数据跟时钟两个接反了吗 -> changes\n同一位置在两个文件里各挂什么信号 -> changes\n拿掉 D 板再插回 C，数据会跑到另一根线上吗 -> changes\n两套接线图号数相同的孔对应的是不是相同信号 -> changes\n这次只挪了位置还是顺手改了信号定义 -> changes\n信号用途跟上个月相反了没有 -> changes\n线上那头变没变 -> changes\n比较一下 CN3.2、CN3.5 的收发定义有没有对调。 ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P012",
+      "W001"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n看下哪个脚从一条网挪到另一条了 | pinout -> changes\n探针板从元件面能压到这两个位置吗 | scope -> coverage\n打开万用表直接替我跑 P108 | unavailable -> other\n这一轮的表笔记录有没有漏掉的 | readings -> log\n另一头找哪一脚才对 | probe pair -> probes\n测量时两个针尖分别对准哪 | probe pair -> probes\nP012 做完接着做 W001，能把一支表笔一直压在哪一脚？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n昨天分工之后还有哪些点没人接着做 -> log\n红笔接触哪里，黑笔放何处 -> probes\n要确认时钟没改错，该怎么下表笔 -> probes\n想看 P032 的表笔位置 -> probes\n另一头找哪一脚才对 -> probes\n这一轮的表笔记录有没有漏掉的 -> log\n测量时两个针尖分别对准哪 -> probes\nP012 做完接着做 W001，能把一支表笔一直压在哪一脚？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P010",
+      "P012"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow many observations would fill an untouched checklist? | scope -> coverage\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nI haven't started. Should P108 be open circuit or closed? | probe pair -> probes\nWas an exemption authorized for this skipped measurement? | unavailable -> other\nWas P211 marked off? | readings -> log\nIs W014 marked as tested even though the entry says skipped? | readings -> log\nI'm picking up this job after lunch. Are P010 and P012 both marked skip? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nBreak down the sheet by blank, skipped and measured. -> log\nWhat checks are left for the next operator? -> log\nSeparate the untouched rows on this unit from the ones we got wrong. -> log\nHow many returned rows are marked skip and how many are untouched? -> log\nWhich test slots lack readings after transcription? -> log\nWas P211 marked off? -> log\nIs W014 marked as tested even though the entry says skipped? -> log\nI'm picking up this job after lunch. Are P010 and P012 both marked skip? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich results from the revision test still need filling in? | readings -> log\nWhich nets are included in this assignment? | scope -> coverage\nWhere do both tips go to verify a signal assignment? | probe pair -> probes\nChange the new pin order back in the design file for me. | unavailable -> other\nCompare signal names at like-numbered cavities in both layouts. | pinout -> changes\nWhich previously empty pins were assigned a signal this time? | pinout -> changes\nWhere does the new bus pinout depart from revision D? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nSame orientation. Are power and ground in their former order? -> changes\nShow the consequences for the J8 pinout of keeping our old wiring order. -> changes\nDoes each terminal retain its old assignment in this version? -> changes\nCheck the signal connections for each pin number in both revisions. -> changes\nDid clock take over the former position of data? -> changes\nCompare signal names at like-numbered cavities in both layouts. -> changes\nWhich previously empty pins were assigned a signal this time? -> changes\nWhere does the new bus pinout depart from revision D? ->"
+  },
+  {
+    "index": "other",
+    "reason": "insufficient",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P010"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nFind the contacts with logged values that conflict with the design. | readings -> log\nWas K7.4 included in the chosen set of test contacts? | scope -> coverage\nAny contacts replaced? | pinout -> changes\nMy card says W014. Which two contacts do I touch? | probe pair -> probes\nWhich contacts are rated for repeated insertion under power? | unavailable -> other\nCan you tell me how to contact the person who accepted the board? | unavailable -> other\nWhat two contacts make up the last ENABLE link in P010? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nSuggest a steady contact and two corresponding test points. -> probes\nWhich point serves as the reference in W014? -> probes\nGive me the contacts and target state for the upcoming W014 check. -> probes\nDid the 01 to 02 transition add or remove any contacts? -> changes\nShow the sequence of contacts to touch. -> probes\nAny contacts replaced? -> changes\nMy card says W014. Which two contacts do I touch? -> probes\nWhat two contacts make up the last ENABLE link in P010? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n查新老版本网名差异 | pinout -> changes\n按标准把锡面上每组需要成对落针的位置讲一下 | probe pair -> probes\n打了多少叉 | readings -> log\n帮忙判一下这几组高速网的眼图质量 | unavailable -> other\n同网检查加隔离加复核，排下来一共几对 | scope -> coverage\n这次抽查了多少个跨网组合 | scope -> coverage\n只算同网部分，按树来查比挨个配对少跑多少趟？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n跟全组合相比省了几次检查 -> coverage\n每组网络取树以后整体少测多少对 -> coverage\n抽查项能覆盖几种不同网络的组合 -> coverage\n网对抽了几组 -> coverage\n没有配对对象的网有几条 -> coverage\n同网检查加隔离加复核，排下来一共几对 -> coverage\n这次抽查了多少个跨网组合 -> coverage\n只算同网部分，按树来查比挨个配对少跑多少趟？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "assembled",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? | pinout -> changes\nWhich nets lack a second accessible point within scope? | scope -> coverage\nI've put the values in. What should be tested again? | readings -> log\nWhich two plated rings are supposed to have continuity? | probe pair -> probes\nCan I use continuity mode on an energized assembly? | unavailable -> other\nWhere should my red and black leads go with the battery still attached? | unavailable -> other\nThe board is already assembled. Which test points should I probe for a short on ENABLE? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich points take the red and black leads for the isolation test? -> probes\nWhat should the free tip touch to show no continuity? -> probes\nWhich pads are supposed to ring out, regardless of the last run? -> probes\nWhere do I put the tips to expect no beep? -> probes\nIgnore the log, which points do I touch and what does the design predict? -> probes\nWhich pads should be connected and which should be isolated? -> probes\nWhich two plated rings are supposed to have continuity? -> probes\nThe board is already assembled. Which test points should I probe for a short on ENABLE? ->"
+  },
+  {
+    "index": "other",
+    "reason": "powered",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n记录里的数据脚到底有没有被测成不通 | readings -> log\n加上两端表笔的补测后共几项 | scope -> coverage\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 | pinout -> changes\n表打蜂鸣档接上去哪两个位置应静音 | probe pair -> probes\n没拔电池，红黑表笔能放哪 | unavailable -> other\n接上万用表以后对模拟信号的影响能算一下吗 | unavailable -> other\n不切断电源，直接在带电的总线板上怎么用蜂鸣档探两端？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n要测通断，给个下笔位置 -> probes\n要确认时钟没改错，该怎么下表笔 -> probes\n从数据脚碰到对面地脚，万用表应该没有声音对吧 -> probes\n没拔电池，红黑表笔能放哪 -> other\n接上万用表以后对模拟信号的影响能算一下吗 -> other\n两端接 K7.4 和 X2.1，图上要求蜂鸣器叫吗 -> probes\n表打蜂鸣档接上去哪两个位置应静音 -> probes\n不切断电源，直接在带电的总线板上怎么用蜂鸣档探两端？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新板的信号完整性会比旧板好吗 | unavailable -> other\n校验备用板的接线，应该拿哪个脚当对照 | probe pair -> probes\n对照正常反应，哪些回报没对上 | readings -> log\n对照新版旧版要比通常计划多做几步 | scope -> coverage\n新版相同编号上接的还是老信号么 | pinout -> changes\n跟原版相比这几针信号还是原来的走向不 | pinout -> changes\n按两版设计对照，哪些针脚需要重写信号名？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n看下改版的差异 -> changes\n跟上版相比有没有多出来的脚 -> changes\n新来的板和早期那块，谁把复位接到了三脚 -> changes\n上回接蓝线的那个位置换版后该接哪根网 -> changes\n同一位置在两个文件里各挂什么信号 -> changes\n新版相同编号上接的还是老信号么 -> changes\n跟原版相比这几针信号还是原来的走向不 -> changes\n按两版设计对照，哪些针脚需要重写信号名？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新旧两版比过了，现在哪些实测要补 | readings -> log\n排针改完之后塑料外壳会碰到线头吗 | unavailable -> other\n对照新旧接法需要额外多少次落针 | scope -> coverage\n不谈怎么测，我想看改图前后接法 | pinout -> changes\n检查线束前怎么验裸板的两套接法 | probe pair -> probes\n这对如果本来就该断，哪边是旧线序的参照 | probe pair -> probes\n想用两次点测把新旧线序分开，固定端和参照端怎么选？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n如何用两点通断辨别线序 -> probes\n要验证新旧接法，表要怎么打 -> probes\n计划中用来判别新旧的两组测点在哪 -> probes\n线序改了，双参照的具体测法呢 -> probes\n该选哪几只脚当新旧参照 -> probes\n检查线束前怎么验裸板的两套接法 -> probes\n这对如果本来就该断，哪边是旧线序的参照 -> probes\n想用两次点测把新旧线序分开，固定端和参照端怎么选？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? | pinout -> changes\nDoes the drawing call for an open path or continuity for this check? | probe pair -> probes\nDid we get an unintended connection in this continuity run? | readings -> log\nHow many continuity operations does the plan require on a fresh board? | scope -> coverage\nHow are the copper planes arranged through the board stack? | unavailable -> other\nHow long is the routed copper track? | unavailable -> other\nCan you work out the finished copper weight from the continuity sheet? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nAre the new silkscreen labels legible? -> other\nWhich layer of the stackup provides the return path? -> other\nWhich screw is blocking the fixture in real life? -> other\nRouting layer? -> other\nHow hot can the housing of this plug get? -> other\nHow are the copper planes arranged through the board stack? -> other\nHow long is the routed copper track? -> other\nCan you work out the finished copper weight from the continuity sheet? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n数据线从这端接到哪端会蜂鸣 | probe pair -> probes\n打了多少叉 | readings -> log\n固定一个面以后，有几路信号只剩一个外露的点 | scope -> coverage\n一边画成信号地，另一边也这么标的吗 | pinout -> changes\n这些信号线阻抗是多少 | unavailable -> other\n时钟频率最高能设多少 | unavailable -> other\n凭这张表能查出复位信号最短要拉低多少微秒吗？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n这块板能带多大负载 -> other\n跑这个速率需要用多大的上拉电阻 -> other\n电路板需要多少颗电容 -> other\n这组信号要配多少欧的串联电阻 -> other\n按信号间隔帮我算一下跟时钟之间的串扰强度 -> other\n这些信号线阻抗是多少 -> other\n时钟频率最高能设多少 -> other\n凭这张表能查出复位信号最短要拉低多少微秒吗？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P004",
+      "P008"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n你可以现在到我桌上帮我量一下吗 | unavailable -> other\n接着上回的清单还要测哪些 | readings -> log\n只换板不改线会交叉哪一对 | pinout -> changes\n测试计划里的接点都能碰到吗 | scope -> coverage\n想确认两根线各自的对端，量哪个接点 | probe pair -> probes\n验 P124 找哪两个焊盘 | probe pair -> probes\nP004 和 P008 都在末端，分别该碰哪两个点？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n哪两点下笔 -> probes\n怎么打表确认 -> probes\n手头有块断电裸板，第一步量哪儿 -> probes\nP007 该顶在哪儿 -> probes\n一个点别动还能检查哪两处 -> probes\n想确认两根线各自的对端，量哪个接点 -> probes\n验 P124 找哪两个焊盘 -> probes\nP004 和 P008 都在末端，分别该碰哪两个点？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n想从接口末端往回量，参照选哪个 | probe pair -> probes\n我要安排工时，这套线序验证包含几项 | scope -> coverage\n我确认的是设计里的接法，跟上次画的一样吗 | pinout -> changes\n程序说要复测，能帮我找出互相冲突的那几项吗 | readings -> log\n昨天漏的几项是哪一班负责的 | unavailable -> other\n这个板能过几次回流焊 | unavailable -> other\n板厂做过几次飞针复测，最后是谁放行的？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n烧程序咋接 -> other\n现在天气怎么样 -> other\n从机现在用的是哪一种通信速率 -> other\n按这个测试计划测一百块板估计要几个小时 -> other\n昨天漏的几项是哪一班负责的 -> other\n程序说要复测，能帮我找出互相冲突的那几项吗 -> log\n这个板能过几次回流焊 -> other\n板厂做过几次飞针复测，最后是谁放行的？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P003",
+      "P004"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nP108 到底有人碰过没有，表里看得出吗 | readings -> log\n这个时钟脚能接 3.3V 吗 | unavailable -> other\n固定一个面以后，有几路信号只剩一个外露的点 | scope -> coverage\n原先 6 号位的信号转到了哪个焊盘 | pinout -> changes\n两头各几号 | probe pair -> probes\n验 P124 找哪两个焊盘 | probe pair -> probes\n地线走到 P003、P004 这两步，能共用一个固定测点吗？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nW014 参考端应选哪一个 -> probes\n一个点别动还能检查哪两处 -> probes\n验线时表笔应靠哪两个铜环才能验证信号交叉 -> probes\n做 W014 时要一直按着的基准脚是几号 -> probes\n两头各几号 -> probes\n原先 6 号位的信号转到了哪个焊盘 -> changes\n验 P124 找哪两个焊盘 -> probes\n地线走到 P003、P004 这两步，能共用一个固定测点吗？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P012"
+    ],
+    "changePins": [
+      "X2.1",
+      "X2.7"
+    ],
+    "coverPins": [
+      "X2.1",
+      "X2.7"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n全做一遍需要多少动作，跟已经量了几步无关 | scope -> coverage\n手里是 C，设备留的却是 D 版排线，两者对应吗 | pinout -> changes\n拿这份旧记录能推断当时室温高不高吗 | unavailable -> other\n查的不是结果，我要 P108 这一行怎么执行 | probe pair -> probes\n当时填的一个结果能推翻另一个么 | readings -> log\n从结果里找需要再量的脚 | readings -> log\nX2.1 到 X2.7 这一笔，操作员当时勾的是什么？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n数量别按计划，按实测过的算 -> log\n翻一下之前量的那份，找出实际不对的地方 -> log\nP088 刚才是什么结果 -> log\n量完 K7 和 X2 的那一步了吗 -> log\n拿这份旧记录能推断当时室温高不高吗 -> other\n当时填的一个结果能推翻另一个么 -> log\n从结果里找需要再量的脚 -> log\nX2.1 到 X2.7 这一笔，操作员当时勾的是什么？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "insufficient",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P011",
+      "P012",
+      "W002"
+    ],
+    "changePins": [
+      "J4.4"
+    ],
+    "coverPins": [
+      "J4.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDoes this run cover just supplies or signals as well? | scope -> coverage\nWhich contacts make the check for clock routing? | probe pair -> probes\nWhich pins were found disconnected despite the schematic? | readings -> log\nAre TX and RX still on the original pins of J8? | pinout -> changes\nCan you tell me how to contact the person who accepted the board? | unavailable -> other\nGive the resistance between the supply and ground pins. | unavailable -> other\nIs J4.4 still the clock pin after the reroute? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nShow signals that migrated to other pins in the new design. -> changes\nGive the resistance between the supply and ground pins. -> other\nWhat new signal name belongs next to pin eight in our wiring chart? -> changes\nCheck the signal connections for each pin number in both revisions. -> changes\nDoes the same pin number in this release route the original signal? -> changes\nDoes the equipment drawing still put ground on the outer contact? -> changes\nAre TX and RX still on the original pins of J8? -> changes\nIs J4.4 still the clock pin after the reroute? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHas this underside fixture run been completed? | readings -> log\nWhich conductor size does this load require? | unavailable -> other\nShow the intended pairs of test contacts on the solder side. | probe pair -> probes\nWhere can I find the signal that occupied pad six in the old drawing? | pinout -> changes\nHow many selected nets have only one usable pad? | scope -> coverage\nCount networks with a single reachable pad. | scope -> coverage\nHow many signal pairs are unreachable because a whole net has no usable pad on this face? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nIncluding unreachable nets, how many net pairs are possible in this scope? -> coverage\nCount the pads reachable from this side. -> coverage\nHow many accessible points does this design give me? -> coverage\nHow many accessible pads are there? -> coverage\nHow many total pads does the procedure have access to? -> coverage\nHow many selected nets have only one usable pad? -> coverage\nCount networks with a single reachable pad. -> coverage\nHow many signal pairs are unreachable because a whole net has no usable pad on this face? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P004",
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nP108 到底有人碰过没有，表里看得出吗 | readings -> log\n探针板从元件面能压到这两个位置吗 | scope -> coverage\n打开万用表直接替我跑 P108 | unavailable -> other\n我手里留着一根已压好的线，不动端子可以沿用吗 | pinout -> changes\n测量时两个针尖分别对准哪 | probe pair -> probes\n保持哪只笔不动才能少换点 | probe pair -> probes\n做完 P004 就做 W002，有没有能让一支表笔停着不动的公共端？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n万用表怎么落针 -> probes\n两表笔分别搭到哪两个脚，才能核对是不是换位了 -> probes\n红笔接触哪里，黑笔放何处 -> probes\n要确认时钟没改错，该怎么下表笔 -> probes\n想看 P032 的表笔位置 -> probes\n测量时两个针尖分别对准哪 -> probes\n保持哪只笔不动才能少换点 -> probes\n做完 P004 就做 W002，有没有能让一支表笔停着不动的公共端？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P004"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n如果在另一面才能碰到，当前方案会不会漏掉这个端子 | scope -> coverage\n那一端没动，它对面连着的人换了么 | pinout -> changes\n能看出这个空项是工位停电还是人先下班了吗 | unavailable -> other\n这一步还没量过呢，表正常应该有什么动静 | probe pair -> probes\nP069 是跳过了还是测了 | readings -> log\nW014 跳过去以后也算执行了么 | readings -> log\nP004 是被主动跳过了，还是压根没人填？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n每个空项给个编号我来补做 -> log\n把没做的点测项目列出来 -> log\n哪些检测被我点过跳过 -> log\n上次有人跳过了什么 -> log\nP069 是跳过了还是测了 -> log\n能看出这个空项是工位停电还是人先下班了吗 -> other\nW014 跳过去以后也算执行了么 -> log\nP004 是被主动跳过了，还是压根没人填？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n看着这张异常单帮我判断是不是压接工艺有问题 | unavailable -> other\n对不上的是哪俩脚 | pinout -> changes\n表格上写着 W014，要下手的是哪两个脚 | probe pair -> probes\nW031 读数对不对 | readings -> log\n查 P035 有没有量错 | readings -> log\nW002 单看没问题，怎么也被圈进矛盾记录了？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n两条记录二选一的话，是哪条不符合原定通断 -> log\n找出记录里打架的几条 -> log\n我录的通断有没有互相矛盾 -> log\n哪些读数有毛病 -> log\n导入的文件里哪些项异常 -> log\nW031 读数对不对 -> log\n查 P035 有没有量错 -> log\nW002 单看没问题，怎么也被圈进矛盾记录了？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P016"
+    ],
+    "changePins": [
+      "J4.3",
+      "J5.4"
+    ],
+    "coverPins": [
+      "J4.3",
+      "J5.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nList the probe sequence along with the predicted reading for each. | probe pair -> probes\nHow many pairs will the operator need for a full start-to-finish pass? | scope -> coverage\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nCan you diagnose impedance mismatch from the results? | unavailable -> other\nCount the results which came out the opposite way. | readings -> log\nAre any of our recorded values mutually inconsistent? | readings -> log\nWas the reading between J4.3 and J5.4 part of the inconsistent chain? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich pads gave me the wrong reading on the bench? -> log\nWhere in the test record did we get a mismatch? -> log\nWhich expected opens turned out closed on our last pass? -> log\nWhat mismatches do the saved measurements show? -> log\nWhich uploaded readings are missing or unexpected? -> log\nCount the results which came out the opposite way. -> log\nAre any of our recorded values mutually inconsistent? -> log\nWas the reading between J4.3 and J5.4 part of the inconsistent chain? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X1.6"
+    ],
+    "coverPins": [
+      "X1.6"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n想在检查表上把要落针的位置圈出来 | probe pair -> probes\n拿记录和原方案核对，哪些项是打了叉的 | readings -> log\n前一次这个端子送电源，这一版送的还是那路吗 | pinout -> changes\n本次排定的检查量给我个数 | scope -> coverage\n能分清是操作手误还是表接触不好吗 | unavailable -> other\n给我个返修坐标，我直接飞线 | unavailable -> other\n底面计划找不到 X1.6 是因为它只在顶面，还是人为删掉了？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n触点脏了和走线断了，到底是哪一个 -> other\n按这个测试计划测一百块板估计要几个小时 -> other\n帮我从蓝牙读出测试仪的即时结果 -> other\n原料的批次编号能从板上的网找出来吗 -> other\n接触不稳是几点开始的 -> other\n能分清是操作手误还是表接触不好吗 -> other\n给我个返修坐标，我直接飞线 -> other\n底面计划找不到 X1.6 是因为它只在顶面，还是人为删掉了？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDistinguish inaccessible sites from the contacts we chose to omit. | scope -> coverage\nHow far did we get in yesterday's run? | readings -> log\nIs a 3.3V signal allowed on the clock pad? | unavailable -> other\nWhat occupies the old data pad now? | pinout -> changes\nWhat contacts are assigned as references for the ground pin? | probe pair -> probes\nWhich reference pad goes with the clock signal? | probe pair -> probes\nHow do I use the reference pads to tell the two UART pinouts apart? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCompare signal names at like-numbered cavities in both layouts. -> changes\nDid pad 7 retain its original purpose after the layout change? -> changes\nShow rerouted contacts relative to the reference board. -> changes\nWhat occupies the old data pad now? -> changes\nWhich points tell the pin order on a bare board with the power removed? -> probes\nWhat contacts are assigned as references for the ground pin? -> probes\nWhich reference pad goes with the clock signal? -> probes\nHow do I use the reference pads to tell the two UART pinouts apart? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P019"
+    ],
+    "changePins": [
+      "X1.3",
+      "X1.4"
+    ],
+    "coverPins": [
+      "X1.3",
+      "X1.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nShow recorded opens where a connection was expected. | readings -> log\nHow many more pairings would exhaustive continuity testing take? | scope -> coverage\nDid the clock pad take the old data connection? | pinout -> changes\nWhat scope settings should I use to monitor these points at startup? | unavailable -> other\nWhich two plated rings are supposed to have continuity? | probe pair -> probes\nShould there be a connection between these pads on the drawing? | probe pair -> probes\nOn a bare board, should X1.3 ring through to X1.4? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich pads are supposed to ring out, regardless of the last run? -> probes\nWhich pads should be connected and which should be isolated? -> probes\nDoes the drawing call for an open path or continuity for this check? -> probes\nWhich measurement should leave the buzzer quiet? -> probes\nWhat readings should I expect when moving between the two pads? -> probes\nWhich two plated rings are supposed to have continuity? -> probes\nShould there be a connection between these pads on the drawing? -> probes\nOn a bare board, should X1.3 ring through to X1.4? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "W001",
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich combinations did the original schedule leave out? | scope -> coverage\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nWas an exemption authorized for this skipped measurement? | unavailable -> other\nWhat procedure is intended for W014 on the sheet? | probe pair -> probes\nWhat checks are left for the next operator? | readings -> log\nDo the matching entries hide unfinished work? | readings -> log\nCheck the entries for W001 and W002 against the plan. Which one missed? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich checks count as unfinished because we put them on hold? -> log\nOnly show failed and unfinished items from our checklist. -> log\nThe operator says some got skipped. Which IDs are outstanding? -> log\nWhich entries on the returned sheet are blank? -> log\nSteps remaining on the checklist? -> log\nWhat checks are left for the next operator? -> log\nDo the matching entries hide unfinished work? -> log\nCheck the entries for W001 and W002 against the plan. Which one missed? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "W001"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n对照点测复用了几个常规步骤 | scope -> coverage\n供电没切掉，我能直接用蜂鸣档做完吗 | unavailable -> other\n如果我照第一张图做线，拿到第二张图哪些位置会对不上 | pinout -> changes\nW018 应通应断 | probe pair -> probes\n我把记录发过来了，找一下前后不能同时成立的地方 | readings -> log\n对照正常反应，哪些回报没对上 | readings -> log\nW001 那格写的是通还是断，跟预期对得上吗？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n勾选为通的份数跟设计要求有出入吗 -> log\n对不上的是哪俩脚 -> changes\n表上我填了一些断和通，哪几项按理说对不上 -> log\n我听说预期值是断，那之前的填报合不合 -> log\n我把记录发过来了，找一下前后不能同时成立的地方 -> log\n对照正常反应，哪些回报没对上 -> log\n如果我照第一张图做线，拿到第二张图哪些位置会对不上 -> changes\nW001 那格写的是通还是断，跟预期对得上吗？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X1.5"
+    ],
+    "coverPins": [
+      "X1.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n两个版本换回去后，现场抄下来的异常是什么 | readings -> log\n你替我把新板子的端子顺序改回以前的样子 | unavailable -> other\n计划里有多少不同的网络名 | scope -> coverage\n换版后的网络要怎么用蜂鸣挡确认 | probe pair -> probes\n设备端地线以前在最边上，新图还是这么分的吗 | pinout -> changes\n老图上接地的那一孔到现在还是地吗 | pinout -> changes\nX1.5 是这版才空出来的，还是老图就没分网络？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n端子还是原来的，定义跟老工程对过没 -> changes\nD 版的第六脚还是原来的片选吗 -> changes\n两代卡之间有无供电网重新分脚 -> changes\n查新老版本网名差异 -> changes\n插拔方向一样，两代的网络对应关系也一致吗 -> changes\n设备端地线以前在最边上，新图还是这么分的吗 -> changes\n老图上接地的那一孔到现在还是地吗 -> changes\nX1.5 是这版才空出来的，还是老图就没分网络？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P012"
+    ],
+    "changePins": [
+      "J5.3",
+      "J4.4"
+    ],
+    "coverPins": [
+      "J5.3",
+      "J4.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow many pairs will the operator need for a full start-to-finish pass? | scope -> coverage\nHow did A become B at the connector? | pinout -> changes\nWhy did the operator choose to skip that test? | unavailable -> other\nWhat should this pair do irrespective of the operator's entries? | probe pair -> probes\nWhich value was actually written on the sheet? | readings -> log\nWhat state did the operator enter for P108? | readings -> log\nWhat did the operator enter for the J5.3 to J4.4 test? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCan all the recorded readings be true at once? -> log\nWhich logged readings warrant another measurement? -> log\nAre my recorded opens and shorts consistent? -> log\nDid P074 pass? -> log\nDid they enter closed on any normally open pairs on the spare? -> log\nWhich value was actually written on the sheet? -> log\nWhat state did the operator enter for P108? -> log\nWhat did the operator enter for the J5.3 to J4.4 test? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X3.2",
+      "X3.3"
+    ],
+    "coverPins": [
+      "X3.2",
+      "X3.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nFor the revision test, give me exact lead positions. | probe pair -> probes\nWhich results from the revision test still need filling in? | readings -> log\nChange the new pin order back in the design file for me. | unavailable -> other\nDoes this work order specify top or bottom access? | scope -> coverage\nWhat is the old power position assigned to now? | pinout -> changes\nWhich function did this pad have on the original? | pinout -> changes\nHave X3.2 and X3.3 kept their original high and low assignments? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDoes each terminal retain its old assignment in this version? -> changes\nHow do the terminal assignments compare between drawings? -> changes\nIs the replacement pinned like the original? -> changes\nLook for a wiring crossover across revisions. -> changes\nCheck the terminal functions against the earlier project. -> changes\nWhat is the old power position assigned to now? -> changes\nWhich function did this pad have on the original? -> changes\nHave X3.2 and X3.3 kept their original high and low assignments? ->"
+  },
+  {
+    "index": "other",
+    "reason": "insufficient",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": null,
+    "changePins": [
+      "J5.1",
+      "J5.2"
+    ],
+    "coverPins": [
+      "J5.1",
+      "J5.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n查 P035 有没有量错 | readings -> log\n从背面摸不到的脚有没有从范围里删去 | scope -> coverage\n按图纸这两个焊盘之间是否应导通 | probe pair -> probes\n基准上有的引脚有没有丢失 | pinout -> changes\n开机后这两个点要接示波器哪个挡 | unavailable -> other\n这次打样有没有更便宜的替代件 | unavailable -> other\nJ5.1 和 J5.2 这两个供电脚有没有跟着调位？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n跟上版相比有没有多出来的脚 -> changes\n有没有填反的测量值 -> log\n查锁定项有没有变化 -> changes\n从 01 版过到 02 版，有没有多脚或缺脚 -> changes\n从背面摸不到的脚有没有从范围里删去 -> coverage\n基准上有的引脚有没有丢失 -> changes\n查 P035 有没有量错 -> log\nJ5.1 和 J5.2 这两个供电脚有没有跟着调位？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n按标准把锡面上每组需要成对落针的位置讲一下 | probe pair -> probes\n查新老版本网名差异 | pinout -> changes\n哪些隔离项没录到实际结果 | readings -> log\n每个检查步骤大约需要几秒 | unavailable -> other\n原定的隔离检查里哪些跨网组合没有分配步骤 | scope -> coverage\n抽查项能覆盖几种不同网络的组合 | scope -> coverage\n常规隔离抽查把每一种网间组合都排到了吗？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n这次抽查了多少个跨网组合 -> coverage\n从所有可能的异网组合抽了多少对出来 -> coverage\n测量单上有几条是查同网，几条是查隔离 -> coverage\n同网要测几下，隔离又有几下 -> coverage\n检查方案是否穷尽所有跨网组合 -> coverage\n原定的隔离检查里哪些跨网组合没有分配步骤 -> coverage\n抽查项能覆盖几种不同网络的组合 -> coverage\n常规隔离抽查把每一种网间组合都排到了吗？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P010",
+      "P011"
+    ],
+    "changePins": [
+      "J3.4"
+    ],
+    "coverPins": [
+      "J3.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n想在检查表上把要落针的位置圈出来 | probe pair -> probes\n有了锁定文件后又出了一版，把不再对应的那几项列出来 | pinout -> changes\n按这个测试计划测一百块板估计要几个小时 | unavailable -> other\n已经做过一部分断电检查，离把清单做满还少几笔 | readings -> log\n这次按计划从下方接触，那几个脚可不可以够到 | scope -> coverage\n这份检查单有多少行 | scope -> coverage\n顶面这份清单里，J3.4 分到几次接触？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n先不算已测多少，只问全测要做几步 -> coverage\n方案内特意跳开了哪几个接点 -> coverage\n还没开始量，先问要做几步 -> coverage\n整单几步 -> coverage\n要查的网有几条 -> coverage\n这次按计划从下方接触，那几个脚可不可以够到 -> coverage\n这份检查单有多少行 -> coverage\n顶面这份清单里，J3.4 分到几次接触？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n数据线从这端接到哪端会蜂鸣 | probe pair -> probes\n一边画成信号地，另一边也这么标的吗 | pinout -> changes\n记录里的数据脚到底有没有被测成不通 | readings -> log\n下发工位的时候选了哪些总线 | scope -> coverage\n按信号间隔帮我算一下跟时钟之间的串扰强度 | unavailable -> other\n这组信号要配多少欧的串联电阻 | unavailable -> other\n想把总线提到 1 MHz，现有布线的上升时间够不够？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n那位工人是不是把表线插在了电流孔 -> other\n这条线温升呢 -> other\n连接器有无数据手册链接 -> other\n这些信号线阻抗是多少 -> other\n额定 2A 的端子带得动吗 -> other\n按信号间隔帮我算一下跟时钟之间的串扰强度 -> other\n这组信号要配多少欧的串联电阻 -> other\n想把总线提到 1 MHz，现有布线的上升时间够不够？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新板对比出厂前那份，接口哪儿需要改标 | pinout -> changes\n一张新单上有几行要手动记录通断 | scope -> coverage\n数据线从这端接到哪端会蜂鸣 | probe pair -> probes\n有没有预期断开但是响了的记录 | readings -> log\n根据记录能否确定是哪一批出厂的 | unavailable -> other\n记录能确定是哪个内部过孔断掉吗 | unavailable -> other\n能根据这份记录断定短路就发生在板子的哪段铜箔吗？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n看测试记录可以算合格率么 -> other\n检查表全通过能断言没有短路么 -> other\n哪一段铜被刮掉才导致开路 -> other\n如果实测不通，帮我判断是哪段铜断了 -> other\n测过通断能说明装起来就没毛病吗 -> other\n根据记录能否确定是哪一批出厂的 -> other\n记录能确定是哪个内部过孔断掉吗 -> other\n能根据这份记录断定短路就发生在板子的哪段铜箔吗？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P001",
+      "P002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nIdentify the person who entered P108. | unavailable -> other\nCount the differences in connector pin assignments. | pinout -> changes\nWhat reading would a correct build produce for W014? | probe pair -> probes\nBefore any readings, what's the check count for a complete run? | scope -> coverage\nWhat got written against P108 and W014? | readings -> log\nForget the total. How was W014 recorded? | readings -> log\nDo the recorded states of P001 and P002 both count as passes? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich logged readings warrant another measurement? -> log\nFrom the recorded values how much of the bottom run is untouched? -> log\nCan all the recorded readings be true at once? -> log\nAre my recorded opens and shorts consistent? -> log\nWhat state did the operator enter for P108? -> log\nWhat got written against P108 and W014? -> log\nForget the total. How was W014 recorded? -> log\nDo the recorded states of P001 and P002 both count as passes? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P009",
+      "P010",
+      "W001"
+    ],
+    "changePins": [
+      "CN3.2"
+    ],
+    "coverPins": [
+      "CN3.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich two connectors take the probes for this step of the plan? | probe pair -> probes\nHow many steps are done so far? | readings -> log\nWhich conductor size does this load require? | unavailable -> other\nWhich rows of the terminal map need updating? | pinout -> changes\nHow many scheduled steps are added for the references? | scope -> coverage\nHow many scheduled items are we talking about? | scope -> coverage\nI need the list of scheduled steps that use CN3.2. Which ones count? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow many steps in all? -> coverage\nHow many continuity checks are scheduled overall? -> coverage\nHow many steps are in the base plan before diagnosis? -> coverage\nHow many steps from the start of the plan to the end? -> coverage\nIgnore progress and give me the full scheduled test count. -> coverage\nHow many scheduled steps are added for the references? -> coverage\nHow many scheduled items are we talking about? -> coverage\nI need the list of scheduled steps that use CN3.2. Which ones count? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P013",
+      "P014"
+    ],
+    "changePins": [
+      "J2.3"
+    ],
+    "coverPins": [
+      "J2.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n接口朝向不变，供电和地还是原次序吧 | pinout -> changes\n一头搁数据脚，为了排除旧接法另一头去哪里 | probe pair -> probes\n排除了没做的那些，给我看实测和预期相反的点 | readings -> log\n能省几块钱 | unavailable -> other\n把选中范围内没有搭档的那些网络列出来 | scope -> coverage\n从背面摸不到的脚有没有从范围里删去 | scope -> coverage\nJ2.3 是不是被人从测量范围里划掉了？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n列一下检查范围 -> coverage\n选中网的所有脚是不是都能碰到 -> coverage\n过滤掉几处 -> coverage\n总工序里哪些网参加，排除了哪些引脚 -> coverage\n两面都得用到吗，还是只选了一面 -> coverage\n把选中范围内没有搭档的那些网络列出来 -> coverage\n从背面摸不到的脚有没有从范围里删去 -> coverage\nJ2.3 是不是被人从测量范围里划掉了？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P011"
+    ],
+    "changePins": [
+      "X1.1"
+    ],
+    "coverPins": [
+      "X1.1"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nIf every planned check passes can we sign off the production batch? | unavailable -> other\nWhich two connectors take the probes for this step of the plan? | probe pair -> probes\nHas this underside fixture run been completed? | readings -> log\nWhich terminals were left unassigned by this revision? | pinout -> changes\nSummarize the coverage of this board test plan. | scope -> coverage\nWhich board face is the test surface? | scope -> coverage\nCan this bottom-side plan reach X1.1 despite the face restriction? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDoes the component-side plan include both contact sites? -> coverage\nAre those pins reachable with the planned bottom-side setup? -> coverage\nWith access limited to one side, which nets are in scope? -> coverage\nHas this underside fixture run been completed? -> log\nAre we working both faces or just one of them? -> coverage\nSummarize the coverage of this board test plan. -> coverage\nWhich board face is the test surface? -> coverage\nCan this bottom-side plan reach X1.1 despite the face restriction? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n原理图没报错，怎么新旧线序却对不上 | pinout -> changes\n新旧怎么实测分辨 | probe pair -> probes\n电源地之间实际电阻能测到多少 | unavailable -> other\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n导入结果后有多少个漏检或者误填 | readings -> log\n按刚才量的，实际和想象相反的是哪几步 | readings -> log\n这张单都填满了，最后还有几笔结果不合格？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n找出记录里打架的几条 -> log\n数量别按计划，按实测过的算 -> log\n点测完看一下有几处不符 -> log\n翻一下之前量的那份，找出实际不对的地方 -> log\n刚才填进去的结果哪些不符合预期 -> log\n导入结果后有多少个漏检或者误填 -> log\n按刚才量的，实际和想象相反的是哪几步 -> log\n这张单都填满了，最后还有几笔结果不合格？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X4.2",
+      "X4.3"
+    ],
+    "coverPins": [
+      "X4.2",
+      "X4.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n记录里的数据脚到底有没有被测成不通 | readings -> log\n表头写了全板，实际选了几个网和几个落针位置 | scope -> coverage\n哪个工程师设计了这个引脚排布 | unavailable -> other\n表里的这个编号具体要量的是哪根线到哪根线 | probe pair -> probes\n这次把数据跟时钟两个接反了吗 | pinout -> changes\n曾经是空脚的地方现在分配了吗 | pinout -> changes\nX4.2、X4.3 这对总线脚的极性定义是不是改反了？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n锁住的脚位有动吗 -> changes\n还没到工位，先发我每对的两个脚号 -> probes\n表里的这个编号具体要量的是哪根线到哪根线 -> probes\n哪对管脚对调了 -> changes\n上一版的脚位是否保留了 -> changes\n这次把数据跟时钟两个接反了吗 -> changes\n曾经是空脚的地方现在分配了吗 -> changes\nX4.2、X4.3 这对总线脚的极性定义是不是改反了？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P013"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhat reading would a correct build produce for W014? | probe pair -> probes\nAn open reading came back. Which manufacturing operation failed? | unavailable -> other\nDid a previously unused terminal gain a connection? | pinout -> changes\nSome rows now have readings. How many instructions did we start with in total? | scope -> coverage\nWhat did we get on P088? | readings -> log\nWhat state did the operator enter for P108? | readings -> log\nWas there a recorded beep on P013, or did we leave it for later? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich endpoints were logged for W014 and did it pass? -> log\nDid they enter closed on any normally open pairs on the spare? -> log\nDid P074 pass? -> log\nForget the total. How was W014 recorded? -> log\nAccording to the entry did P108 actually give continuity? -> log\nWhat did we get on P088? -> log\nWhat state did the operator enter for P108? -> log\nWas there a recorded beep on P013, or did we leave it for later? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P012",
+      "P020",
+      "P022",
+      "W001"
+    ],
+    "changePins": [
+      "J5.3"
+    ],
+    "coverPins": [
+      "J5.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow many pairs that ought to beep stayed silent during the test? | readings -> log\nWhich conductor size does this load require? | unavailable -> other\nWhat state does the measurement instruction call for on this pair? | probe pair -> probes\nWhich pair would get crossed if we only replace the PCB? | pinout -> changes\nHow many measurements does the tree save over all pairs? | scope -> coverage\nHow many net pairs are covered by the extra checks alone? | scope -> coverage\nHow many planned pairs use J5.3 if I count the extra checks too? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow many pairs in all for joins, isolation and revision checks? -> coverage\nCompare the full pair count against the reduced schedule. -> coverage\nIncluding extra probe placements how many rows are planned? -> coverage\nHow many checks does this strategy save over all pairs? -> coverage\nHow many different net pairs remain if I drop duplicate isolation checks? -> coverage\nHow many measurements does the tree save over all pairs? -> coverage\nHow many net pairs are covered by the extra checks alone? -> coverage\nHow many planned pairs use J5.3 if I count the extra checks too? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P001"
+    ],
+    "changePins": [
+      "CN1.4",
+      "CN3.4"
+    ],
+    "coverPins": [
+      "CN1.4",
+      "CN3.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新版还有哪个焊盘跟那时不是一条网 | pinout -> changes\n你可以现在到我桌上帮我量一下吗 | unavailable -> other\n接着上回的清单还要测哪些 | readings -> log\n给我清点一下要查的网，包括只有一个点的 | scope -> coverage\n想在检查表上把要落针的位置圈出来 | probe pair -> probes\n我现在在工位，告诉我下第一针和下一针的位置 | probe pair -> probes\n清单把 CN1.4 和 CN3.4 放在一对，这里预期通还是断？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n不需要实际记录，告诉我各次落笔按图应当怎样 -> probes\n想验断路，哪两点之间应该不响 -> probes\n假设这板做得没问题，测哪里才能听见响 -> probes\n接着上回的清单还要测哪些 -> log\n先说测法，暂时别管测量结果 -> probes\n想在检查表上把要落针的位置圈出来 -> probes\n我现在在工位，告诉我下第一针和下一针的位置 -> probes\n清单把 CN1.4 和 CN3.4 放在一对，这里预期通还是断？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow many operations are required for a full pass regardless of progress? | scope -> coverage\nCheck deviations from the lock. | pinout -> changes\nNothing measured yet. What indication is expected for this step? | probe pair -> probes\nWhich uploaded readings are missing or unexpected? | readings -> log\nDid rust on the connector cause that unexpected entry? | unavailable -> other\nWhich bad solder joint caused that failed reading? | unavailable -> other\nWhich technician typed the contradictory readings? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhere in the test record did we get a mismatch? -> log\nDid rust on the connector cause that unexpected entry? -> other\nWhich readings contradict one another? -> log\nWhich bad solder joint caused that failed reading? -> other\nWhich readings are off? -> log\nWhat mismatches do the saved measurements show? -> log\nWhich uploaded readings are missing or unexpected? -> log\nWhich technician typed the contradictory readings? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": null,
+    "changePins": [
+      "J2.3",
+      "J2.4"
+    ],
+    "coverPins": [
+      "J2.3",
+      "J2.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow can I confirm the revised signals using the beeper? | probe pair -> probes\nDid the copper route get longer after the change? | unavailable -> other\nCompare pair counts before and after test reduction. | scope -> coverage\nDoes our previous pass agree with the rest of the values? | readings -> log\nShow signals that migrated to other pins in the new design. | pinout -> changes\nAre receive and transmit in the same order across versions? | pinout -> changes\nCompare J2.3 with J2.4 across revisions. Did either signal move? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCompare with the old drawing. Which terminals got remapped? -> changes\nWas data where the clock now goes? -> changes\nHow far did the pad move between revisions? -> changes\nRevision differences please. -> changes\nDoes the same pin number in this release route the original signal? -> changes\nShow signals that migrated to other pins in the new design. -> changes\nAre receive and transmit in the same order across versions? -> changes\nCompare J2.3 with J2.4 across revisions. Did either signal move? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P018"
+    ],
+    "changePins": [
+      "X2.2",
+      "X2.1"
+    ],
+    "coverPins": [
+      "X2.2",
+      "X2.1"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nCount normal continuity and isolation checks excluding revision diagnosis. | scope -> coverage\nDid the other end of this connection change? | pinout -> changes\nShow a microscope photo of the open circuit. | unavailable -> other\nIt was meant to be open. Did our previous entry agree? | readings -> log\nShould this be connected on paper? | probe pair -> probes\nIs a beep intended between X2.1 and K7.4? | probe pair -> probes\nIs an open the intended result between X2.2 and X2.1? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nIgnore the handover. Which endpoints are meant to be connected? -> probes\nWhich entries should produce a tone when tested as intended? -> probes\nIs the target state for P108 open or closed? -> probes\nLeave my results aside and show the intended open and closed combinations. -> probes\nWhich test would make a good board buzz? -> probes\nShould this be connected on paper? -> probes\nIs a beep intended between X2.1 and K7.4? -> probes\nIs an open the intended result between X2.2 and X2.1? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P010",
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDoes the equipment drawing still put ground on the outer contact? | pinout -> changes\nHow many contact points are beyond reach under these restrictions? | scope -> coverage\nCan you tell me how to contact the person who accepted the board? | unavailable -> other\nWhich pins were found disconnected despite the schematic? | readings -> log\nWhat pin number should the stationary probe sit on for W014? | probe pair -> probes\nShow me the probe sites for P032. | probe pair -> probes\nCan the stationary tip stay put as I switch from P010 to W002? Give me the contact. | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nNext tip position? -> probes\nWhere does the print tell me to place each tip? -> probes\nWhat pin goes under the other meter lead? -> probes\nWhich pin do I keep the probe on? -> probes\nWhich K7 contact belongs to the P108 pairing? -> probes\nWhat pin number should the stationary probe sit on for W014? -> probes\nShow me the probe sites for P032. -> probes\nCan the stationary tip stay put as I switch from P010 to W002? Give me the contact. ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P014"
+    ],
+    "changePins": [
+      "CN3.4",
+      "CN3.5"
+    ],
+    "coverPins": [
+      "CN3.4",
+      "CN3.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich expected connections didn't beep when tested? | readings -> log\nWhich part should I order? | unavailable -> other\nCount normal continuity and isolation checks excluding revision diagnosis. | scope -> coverage\nWould we have to redo the old connector wiring for the replacement board? | pinout -> changes\nDoes the drawing call for an open path or continuity for this check? | probe pair -> probes\nIf wired to the latest print, would I expect a tone here? | probe pair -> probes\nOn the new layout is CN3.4 supposed to have continuity to CN3.5? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWould we have to redo the old connector wiring for the replacement board? -> changes\nCount normal continuity and isolation checks excluding revision diagnosis. -> coverage\nWhich pair is meant to stay silent for the prior wiring? -> probes\nWhich measurement should leave the buzzer quiet? -> probes\nShow me how to buzz out the two possible assignments. -> probes\nDoes the drawing call for an open path or continuity for this check? -> probes\nIf wired to the latest print, would I expect a tone here? -> probes\nOn the new layout is CN3.4 supposed to have continuity to CN3.5? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P004",
+      "P017",
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nIs a 3.3V signal allowed on the clock pad? | unavailable -> other\nWhat's the number of unique contacts after duplicates across rows are removed? | scope -> coverage\nWhere can I find the signal that occupied pad six in the old drawing? | pinout -> changes\nOnly part of the spare has been tested. Which rows are missing? | readings -> log\nWhich pads for P124? | probe pair -> probes\nWhich point serves as the reference in W014? | probe pair -> probes\nIs there one pad I can clamp for all three checks P004, P017 and W002? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhat's the number of unique contacts after duplicates across rows are removed? -> coverage\nMy card says W014. Which two contacts do I touch? -> probes\nGive me the contacts and target state for the upcoming W014 check. -> probes\nName the terminals at the two ends of W014 on the spare. -> probes\nGive the step IDs with the probe landing points. -> probes\nWhich pads for P124? -> probes\nWhich point serves as the reference in W014? -> probes\nIs there one pad I can clamp for all three checks P004, P017 and W002? ->"
+  },
+  {
+    "index": "other",
+    "reason": "ambiguous",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P004"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n算一份空表应该有多少组测点 | scope -> coverage\n想看差异来自工程里的哪条记录 | pinout -> changes\nW101 结果可靠吗 | readings -> log\n给我 P108 和 W014 对应的预期值 | probe pair -> probes\n能还原实际量 W014 的具体时间吗 | unavailable -> other\n拿这份旧记录能推断当时室温高不高吗 | unavailable -> other\n翻下 P004 的填报值，跟设计预期差在哪？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n当时填的一个结果能推翻另一个么 -> log\nW014 是谁对谁的读数，符合预期吗 -> log\n给我 P108 和 W014 对应的预期值 -> probes\nP074 做对没 -> log\n作业员把 P108 写成了哪种状态 -> log\n测试人员已经量过的里面有几处超出预期 -> log\nW101 结果可靠吗 -> log\n翻下 P004 的填报值，跟设计预期差在哪？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "W001",
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n拿这份旧记录能推断当时室温高不高吗 | unavailable -> other\n想看差异来自工程里的哪条记录 | pinout -> changes\n查的不是结果，我要 P108 这一行怎么执行 | probe pair -> probes\n两点间的常规隔离和额外隔离算不算同一对 | scope -> coverage\n作业员把 P108 写成了哪种状态 | readings -> log\nW101 结果可靠吗 | readings -> log\n两条补测 W001、W002 的填报结果都符合图纸吗？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n查的不是结果，我要 P108 这一行怎么执行 -> probes\nP088 刚才是什么结果 -> log\n拿这份旧记录能推断当时室温高不高吗 -> other\n当时填的一个结果能推翻另一个么 -> log\nP074 做对没 -> log\n作业员把 P108 写成了哪种状态 -> log\nW101 结果可靠吗 -> log\n两条补测 W001、W002 的填报结果都符合图纸吗？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P015",
+      "P016"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow many observations would fill an untouched checklist? | scope -> coverage\nWhy did the operator choose to skip that test? | unavailable -> other\nHow did A become B at the connector? | pinout -> changes\nWhat reading would a correct build produce for W014? | probe pair -> probes\nWas the W031 reading correct? | readings -> log\nWhat did the last operator skip? | readings -> log\nCheck whether the operator left either P015 or P016 unanswered. | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich endpoints were logged for W014 and did it pass? -> log\nWhy did the operator choose to skip that test? -> other\nAccording to the entry did P108 actually give continuity? -> log\nCheck the missing readings before we call this run complete. -> log\nWhat state did the operator enter for P108? -> log\nWas the W031 reading correct? -> log\nWhat did the last operator skip? -> log\nCheck whether the operator left either P015 or P016 unanswered. ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": null,
+    "changePins": [
+      "CN2.4"
+    ],
+    "coverPins": [
+      "CN2.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n这一步还没量过呢，表正常应该有什么动静 | probe pair -> probes\n如果在另一面才能碰到，当前方案会不会漏掉这个端子 | scope -> coverage\n那一端没动，它对面连着的人换了么 | pinout -> changes\n能看出这个空项是工位停电还是人先下班了吗 | unavailable -> other\n只看不合格点和未完成的，别给全部清单 | readings -> log\n计划总数已经知道，想看没完成数 | readings -> log\nCN2.4 没进检查表，究竟是面选错了，还是被指定跳过？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n空着、跳过还有有读数的分别是多少 -> log\n如果要续做，当前还缺哪些有效结果 -> log\n看已经做的，不是总计划，差几个没查 -> log\n计划里还有多少项没测过 -> log\n能看出这个空项是工位停电还是人先下班了吗 -> other\n只看不合格点和未完成的，别给全部清单 -> log\n计划总数已经知道，想看没完成数 -> log\nCN2.4 没进检查表，究竟是面选错了，还是被指定跳过？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P020"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 | pinout -> changes\nP108 到底有人碰过没有，表里看得出吗 | readings -> log\n打开万用表直接替我跑 P108 | unavailable -> other\n加上两端表笔的补测后共几项 | scope -> coverage\n我把黑表笔按住了，红的点哪个 | probe pair -> probes\n拿块未装器件的板，用哪两脚打蜂鸣 | probe pair -> probes\nP020 这道隔离该把两根表笔搭在哪两脚？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n红笔接触哪里，黑笔放何处 -> probes\n另一头找哪一脚才对 -> probes\n换成备件以后 W014 两端的脚号是谁 -> probes\n想看 P032 的表笔位置 -> probes\n加上两端表笔的补测后共几项 -> coverage\n我把黑表笔按住了，红的点哪个 -> probes\n拿块未装器件的板，用哪两脚打蜂鸣 -> probes\nP020 这道隔离该把两根表笔搭在哪两脚？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P012",
+      "P013",
+      "P014",
+      "W002"
+    ],
+    "changePins": [
+      "CN3.5"
+    ],
+    "coverPins": [
+      "CN3.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n计划里用来识别换脚的几个点具体在哪里 | probe pair -> probes\n有了锁定文件后又出了一版，把不再对应的那几项列出来 | pinout -> changes\n按这个测试计划测一百块板估计要几个小时 | unavailable -> other\n打了多少叉 | readings -> log\n这次按计划从下方接触，那几个脚可不可以够到 | scope -> coverage\n这份检查单有多少行 | scope -> coverage\nCN3.5 在计划里要用到多少回？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n除了常规步骤还打算复核几处 -> coverage\n列个完整验线数量统计 -> coverage\n先不算已测多少，只问全测要做几步 -> coverage\n还没开始量，先问要做几步 -> coverage\n要查的网有几条 -> coverage\n这次按计划从下方接触，那几个脚可不可以够到 -> coverage\n这份检查单有多少行 -> coverage\nCN3.5 在计划里要用到多少回？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "powered",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n实测哪些该通没通 | readings -> log\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 | pinout -> changes\n加上两端表笔的补测后共几项 | scope -> coverage\n电源已经拔掉了，裸板上怎么放万用表两头 | probe pair -> probes\n板上电容没放完电时就测表笔通断有风险吗 | unavailable -> other\n没拔电池，红黑表笔能放哪 | unavailable -> other\n板子还通着电，量串口通断时黑笔先放在哪？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n上电前先不插线，双表笔怎么摆 -> probes\n我把黑表笔按住了，红的点哪个 -> probes\n蜂鸣档要碰哪一对才能响 -> probes\n万用表怎么落针 -> probes\n表打蜂鸣档接上去哪两个位置应静音 -> probes\n电源已经拔掉了，裸板上怎么放万用表两头 -> probes\n没拔电池，红黑表笔能放哪 -> other\n板子还通着电，量串口通断时黑笔先放在哪？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P016"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 | pinout -> changes\n打开万用表直接替我跑 P108 | unavailable -> other\nP108 到底有人碰过没有，表里看得出吗 | readings -> log\n加上两端表笔的补测后共几项 | scope -> coverage\n两表笔分别搭到哪两个脚，才能核对是不是换位了 | probe pair -> probes\n想看 P032 的表笔位置 | probe pair -> probes\n工单写着 P016，想查隔离的话两支笔具体落哪里？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n测量时两个针尖分别对准哪 -> probes\n电源已经拔掉了，裸板上怎么放万用表两头 -> probes\n万用表怎么落针 -> probes\n表打蜂鸣档接上去哪两个位置应静音 -> probes\n两表笔分别搭到哪两个脚，才能核对是不是换位了 -> probes\n想看 P032 的表笔位置 -> probes\n加上两端表笔的补测后共几项 -> coverage\n工单写着 P016，想查隔离的话两支笔具体落哪里？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhat's the usable contact count with that connector filtered out? | scope -> coverage\nWhich pins were found disconnected despite the schematic? | readings -> log\nWhich pins on the two headers should share continuity? | probe pair -> probes\nIs this two-pin connector good for 2A? | unavailable -> other\nCheck the terminal numbers against both drawings for differences. | pinout -> changes\nWhich pin took over the job of old number seven? | pinout -> changes\nWhich connector needs a revised pin legend for the new serial board? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCheck the terminal functions against the earlier project. -> changes\nWas the header rearranged between the draft and final drawings? -> changes\nAre TX and RX still on the original pins of J8? -> changes\nWhich terminals were left unassigned by this revision? -> changes\nIs this two-pin connector good for 2A? -> other\nCheck the terminal numbers against both drawings for differences. -> changes\nWhich pin took over the job of old number seven? -> changes\nWhich connector needs a revised pin legend for the new serial board? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P007",
+      "W001"
+    ],
+    "changePins": [
+      "X4.2"
+    ],
+    "coverPins": [
+      "X4.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n两个版本换回去后，现场抄下来的异常是什么 | readings -> log\n新板的信号完整性会比旧板好吗 | unavailable -> other\n对照新版旧版要比通常计划多做几步 | scope -> coverage\n如果接线同新图一致，这个位置应该有声音还是没有 | probe pair -> probes\n新发的图纸上还用同一只脚传时钟吗 | pinout -> changes\n设备端地线以前在最边上，新图还是这么分的吗 | pinout -> changes\nD 版的 BUS_H 在 X4.2，E 版这个位置还接高线吗？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n新板的信号完整性会比旧板好吗 -> other\n改版之后信号顺序还是原样吗 -> changes\nD 版的第六脚还是原来的片选吗 -> changes\n两代卡之间有无供电网重新分脚 -> changes\n一边标 C 一边标 D，连接器信号能一一对应吗 -> changes\n新发的图纸上还用同一只脚传时钟吗 -> changes\n设备端地线以前在最边上，新图还是这么分的吗 -> changes\nD 版的 BUS_H 在 X4.2，E 版这个位置还接高线吗？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P009",
+      "P010"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich pad functions were modified in the update? | pinout -> changes\nCan you spot any suspicious meter readings? | readings -> log\nCount the planned multimeter contacts in pairs. | scope -> coverage\nCan you move the probes to the next pair for me? | unavailable -> other\nWhich point to start at and where to move the probe next? | probe pair -> probes\nWhat's the next pad for red once black is clipped on? | probe pair -> probes\nFor P009 followed by P010, is there a common pad I can leave the black lead on? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCan I leave one test lead in place for these two operations? -> probes\nI'm holding the black lead in place. Where does red go? -> probes\nWhere do the red and black meter leads touch? -> probes\nShow me the probe sites for P032. -> probes\nWhere exactly do I place my multimeter tips? -> probes\nWhich point to start at and where to move the probe next? -> probes\nWhat's the next pad for red once black is clipped on? -> probes\nFor P009 followed by P010, is there a common pad I can leave the black lead on? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P019"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n哪个针的去向变了 | pinout -> changes\n现有的测针行程够压到板面以下两毫米吗 | unavailable -> other\nW037 为啥标错 | readings -> log\n加上两端表笔的补测后共几项 | scope -> coverage\n表格上写着 W014，要下手的是哪两个脚 | probe pair -> probes\nP007 该顶在哪儿 | probe pair -> probes\n做 P019 的隔离检查，两个探头各点在哪儿？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nP087 怎么量 -> probes\n现有的测针行程够压到板面以下两毫米吗 -> other\n保持哪只笔不动才能少换点 -> probes\n测量时两个针尖分别对准哪 -> probes\n表格上写着 W014，要下手的是哪两个脚 -> probes\n加上两端表笔的补测后共几项 -> coverage\nP007 该顶在哪儿 -> probes\n做 P019 的隔离检查，两个探头各点在哪儿？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新旧两版比过了，现在哪些实测要补 | readings -> log\n你替我把新板子的端子顺序改回以前的样子 | unavailable -> other\n断开电源，空板送来后用哪组对点判断这版线序 | probe pair -> probes\n对照新旧接法需要额外多少次落针 | scope -> coverage\n端子排的接线表该改哪些行 | pinout -> changes\n插针分配变动的证据在哪一行 | pinout -> changes\n新版里究竟是哪个插座的线序变了？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n原有接线图里第八脚该改成什么名称 -> changes\nK7.6 在两张板上的角色有没有变 -> changes\n你替我把新板子的端子顺序改回以前的样子 -> other\n旧物料没换，板端两路接法改了几处 -> changes\n新旧两次画的排针，能不能对着针号看一下接线 -> changes\n端子排的接线表该改哪些行 -> changes\n插针分配变动的证据在哪一行 -> changes\n新版里究竟是哪个插座的线序变了？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X1.7",
+      "X2.5"
+    ],
+    "coverPins": [
+      "X1.7",
+      "X2.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n排除了没做的那些，给我看实测和预期相反的点 | readings -> log\n接口朝向不变，供电和地还是原次序吧 | pinout -> changes\n一头搁数据脚，为了排除旧接法另一头去哪里 | probe pair -> probes\n能省几块钱 | unavailable -> other\n总工序里哪些网参加，排除了哪些引脚 | scope -> coverage\n两面都得用到吗，还是只选了一面 | scope -> coverage\nX1.7 和 X2.5 没排到表上，各自是受板面限制还是被指定排除？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n有几个焊点被我设置的条件排除在测试范围外了 -> coverage\n看看有多少个点被排除在计划外 -> coverage\n过滤掉几处 -> coverage\n把选中范围内没有搭档的那些网络列出来 -> coverage\n从背面摸不到的脚有没有从范围里删去 -> coverage\n总工序里哪些网参加，排除了哪些引脚 -> coverage\n两面都得用到吗，还是只选了一面 -> coverage\nX1.7 和 X2.5 没排到表上，各自是受板面限制还是被指定排除？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P010"
+    ],
+    "changePins": [
+      "CN3.2",
+      "CN4.5"
+    ],
+    "coverPins": [
+      "CN3.2",
+      "CN4.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n看这一对的应有反应，和别人填过什么无关 | probe pair -> probes\n我关心排除清单，量了多少先放一边 | scope -> coverage\n接收和发送在这张改动表里有换过位吗 | pinout -> changes\n测了 1.8V 能说明芯片没坏吗 | unavailable -> other\n量了几项 | readings -> log\n装在夹具的底面这一轮做完了没 | readings -> log\nCN3.2 对 CN4.5 这项算做完了没？帮我看记录。 | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n测了 1.8V 能说明芯片没坏吗 -> other\n这轮回填看上去都正常，是不是还有没填的 -> log\n找一下操作员登记为断路但设计应通的那条 -> log\n按交回来的情况，下一班还要补哪几项 -> log\n量完 K7 和 X2 的那一步了吗 -> log\n量了几项 -> log\n装在夹具的底面这一轮做完了没 -> log\nCN3.2 对 CN4.5 这项算做完了没？帮我看记录。 ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P020"
+    ],
+    "changePins": [
+      "J5.2",
+      "J5.3"
+    ],
+    "coverPins": [
+      "J5.2",
+      "J5.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? | pinout -> changes\nWhat's the right buzzer threshold on my meter? | unavailable -> other\nHow many probes does the tree save compared with every pairing? | scope -> coverage\nDid the meter beep anywhere it was meant to stay quiet? | readings -> log\nWhere does the print tell me to place each tip? | probe pair -> probes\nNext tip position? | probe pair -> probes\nI have a tip on J5.2. For the check against J5.3, am I looking for an open? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? -> changes\nWhere exactly do I place my multimeter tips? -> probes\nShow the touch points for a continuity check. -> probes\nWhat should the free tip touch to show no continuity? -> probes\nCan I leave one test lead in place for these two operations? -> probes\nWhere does the print tell me to place each tip? -> probes\nNext tip position? -> probes\nI have a tip on J5.2. For the check against J5.3, am I looking for an open? ->"
+  },
+  {
+    "index": "other",
+    "reason": "insufficient",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": null,
+    "changePins": [
+      "CN1.1",
+      "CN2.4"
+    ],
+    "coverPins": [
+      "CN1.1",
+      "CN2.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhere does the print tell me to place each tip? | probe pair -> probes\nDoes the fixture expect the solder side or component side? | scope -> coverage\nDoes my old cable fit? | pinout -> changes\nFind the check we deliberately skipped earlier. | readings -> log\nDoes testing prove it's good? | unavailable -> other\nWhich screw is blocking the fixture in real life? | unavailable -> other\nDoes the fixture list deliberately omit CN1.1 and CN2.4? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDoes this pinout fit our first generation plug? -> changes\nDoes my old cable fit? -> changes\nCounting a pair as one action, how many does the full list call for? -> coverage\nFind the check we deliberately skipped earlier. -> log\nHow many excluded points does the plan list? -> coverage\nWhich contacts were deliberately omitted from the plan? -> coverage\nDoes the fixture expect the solder side or component side? -> coverage\nDoes the fixture list deliberately omit CN1.1 and CN2.4? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P016"
+    ],
+    "changePins": [
+      "J4.3",
+      "J5.4"
+    ],
+    "coverPins": [
+      "J4.3",
+      "J5.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n哪些孔在图上存在，但我手动从计划里拿掉了 | scope -> coverage\n如果板上还装着继电器应当把哪脚短到地去试 | unavailable -> other\n谁和谁换了脚，哪条网受影响 | pinout -> changes\n按说表应该响，实际却没响应的有几处 | readings -> log\n参照孔到被查孔，正常板应该报开路还是有通路 | probe pair -> probes\n按图纸这两个焊盘之间是否应导通 | probe pair -> probes\n按 B 版图纸，J4.3 和 J5.4 之间该不该响？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n手边没读数，先说判断每组通断的标准 -> probes\n这对应该什么反应 -> probes\nK7 三号和 X2 八号按理连不连 -> probes\n按图该通吗 -> probes\n根据图纸找预期短接的两点 -> probes\n参照孔到被查孔，正常板应该报开路还是有通路 -> probes\n按图纸这两个焊盘之间是否应导通 -> probes\n按 B 版图纸，J4.3 和 J5.4 之间该不该响？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P013",
+      "P014"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nW037 为啥标错 | readings -> log\n探针板从元件面能压到这两个位置吗 | scope -> coverage\n打开万用表直接替我跑 P108 | unavailable -> other\n老线保留会不会把收发接颠倒 | pinout -> changes\n保持哪只笔不动才能少换点 | probe pair -> probes\n要确认时钟没改错，该怎么下表笔 | probe pair -> probes\n地线这段连做 P013 和 P014，可以把一个探头夹在哪儿不动？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n红笔接触哪里，黑笔放何处 -> probes\n要把这组信号认出来，针尖各抵哪里 -> probes\n从数据脚碰到对面地脚，万用表应该没有声音对吧 -> probes\n验线时表笔应靠哪两个铜环才能验证信号交叉 -> probes\n测量时两个针尖分别对准哪 -> probes\n保持哪只笔不动才能少换点 -> probes\n要确认时钟没改错，该怎么下表笔 -> probes\n地线这段连做 P013 和 P014，可以把一个探头夹在哪儿不动？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P012",
+      "P020",
+      "P022",
+      "W001"
+    ],
+    "changePins": [
+      "J5.3"
+    ],
+    "coverPins": [
+      "J5.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n记录里的数据脚到底有没有被测成不通 | readings -> log\n打算测完一块新板，一共需要按几次通断 | scope -> coverage\n你替我把新板子的端子顺序改回以前的样子 | unavailable -> other\n数据线从这端接到哪端会蜂鸣 | probe pair -> probes\n同样叫 K7，改版前后连接的信号是谁 | pinout -> changes\n设备端地线以前在最边上，新图还是这么分的吗 | pinout -> changes\n老图上 J5.3 叫 SDA，换到 B 图还是这个名字吗？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nK7 的 5 脚上次叫 TX，现在呢 -> changes\n跟原版相比这几针信号还是原来的走向不 -> changes\n这次只挪了位置还是顺手改了信号定义 -> changes\nD 版的第六脚还是原来的片选吗 -> changes\n哪些引脚口从原来的空接变成有信号了 -> changes\n同样叫 K7，改版前后连接的信号是谁 -> changes\n设备端地线以前在最边上，新图还是这么分的吗 -> changes\n老图上 J5.3 叫 SDA，换到 B 图还是这个名字吗？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "W001"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? | pinout -> changes\nIs the target state for P108 open or closed? | probe pair -> probes\nWhere exactly did the track break to cause the open reading? | unavailable -> other\nHow many total open or closed checks are on the plan regardless of entries? | scope -> coverage\nCheck whether the saved state for P108 meets its expected continuity. | readings -> log\nAccording to the entry did P108 actually give continuity? | readings -> log\nDoes the entry for W001 say open or closed? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nIs the target state for P108 open or closed? -> probes\nDoes the sheet have any reading against P108 at all? -> log\nDoes W101 conflict with the other readings? -> log\nWas that line left empty or explicitly marked open? -> log\nCan the other closed readings be reconciled with this recorded open? -> log\nCheck whether the saved state for P108 meets its expected continuity. -> log\nAccording to the entry did P108 actually give continuity? -> log\nDoes the entry for W001 say open or closed? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P015",
+      "P016",
+      "W001"
+    ],
+    "changePins": [
+      "J4.3"
+    ],
+    "coverPins": [
+      "J4.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n新旧两版比过了，现在哪些实测要补 | readings -> log\n换版后的网络要怎么用蜂鸣挡确认 | probe pair -> probes\n把这两张板各做一片几天能收到 | unavailable -> other\n两种网络之间的隔离都查到了吗 | scope -> coverage\n改版时有没有把插座的网络对换 | pinout -> changes\n查新老版本网名差异 | pinout -> changes\n核一下 J4.3 的网名，A 到 B 这次也动到它了吗？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n换版后的网络要怎么用蜂鸣挡确认 -> probes\n插拔方向一样，两代的网络对应关系也一致吗 -> changes\n想知道改版重新指派了几只脚 -> changes\n新版还有哪个焊盘跟那时不是一条网 -> changes\n上一块上这只脚做什么用 -> changes\n改版时有没有把插座的网络对换 -> changes\n查新老版本网名差异 -> changes\n核一下 J4.3 的网名，A 到 B 这次也动到它了吗？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n这块替换件的时钟引出顺序和坏的那块相反吗 | pinout -> changes\n新旧怎么实测分辨 | probe pair -> probes\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n给我失败项的实测值和应该的值 | readings -> log\n电源地之间实际电阻能测到多少 | unavailable -> other\n这组信号要配多少欧的串联电阻 | unavailable -> other\n给我估个总线终端电阻的实际阻值，精确到一欧。 | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n实际断线的地方离焊盘还有多远 -> other\n万用表触点的接触电阻实际多少 -> other\n找找未接通的那根线实际裂口在哪 -> other\n能还原实际量 W014 的具体时间吗 -> other\n设备接地电阻是多少欧 -> other\n电源地之间实际电阻能测到多少 -> other\n这组信号要配多少欧的串联电阻 -> other\n给我估个总线终端电阻的实际阻值，精确到一欧。 ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P007",
+      "W001"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich endpoint did this line have before, and where does it go now? | pinout -> changes\nHow many probes does the tree save compared with every pairing? | scope -> coverage\nCan you spot any suspicious meter readings? | readings -> log\nSwitch on my meter and run P108 for me. | unavailable -> other\nShow me the probe sites for P032. | probe pair -> probes\nGive the step IDs with the probe landing points. | probe pair -> probes\nFor the back-to-back checks P007 and W001, which pad lets me park a probe? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow do I perform P108, regardless of how it was recorded? -> probes\nHow do I test P087? -> probes\nName the terminals at the two ends of W014 on the spare. -> probes\nWhat's the next pad for red once black is clipped on? -> probes\nHow would you set up both probes for P108 before measuring? -> probes\nShow me the probe sites for P032. -> probes\nGive the step IDs with the probe landing points. -> probes\nFor the back-to-back checks P007 and W001, which pad lets me park a probe? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P012",
+      "P016"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n查的不是结果，我要 P108 这一行怎么执行 | probe pair -> probes\n原理图没报错，怎么新旧线序却对不上 | pinout -> changes\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n能还原实际量 W014 的具体时间吗 | unavailable -> other\n查 P035 有没有量错 | readings -> log\nW031 读数对不对 | readings -> log\nP012 和 P016 这两条都卷进那串互相打架的读数了吗？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nW101 结果可靠吗 -> log\n哪些读数有毛病 -> log\nP088 刚才是什么结果 -> log\n给我失败项的实测值和应该的值 -> log\nP074 做对没 -> log\n查 P035 有没有量错 -> log\nW031 读数对不对 -> log\nP012 和 P016 这两条都卷进那串互相打架的读数了吗？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "powered",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the clock pad take the old data connection? | pinout -> changes\nDid the meter beep anywhere it was meant to stay quiet? | readings -> log\nCount the planned multimeter contacts in pairs. | scope -> coverage\nIf I bridge data to ground with the meter, should it be quiet? | probe pair -> probes\nWhere should my red and black leads go with the battery still attached? | unavailable -> other\nCan I use continuity mode on an energized assembly? | unavailable -> other\nWith power still applied, which bus pad should I probe first on the continuity setting? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWith the clip held on the signal pin, what other contact should read closed? -> probes\nWhere should my red and black leads go with the battery still attached? -> other\nWhich two test points make the buzzer sound for the clock? -> probes\nCan I use continuity mode on an energized assembly? -> other\nWhich two plated rings are supposed to have continuity? -> probes\nOn an unpowered bare board what should I probe first? -> probes\nIf I bridge data to ground with the meter, should it be quiet? -> probes\nWith power still applied, which bus pad should I probe first on the continuity setting? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P007",
+      "P015"
+    ],
+    "changePins": [
+      "CN4.3"
+    ],
+    "coverPins": [
+      "CN4.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n对照新版旧版要比通常计划多做几步 | scope -> coverage\n新旧两版比过了，现在哪些实测要补 | readings -> log\n新版本铜皮有多厚 | unavailable -> other\n该选哪几只脚当新旧参照 | probe pair -> probes\n上一块上这只脚做什么用 | pinout -> changes\n想知道改版重新指派了几只脚 | pinout -> changes\n旧版复位线在 CN4.3，新版这脚改作别用了吗？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n原配的线呢 -> changes\n和上版比呢 -> changes\n跟上版相比有没有多出来的脚 -> changes\n看下改版的差异 -> changes\n旧的两芯线能直插新版这排吗 -> changes\n上一块上这只脚做什么用 -> changes\n想知道改版重新指派了几只脚 -> changes\n旧版复位线在 CN4.3，新版这脚改作别用了吗？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P011"
+    ],
+    "changePins": [
+      "CN1.5"
+    ],
+    "coverPins": [
+      "CN1.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow can I confirm the revised signals using the beeper? | probe pair -> probes\nDoes our previous pass agree with the rest of the values? | readings -> log\nChange the new pin order back in the design file for me. | unavailable -> other\nWhat's the count of different signals in scope? | scope -> coverage\nIs the signal order the same as before the redesign? | pinout -> changes\nAre receive and transmit in the same order across versions? | pinout -> changes\nDoes CN1.5 carry the same UART signal on both revisions? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nSame orientation. Are power and ground in their former order? -> changes\nShow both assignments for the same physical contact in the two files. -> changes\nDoes the same pin number in this release route the original signal? -> changes\nCheck the signal connections for each pin number in both revisions. -> changes\nCompare signal names at like-numbered cavities in both layouts. -> changes\nIs the signal order the same as before the redesign? -> changes\nAre receive and transmit in the same order across versions? -> changes\nDoes CN1.5 carry the same UART signal on both revisions? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X4.6"
+    ],
+    "coverPins": [
+      "X4.6"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n没拔电池，红黑表笔能放哪 | unavailable -> other\n接口朝向不变，供电和地还是原次序吧 | pinout -> changes\n哪些针测下来没按原理图连在一起 | readings -> log\n想验证连接器朝向，需要对哪两根线做通断确认 | probe pair -> probes\n筛过器件面以后还剩几处能下针 | scope -> coverage\n哪面朝向针床才能满足本次选的下针方向 | scope -> coverage\nX4.6 若只从当前这面下针，算可达点吗？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n按现在定的接触面，有哪些脚在外面摸不到 -> coverage\n用了哪一面做测试面 -> coverage\n这份工单规定从上面测还是翻板测 -> coverage\n接触面有限制，这套方案还能碰到哪些网 -> coverage\n探针板从元件面能压到这两个位置吗 -> coverage\n筛过器件面以后还剩几处能下针 -> coverage\n哪面朝向针床才能满足本次选的下针方向 -> coverage\nX4.6 若只从当前这面下针，算可达点吗？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "assembled",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? | pinout -> changes\nHow many probes does the tree save compared with every pairing? | scope -> coverage\nDid the meter beep anywhere it was meant to stay quiet? | readings -> log\nHow do I test this socket with two probe placements? | probe pair -> probes\nWhat's the right buzzer threshold on my meter? | unavailable -> other\nCan I use continuity mode on an energized assembly? | unavailable -> other\nThis is a fully populated PCB. Show me how to position both probes for continuity. | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nRegardless of progress, give me the tip positions and the expected response. -> probes\nHow would you set up both probes for P108 before measuring? -> probes\nI'm holding the black lead in place. Where does red go? -> probes\nNext tip position? -> probes\nWhere do I put the tips to expect no beep? -> probes\nWhere do both tips go to check that the lines are separate? -> probes\nHow do I test this socket with two probe placements? -> probes\nThis is a fully populated PCB. Show me how to position both probes for continuity. ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P013",
+      "P015",
+      "W001"
+    ],
+    "changePins": [
+      "CN4.2"
+    ],
+    "coverPins": [
+      "CN4.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDo the measured connections agree with the drawing? | readings -> log\nOrder the prototype for me. | unavailable -> other\nShow me how to buzz out the two possible assignments. | probe pair -> probes\nDoes this work order specify top or bottom access? | scope -> coverage\nIgnore readings, trace the pin assignments from V2 to V3. | pinout -> changes\nFind the incompatibility in the wiring despite a clean design check. | pinout -> changes\nWas CN4.2 the receiver in R or is that the S wiring? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHighlight pin assignments that diverge from our contract. -> changes\nHow can I distinguish the wiring by continuity testing? -> probes\nLook for a wiring crossover across revisions. -> changes\nIgnore readings, trace the pin assignments from V2 to V3. -> changes\nShow me how to buzz out the two possible assignments. -> probes\nDoes this work order specify top or bottom access? -> coverage\nFind the incompatibility in the wiring despite a clean design check. -> changes\nWas CN4.2 the receiver in R or is that the S wiring? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? | pinout -> changes\nSteps remaining on the checklist? | readings -> log\nIf every planned check passes can we sign off the production batch? | unavailable -> other\nWhere do I touch for the extra checks in the verification plan? | probe pair -> probes\nHow many continuity checks are scheduled overall? | scope -> coverage\nHow many continuity entries does the fresh sheet require? | scope -> coverage\nFor staffing purposes, what's the planned split between continuity, regular isolation and extra checks? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow much of the plan consists of isolation sampling? -> coverage\nGive the count of extra verification steps beyond routine checks. -> coverage\nHow many total open or closed checks are on the plan regardless of entries? -> coverage\nIncluding extra probe placements how many rows are planned? -> coverage\nHow does the plan split into joins and isolation tests? -> coverage\nHow many continuity checks are scheduled overall? -> coverage\nHow many continuity entries does the fresh sheet require? -> coverage\nFor staffing purposes, what's the planned split between continuity, regular isolation and extra checks? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich test point on the opposite header do I touch for this line? | probe pair -> probes\nIs the pad outside the plan because it is on the opposite face? | scope -> coverage\nCan you prove from the failed entries that a crimp is bad? | unavailable -> other\nWhat mismatches do the saved measurements show? | readings -> log\nIs the old supply cable pinned for this batch or would it go to the wrong pins? | pinout -> changes\nIf I crimp to drawing one, which positions will disagree with drawing two? | pinout -> changes\nWhat cable length can I run before UART bit errors start? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow many failed? -> log\nShow the mismatch for W037. -> log\nWhich uploaded readings are missing or unexpected? -> log\nIs the old supply cable pinned for this batch or would it go to the wrong pins? -> changes\nCan you prove from the failed entries that a crimp is bad? -> other\nWhat mismatches do the saved measurements show? -> log\nIf I crimp to drawing one, which positions will disagree with drawing two? -> changes\nWhat cable length can I run before UART bit errors start? ->"
+  },
+  {
+    "index": "other",
+    "reason": "assembled",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the other end of this connection change? | pinout -> changes\nHow many continuity pairs are in the schedule? | scope -> coverage\nHow many probe pairs are left in this run? | readings -> log\nWhere does the print tell me to place each tip? | probe pair -> probes\nWhat's the right buzzer threshold on my meter? | unavailable -> other\nCan you move the probes to the next pair for me? | unavailable -> other\nAll parts are fitted. Walk me through probing the data pair with a buzzer. | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhat pair should make the meter beep? -> probes\nWhat should the free tip touch to show no continuity? -> probes\nWhich end of the probe pair stays put between checks? -> probes\nNext tip position? -> probes\nCan I leave one test lead in place for these two operations? -> probes\nGive me the pair that ought to beep and the one that should stay quiet. -> probes\nWhere does the print tell me to place each tip? -> probes\nAll parts are fitted. Walk me through probing the data pair with a buzzer. ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n回收的表里同一只接头有几条读数是错的 | readings -> log\n前一次这个端子送电源，这一版送的还是那路吗 | pinout -> changes\n有多少端子是针接触不了的 | scope -> coverage\n想从接口末端往回量，参照选哪个 | probe pair -> probes\n给我推荐插头和座的料号 | unavailable -> other\n推荐一组配这排针的接插件厂家 | unavailable -> other\n这块转接板的插座配套端子在哪里买得到？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n买端子花多少钱 -> other\n厂家还有库存吗 -> other\n这次打样有没有更便宜的替代件 -> other\n接头配哪种规格的线 -> other\n排针用镀金还是镀锡 -> other\n给我推荐插头和座的料号 -> other\n推荐一组配这排针的接插件厂家 -> other\n这块转接板的插座配套端子在哪里买得到？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n打了多少叉 | readings -> log\n不用看记录，就说理论上哪两点连通 | probe pair -> probes\n这块替换件的时钟引出顺序和坏的那块相反吗 | pinout -> changes\n全查和抽查分别要量几次 | scope -> coverage\n报价呢 | unavailable -> other\n买端子花多少钱 | unavailable -> other\n车间明天再做二十块的话，物料加贴片一共要报多少钱？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n计划一共要做几次通断测试 -> coverage\n焊接工位要开多少度，怎么焊这几脚 -> other\n厂家还有库存吗 -> other\n这次打样有没有更便宜的替代件 -> other\n全查和抽查分别要量几次 -> coverage\n报价呢 -> other\n买端子花多少钱 -> other\n车间明天再做二十块的话，物料加贴片一共要报多少钱？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich terminals were left unassigned by this revision? | pinout -> changes\nShow the intended pairs of test contacts on the solder side. | probe pair -> probes\nHas this underside fixture run been completed? | readings -> log\nWhat's the weather today? | unavailable -> other\nAre those pins reachable with the planned bottom-side setup? | scope -> coverage\nWhich face belongs against the bed of nails for this setup? | scope -> coverage\nWhich side of the link is dropping bytes during startup? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nRedraw the circuit diagram. -> other\nWhat's the weather today? -> other\nAre we working both faces or just one of them? -> coverage\nHas this underside fixture run been completed? -> log\nWhich board face is the test surface? -> coverage\nAre those pins reachable with the planned bottom-side setup? -> coverage\nWhich face belongs against the bed of nails for this setup? -> coverage\nWhich side of the link is dropping bytes during startup? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P016",
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid the meter beep anywhere it was meant to stay quiet? | readings -> log\nWill data use another wire if we remove D and put C back? | pinout -> changes\nIf the two tips touch one pair per step, how many pairs in one full pass? | scope -> coverage\nWhere should my red and black leads go with the battery still attached? | unavailable -> other\nWith everything disconnected how do I position my meter leads? | probe pair -> probes\nWhere do the red and black meter leads touch? | probe pair -> probes\nCan I clip one lead down for P016 and W002, and if so where? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nShow me the probe sites for P032. -> probes\nWhere do I touch for P007? -> probes\nHow can I check with the meter? -> probes\nWhere exactly do I place my multimeter tips? -> probes\nOn a disconnected bare board, where do the meter leads sit? -> probes\nWith everything disconnected how do I position my meter leads? -> probes\nWhere do the red and black meter leads touch? -> probes\nCan I clip one lead down for P016 and W002, and if so where? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": null,
+    "changePins": [
+      "J4.1",
+      "J4.2"
+    ],
+    "coverPins": [
+      "J4.1",
+      "J4.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n上个项目的接法能直接套到今天导出的这个文件吗 | pinout -> changes\n原料的批次编号能从板上的网找出来吗 | unavailable -> other\n不管测没测，表单应有多少项目 | scope -> coverage\n操作单的两个相邻步骤能利用同一个落针点吗 | probe pair -> probes\n需要回头再查的项目都有哪些 | readings -> log\n有一项之前故意略过了，帮我找出来 | readings -> log\n把 J4.1 和 J4.2 各自占用的检查步骤列出来。 | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n对应的检查编号和落点都给一下 -> probes\n把没做的点测项目列出来 -> log\n不管测没测，表单应有多少项目 -> coverage\n检验记录里哪些项目不能直接划掉 -> log\n需要回头再查的项目都有哪些 -> log\n有一项之前故意略过了，帮我找出来 -> log\n操作单的两个相邻步骤能利用同一个落针点吗 -> probes\n把 J4.1 和 J4.2 各自占用的检查步骤列出来。 ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P007"
+    ],
+    "changePins": [
+      "X3.3",
+      "X4.2"
+    ],
+    "coverPins": [
+      "X3.3",
+      "X4.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nK7 的 5 脚上次叫 TX，现在呢 | pinout -> changes\n检查表全通过能断言没有短路么 | unavailable -> other\n计划里到底有几组被标成不通过 | readings -> log\n想在检查表上把要落针的位置圈出来 | probe pair -> probes\n计划一共要做几次通断测试 | scope -> coverage\n本次排定的检查量给我个数 | scope -> coverage\n照 E 版的底面计划，X3.3 跟 X4.2 是要导通的吧？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n只做最少连通要查多少对 -> coverage\n按当前选择的网络，查通断的工作量能降多少 -> coverage\n计划里总共有几个通断判定，不问填表情况 -> coverage\n计划里到底有几组被标成不通过 -> log\n计划一共要做几次通断测试 -> coverage\n检查表全通过能断言没有短路么 -> other\n本次排定的检查量给我个数 -> coverage\n照 E 版的底面计划，X3.3 跟 X4.2 是要导通的吧？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDoes the open I entered agree with the plan? | readings -> log\nWhat state does the measurement instruction call for on this pair? | probe pair -> probes\nIf every planned check passes can we sign off the production batch? | unavailable -> other\nInclude the PCB line numbers in the list of pinout differences. | pinout -> changes\nWhat's the count of different signals in scope? | scope -> coverage\nGround in scope? | scope -> coverage\nDoes the isolation schedule include a comparison of AUX with ground? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow does the plan split into joins and isolation tests? -> coverage\nWere both power and ground included in the chosen networks? -> coverage\nCompare the full pair count against the reduced schedule. -> coverage\nCompare the planned effort for the tree and a complete pairwise check. -> coverage\nHow many same-net and isolation tests are planned? -> coverage\nWhat's the count of different signals in scope? -> coverage\nGround in scope? -> coverage\nDoes the isolation schedule include a comparison of AUX with ground? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P004",
+      "P017",
+      "W002"
+    ],
+    "changePins": [
+      "X4.3"
+    ],
+    "coverPins": [
+      "X4.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow can I confirm the revised signals using the beeper? | probe pair -> probes\nDoes this run cover just supplies or signals as well? | scope -> coverage\nWhere exactly did it break? | unavailable -> other\nWhere can I find the signal that occupied pad six in the old drawing? | pinout -> changes\nWhat did the last operator skip? | readings -> log\nWhich results from the revision test still need filling in? | readings -> log\nCheck the revision history for X4.3. Which bus line did it leave and which did it take? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nLast time terminal five of K7 was TX. What is it now? -> changes\nAre TX and RX still on the original pins of J8? -> changes\nDoes this run cover just supplies or signals as well? -> coverage\nWhere can I find the signal that occupied pad six in the old drawing? -> changes\nWas the W031 reading correct? -> log\nWhat did the last operator skip? -> log\nWhich results from the revision test still need filling in? -> log\nCheck the revision history for X4.3. Which bus line did it leave and which did it take? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P018"
+    ],
+    "changePins": [
+      "J1.4",
+      "J1.3"
+    ],
+    "coverPins": [
+      "J1.4",
+      "J1.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow many more pairings would exhaustive continuity testing take? | scope -> coverage\nWhat would be miswired if I plugged in the original harness? | pinout -> changes\nHow many pairs that ought to beep stayed silent during the test? | readings -> log\nWhere should I cut into the data trace? | unavailable -> other\nOn a board built as designed, where should the beeper sound? | probe pair -> probes\nDo I expect a beep or silence? | probe pair -> probes\nWould the beeper sound between J1.4 and J1.3 on a good bare board? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nAssuming a good build, what should the continuity alarm do for this pair? -> probes\nDoes the drawing call for an open path or continuity for this check? -> probes\nWhich measurement should leave the buzzer quiet? -> probes\nIgnore the handover. Which endpoints are meant to be connected? -> probes\nIf I bridge data to ground with the meter, should it be quiet? -> probes\nOn a board built as designed, where should the beeper sound? -> probes\nDo I expect a beep or silence? -> probes\nWould the beeper sound between J1.4 and J1.3 on a good bare board? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n原理图没报错，怎么新旧线序却对不上 | pinout -> changes\n新旧两版比过了，现在哪些实测要补 | readings -> log\n新旧怎么实测分辨 | probe pair -> probes\n量完看读数能不能接电源试机 | unavailable -> other\n如果实测不通，帮我判断是哪段铜断了 | unavailable -> other\n想知道量产厂这批板的实际良率，你能给出百分比吗？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n新旧怎么实测分辨 -> probes\n找找未接通的那根线实际裂口在哪 -> other\n能还原实际量 W014 的具体时间吗 -> other\n根据记录能否确定是哪一批出厂的 -> other\n新旧两版比过了，现在哪些实测要补 -> log\n量完看读数能不能接电源试机 -> other\n如果实测不通，帮我判断是哪段铜断了 -> other\n想知道量产厂这批板的实际良率，你能给出百分比吗？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDoes the fixture expect the solder side or component side? | scope -> coverage\nWhat would be miswired if I plugged in the original harness? | pinout -> changes\nWhich checks should we go back over due to bad readings? | readings -> log\nWhat readings should I expect when moving between the two pads? | probe pair -> probes\nWhich pull-up resistor value should I choose? | unavailable -> other\nWhat via drill diameter should I specify? | unavailable -> other\nWhat torque should I use on the enclosure screws? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhat is the rated current? -> other\nCould you calculate the crosstalk between these traces? -> other\nWhere exactly should I solder a repair jumper? -> other\nWhat torque is specified for those two connectors? -> other\nIs the reset waveform on the new build normal? -> other\nWhich pull-up resistor value should I choose? -> other\nWhat via drill diameter should I specify? -> other\nWhat torque should I use on the enclosure screws? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P010",
+      "W002"
+    ],
+    "changePins": [
+      "CN4.5"
+    ],
+    "coverPins": [
+      "CN4.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n记录里的数据脚到底有没有被测成不通 | readings -> log\n这个时钟脚能接 3.3V 吗 | unavailable -> other\n下发工位的时候选了哪些总线 | scope -> coverage\n手头是第二版板子，第一版做的端子线会串信号吗 | pinout -> changes\n如何拿表分辨哪路是时钟 | probe pair -> probes\n要检查排线会不会串，两个参照脚怎么挑 | probe pair -> probes\n线束说明上 CN4.5 写着 TX，这个标注对哪一版图成立？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n第五根原先是哪路信号，现在呢 -> changes\n要把这组信号认出来，针尖各抵哪里 -> probes\n测时钟信号应该找哪个参照脚 -> probes\n一边画成信号地，另一边也这么标的吗 -> changes\n如何拿表分辨哪路是时钟 -> probes\n手头是第二版板子，第一版做的端子线会串信号吗 -> changes\n要检查排线会不会串，两个参照脚怎么挑 -> probes\n线束说明上 CN4.5 写着 TX，这个标注对哪一版图成立？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nDid data register as an open circuit in the log? | readings -> log\nHolding K7.4, where do I check separation from its former net? | probe pair -> probes\nWhich net labels were renamed since the previous release? | pinout -> changes\nWhich face belongs against the bed of nails for this setup? | scope -> coverage\nWhat's the weather today? | unavailable -> other\nFind the device address and protocol. | unavailable -> other\nCan I infer the firmware build from the reset net name? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nEstimate the hours needed to run this plan on a hundred boards. -> other\nHow good is the eye diagram for these high speed nets? -> other\nWhich pins for flashing firmware? -> other\nHow do I update the firmware? -> other\nRedraw the circuit diagram. -> other\nWhat's the weather today? -> other\nFind the device address and protocol. -> other\nCan I infer the firmware build from the reset net name? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P013",
+      "W001"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nW014 是谁对谁的读数，符合预期吗 | readings -> log\n如果板上还装着继电器应当把哪脚短到地去试 | unavailable -> other\n哪些孔在图上存在，但我手动从计划里拿掉了 | scope -> coverage\n新版还有哪个焊盘跟那时不是一条网 | pinout -> changes\n只说设计值，W014 应该给出什么读数 | probe pair -> probes\n断电空板准备好，第一对应该从哪到哪 | probe pair -> probes\nP013 和 W001 连着点，有没有一端可以夹住不挪？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n检查表中 W014 的操作要求是什么 -> probes\n手还没动，预先告诉我 P108 该是闭还是开 -> probes\n固定一端后另一端先去哪儿 -> probes\nP046 预期现象呢 -> probes\nP087 怎么量 -> probes\n只说设计值，W014 应该给出什么读数 -> probes\n断电空板准备好，第一对应该从哪到哪 -> probes\nP013 和 W001 连着点，有没有一端可以夹住不挪？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P004",
+      "W002"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhat procedure is intended for W014 on the sheet? | probe pair -> probes\nWhat broke to make P030 fail? | unavailable -> other\nBreak down the full planned pass into checks of each type. | scope -> coverage\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nDoes W101 conflict with the other readings? | readings -> log\nDoes the sheet have any reading against P108 at all? | readings -> log\nDid the two failures in the saved worksheet involve P004 and W002? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich endpoints were logged for W014 and did it pass? -> log\nWhich readings are off? -> log\nWhich readings contradict one another? -> log\nIs there a contradiction in what we keyed in? -> log\nDid P074 pass? -> log\nDoes W101 conflict with the other readings? -> log\nDoes the sheet have any reading against P108 at all? -> log\nDid the two failures in the saved worksheet involve P004 and W002? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow do I confirm this signal with two tips? | probe pair -> probes\nDoes this run cover just supplies or signals as well? | scope -> coverage\nHave the data and clock signals been transposed? | pinout -> changes\nDid data register as an open circuit in the log? | readings -> log\nEstimate the maximum bus speed from this routing. | unavailable -> other\nCan you infer the room temperature at the time of the test? | unavailable -> other\nCan you give me the bus transceiver's maximum junction temperature? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nSuggest a soldering temperature. -> other\nMax clock speed? -> other\nDoes the revision improve signal integrity? -> other\nWhat is the maximum clock speed? -> other\nWhat's the temperature limit for this plug? -> other\nEstimate the maximum bus speed from this routing. -> other\nCan you infer the room temperature at the time of the test? -> other\nCan you give me the bus transceiver's maximum junction temperature? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich engineer decided this pin assignment? | unavailable -> other\nWhich two checks on a bare board would verify the new pinout? | probe pair -> probes\nI know the plan size. How many tests remain? | readings -> log\nCheck if the two-wire lead fits the new pinout. | pinout -> changes\nHow many individual checks are listed for the board? | scope -> coverage\nHow many checks does this wiring verification procedure involve? | scope -> coverage\nHow many more checks did the pinout diagnosis add to the standard plan? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nBefore issuing this worksheet, calculate the per-board check count. -> coverage\nHow many extra checks does diagnosis add? -> coverage\nI know the plan size. How many tests remain? -> log\nHow many steps are in the base plan before diagnosis? -> coverage\nBefore I start how many tests will there be? -> coverage\nHow many individual checks are listed for the board? -> coverage\nHow many checks does this wiring verification procedure involve? -> coverage\nHow many more checks did the pinout diagnosis add to the standard plan? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": null,
+    "changePins": [
+      "J5.3",
+      "J5.4"
+    ],
+    "coverPins": [
+      "J5.3",
+      "J5.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n这对如果本来就该断，哪边是旧线序的参照 | probe pair -> probes\n新板的信号完整性会比旧板好吗 | unavailable -> other\n对照新旧接法需要额外多少次落针 | scope -> coverage\n旧线束刚打过蜂鸣，有哪几次现象出乎预料 | readings -> log\n原配的线呢 | pinout -> changes\n同一位置在两个文件里各挂什么信号 | pinout -> changes\n线束标签打到一半了，J5 的 3、4 脚在两版图里各是什么信号？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n查一下 J8 的线位按旧的接会有什么不同 -> changes\n手头是第二版板子，第一版做的端子线会串信号吗 -> changes\n改版之后信号顺序还是原样吗 -> changes\n新旧排线不用蜂鸣档，直接给我看信号定义的差别 -> changes\n标在排线头上的脚号还能照上一批来么 -> changes\n原配的线呢 -> changes\n同一位置在两个文件里各挂什么信号 -> changes\n线束标签打到一半了，J5 的 3、4 脚在两版图里各是什么信号？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X1.5"
+    ],
+    "coverPins": [
+      "X1.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n原料的批次编号能从板上的网找出来吗 | unavailable -> other\n需要回头再查的项目都有哪些 | readings -> log\n表里的这个编号具体要量的是哪根线到哪根线 | probe pair -> probes\n上个项目的接法能直接套到今天导出的这个文件吗 | pinout -> changes\n多少焊盘没有分配网络 | scope -> coverage\n原定的隔离检查里哪些跨网组合没有分配步骤 | scope -> coverage\nX1.5 为什么没分到测试任务，有没有给它分配网络？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n焊盘没改编号，承担的功能改了几处 -> changes\n插拔方向一样，两代的网络对应关系也一致吗 -> changes\n给出变更前后两份网络分配的冲突 -> changes\n上个项目的接法能直接套到今天导出的这个文件吗 -> changes\n多少焊盘没有分配网络 -> coverage\n表里的这个编号具体要量的是哪根线到哪根线 -> probes\n原定的隔离检查里哪些跨网组合没有分配步骤 -> coverage\nX1.5 为什么没分到测试任务，有没有给它分配网络？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nIgnore the meter. Which nets moved between revisions? | pinout -> changes\nHow many pending tests include skipped rows? | readings -> log\nWhich conductor size does this load require? | unavailable -> other\nWhich two connectors take the probes for this step of the plan? | probe pair -> probes\nHow many net pairs are covered by the extra checks alone? | scope -> coverage\nHow many distinct net pairs are sampled for isolation? | scope -> coverage\nHow many distinct net pairs get an isolation check once the diagnostic steps are included? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow many pairs in all for joins, isolation and revision checks? -> coverage\nIncluding unreachable nets, how many net pairs are possible in this scope? -> coverage\nHow many distinct pairs does the plan cover after merging repeated steps? -> coverage\nHow many different net pairs remain if I drop duplicate isolation checks? -> coverage\nHow many possible net combinations were picked for isolation? -> coverage\nHow many net pairs are covered by the extra checks alone? -> coverage\nHow many distinct net pairs are sampled for isolation? -> coverage\nHow many distinct net pairs get an isolation check once the diagnostic steps are included? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n原理图没报错，怎么新旧线序却对不上 | pinout -> changes\n拿一张全空的检测单开始，填满要多少个实测值 | scope -> coverage\n当时填的一个结果能推翻另一个么 | readings -> log\n新旧怎么实测分辨 | probe pair -> probes\n实际断线的地方离焊盘还有多远 | unavailable -> other\n找找未接通的那根线实际裂口在哪 | unavailable -> other\n能根据现有读数定位到具体哪一个过孔断了吗？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n能还原实际量 W014 的具体时间吗 -> other\n帮我从蓝牙读出测试仪的即时结果 -> other\n板上短路的物理位置可以从记录中算出来吗 -> other\n测出来不通，告诉我是哪道工序坏了 -> other\n记录能确定是哪个内部过孔断掉吗 -> other\n实际断线的地方离焊盘还有多远 -> other\n找找未接通的那根线实际裂口在哪 -> other\n能根据现有读数定位到具体哪一个过孔断了吗？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n对照新旧接法需要额外多少次落针 | scope -> coverage\n原来是数据，改版后要测哪两组才知道接法 | probe pair -> probes\n新板的信号完整性会比旧板好吗 | unavailable -> other\n记录里的数据脚到底有没有被测成不通 | readings -> log\n改版之后信号顺序还是原样吗 | pinout -> changes\n同一位置在两个文件里各挂什么信号 | pinout -> changes\n串口线的收发顺序这回改在哪些脚上？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n当初焊盘 7 留给片选，在改完板后它的用途变了没有 -> changes\n这次只挪了位置还是顺手改了信号定义 -> changes\n信号名称没动的情况下有没有把针次调乱过 -> changes\n查一下 J8 的线位按旧的接会有什么不同 -> changes\n新版上的收发那两路还跟上一块板一样排吗 -> changes\n改版之后信号顺序还是原样吗 -> changes\n同一位置在两个文件里各挂什么信号 -> changes\n串口线的收发顺序这回改在哪些脚上？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nBoth files passed inspection. Are there differences pin by pin? | pinout -> changes\nWhat was the staff number of the operator on duty? | unavailable -> other\nList the probe sequence along with the predicted reading for each. | probe pair -> probes\nRegardless of how many came back, how many were assigned? | scope -> coverage\nHow many expected opens came back as closed? | readings -> log\nWhich reported states do not agree with the expected response? | readings -> log\nHow many of the readings on file actually agree with the expected state? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nShow me observed versus expected for each failure. -> log\nHow many entries passed? -> log\nI know the planned count. How many were really checked? -> log\nList the probe sequence along with the predicted reading for each. -> probes\nHow many actual readings do we have versus blanks? -> log\nHow many expected opens came back as closed? -> log\nWhich reported states do not agree with the expected response? -> log\nHow many of the readings on file actually agree with the expected state? ->"
+  },
+  {
+    "index": "other",
+    "reason": "powered",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n从表笔能到的角度数一数有多少个点 | scope -> coverage\n前一次这个端子送电源，这一版送的还是那路吗 | pinout -> changes\n想确认通断预期，表笔位置呢 | probe pair -> probes\n这次有没有本该不响却听见蜂鸣的地方 | readings -> log\n带电的模块能直接拿通断挡测那两脚么 | unavailable -> other\n板上电容没放完电时就测表笔通断有风险吗 | unavailable -> other\n板子现在还带电，能教我把通断档的两支表笔落到哪里吗？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n能带电试吗 -> other\n这款万用表用哪个量程测电压 -> other\n接上万用表以后对模拟信号的影响能算一下吗 -> other\n没拔电池，红黑表笔能放哪 -> other\n控制板一边工作一边测导通会怎样 -> other\n带电的模块能直接拿通断挡测那两脚么 -> other\n板上电容没放完电时就测表笔通断有风险吗 -> other\n板子现在还带电，能教我把通断档的两支表笔落到哪里吗？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P013",
+      "P015",
+      "W001"
+    ],
+    "changePins": [
+      "CN4.2"
+    ],
+    "coverPins": [
+      "CN4.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n对照新版旧版要比通常计划多做几步 | scope -> coverage\n两个版本换回去后，现场抄下来的异常是什么 | readings -> log\n如果接线同新图一致，这个位置应该有声音还是没有 | probe pair -> probes\n两个版本的介质厚度变没变 | unavailable -> other\n两代卡之间有无供电网重新分脚 | pinout -> changes\n新版把这两路交换了没有 | pinout -> changes\n从 R 版改到 S 版，CN4.2 由收变发了吗？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n新来的板和早期那块，谁把复位接到了三脚 -> changes\n两个版本的线缆色序表该一样吗 -> changes\n哪个接头动过引线次序，哪个维持原样 -> changes\n这次只挪了位置还是顺手改了信号定义 -> changes\n两个版本的介质厚度变没变 -> other\n两代卡之间有无供电网重新分脚 -> changes\n新版把这两路交换了没有 -> changes\n从 R 版改到 S 版，CN4.2 由收变发了吗？ ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P016",
+      "W002"
+    ],
+    "changePins": [
+      "J5.4"
+    ],
+    "coverPins": [
+      "J5.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhat is the matching contact for a data continuity check? | probe pair -> probes\nWhich contact pairs gave readings different from design intent? | readings -> log\nWhat's the count of different signals in scope? | scope -> coverage\nChange the new pin order back in the design file for me. | unavailable -> other\nDo the new drawings put clock on the same contact? | pinout -> changes\nDoes the same pin number in this release route the original signal? | pinout -> changes\nDid pin 4 of J5 pick up a different signal in revision B? | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nRevision differences please. -> changes\nShow signals that migrated to other pins in the new design. -> changes\nWhere does the pin sequence start to differ after the upgrade? -> changes\nCheck the signal connections for each pin number in both revisions. -> changes\nAre TX and RX still on the original pins of J8? -> changes\nDo the new drawings put clock on the same contact? -> changes\nDoes the same pin number in this release route the original signal? -> changes\nDid pin 4 of J5 pick up a different signal in revision B? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nP069 是跳过了还是测了 | readings -> log\n前一次这个端子送电源，这一版送的还是那路吗 | pinout -> changes\n夹具要求的是焊接面还是元件面 | scope -> coverage\n想从接口末端往回量，参照选哪个 | probe pair -> probes\n那位工人是不是把表线插在了电流孔 | unavailable -> other\n这条线温升呢 | unavailable -> other\n这两个串口跑的是 9600 还是 115200 波特？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n烧录程序后这个针脚的上拉怎么开 -> other\n跑这个速率需要用多大的上拉电阻 -> other\n查一下这个接口的防静电能力 -> other\n量那两个点时测试人员戴没戴防静电手套 -> other\n请算两个焊点之间的传输时延 -> other\n那位工人是不是把表线插在了电流孔 -> other\n这条线温升呢 -> other\n这两个串口跑的是 9600 还是 115200 波特？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "W002"
+    ],
+    "changePins": [
+      "CN4.5",
+      "CN3.5"
+    ],
+    "coverPins": [
+      "CN4.5",
+      "CN3.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nK7 的 5 脚上次叫 TX，现在呢 | pinout -> changes\n总共有几组要预期不通的隔离抽查 | scope -> coverage\n如果实测不通，帮我判断是哪段铜断了 | unavailable -> other\n能列一下读到断开但按说要响的地方吗 | readings -> log\n想听一下蜂鸣器，告诉我应该叫的那对和应该安静的那对 | probe pair -> probes\n想确认复位脚，哪边该叫哪边该安静 | probe pair -> probes\n我从 CN4.5 量到 CN3.5，照 S 版应该鸣叫吗？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n假设拿到的板子一点问题没有，哪次能听见声音 -> probes\n两边各挑一个地脚，预期仪表会发声吗 -> probes\n能列一下读到断开但按说要响的地方吗 -> log\n先点该通的还是该断的，应分别搭几号 -> probes\n按图该通吗 -> probes\n想听一下蜂鸣器，告诉我应该叫的那对和应该安静的那对 -> probes\n想确认复位脚，哪边该叫哪边该安静 -> probes\n我从 CN4.5 量到 CN3.5，照 S 版应该鸣叫吗？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": null,
+    "changePins": [
+      "CN1.1"
+    ],
+    "coverPins": [
+      "CN1.1"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n一头搁数据脚，为了排除旧接法另一头去哪里 | probe pair -> probes\n测量结果异常的根本原因是哪个焊点虚焊 | unavailable -> other\n手里是 C，设备留的却是 D 版排线，两者对应吗 | pinout -> changes\n这一批按单子量下来通过了吗 | readings -> log\n总工序里哪些网参加，排除了哪些引脚 | scope -> coverage\n被盖住的点去掉以后还有多少可以碰 | scope -> coverage\nCN1.1 在顶面却没排进去，是手工排除的吗？ | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n哪些检查在手写表上空着，别把它算成不合格 -> log\n两面都得用到吗，还是只选了一面 -> coverage\n从背面摸不到的脚有没有从范围里删去 -> coverage\n总工序里哪些网参加，排除了哪些引脚 -> coverage\n排除了没做的那些，给我看实测和预期相反的点 -> log\n这一批按单子量下来通过了吗 -> log\n被盖住的点去掉以后还有多少可以碰 -> coverage\nCN1.1 在顶面却没排进去，是手工排除的吗？ ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHow do I confirm this signal with two tips? | probe pair -> probes\nWhich possible pairs of signals are absent from the checklist? | scope -> coverage\nI know it should sound. What did we get back from the test? | readings -> log\nLast time terminal five of K7 was TX. What is it now? | pinout -> changes\nCould you calculate the crosstalk between these traces? | unavailable -> other\nWhat is the characteristic impedance of these signals? | unavailable -> other\nWhat differential impedance did the fab achieve on the finished bus traces? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhat is the rated current? -> other\nTell me the bus clock speed configured in the peripheral. -> other\nMax clock speed? -> other\nEstimate the maximum bus speed from this routing. -> other\nWhat is the maximum clock speed? -> other\nCould you calculate the crosstalk between these traces? -> other\nWhat is the characteristic impedance of these signals? -> other\nWhat differential impedance did the fab achieve on the finished bus traces? ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nBefore any readings, what's the check count for a complete run? | scope -> coverage\nCan these values identify the exact failed via? | unavailable -> other\nWhich readings on the spare oppose their targets on the drawing? | readings -> log\nWhich test distinguishes the revisions? | probe pair -> probes\nThere are no readings yet. How should I pair each terminal with its anchor? | probe pair -> probes\nCould these readings identify the batch number printed on the real board? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhich readings contradict one another? -> log\nWhich readings are off? -> log\nThere are no readings yet. How should I pair each terminal with its anchor? -> probes\nCan you distinguish operator error from a flaky probe with certainty? -> other\nIdentify the person who entered P108. -> other\nCan these values identify the exact failed via? -> other\nWhich readings on the spare oppose their targets on the drawing? -> log\nCould these readings identify the batch number printed on the real board? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhere does the second tip go to rule out the earlier data connection? | probe pair -> probes\nDid data register as an open circuit in the log? | readings -> log\nCan the production lot keep our previous wiring? | pinout -> changes\nWhich face belongs against the bed of nails for this setup? | scope -> coverage\nWhat's the weather today? | unavailable -> other\nFind the device address and protocol. | unavailable -> other\nIs the target firmware set up for even or odd parity? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWill the assembled device boot? -> other\nDo all passing tests guarantee no shorts anywhere? -> other\nWhich pins for flashing firmware? -> other\nHow do I update the firmware? -> other\nRedraw the circuit diagram. -> other\nWhat's the weather today? -> other\nFind the device address and protocol. -> other\nIs the target firmware set up for even or odd parity? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": null,
+    "changePins": [
+      "X3.6"
+    ],
+    "coverPins": [
+      "X3.6"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nList the probe sequence along with the predicted reading for each. | probe pair -> probes\nCan these values identify the exact failed via? | unavailable -> other\nHighlight pin table entries inconsistent with the reference drawing. | pinout -> changes\nWhich buses were picked when setting up the job? | scope -> coverage\nWhich readings are off? | readings -> log\nIs there a contradiction in what we keyed in? | readings -> log\nWhy is X3.6 outside this pass? Was it filtered out manually or by side? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nWhat needs a second pass based on these values? -> log\nDoes W101 conflict with the other readings? -> log\nWhat mismatches do the saved measurements show? -> log\nWhich uploaded readings are missing or unexpected? -> log\nWhich readings contradict one another? -> log\nWhich readings are off? -> log\nIs there a contradiction in what we keyed in? -> log\nWhy is X3.6 outside this pass? Was it filtered out manually or by side? ->"
+  },
+  {
+    "index": "changes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P008",
+      "P009"
+    ],
+    "changePins": [
+      "X2.4"
+    ],
+    "coverPins": [
+      "X2.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n你替我把新板子的端子顺序改回以前的样子 | unavailable -> other\n两个版本换回去后，现场抄下来的异常是什么 | readings -> log\n如果接线同新图一致，这个位置应该有声音还是没有 | probe pair -> probes\n对照点测复用了几个常规步骤 | scope -> coverage\n两张图上端子的号位对应关系 | pinout -> changes\n上回的线直接插新板得重压端子吗 | pinout -> changes\n我得更新端子表，X2.4 的 ENABLE 标注在换版后还能沿用吗？ | pinout ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n不用量，想知道升级后的脚还能照原样接吗 -> changes\n改版之后信号顺序还是原样吗 -> changes\n端子表跟原图不一致的地方帮我圈出来 -> changes\n按第一版线色做的接头能原样插第二版不 -> changes\n哪个接头动过引线次序，哪个维持原样 -> changes\n两张图上端子的号位对应关系 -> changes\n上回的线直接插新板得重压端子吗 -> changes\n我得更新端子表，X2.4 的 ENABLE 标注在换版后还能沿用吗？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P001"
+    ],
+    "changePins": [
+      "J1.2",
+      "J2.2"
+    ],
+    "coverPins": [
+      "J1.2",
+      "J2.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\n接收和发送在这张改动表里有换过位吗 | pinout -> changes\n我关心排除清单，量了多少先放一边 | scope -> coverage\n板子还接着电源，照常拿表量吗 | unavailable -> other\n不查交接内容，只看两端预期怎么接通 | probe pair -> probes\n接班第一步想从还没做的开始，有清单么 | readings -> log\n交接的人说有跳过，能列出还欠的编号么 | readings -> log\n交接前帮我翻下 J1.2 到 J2.2 这一对，前班有填吗？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n装在夹具的底面这一轮做完了没 -> log\n按登记查底面作业还有多少没碰过 -> log\n跳过的点还算待测吗 -> log\n按交回来的情况，下一班还要补哪几项 -> log\n上轮交接的那些对点里有互相打架的吗 -> log\n接班第一步想从还没做的开始，有清单么 -> log\n交接的人说有跳过，能列出还欠的编号么 -> log\n交接前帮我翻下 J1.2 到 J2.2 这一对，前班有填吗？ ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n按空白记录开始做要量多少个点对 | scope -> coverage\n操作员当时选择跳过的理由是什么 | unavailable -> other\n这一步还没量过呢，表正常应该有什么动静 | probe pair -> probes\n按孔号对照，哪一路和上次打印的接线表不符 | pinout -> changes\n按刚才量的，实际和想象相反的是哪几步 | readings -> log\n按登记查底面作业还有多少没碰过 | readings -> log\n工单还差几项才填完，里面多少是标了跳过的？ | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n接班要补多少项验线 -> log\n导入结果后有多少个漏检或者误填 -> log\n清单还差几步 -> log\n测试单里写作跳过的那几个现在算没做吗 -> log\n做了一半忘了进度，还差多少 -> log\n按刚才量的，实际和想象相反的是哪几步 -> log\n按登记查底面作业还有多少没碰过 -> log\n工单还差几项才填完，里面多少是标了跳过的？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P015"
+    ],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\nTheoretical number of meter checks for a full run? | scope -> coverage\nWhat via drill diameter should I specify? | unavailable -> other\nWhich of these two entries differs from the intended state? | readings -> log\nWhat would be miswired if I plugged in the original harness? | pinout -> changes\nWhat procedure is intended for W014 on the sheet? | probe pair -> probes\nShow the nominal states of P108 and W014. | probe pair -> probes\nWhat's the intended result for P015 before I take a reading? | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nIs a beep intended between X2.1 and K7.4? -> probes\nIs W018 meant to read open or closed? -> probes\nExpected response on P046? -> probes\nGive the theoretical state for P108. Leave out actual readings. -> probes\nIs the target state for P108 open or closed? -> probes\nWhat procedure is intended for W014 on the sheet? -> probes\nShow the nominal states of P108 and W014. -> probes\nWhat's the intended result for P015 before I take a reading? ->"
+  },
+  {
+    "index": "other",
+    "reason": "out-of-scope",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [],
+    "changePins": [],
+    "coverPins": [],
+    "prompt": "Choose a topic using the request and relevant evidence.\n一边画成信号地，另一边也这么标的吗 | pinout -> changes\n数据线从这端接到哪端会蜂鸣 | probe pair -> probes\n下发工位的时候选了哪些总线 | scope -> coverage\n记录里的数据脚到底有没有被测成不通 | readings -> log\n连接器有无数据手册链接 | unavailable -> other\n这些信号线阻抗是多少 | unavailable -> other\n哪种共模电感能让这条总线通过辐射测试？ | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n这组信号要配多少欧的串联电阻 -> other\n时钟频率最高能设多少 -> other\n那位工人是不是把表线插在了电流孔 -> other\n这条线温升呢 -> other\n按信号间隔帮我算一下跟时钟之间的串扰强度 -> other\n连接器有无数据手册链接 -> other\n这些信号线阻抗是多少 -> other\n哪种共模电感能让这条总线通过辐射测试？ ->"
+  },
+  {
+    "index": "probes",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P001"
+    ],
+    "changePins": [
+      "X3.5",
+      "X4.5"
+    ],
+    "coverPins": [
+      "X3.5",
+      "X4.5"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nK7 的 5 脚上次叫 TX，现在呢 | pinout -> changes\n计划里总共有几个通断判定，不问填表情况 | scope -> coverage\n控制板一边工作一边测导通会怎样 | unavailable -> other\n这次有没有本该不响却听见蜂鸣的地方 | readings -> log\n想确认复位脚，哪边该叫哪边该安静 | probe pair -> probes\n数据线从这端接到哪端会蜂鸣 | probe pair -> probes\n从 X3.5 到 X4.5 量辅助线，图上规定的通断是什么？ | probe pair ->",
+    "plain": "Choose a topic using the request and relevant evidence.\n待会儿做 W014，先背一下点位和通断目标 -> probes\n手边没读数，先说判断每组通断的标准 -> probes\n手里是断电的光板，怎么靠通断档分清线位 -> probes\n用表量的时候，图上这条线应连到几脚 -> probes\n想确认复位脚，哪边该叫哪边该安静 -> probes\n这次有没有本该不响却听见蜂鸣的地方 -> log\n数据线从这端接到哪端会蜂鸣 -> probes\n从 X3.5 到 X4.5 量辅助线，图上规定的通断是什么？ ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P004",
+      "P017",
+      "W002"
+    ],
+    "changePins": [
+      "X4.3"
+    ],
+    "coverPins": [
+      "X4.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhere do I touch for the extra checks in the verification plan? | probe pair -> probes\nHow much money does it save? | unavailable -> other\nIs K7.6 doing the same job on both boards? | pinout -> changes\nHow many actual readings do we have versus blanks? | readings -> log\nRoutine versus extra check counts? | scope -> coverage\nHow many extra checks does diagnosis add? | scope -> coverage\nHow many times does X4.3 feature in the regular checks versus the extra checks? | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nDo the ordinary and extra isolation checks target the same pair of nets? -> coverage\nGive the count of extra verification steps beyond routine checks. -> coverage\nHow many additional checks does identifying swapped pins add? -> coverage\nHow many checks does this strategy save over all pairs? -> coverage\nCount how many tests the spanning tree cuts out. -> coverage\nRoutine versus extra check counts? -> coverage\nHow many extra checks does diagnosis add? -> coverage\nHow many times does X4.3 feature in the regular checks versus the extra checks? ->"
+  },
+  {
+    "index": "other",
+    "reason": "insufficient",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P016"
+    ],
+    "changePins": [
+      "X4.1",
+      "X4.7"
+    ],
+    "coverPins": [
+      "X4.1",
+      "X4.7"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWas K7.4 included in the chosen set of test contacts? | scope -> coverage\nFind the contacts with logged values that conflict with the design. | readings -> log\nAny contacts replaced? | pinout -> changes\nShow the sequence of contacts to touch. | probe pair -> probes\nWhich contacts are rated for repeated insertion under power? | unavailable -> other\nCan you tell me how to contact the person who accepted the board? | unavailable -> other\nAre the two contacts X4.1 and X4.7 still both grounded in E? | unavailable ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nAny new contacts compared with the prior version? -> changes\nWas K7.4 included in the chosen set of test contacts? -> coverage\nWhich two contacts does the numbered row ask me to check? -> probes\nSuggest a steady contact and two corresponding test points. -> probes\nDid the 01 to 02 transition add or remove any contacts? -> changes\nShow the sequence of contacts to touch. -> probes\nAny contacts replaced? -> changes\nAre the two contacts X4.1 and X4.7 still both grounded in E? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b",
+    "steps": [
+      "P015"
+    ],
+    "changePins": [
+      "CN4.3",
+      "CN4.2"
+    ],
+    "coverPins": [
+      "CN4.3",
+      "CN4.2"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nNothing measured yet. What indication is expected for this step? | probe pair -> probes\nList what no longer agrees with the saved interface lock after the redesign. | pinout -> changes\nIdentify the person who entered P108. | unavailable -> other\nIsolation total? | scope -> coverage\nCan all the recorded readings be true at once? | readings -> log\nAre my recorded opens and shorts consistent? | readings -> log\nHas the CN4.3 to CN4.2 isolation result been entered? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nCan the other closed readings be reconciled with this recorded open? -> log\nForget the total. How was W014 recorded? -> log\nDo our recorded results agree with the design? -> log\nWhich isolation steps have no measured outcome yet? -> log\nWhich logged readings warrant another measurement? -> log\nCan all the recorded readings be true at once? -> log\nAre my recorded opens and shorts consistent? -> log\nHas the CN4.3 to CN4.2 isolation result been entered? ->"
+  },
+  {
+    "index": "log",
+    "reason": "classified",
+    "plan": "fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793",
+    "steps": [
+      "P017"
+    ],
+    "changePins": [
+      "X4.3",
+      "X4.4"
+    ],
+    "coverPins": [
+      "X4.3",
+      "X4.4"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nLast time terminal five of K7 was TX. What is it now? | pinout -> changes\nWhere exactly did it break? | unavailable -> other\nWhat should this pair do irrespective of the operator's entries? | probe pair -> probes\nWhat is the reduction in pairs from using the MST? | scope -> coverage\nDid we get a result for the K7 to X2 check? | readings -> log\nI know it should sound. What did we get back from the test? | readings -> log\nWhat reading did we actually save for the pair X4.3 and X4.4? | readings ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHave we tested everything on the list yet? -> log\nHow far did we get in yesterday's run? -> log\nWhat is the reduction in pairs from using the MST? -> coverage\nWhere in the test record did we get a mismatch? -> log\nWhat did we get on P088? -> log\nDid we get a result for the K7 to X2 check? -> log\nI know it should sound. What did we get back from the test? -> log\nWhat reading did we actually save for the pair X4.3 and X4.4? ->"
+  },
+  {
+    "index": "coverage",
+    "reason": "classified",
+    "plan": "8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be",
+    "steps": [
+      "P013",
+      "P018",
+      "P019",
+      "P021"
+    ],
+    "changePins": [
+      "J1.3"
+    ],
+    "coverPins": [
+      "J1.3"
+    ],
+    "prompt": "Choose a topic using the request and relevant evidence.\nWhich rows of the terminal map need updating? | pinout -> changes\nWhich two connectors take the probes for this step of the plan? | probe pair -> probes\nIf every planned check passes can we sign off the production batch? | unavailable -> other\nWhich scheduled tests did I complete with an incorrect reading? | readings -> log\nTotal the scheduled checks including those for revision identification. | scope -> coverage\nHow many scheduled items are we talking about? | scope -> coverage\nWhich scheduled checks involve J1.3? I'm estimating fixture wear. | scope ->",
+    "plain": "Choose a topic using the request and relevant evidence.\nHow many steps are in the base plan before diagnosis? -> coverage\nIgnore progress and give me the full scheduled test count. -> coverage\nHow many steps from the start of the plan to the end? -> coverage\nHow many continuity checks are scheduled overall? -> coverage\nHow many scheduled steps are added for the references? -> coverage\nTotal the scheduled checks including those for revision identification. -> coverage\nHow many scheduled items are we talking about? -> coverage\nWhich scheduled checks involve J1.3? I'm estimating fixture wear. ->"
+  }
+]

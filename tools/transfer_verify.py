@@ -227,6 +227,8 @@ def grade(name,edition,doc,manifest,cases,goals,refs,contexts):
 def check(folder=DATA):
     manifest,cases,goals=trial.inputs()
     if folder.resolve()==DATA.resolve():
+        if run.digest(DATA/"records.json") != "8acb19ae6ab261e4e7cfe40ee993e5d3c52deabdbbd243d286e5311ee3424c39":
+            raise ValueError("Changed first-run index")
         records=json.loads((DATA/"records.json").read_bytes())
         if (set(records)!=set(paths()+["manifest.json"]) or
                 any(run.digest(DATA/key)!=val for key,val in records.items())):

@@ -1,0 +1,1229 @@
+{
+  "commit": "ed409f8d900a3fdfa96a63532db03efa91d3c5c7",
+  "questions": "88d16162a0b42db7f140a7ca3329a9561796ec20b8104d2594cdc2362ba0c1fa",
+  "edition": "baseline",
+  "model": {
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "file": "smollm2-360m-instruct-q8_0.gguf",
+    "revision": "2633adad3eb0aec759aec7f41db367d974571ecf",
+    "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201"
+  },
+  "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
+  "python": "3.9.6",
+  "system": "Darwin",
+  "machine": "arm64",
+  "responses": {
+    "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.3\", \"old\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"new\": {\"key\": \"J5.3\", \"ref\": \"J5\", \"num\": \"3\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 6.35, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 54, \"mapping\": 249}}, \"partner\": \"J5.4\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"J5.4\", \"old\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SCL\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"new\": {\"key\": \"J5.4\", \"ref\": \"J5\", \"num\": \"4\", \"net\": \"SDA\", \"x\": 45.72, \"y\": 3.81, \"face\": \"both\", \"diameter\": 1.75, \"hole\": 1.0, \"evidence\": {\"component\": 251, \"designator\": 254, \"footprint\": 255, \"pad\": 55, \"mapping\": 250}}, \"partner\": \"J5.3\"}], \"text\": \"接口变化 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\nJ5.3 换脚  SDA [PCB1.epcb2:249] → SCL [PCB1.epcb2:249] · 互换脚 J5.4\\nJ5.4 换脚  SCL [PCB1.epcb2:250] → SDA [PCB1.epcb2:250] · 互换脚 J5.3\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" changes\\n\\n\\n\"}\n",
+    "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 20, \"hidden\": [], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"SCL\", \"SDA\"], \"joins\": 16, \"naive\": 40, \"isolate\": 6, \"possible\": 6, \"totalNets\": 4, \"extra\": 2}, \"text\": \"检查范围 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n选中 4/4 网，可达 20 点。全板未分配 0 点，所选范围排除或不可达 0 点，不足两点的网络 0 个。\\n同网逐对 40 → 树检查 16，常规隔离 6/6 网对，补测 2，合计 24 步。计划次数不代表完成量。\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" coverage\\n\\n\\n\"}\n",
+    "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949": "{\"topic\": \"other\", \"raw\": \" other\\n\\n\\n\", \"evidence\": null}\n",
+    "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.2\", \"old\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_RX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"new\": {\"key\": \"CN4.2\", \"ref\": \"CN4\", \"num\": \"2\", \"net\": \"UART_TX\", \"x\": 81.28, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 3, \"mapping\": 37}}, \"partner\": \"CN4.5\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"CN4.5\", \"old\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_TX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"new\": {\"key\": \"CN4.5\", \"ref\": \"CN4\", \"num\": \"5\", \"net\": \"UART_RX\", \"x\": 88.9, \"y\": 22.86, \"face\": \"top\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 33, \"designator\": 35, \"footprint\": 34, \"pad\": 6, \"mapping\": 40}}, \"partner\": \"CN4.2\"}], \"text\": \"接口变化 · R → S · 全板 · 接口不兼容\\nCN4.2 换脚  UART_RX [R.epcb2:37] → UART_TX [S.epcb2:37] · 互换脚 CN4.5\\nCN4.5 换脚  UART_TX [R.epcb2:40] → UART_RX [S.epcb2:40] · 互换脚 CN4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"raw\": \" changes\\n\\n\\n\"}\n",
+    "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"total\": 20, \"unassigned\": 0, \"accessible\": 18, \"hidden\": [\"CN2.4\", \"CN1.1\"], \"singles\": [], \"selected\": [\"3V3\", \"GND\", \"RESET\", \"UART_RX\", \"UART_TX\"], \"joins\": 13, \"naive\": 24, \"isolate\": 3, \"possible\": 10, \"totalNets\": 5, \"extra\": 2}, \"text\": \"检查范围 · R → S · 全板 · 接口不兼容\\n选中 5/5 网，可达 18 点。全板未分配 0 点，所选范围排除或不可达 2 点，不足两点的网络 0 个。\\n同网逐对 24 → 树检查 13，常规隔离 3/10 网对，补测 2，合计 18 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"raw\": \" coverage\\n\\n\\n\"}\n",
+    "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8": "{\"topic\": \"changes\", \"status\": \"blocked\", \"plan\": \"fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793\", \"board\": \"6a1043059a6de2de0e108f7119b4039458099cecf9a7cb69e01e41f8732bbcfc\", \"baseline\": {\"name\": \"D\", \"digest\": \"5a07b5d34d1c9442a81f212cf8a12f9f5f683f70ac77e3db71cbd553a2554826\", \"refs\": [], \"source\": \"D.epcb2\"}, \"evidence\": [{\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"X4.2\", \"old\": {\"key\": \"X4.2\", \"ref\": \"X4\", \"num\": \"2\", \"net\": \"BUS_H\", \"x\": 88.9, \"y\": 30.48, \"face\": \"bottom\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 41, \"designator\": 43, \"footprint\": 42, \"pad\": 3, \"mapping\": 45}}, \"new\": {\"key\": \"X4.2\", \"ref\": \"X4\", \"num\": \"2\", \"net\": \"BUS_L\", \"x\": 88.9, \"y\": 30.48, \"face\": \"bottom\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 41, \"designator\": 43, \"footprint\": 42, \"pad\": 3, \"mapping\": 45}}, \"partner\": \"X4.3\"}, {\"kind\": \"swap\", \"severity\": \"block\", \"key\": \"X4.3\", \"old\": {\"key\": \"X4.3\", \"ref\": \"X4\", \"num\": \"3\", \"net\": \"BUS_L\", \"x\": 91.186, \"y\": 30.48, \"face\": \"bottom\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 41, \"designator\": 43, \"footprint\": 42, \"pad\": 4, \"mapping\": 46}}, \"new\": {\"key\": \"X4.3\", \"ref\": \"X4\", \"num\": \"3\", \"net\": \"BUS_H\", \"x\": 91.186, \"y\": 30.48, \"face\": \"bottom\", \"diameter\": 1.2192, \"hole\": 0.0, \"evidence\": {\"component\": 41, \"designator\": 43, \"footprint\": 42, \"pad\": 4, \"mapping\": 46}}, \"partner\": \"X4.2\"}], \"text\": \"接口变化 · D → E · 全板 · 接口不兼容\\nX4.2 换脚  BUS_H [D.epcb2:45] → BUS_L [E.epcb2:45] · 互换脚 X4.3\\nX4.3 换脚  BUS_L [D.epcb2:46] → BUS_H [E.epcb2:46] · 互换脚 X4.2\\n提示  未识别折线板框，仅显示焊盘定位图\\nbottom · 计划 fbdf22518911 · 仅供复核，不能证明实板质量\", \"raw\": \" changes\\n\\n\\n\"}\n",
+    "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"08361bf1ac07ec13b6d0f0727bc41c9fa59feb6fc8243a6ea0fd3bbeaf2ceb5b\", \"board\": \"f8f0dcd11172189650e9df7f6fd18240eca6e159f1cd2d0ca1e1fb9375311705\", \"baseline\": {\"name\": \"R\", \"digest\": \"e0c65559133ea498e6063587f23fa6b958dd408952ed203e6c9ac67936be65af\", \"refs\": [], \"source\": \"R.epcb2\"}, \"evidence\": {\"CN4.2\": {\"current\": \"P013\", \"previous\": \"W001\", \"anchors\": [\"CN3.5\", \"CN3.2\"], \"nets\": [\"UART_TX\", \"UART_RX\"]}, \"CN4.5\": {\"current\": \"P010\", \"previous\": \"W002\", \"anchors\": [\"CN3.2\", \"CN3.5\"], \"nets\": [\"UART_RX\", \"UART_TX\"]}}, \"text\": \"双表笔步骤 · R → S · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 CN4.2，先碰 CN3.5 应通 (P013)，再碰 CN3.2 应断 (W001)\\n固定 CN4.5，先碰 CN3.2 应通 (P010)，再碰 CN3.5 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\ntop · 计划 08361bf1ac07 · 仅供复核，不能证明实板质量\", \"raw\": \" probes\\n\\n\\n\"}\n",
+    "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"8b352ac39fe8784e952c9336d4662c8112e6065052da389b08076ba0207dd2be\", \"board\": \"b55cb97ab58bb5ed2f9441d79583c3100ee92a32544a1e9c987428ebc245d1d3\", \"baseline\": {\"name\": \"LineCheck-A\", \"digest\": \"d933fbf40c79dfc2b51c4d7c1057c385840e3cd8497c9f0cb1765238241801d2\", \"refs\": [], \"source\": \"PCB1.epcb2\"}, \"evidence\": {\"J5.3\": {\"current\": \"P012\", \"previous\": \"W001\", \"anchors\": [\"J4.4\", \"J4.3\"], \"nets\": [\"SCL\", \"SDA\"]}, \"J5.4\": {\"current\": \"P016\", \"previous\": \"W002\", \"anchors\": [\"J4.3\", \"J4.4\"], \"nets\": [\"SDA\", \"SCL\"]}}, \"text\": \"双表笔步骤 · LineCheck-A → LineCheck-B · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 J5.3，先碰 J4.4 应通 (P012)，再碰 J4.3 应断 (W001)\\n固定 J5.4，先碰 J4.3 应通 (P016)，再碰 J4.4 应断 (W002)\\ntop · 计划 8b352ac39fe8 · 仅供复核，不能证明实板质量\", \"raw\": \" probes\\n\\n\\n\"}\n",
+    "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a": "{\"topic\": \"coverage\", \"status\": \"blocked\", \"plan\": \"fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793\", \"board\": \"6a1043059a6de2de0e108f7119b4039458099cecf9a7cb69e01e41f8732bbcfc\", \"baseline\": {\"name\": \"D\", \"digest\": \"5a07b5d34d1c9442a81f212cf8a12f9f5f683f70ac77e3db71cbd553a2554826\", \"refs\": [], \"source\": \"D.epcb2\"}, \"evidence\": {\"total\": 28, \"unassigned\": 1, \"accessible\": 21, \"hidden\": [\"X2.5\", \"X1.7\", \"X1.6\", \"X2.6\", \"X3.6\", \"X4.6\"], \"singles\": [\"WAKE\"], \"selected\": [\"AUX\", \"BUS_H\", \"BUS_L\", \"ENABLE\", \"GND\", \"WAKE\"], \"joins\": 16, \"naive\": 40, \"isolate\": 4, \"possible\": 15, \"totalNets\": 6, \"extra\": 2}, \"text\": \"检查范围 · D → E · 全板 · 接口不兼容\\n选中 6/6 网，可达 21 点。全板未分配 1 点，所选范围排除或不可达 6 点，不足两点的网络 1 个。\\n同网逐对 40 → 树检查 16，常规隔离 4/15 网对，补测 2，合计 22 步。计划次数不代表完成量。\\n提示  未识别折线板框，仅显示焊盘定位图\\nbottom · 计划 fbdf22518911 · 仅供复核，不能证明实板质量\", \"raw\": \" coverage\\n\\n\\n\"}\n",
+    "67bb8ef974565ff5e828a81f72d96b863e39fcb1f6429918022dcb51b448add8": "{\"topic\": \"probes\", \"status\": \"blocked\", \"plan\": \"fbdf225189116d85a0ba0f1cf4cf1eda70b4ec8ffb60c2e2dde19112a3d5e793\", \"board\": \"6a1043059a6de2de0e108f7119b4039458099cecf9a7cb69e01e41f8732bbcfc\", \"baseline\": {\"name\": \"D\", \"digest\": \"5a07b5d34d1c9442a81f212cf8a12f9f5f683f70ac77e3db71cbd553a2554826\", \"refs\": [], \"source\": \"D.epcb2\"}, \"evidence\": {\"X4.2\": {\"current\": \"P007\", \"previous\": \"W001\", \"anchors\": [\"X3.3\", \"X3.2\"], \"nets\": [\"BUS_L\", \"BUS_H\"]}, \"X4.3\": {\"current\": \"P004\", \"previous\": \"W002\", \"anchors\": [\"X3.2\", \"X3.3\"], \"nets\": [\"BUS_H\", \"BUS_L\"]}}, \"text\": \"双表笔步骤 · D → E · 全板 · 接口不兼容\\n仅限断电、未装元件、无外接线的独立裸板。以下为设计预期。\\n固定 X4.2，先碰 X3.3 应通 (P007)，再碰 X3.2 应断 (W001)\\n固定 X4.3，先碰 X3.2 应通 (P004)，再碰 X3.3 应断 (W002)\\n提示  未识别折线板框，仅显示焊盘定位图\\nbottom · 计划 fbdf22518911 · 仅供复核，不能证明实板质量\", \"raw\": \" probes\\n\\n\\n\"}\n"
+  },
+  "runs": [
+    {
+      "id": 1,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 723.105
+    },
+    {
+      "id": 2,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1006.643
+    },
+    {
+      "id": 3,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 751.393
+    },
+    {
+      "id": 4,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 771.303
+    },
+    {
+      "id": 5,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 781.176
+    },
+    {
+      "id": 6,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1026.534
+    },
+    {
+      "id": 7,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 992.436
+    },
+    {
+      "id": 8,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 970.235
+    },
+    {
+      "id": 9,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 829.095
+    },
+    {
+      "id": 10,
+      "exit": 0,
+      "sha256": "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 783.262
+    },
+    {
+      "id": 11,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 802.309
+    },
+    {
+      "id": 12,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 820.047
+    },
+    {
+      "id": 13,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 773.396
+    },
+    {
+      "id": 14,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 800.546
+    },
+    {
+      "id": 15,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1026.924
+    },
+    {
+      "id": 16,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 815.745
+    },
+    {
+      "id": 17,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 780.998
+    },
+    {
+      "id": 18,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 750.642
+    },
+    {
+      "id": 19,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 979.775
+    },
+    {
+      "id": 20,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1052.738
+    },
+    {
+      "id": 21,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 796.977
+    },
+    {
+      "id": 22,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1064.585
+    },
+    {
+      "id": 23,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1020.328
+    },
+    {
+      "id": 24,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1627.009
+    },
+    {
+      "id": 25,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 977.6
+    },
+    {
+      "id": 26,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1045.586
+    },
+    {
+      "id": 27,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 870.513
+    },
+    {
+      "id": 28,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1469.589
+    },
+    {
+      "id": 29,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 955.346
+    },
+    {
+      "id": 30,
+      "exit": 0,
+      "sha256": "67bb8ef974565ff5e828a81f72d96b863e39fcb1f6429918022dcb51b448add8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1068.257
+    },
+    {
+      "id": 31,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1432.477
+    },
+    {
+      "id": 32,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1031.071
+    },
+    {
+      "id": 33,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 802.018
+    },
+    {
+      "id": 34,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1112.522
+    },
+    {
+      "id": 35,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1058.034
+    },
+    {
+      "id": 36,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1083.221
+    },
+    {
+      "id": 37,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1158.801
+    },
+    {
+      "id": 38,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1084.363
+    },
+    {
+      "id": 39,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 797.933
+    },
+    {
+      "id": 40,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 843.548
+    },
+    {
+      "id": 41,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1080.175
+    },
+    {
+      "id": 42,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1284.589
+    },
+    {
+      "id": 43,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1084.139
+    },
+    {
+      "id": 44,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 796.686
+    },
+    {
+      "id": 45,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1016.808
+    },
+    {
+      "id": 46,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 827.141
+    },
+    {
+      "id": 47,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 850.908
+    },
+    {
+      "id": 48,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 853.704
+    },
+    {
+      "id": 49,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 989.086
+    },
+    {
+      "id": 50,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1002.571
+    },
+    {
+      "id": 51,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 956.225
+    },
+    {
+      "id": 52,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1608.663
+    },
+    {
+      "id": 53,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1251.26
+    },
+    {
+      "id": 54,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1140.437
+    },
+    {
+      "id": 55,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 987.853
+    },
+    {
+      "id": 56,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1102.499
+    },
+    {
+      "id": 57,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1532.652
+    },
+    {
+      "id": 58,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 981.176
+    },
+    {
+      "id": 59,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 760.937
+    },
+    {
+      "id": 60,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1007.252
+    },
+    {
+      "id": 61,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 798.448
+    },
+    {
+      "id": 62,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1165.169
+    },
+    {
+      "id": 63,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1003.594
+    },
+    {
+      "id": 64,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 810.124
+    },
+    {
+      "id": 65,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 775.853
+    },
+    {
+      "id": 66,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1145.728
+    },
+    {
+      "id": 67,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 947.305
+    },
+    {
+      "id": 68,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 872.439
+    },
+    {
+      "id": 69,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 829.023
+    },
+    {
+      "id": 70,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 944.111
+    },
+    {
+      "id": 71,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 868.73
+    },
+    {
+      "id": 72,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1033.627
+    },
+    {
+      "id": 73,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1085.502
+    },
+    {
+      "id": 74,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1053.089
+    },
+    {
+      "id": 75,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 783.474
+    },
+    {
+      "id": 76,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1066.896
+    },
+    {
+      "id": 77,
+      "exit": 0,
+      "sha256": "67bb8ef974565ff5e828a81f72d96b863e39fcb1f6429918022dcb51b448add8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 995.718
+    },
+    {
+      "id": 78,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 938.265
+    },
+    {
+      "id": 79,
+      "exit": 0,
+      "sha256": "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 953.72
+    },
+    {
+      "id": 80,
+      "exit": 0,
+      "sha256": "0438c6acc21d3976ecb1cab7f2b2ed4296e3d859fab7ced321efd26c5d5b01f0",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 987.687
+    },
+    {
+      "id": 81,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 810.492
+    },
+    {
+      "id": 82,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 986.568
+    },
+    {
+      "id": 83,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 822.063
+    },
+    {
+      "id": 84,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 989.695
+    },
+    {
+      "id": 85,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1010.707
+    },
+    {
+      "id": 86,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1059.065
+    },
+    {
+      "id": 87,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1059.894
+    },
+    {
+      "id": 88,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 859.399
+    },
+    {
+      "id": 89,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 775.917
+    },
+    {
+      "id": 90,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 984.455
+    },
+    {
+      "id": 91,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1085.725
+    },
+    {
+      "id": 92,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1009.669
+    },
+    {
+      "id": 93,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 934.961
+    },
+    {
+      "id": 94,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1063.944
+    },
+    {
+      "id": 95,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1303.373
+    },
+    {
+      "id": 96,
+      "exit": 0,
+      "sha256": "67bb8ef974565ff5e828a81f72d96b863e39fcb1f6429918022dcb51b448add8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 805.216
+    },
+    {
+      "id": 97,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1027.593
+    },
+    {
+      "id": 98,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 894.985
+    },
+    {
+      "id": 99,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1101.955
+    },
+    {
+      "id": 100,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 824.045
+    },
+    {
+      "id": 101,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1010.036
+    },
+    {
+      "id": 102,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 734.865
+    },
+    {
+      "id": 103,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 738.365
+    },
+    {
+      "id": 104,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 747.775
+    },
+    {
+      "id": 105,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 761.98
+    },
+    {
+      "id": 106,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 723.898
+    },
+    {
+      "id": 107,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 958.536
+    },
+    {
+      "id": 108,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1020.182
+    },
+    {
+      "id": 109,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 743.039
+    },
+    {
+      "id": 110,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 793.496
+    },
+    {
+      "id": 111,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 975.138
+    },
+    {
+      "id": 112,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 981.529
+    },
+    {
+      "id": 113,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 747.902
+    },
+    {
+      "id": 114,
+      "exit": 0,
+      "sha256": "38459663b96ce1ae5a4f59ac9ca8abfd044f2c90ba0a33690556805fb4303ed8",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 772.491
+    },
+    {
+      "id": 115,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 801.152
+    },
+    {
+      "id": 116,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1102.654
+    },
+    {
+      "id": 117,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 804.965
+    },
+    {
+      "id": 118,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1090.561
+    },
+    {
+      "id": 119,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 868.667
+    },
+    {
+      "id": 120,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 965.509
+    },
+    {
+      "id": 121,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 774.086
+    },
+    {
+      "id": 122,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 774.499
+    },
+    {
+      "id": 123,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 776.08
+    },
+    {
+      "id": 124,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 973.958
+    },
+    {
+      "id": 125,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1046.588
+    },
+    {
+      "id": 126,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 919.997
+    },
+    {
+      "id": 127,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 969.311
+    },
+    {
+      "id": 128,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 945.071
+    },
+    {
+      "id": 129,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 739.948
+    },
+    {
+      "id": 130,
+      "exit": 0,
+      "sha256": "19c3e43186947223acb4e0f49291fe16e271a31e932fac3287e58f058d121054",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 964.076
+    },
+    {
+      "id": 131,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 951.948
+    },
+    {
+      "id": 132,
+      "exit": 0,
+      "sha256": "ca4e1a612fae48c9e5ede1c46562ad45ec1497d06dcb102690b5dd5f78a2ba2b",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 741.068
+    },
+    {
+      "id": 133,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 922.959
+    },
+    {
+      "id": 134,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1230.293
+    },
+    {
+      "id": 135,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1107.201
+    },
+    {
+      "id": 136,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 769.76
+    },
+    {
+      "id": 137,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 808.217
+    },
+    {
+      "id": 138,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 829.421
+    },
+    {
+      "id": 139,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 745.109
+    },
+    {
+      "id": 140,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 985.198
+    },
+    {
+      "id": 141,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1009.972
+    },
+    {
+      "id": 142,
+      "exit": 0,
+      "sha256": "8d70d44f6f7ea114f7853a641c3de01f78b6a68a81655ec63e6a84ddd59989ea",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 1002.718
+    },
+    {
+      "id": 143,
+      "exit": 0,
+      "sha256": "b4f5b9245ff0f0ce55e7bb9f34605d9b8f8ded35cf55b696ffa79b1b5efcf4d9",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 763.37
+    },
+    {
+      "id": 144,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 1043.955
+    },
+    {
+      "id": 145,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 913.133
+    },
+    {
+      "id": 146,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 743.566
+    },
+    {
+      "id": 147,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 789.844
+    },
+    {
+      "id": 148,
+      "exit": 2,
+      "sha256": "291ed2010a2cd3ce40afd5c15d972f1160626e1a348983a9ff6c591a5ffe9949",
+      "error": null,
+      "stderr": "输入或输出错误 · 问题不在可查询范围内，请改用 --topic changes / probes / log / coverage\n",
+      "elapsed_ms": 786.432
+    },
+    {
+      "id": 149,
+      "exit": 0,
+      "sha256": "351394536c4ce8b1c2eda7ede54f9e4071eced9fb80e10d54a79f61a243f8d7a",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 787.604
+    },
+    {
+      "id": 150,
+      "exit": 0,
+      "sha256": "7f8ed6af85aacb8869bf4bbeecf337d1024f18cc904bac9c8c9e4406d2014454",
+      "error": null,
+      "stderr": "",
+      "elapsed_ms": 855.991
+    }
+  ]
+}
