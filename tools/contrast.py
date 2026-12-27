@@ -86,8 +86,8 @@ def paths():
         f"{stage}/{mode}/{key}.json" for mode in MODES for key in names(stage, mode)]]]
 
 
-def capture(source, stage, mode, name, runner, model, out, spec, cases, resume=None):
-    bundle, boards, requests = base.settings(spec, cases, stage)
+def capture(source, stage, mode, name, runner, model, out, spec, cases, resume=None, *, scenes=BOARDS):
+    bundle, boards, requests = base.settings(spec, cases, stage, scenes=scenes)
     if (stage not in STAGES or mode not in MODES or
             trial.sources(source,mode) != bundle[mode]["inputs"]):
         raise ValueError("Supply the exact checkout listed in the experiment manifest")
@@ -103,8 +103,8 @@ def capture(source, stage, mode, name, runner, model, out, spec, cases, resume=N
         raise ValueError("Unsupported run")
 
 
-def prepare(stage, spec, cases, goals, world, refs):
-    bundle, boards, requests = base.settings(spec, cases, stage)
+def prepare(stage, spec, cases, goals, world, refs, *, scenes=BOARDS):
+    bundle, boards, requests = base.settings(spec, cases, stage, scenes=scenes)
     if stage == "known":
         cases = known()
         goals = [dict(items=[],need="",fact="") for _ in cases]
@@ -167,10 +167,14 @@ def check(folder=DATA):
     world = fixtures()
     if load(DATA/"facts.json") != ground_truth(cases,goals,world):
         raise ValueError("Changed independent evidence")
+    return replay(folder, spec, cases, goals, world)
+
+
+def replay(folder, spec, cases, goals, world, *, scenes=BOARDS):
     results, environments = {}, set()
     for stage in STAGES:
         refs = load(folder/stage/"references.json")
-        context = prepare(stage,spec,cases,goals,world,refs)
+        context = prepare(stage,spec,cases,goals,world,refs,scenes=scenes)
         for mode in MODES:
             for name in names(stage,mode):
                 doc = load(folder/stage/mode/(name+".json"))
@@ -181,8 +185,9 @@ def check(folder=DATA):
     return cases, goals, results
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def main(*, description=__doc__, dataset=DATA, load_manifest=manifest,
+         capture_group=capture, verify_groups=check):
+    p = argparse.ArgumentParser(description=description)
     actions = p.add_subparsers(dest="action",required=True)
     start = actions.add_parser("run")
     start.add_argument("--source",type=Path,required=True)
@@ -200,15 +205,15 @@ def main():
         if args.out.suffix != ".json" or (ROOT/"docs/evidence").resolve() in args.out.resolve().parents:
             p.error("Use a new JSON file outside the archive")
         args.out.parent.mkdir(exist_ok=True,parents=True)
-        spec,cases,_ = manifest()
-        capture(args.source.resolve(),args.stage,args.mode,args.name,args.runner,args.model,
-                args.out,spec,cases,args.resume_sha256)
+        spec,cases,_ = load_manifest()
+        capture_group(args.source.resolve(),args.stage,args.mode,args.name,args.runner,args.model,
+                      args.out,spec,cases,args.resume_sha256)
         return
-    cases,goals,results = check()
-    pairs = load(DATA/"pairs.json")
+    cases,goals,results = verify_groups()
+    pairs = load(dataset/"pairs.json")
     for (stage,mode,name),result in results.items():
         flags = complete(result)
-        extra = "" if stage == "known" else f"both {sum(paired(result,pairs))}/120"
+        extra = "" if stage == "known" else f"both {sum(paired(result,pairs))}/{len(pairs)}"
         print(stage,mode,name,f"{sum(flags)}/{len(flags)}",extra,"errors",sum(bool(x.error) for x in result[0]))
         if args.misses:
             for i,(ok,row) in enumerate(zip(flags,known() if stage=="known" else cases),1):

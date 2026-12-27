@@ -54,16 +54,18 @@ def ribbon():
                          options=ribbon_fixture.OPTIONS,scope=scope)
 
 
-def fixtures():
+def fixtures(*, extra=None, boards=BOARDS):
     original,extended=common.fixtures()
     original["ribbon"]=ribbon()
+    if extra:
+        original.update(extra)
     # The first 30 familiar examples share the positive B-versus-A plan with the
     # conflict example, but use a separate, two-reading simulated worksheet.
     waiting=[f"P{i:03d}" for i in range(1,23) if i!=12]+["W002"]
     progress=dict(total=24,tested=2,matched=0,skipped=[],blank=waiting)
     original["forward"]=field.context("forward",argv=suite.KNOWN["forward"],
         expected=(field.model_check.valid,progress),options={},scope=field.expected_scope("conflict"))
-    for scene,args in {**BOARDS,**suite.KNOWN}.items():
+    for scene,args in {**boards,**suite.KNOWN}.items():
         _,report,pins,_,_,_=original[scene]
         omitted={args[i+1] for i,x in enumerate(args) if x=="--skip"}
         report["excluded"]=sorted(omitted)

@@ -54,9 +54,9 @@ def seen_questions():
     return seen
 
 
-def validate(cases,goals,*,each=5,excluded=()):
+def validate(cases,goals,*,each=5,excluded=(),boards=BOARDS):
     """Freeze quotas, required fields and identifiers before any answers are captured."""
-    quota={(s,l,t):each for s in BOARDS for l in ("zh","en") for t in run.LABELS}
+    quota={(s,l,t):each for s in boards for l in ("zh","en") for t in run.LABELS}
     forms={verify.normalized(intent.validate(q)) for _,_,q,_ in cases}
     shapes={shape(q) for _,_,q,_ in cases}
     seen=seen_questions().union(excluded)
@@ -94,7 +94,7 @@ def validate(cases,goals,*,each=5,excluded=()):
             counts[kind]+=1
     lower=dict(marked=110,changes=20,probes=28,log=22,coverage=16,joint=8,access=8,powered=6,
                assembled=6,facts=32,visits=4,pair=4,design=4,consistency=4,progress=4)
-    lower.update({s:20 for s in BOARDS})
+    lower.update({s:20 for s in boards})
     if any(counts[k]<n for k,n in lower.items()):
         raise ValueError("Too few annotations "+str(counts))
     return counts
@@ -120,10 +120,10 @@ def names(stage,mode):
     return [*group, *(["index"] if mode==trial.FULL else [])]
 
 
-def settings(spec,cases,stage):
+def settings(spec,cases,stage,*,scenes=BOARDS):
     use_known=stage=="known"
     source=spec["previous" if stage=="previous" else "current"]
-    boards=KNOWN if use_known else BOARDS
+    boards=KNOWN if use_known else scenes
     selected=known() if use_known else cases
     requests=[(scene,q) for scene,_,q,_ in selected]
     return {mode:source for mode in MODES} | {"questions":spec["known" if use_known else "questions"]},boards,requests
