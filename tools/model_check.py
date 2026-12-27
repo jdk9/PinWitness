@@ -28,7 +28,9 @@ FILES = ["tools/models.json", "tools/model_check.py", LOG,
          *[f"{rev}/pcb/PCB1.epcb2" for rev in (A, B)],
          *[f"{rev}/LineCheck-{rev[-1]}.eprj3" for rev in (A, B)],
          *["pinwitness/" + f for f in ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py",
-                                       "lookup.py", "intent.py", "terms.tsv", "phrases.tsv", "intent.json")]]
+                                       "lookup.py", "intent.py", "terms.tsv", "phrases.tsv", "intent.json",
+                                       "bench.py", "placement.py", "pin_groups.py", "signal_groups.py",
+                                       "check_selection.py", "pad_names.py")]]
 
 
 def sha(path):

@@ -52,6 +52,7 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
                 old=baseline["name"] if baseline else None, partial=bool(baseline and baseline.get("refs")),
                 plan=plan["id"], face=plan["face"],
                 notes=report["notes"], cards=cards, start=start,
+                supplemental=[s["id"] for s in plan["steps"] if s.get("supplemental")],
                 status=verdict[report["status"]], topics={t:v["evidence"] for t,v in views.items()},
                 texts={t:v["text"] for t,v in views.items()},
                 allPads=list(report["pads"]), facts={p["key"]:p for p in facts},
@@ -61,11 +62,21 @@ def snapshot(report, baseline, readings, results, names, verdict, *, name="local
 
 
 def data(boards, names, *, public=False):
+    from . import pad_names
+    from . import pin_groups
+    from . import check_selection
+    from . import signal_groups
     return dict(public=public, selector=selector(), scenes={x["name"]:x for x in boards},
                 label=dict(query.TOPICS, other="范围外", step="步骤查询", pin="焊盘查询"),
                 status=lookup.STATUS, kinds=names, access=lookup.ACCESS,
+                directionCandidate=lookup.DIRECTION_CANDIDATE, directionLimit=lookup.DIRECTION_LIMIT,
+                logLists=query.LOG_LISTS, logLabels=query.LOG_LABELS,
+                logScope=query.LOG_SCOPE, localRecord=query.LOCAL_RECORD,
                 forms=lookup.FORMS, signalForms=lookup.SIGNAL_FORMS, relations=lookup.RELATIONS,
+                signalGroups=signal_groups.grammar(), signalLabel=lookup._LABEL,
                 spoken=lookup.SPOKEN, rewrites=lookup.SPOKEN_REWRITES,
+                pinGroups=pin_groups.GRAMMAR,
+                padNames=pad_names.GRAMMAR,
                 numbers=lookup.NUMBERS, dismiss=lookup.DISMISS, omit=lookup.OMIT_ID,
                 netPair=lookup.NET_PAIR, priorWords=lookup.PRIOR, currentWords=lookup.PRESENT,
                 revision=lookup.REVISION, revArticle=lookup.REV_ARTICLE, pinRole=lookup.PIN_ROLE,
@@ -74,7 +85,7 @@ def data(boards, names, *, public=False):
                 padClaim=lookup.PAD.pattern+lookup.PIN_NOTE,
                 pad=lookup.PAD.pattern, padList=lookup.PAD_LIST,
                 stepBefore=lookup.STEP_BEFORE, stepAfter=lookup.STEP_AFTER,
-                stepNote=lookup.STEP_NOTE,
+                stepNote=lookup.STEP_NOTE, checkSelection=check_selection.PATTERNS,
                 designValue=lookup.DESIGN_VALUE, noDirect=lookup.NO_DIRECT,
                 designLimit=lookup.DESIGN_LIMIT,
                 value=lookup.VALUE, limit=lookup.LIMIT)

@@ -43,7 +43,7 @@ for _i in range(11, 100):
     _digits = "零一二三四五六七八九"
     _tens, _ones = divmod(_i,10)
     NUMBERS[(_digits[_tens] if _tens>1 else "")+"十"+(_digits[_ones] if _ones else "")] = str(_i)
-_REF = r"(?<![a-z0-9_])([a-z]+[0-9]+)(?![0-9])"
+_REF = r"(?<![a-z0-9_.])([a-z]+[0-9]+)(?![0-9])"
 _NUMBER = (r"([0-9]+|[二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九零]|"
            r"zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
            r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty)")
@@ -154,7 +154,7 @@ STEP_NOTE = r"(" + intent.CODE + r") *\( *([^()]{1,120})\)"
 # The browser imports this grammar as data. Rewrites are purely syntactic:
 # no signal, connector, ordinal range or step is invented by a substitution.
 _FLAGS = re.I | re.ASCII
-_R = r"(?<![a-z0-9_])[a-z]+[0-9]+(?![a-z0-9_]|\.[a-z0-9])"
+_R = r"(?<![a-z0-9_.])[a-z]+[0-9]+(?![a-z0-9_]|\.[a-z0-9])"
 _ENG = _EN_PIN + r"s? *#? *"
 _ONE = (r"(?:(" + _ORD + r") +" + _EN_PIN + r"(?![a-z])|" + _ENG + r"(" + _N +
         r")(?![a-z0-9_])|第? *(" + _N + r") *" + _ZH_PIN + r")")
@@ -187,7 +187,6 @@ SPOKEN_REWRITES = (
     (r"(?<![a-z0-9_])(" + _EN_PIN + r"s?)(?=[0-9])", "$1 "),
     (r"(?<![a-z0-9_])(" + _EN_PIN + r"s?) +# *([0-9]+)", "$1 $2"),
     (r"([0-9]+) +(and|or|versus|vs\.?|against|to) +# *([0-9]+)", "$1 $2 $3"),
-    (r"((?:" + _ENG + _N + r"|" + _ORD + r" +" + _EN_PIN + r") +(?:on|at|of)) +both +", "$1 "),
     (_REF + r" *(?:端|那边|这边|上)(?:的)? *(?:这个|那个|这根|那根|我说的是|指的是|标的是|标为) *", "$1 的 "),
     (_REF + r" *上(?:的)? *(?=第? *" + _N + r" *(?:[、,和] *第? *" + _N + r" *)?" + _ZH_PIN + r")", "$1 "),
     (r"(?:从 *|按 *|from +)([a-z]) *(?:到|至|→| +to +) *([a-z])(?![a-z0-9_])", "$1 版和 $2 版"),
@@ -340,10 +339,65 @@ def _peer(words):
             return (m[1] or m[2]).lower()
 
 
+class DirectionRequest(BoardError):
+    """A protocol role alone does not identify a net, a physical pin or a step."""
+
+
+DIRECTION_CANDIDATE = r"^([a-z0-9_+./-]*[_+./-]|)(rx|tx)(d?[0-9]*)$"
+DIRECTION_LIMIT = ("以下仅列两条候选网名对应的图纸脚位，按脚号对照两版。"
+                   "网名不能证明实物收发方向，不据此分配表笔或判定读数。")
+
+
+def paired_labels(question, pool, prior, current):
+    """List one complete pair as design evidence. Never bind a single role.
+
+    This is only available in the two-drawing view when the requested
+    connector, starting revision and two complementary labels are unique.
+    A second port or even a duplicate pad makes the choice ambiguous.
+    """
+    from . import signal_groups
+    words = references(question)
+    group = re.search(signal_groups.DIRECTION,words,_FLAGS)
+    if (not prior or not group or re.search(intent.CODE,words,_FLAGS)
+            or re.search(PAD,words) or len(re.findall(signal_groups.DIRECTION,words,_FLAGS))!=1):
+        return []
+    refs = {r.lower() for r in re.findall(_R,words,_FLAGS)}
+    if len(refs)!=1:
+        return []
+    markers = signal_groups._markers(words,prior,current,(PRIOR,PRESENT,REVISION,REV_ARTICLE))
+    # The reference frame must be explicit. A second drawing is allowed
+    # after the group only as a lookup of the same contacts.
+    if not markers:
+        return []
+    if len({side for _,_,side in markers})>1:
+        if (markers[0][0] >= group.start() or not signal_groups.TRACE.search(words)
+                or any(side!=markers[0][2] and i<group.end() for i,_,side in markers)):
+            return []
+    table = prior["pins"] if markers[0][2] else pool
+    contacts = [(key,pad["net"] or "") for key,pad in table.items()
+                if key.split(".")[0].lower() in refs]
+    matches = [(key,re.fullmatch(DIRECTION_CANDIDATE,name,_FLAGS)) for key,name in contacts
+               if re.match(SPOKEN["directionNet"],name,_FLAGS)]
+    if len(matches)!=2 or not all(m for _,m in matches):
+        return []
+    if (len({key.split(".")[0] for key,m in matches})!=1
+            or {m[2].lower() for _,m in matches}!={"rx","tx"}
+            or len({(m[1].lower(),m[3].lower()) for _,m in matches})!=1):
+        return []
+    return sorted(key for key,_ in matches)
+
+
 def _direction_hint(words, pool, old):
     """A label is never proof of signal direction. Only list literal local
     names, without mapping them to pins, steps, protocol roles or readings."""
+    from .signal_groups import DIRECTION, LOCATE, TOKEN
     direction = re.search(SPOKEN["direction"], words, _FLAGS)
+    if not direction and LOCATE.search(words):
+        direction = re.search(DIRECTION, words, _FLAGS)
+        if direction:
+            labels = {(p["net"] or "").lower() for p in pool.values()}
+            if len({t[0].lower() for t in TOKEN.finditer(words)} & labels)>=2:
+                return  # An explicit pair of net names needs no inferred direction.
     if not direction:
         return
     refs = {r.lower() for r in re.findall(_R,words,_FLAGS) if not STEP_WORD.fullmatch(r)}
@@ -362,7 +416,7 @@ def _direction_hint(words, pool, old):
                         and re.match(SPOKEN["directionNet"],p["net"] or "",_FLAGS)})
         if names:
             message += f"当前图纸中 {ref} 的相关网名有 " + "、".join(names[:4]) + ("等。" if len(names)>4 else "。")
-    raise BoardError(message + "请注明版本、插座位号和完整网名或脚号。")
+    raise DirectionRequest(message + "请注明版本、插座位号和完整网名或脚号。")
 
 
 def _peers(words, pool, prior, current, hits, mates):
@@ -434,6 +488,13 @@ def signals(words, pool, *, prior=None, current=None, numbered=()):
             raise BoardError(f"{ref} 不能按{revision}网名 {net} 确定唯一焊盘，请改用明确脚号")
         return matches[0]
 
+    if not numbered:
+        from .signal_groups import resolve_group
+        group = resolve_group(words, pool, prior, current, resolve=resolve,
+                              patterns=(PRIOR,PRESENT,REVISION,REV_ARTICLE), step=STEP_WORD)
+        if group is not None:
+            yield from group
+            return
     named = []
     for m in re.finditer(SPOKEN["there"],words,_FLAGS):
         owners = {r.lower() for r in re.findall(_R,words[:m.start()],_FLAGS) if not STEP_WORD.fullmatch(r)}
@@ -479,6 +540,11 @@ def signals(words, pool, *, prior=None, current=None, numbered=()):
             refs = [r for r in refs if not STEP_WORD.fullmatch(r) or
                     any(k.split(".")[0].lower()==r.lower() for k in pool)]
             nets = [n for n in groups[3:] if n]
+            if (len(nets)==1 and STEP_WORD.fullmatch(nets[0]) and not re.search(
+                    r"@|网名|信号|网络|" + _LABEL, m[0], _FLAGS)
+                    and not any((p["net"] or "").lower()==nets[0].lower()
+                                for table in (pool,(prior or {}).get("pins",{})) for p in table.values())):
+                continue  # A step alongside its connector is validated against the plan.
             if len(refs)>1 and len(nets)>1:
                 raise BoardError("多个位号和网名不能唯一配对，请逐个写出位号和脚号")
             if len(nets)>1 and len({n.lower() for n in nets})==1:
@@ -546,19 +612,41 @@ def references(text):
     return spoken(re.sub(CONNECTOR, r"\1", words, flags=_FLAGS))
 
 
-def steps_in(text, pool, pads):
+def steps_in(text, pool, pads, *, limit=None, original=None, prior=None):
+    from . import check_selection
     refs = {key.split(".", 1)[0].upper() for key in pool}
+    nets = {(table.get(p, {}).get("net") or "").upper() for p in pads
+            for table in (pool, (prior or {}).get("pins", {})) if isinstance(table, dict)}
     matches = []
     for match in STEP_WORD.finditer(text):
         token = match[0].upper()
+        if token in nets:
+            prefix = text[:match.start()]
+            if check_selection.matches("netName", prefix):
+                continue
+            if not check_selection.matches("explicit", prefix):
+                raise BoardError(f"{token} 也是该焊盘的网名，请明确写出步骤或使用位号@网名")
         # P1 and W1 can also be component reference designators. A pin expression
         # wins if present, otherwise ask for an unambiguous explicit step.
         if token in refs:
             if any(p.split(".", 1)[0].upper() == token for p in pads):
                 continue
             raise BoardError(f"{token} 也是元件位号。请用 --step 指定步骤，或写出完整焊盘号")
-        matches.append(step_id(token))
-    return list(dict.fromkeys(matches))
+        matches.append((match, step_id(token)))
+    # Without a plan use the planner's ceilings: one tree edge and at
+    # most two witness edges per pad, plus at most 20,000 isolation rows.
+    bound = limit if limit is not None else 3 * len(pool) + 20000
+    ids = check_selection.expand_ranges(text, matches, bound)
+    # references() drops exclusions and corrections. A range must not put
+    # an explicitly discarded row back into the result.
+    explicit = {ident for _, ident in matches}
+    if original and len(ids) > len(explicit):
+        raw = unicodedata.normalize("NFKC", original)
+        for item in STEP_WORD.finditer(raw):
+            code = step_id(item[0])
+            if code in ids and (code not in explicit or check_selection.matches("omit", raw[:item.start()])):
+                raise BoardError("步骤范围内还有被撤回或排除的编号，请逐项列出需要核对的步骤")
+    return ids
 
 
 def canonical(key, pool):
@@ -575,9 +663,13 @@ def canonical(key, pool):
 
 def pin_expression(text, pool, board=None):
     """A standalone contact expression is a direct lookup. Never discard extra words."""
+    from . import pad_names
     raw = unicodedata.normalize("NFKC", text).replace("’", "'")
     if re.fullmatch(PAD_LIST,raw,_FLAGS):
         return list(dict.fromkeys(canonical(key,pool) for key in PAD.findall(raw)))
+    named = pad_names.expand(raw, pool, board, direct=True)
+    if named != raw:
+        return named.split("/")
     raw = spoken(raw)
     if PAD.fullmatch(raw):
         return [canonical(raw, pool)]
@@ -630,14 +722,17 @@ def _check_notes(words, pool, prior, current):
                     raise BoardError("括注的网名与焊盘不符，请核对版本和脚号")
 
 
-def _spoken_hits(words, pool, numbered):
-    """Resolve only one shared slot, one scoped list or one complete connector.
+def _spoken_hits(words, pool, numbered, bound=()):
+    """Resolve scoped lists, ranges or a complete connector.
 
     A through-range is a claim about every intermediate designator. Never
     silently shorten a range or turn the order of input records into pin order.
     """
+    from . import pin_groups
+
     def find(key):
-        return re.search(SPOKEN[key], words, _FLAGS)
+        return next((m for m in re.finditer(SPOKEN[key], words, _FLAGS)
+                     if key != "number" or not pin_groups.is_pronoun(words, m)), None)
 
     def owners(text):
         return list(dict.fromkeys(r.lower() for r in re.findall(_R, text, _FLAGS)
@@ -647,38 +742,28 @@ def _spoken_hits(words, pool, numbered):
     def numbers(groups):
         return [_number(n) for n in groups if n]
 
+    def position(n):
+        value = _number(n)
+        if not re.fullmatch(r"[0-9]{1,15}", value):
+            raise BoardError("指定编号超出焊盘范围")
+        return int(value)
+
     for m in re.finditer(SPOKEN["doubleOwner"], words, _FLAGS):
         if m[1].lower()!=m.groups()[-1].lower():
             raise BoardError("同一脚号前后标注的位号不一致，请指定完整焊盘号")
-    # Two independently numbered operands take precedence over the shorter
-    # prefix "pin n on A and B" in "pin n on A and B pin m".
-    separate = len({k.lower() for _,k in numbered})>1
-    assigned = {k.split(".")[0].lower() for _,k in numbered}
-    shared = False
-    for name in ("shared", "sharedAfter"):
-        for m in re.finditer(SPOKEN[name], words, _FLAGS):
-            fields = list(m.groups())
-            refs = owners(fields.pop(0 if name=="shared" else -1))
-            if len(refs) < 2:
-                continue
-            if separate and set(refs)<=assigned:
-                continue
-            if re.match(SPOKEN["more"],words[m.end():],_FLAGS):
-                raise BoardError("多个位号和脚号不能唯一配对，请逐个写出位号和脚号")
-            shared = True
-            num, = numbers(fields)
-            for ref in refs:
-                yield m.start(), ref+"."+num
-    if shared:
+    grouped = pin_groups.grouped(words, pool, numbered, bound)
+    if grouped:
+        yield from grouped
         return
+    separate = len({k.lower() for _,k in numbered})>1
     refs = owners(words)
     if find("listed") and _peer(words):
         refs = [r for r in refs if r!=_peer(words)]
     slots = find("slots")
     if slots and (slots[3].lower() not in ("到","至","to") or find("each")):
         ref, first, _, last = slots.groups()
-        start, end = int(_number(first)), int(_number(last))
-        if start==end or max(start,end)>10**15 or abs(end-start)>=len(pool):
+        start, end = position(first), position(last)
+        if start==end or abs(end-start)>=len(pool):
             raise BoardError("指定脚号范围与焊盘列表不符")
         step = 1 if end>start else -1
         for n in range(start,end+step,step):
@@ -690,7 +775,7 @@ def _spoken_hits(words, pool, numbered):
             raise BoardError("位号范围之外还有其它位号，请逐个写出焊盘号")
         lo, hi = [re.fullmatch(r"([a-z]+)([0-9]+)", s) for s in refs]
         family = find("family")
-        start, end = int(lo[2]), int(hi[2])
+        start, end = position(lo[2]), position(hi[2])
         if (lo[1]!=hi[1] or (family and family[1].lower()!=lo[1]) or
                 len(lo[2])>15 or len(hi[2])>15 or abs(end-start)>=len(pool)):
             raise BoardError("位号范围不能确定完整的焊盘列表，请逐个写出位号")
@@ -730,26 +815,29 @@ def _spoken_hits(words, pool, numbered):
                 raise BoardError("该位号缺少两个不同的首尾焊盘")
             slots = [slots[0],slots[-1]]
         elif reverse:
-            pos = int(_number(reverse[1] or reverse[2]))
+            pos = position(reverse[1] or reverse[2])
             if not 0<pos<=len(slots):
                 raise BoardError("指定脚号超出该位号的焊盘范围")
             slots = [slots[-pos]]
         elif count:
-            size = int("2" if count[2]=="两" else _number(count[2]))
+            size = position("2" if count[2]=="两" else count[2])
             if not 0<size<=len(slots):
                 raise BoardError("指定脚数超出该位号的焊盘范围")
             slots = slots[:size] if count[1].lower() in ("头","前","first") else slots[-size:]
         else:
             slots = slots[-1:]
-    elif whole[1] and int(_number(whole[1]))!=len(slots):
+    elif whole[1] and position(whole[1])!=len(slots):
         raise BoardError("指定脚数与该位号的焊盘总数不一致")
     for n in slots:
         yield m.start(), ref+"."+n
 
 
 def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=None, include_removed=False, mates=None):
-    words = references(text) if aliases else unicodedata.normalize("NFKC", text)
+    from . import pad_names, pin_groups
+    words = pin_groups.normalize(references(text)) if aliases else unicodedata.normalize("NFKC", text)
     available = set(pool) | set(prior["pins"]) if include_removed and prior else pool
+    if aliases:
+        words = pad_names.expand(words, available, pool, prior)
     hits = [(m.start(), m[1]) for m in PAD.finditer(words)
             if m[1] in pool or not re.fullmatch(r"[vV][0-9]+\.[0-9]+", m[1])]
     if aliases:
@@ -757,12 +845,14 @@ def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=N
             number = _number(claim[2])
             if claim[1].rsplit(".",1)[1].lower() != number.lower():
                 raise BoardError("括注的脚号与焊盘不对应，请核对脚号")
+        bound = []
         for item, keys in _numeric_forms(words):
+            bound.append(item.span())
             note = re.match(PIN_NOTE, words[item.end():], _FLAGS)
             if note and (len(keys)!=1 or keys[0].split(".")[1]!=_number(note[1])):
                 raise BoardError("括注的脚号与焊盘不对应，请核对脚号")
             hits.extend((item.start(),key) for key in keys)
-        extra = list(_spoken_hits(words, available, hits))
+        extra = list(_spoken_hits(words, available, hits, bound))
         hits = extra + hits
         hits.sort(key=lambda x:x[0])
         numbered = [(pos,canonical(pin,available)) for pos,pin in hits]
@@ -771,6 +861,7 @@ def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=N
         if networks:
             if "(" in words:
                 _check_notes(words,pool,prior,current)
+            remaining = pin_groups.for_signals(remaining, numbered)
             hits.extend(signals(remaining, pool, prior=prior, current=current, numbered=numbered))
             hits.sort(key=lambda h:h[0])
             hits.extend(_peers(words,pool,prior,current,hits,mates))
@@ -930,48 +1021,67 @@ def planned_pairs(groups, pads, doc):
 
 def _reference_steps(words, pads, doc, prior):
     """Select only the actual diagnosis rows, never unrelated isolation checks."""
-    if not re.search(SPOKEN["reference"], words, _FLAGS):
+    from . import check_selection
+    roles, dual = check_selection.reference_roles(words, SPOKEN)
+    if not roles or not pads:
         return []
     diagnosis = doc["plan"].get("diagnosis", {})
-    if not pads or len(pads)>2:
-        return []
     fixed_pads = [p for p in pads if p in diagnosis]
     if not fixed_pads:
         raise BoardError("该焊盘在当前计划中没有双参照步骤")
-    roles = ["current", "previous"]
-    specific = [k for k in roles if re.search(SPOKEN[k], words, _FLAGS)]
-    if specific and not re.search(SPOKEN["dual"], words, _FLAGS):
-        roles = specific
+    supplied = set(pads) - set(fixed_pads)
+    if len(fixed_pads) > 1 and supplied:
+        raise BoardError("多个固定焊盘与参照点不能唯一配对，请逐对写明")
+    if supplied:
+        chosen = diagnosis[fixed_pads[0]]["anchors"]
+        for pin in PAD.finditer(words):
+            label = (re.search(check_selection.PATTERNS["roleBefore"], words[:pin.start()], _FLAGS) or
+                     re.match(check_selection.PATTERNS["roleAfter"], words[pin.end():], _FLAGS))
+            if label:
+                key = canonical(pin[1], doc["pads"])
+                role = int(check_selection.matches("previous", label[0], SPOKEN))
+                if key in supplied and key != chosen[role]:
+                    raise BoardError("标注的参照脚与当前计划的新旧参照不对应")
     owners = {p.split(".")[0].lower() for p in pads}
     aliases = {(table.get(p,{}).get("net") or "").lower() for p in pads
                for table in (doc["pads"], (prior or {}).get("pins",{}))}
     named = {r.lower() for r in re.findall(_R, words, _FLAGS) if not STEP_WORD.fullmatch(r)}
     other = named - owners - aliases
-    ids = []
+    ids, anchors = [], set()
+    rows = {s["id"]: s for s in doc["plan"]["steps"]}
     for fixed in fixed_pads:
         pair = diagnosis[fixed]
         for role in roles:
             anchor = pair["anchors"][0 if role=="current" else 1]
-            if other and other!={anchor.split(".")[0].lower()}:
-                raise BoardError("指定的参照位号与计划不符，请核对参照脚号")
-            if len(fixed_pads)!=len(pads) and anchor not in pads:
+            if supplied and anchor not in supplied and not dual:
                 continue
+            row = rows.get(pair[role])
+            if (not row or {row["a"], row["b"]} != {fixed, anchor} or
+                    row["kind"] != ("join" if role == "current" else "isolate")):
+                raise BoardError("参照步骤与当前计划的焊盘不一致，请核对计划")
+            anchors.add(anchor)
             ids.append(pair[role])
-    if not ids or (len(fixed_pads)!=len(pads) and re.search(SPOKEN["dual"], words, _FLAGS)):
+    if other and other != {p.split(".")[0].lower() for p in anchors} - owners:
+        raise BoardError("指定的参照位号与计划不符，请核对参照脚号")
+    if not ids or supplied and supplied != anchors:
         raise BoardError("指定焊盘与所选参照不符，不能用其他点对的读数代替")
     return list(dict.fromkeys(ids))
 
 
-def check_bindings(words, pads, steps, doc, prior):
+def check_bindings(words, pads, steps, doc, prior, *, net_pair=None):
     """Never turn an unresolved second endpoint into a one-pin search or swap step labels."""
+    from . import check_selection
     flags = re.I | re.ASCII
     refs = {p.split(".")[0].lower() for p in pads}
     # Checking whether either entry has a particular status requires both
     # rows. A bare alternative still does not identify the requested step.
-    audit_any = all(re.search(SPOKEN[k],words,flags) for k in ("auditAny","auditState"))
-    if len(steps)>1 and re.search(SPOKEN["orElse"], words, flags) and not audit_any:
+    if (len(steps)>1 and re.search(SPOKEN["orElse"], words, flags)
+            and not check_selection.checks_both(words, SPOKEN)):
         raise BoardError("有多个备选步骤，请指定要核对的步骤")
+    references_wanted = _reference_steps(words, pads, doc, prior)
     if pads:
+        if net_pair:
+            refs.update(net.lower() for net in net_pair["nets"])
         for key in pads:
             # A real net label such as GPIO2 is not another connector.
             for table in (doc["pads"],(prior or {}).get("pins",{})):
@@ -981,24 +1091,29 @@ def check_bindings(words, pads, steps, doc, prior):
         for m in re.finditer(UNBOUND, words, flags):
             if m[1].lower() in refs or STEP_WORD.fullmatch(m[1]):
                 continue
-            if not re.search(SPOKEN["reference"],words,flags):
+            if not references_wanted:
                 raise BoardError("另一端的位号没有对应脚号，请写出两个完整焊盘号")
         if len(pads)==1:
-            if re.search(SPOKEN["unfinished"],words,flags) and not re.search(SPOKEN["reference"],words,flags):
+            if re.search(SPOKEN["unfinished"],words,flags) and not references_wanted:
                 raise BoardError("另一端缺少完整焊盘号，不能用其他点对的读数代替")
             for m in re.finditer(SPOKEN["bareEnd"], words, flags):
                 if (m[2].isupper() or not words[m.end():].strip(" .,")) and not STEP_WORD.fullmatch(m[2]):
                     raise BoardError("另一端缺少完整焊盘号，不能用其他点对的读数代替")
     else:
         named = {r.lower() for r in re.findall(_R,words,flags) if not STEP_WORD.fullmatch(r)}
+        if net_pair:
+            named -= {net.lower() for net in net_pair["nets"]}
         if named:
             rows = [{s["a"],s["b"]} for s in doc["plan"]["steps"] if s["id"] in steps]
-            common = set.intersection(*rows) if rows else set()
-            if len(common)!=1 or named!={p.split(".")[0].lower() for p in common}:
-                raise BoardError("位号缺少可核对的焊盘，请指定脚号或唯一网名")
+            check_selection.check_context(words, named, rows)
     if not steps or not pads:
-        return
+        return references_wanted
     bank = {s["id"]:{s["a"],s["b"]} for s in doc["plan"]["steps"] if s["id"] in steps}
+    for pin in PAD.finditer(words):
+        label = (re.search(r"(" + intent.CODE + r")" + check_selection.PATTERNS["label"],words[:pin.start()],flags)
+                 or re.match(STEP_AFTER, words[pin.end():], flags))
+        if label and canonical(pin[1],doc["pads"]) not in bank.get(step_id(label[1]), ()):
+            raise BoardError("标注的焊盘与相邻步骤不对应，请逐条核对")
     for note in re.finditer(STEP_NOTE,words,flags):
         step = step_id(note[1])
         if step not in bank:
@@ -1013,34 +1128,44 @@ def check_bindings(words, pads, steps, doc, prior):
         choices = [bank.get(step_id(label[1]))] if label else bank.values()
         if len(pair)!=2 or pair not in choices:
             raise BoardError("指定点对与步骤不对应，请逐条核对")
+    return references_wanted
 
 
 def requested(text, doc, *, aliases=True, prior=None):
     """Resolve explicit steps, one pad or a unique pair of numbered pads in either order."""
+    from . import check_selection, pad_names
     words = references(text) if aliases else unicodedata.normalize("NFKC", text)
     mates = []
     pads = mentioned(text, doc["pads"], aliases=aliases, networks=aliases, prior=prior,
                      current=doc.get("name"), mates=mates)
-    steps = (steps_in(words, doc["pads"], pads) if aliases
+    if aliases:
+        words = pad_names.expand(words, doc["pads"], doc["pads"], prior)
+    steps = (steps_in(words, doc["pads"], pads, limit=len(doc["plan"]["steps"]), original=text, prior=prior) if aliases
              else list(dict.fromkeys(x.upper() for x in STEP.findall(words))))
     if aliases:
         words = _expanded(words)
-        check_bindings(words,pads,steps,doc,prior)
         if steps:
             valid = {s["id"] for s in doc["plan"]["steps"]}
             for ident in steps:
                 if ident not in valid:
                     raise BoardError(f"当前计划没有步骤 {ident}，请核对计划指纹、表面和筛选条件")
-        if not mates and len(pads)==3 and re.search(SPOKEN["fan"],words,_FLAGS):
-            a,b,c = pads
-            if a.split(".")[0]!=b.split(".")[0]==c.split(".")[0]:
-                mates = [(a,b),(a,c)]
-            elif a.split(".")[0]==b.split(".")[0]!=c.split(".")[0]:
-                mates = [(a,c),(b,c)]
+        isolation = check_selection.matches("isolation", words)
+        net_pair = None
+        if isolation and "summary" in doc["plan"]:
+            data = workload(doc)
+            net_pair = named_pair(text, data)
+            if not net_pair and pair_issue(text, data):
+                raise BoardError("指定网名不能确定唯一隔离点对，请核对计划")
+        wanted = check_bindings(words,pads,steps,doc,prior,net_pair=net_pair)
+        if not mates:
+            mates = check_selection.distributed(words, pads, PAD, SPOKEN["fan"])
         if mates:
-            wanted = planned_pairs(mates,pads,doc)
-        else:
-            wanted = _reference_steps(words,pads,doc,prior)
+            paired = planned_pairs(mates,pads,doc)
+            if wanted and set(paired) != set(wanted):
+                raise BoardError("指定点对与参照步骤不一致，请逐对核对")
+            wanted = paired
+        if isolation and not wanted and len(pads) <= 2:
+            wanted = check_selection.isolation_steps(words, doc["plan"], pads, steps, net_pair)
         if wanted:
             if steps and set(steps)!=set(wanted):
                 raise BoardError("指定步骤与要求核对的点对不一致")
@@ -1395,11 +1520,13 @@ _NET_WORD = r"([a-z0-9_+-]+|接地|地网|地线|地)"
 # A nominal suffix can sit between a net name and the conjunction. Keep
 # the global two-name check, even if a board also has a net named RAIL.
 _NET_SUFFIX = r"(?: +(?:rails?|lines?|signals?|nets?)| *(?:电源轨|信号线|网络|电源线|网|轨|线))?"
-NET_PAIR = (r"(?<![a-z0-9_+.@-])" + _NET_WORD +
+# Match overlapping candidates. In "isolation from A to B", consuming
+# "isolation from A" would hide the only pair of literal net names.
+NET_PAIR = (r"(?=(?<![a-z0-9_+.@-])" + _NET_WORD +
             _NET_SUFFIX +
             r"(?: *(?:和|与|同|跟|对|到|至|、|↔|&|/|<>|→|短接到|短到) *|"
             r" +(?:and|vs\.?|versus|to|against|with|from|short(?:ing|ed|s)? +to) +(?:the +)?)"
-            + _NET_WORD + r"(?![a-z0-9_+-]|\.[a-z0-9])")
+            + _NET_WORD + r"(?![a-z0-9_+-]|\.[a-z0-9]))")
 
 
 def named_pair(question, data):

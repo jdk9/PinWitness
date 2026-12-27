@@ -31,7 +31,7 @@ def digest(path):
 def sources(root, version):
     files = list(ENGINE) + (list(LOCAL) if version == "after" else [])
     if version == "after":
-        for module in ("bench.py", "placement.py"):
+        for module in ("bench.py", "placement.py", "pin_groups.py", "signal_groups.py", "check_selection.py", "pad_names.py"):
             if (root/"pinwitness"/module).is_file():
                 files.append(module)
     paths = [root / "pinwitness" / file for file in files] + [root / LOG]

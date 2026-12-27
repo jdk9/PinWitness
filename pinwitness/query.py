@@ -25,6 +25,47 @@ FLAGS = ("--device", "none", "-ngl", "0", "--no-op-offload", "--no-kv-offload",
 HINTS = {"changes":"pinout", "probes":"probe pair", "log":"readings",
          "coverage":"scope", "other":"unavailable"}
 
+# A request for a list concerns the original checked observations. A skipped
+# step is outstanding and does not belong to either pass or failure lists.
+# Serialize these expressions for the offline viewer as well.
+LOG_LISTS = {
+    "mismatch": (r"(?:哪些|哪[几些]|逐[条项行]|列[出个来一下]|挑出|找出|单独|所有|每[项条行]|全部|摘[出给下])"
+                 r".{0,46}(?:相反|不符|不一致|不匹配|不一样|对不上|异常|[测填记量]错|偏差)|"
+                 r"(?:不符|不一致|不匹配|对不上|异常|偏差).{0,24}(?:哪[几些]|逐[条项行]|单独|列[出个来一下]|编号)|"
+                 r"(?<![a-z])(?:all|show|which|list|extract|give|return|isolate|identify|print|pull|every|each|only|flag)"
+                 r".{0,72}(?:mismatch(?:ed|es)?|disagree(?:d|s)?|differ(?:ed|s)? from|(?:went|go|going) against|"
+                 r"(?:did not|didn't|don't|doesn't|do not) match|wrong readings?|exceptions?|failures?|failed)(?![a-z])"),
+    "skip": (r"(?:只[列看]|列出|挑出|单独|哪些|哪几).{0,22}(?:跳过|略过|标跳|打了跳|明确跳测)|"
+             r"(?<![a-z])(?:list|show|which|only|identify|extract|give).{0,68}(?:skips?|skipped|marked skip)(?![a-z])"),
+    "pending": (r"(?:只[列看]|列出|单独|哪些|哪几|挑出).{0,20}(?:没填过?|空白|空着|未填写?|留空)|"
+                r"(?<![a-z])(?:list|show|which|only|identify|extract|give).{0,68}(?:blank|empty|untouched|unfilled)(?![a-z])"),
+}
+LOG_LABELS = {"mismatch":"已填通断与设计预期相反", "skip":"明确跳过", "pending":"未填且未标跳过"}
+LOG_SCOPE = (r"(?:^|[,，。;；?!？！]\s*)"
+             r"(?:(?:请|现在|再|只|就|先|从|看|查|核对|检查|把|在|对|通看|翻|按|回到|至于|复核|纵观|这){0,4}"
+             r"(?:整[张份本套个]|全[部张份表]|所有|全部的)(?:的)?(?:通断|模拟|测量|检查|实测|填报|测试|回传)?"
+             r"(?:记录|读数|数据|表单?|日志|回单|单子|结果)|"
+             r"(?:(?:now |across |for |on |in |check |taking |looking at |through |throughout |from ){0,4})"
+             r"(?:the |our |my |this )?(?:whole|full|entire|complete) (?:results? |measurement |test )?"
+             r"(?:sheet|table|log|file|record|set of readings)(?![a-z]))")
+LOCAL_RECORD = (r"(?:[pw] *#? *[0-9]+(?![0-9a-z])|\b[a-z]+[0-9]+[._:/-][a-z0-9]+|"
+                r"(?:pin|pad|terminal|contact) *#? *[a-z0-9]+|[0-9一二三四五六七八九十] *号?(?:脚|针|焊盘))")
+
+
+def log_request(question):
+    """Switch scope only for an explicit whole-record clause after incidental context."""
+    words = intent.normalize(question)
+    start = re.search(LOG_SCOPE, words)
+    if start and start.start() and not re.search(LOCAL_RECORD, words[:start.start()]):
+        return question if len(words) != len(question) else question[start.start():]
+    return question
+
+
+def list_kind(question):
+    words = lookup.references(question).lower()
+    choices = [name for name, pattern in LOG_LISTS.items() if re.search(pattern, words)]
+    return choices[0] if len(choices)==1 else None
+
 
 def examples(choice):
     """Two local analogues and one example of every competing intent."""
@@ -347,8 +388,17 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
             print(json.dumps(reply,ensure_ascii=False) if args.json else reply["text"])
             return 0
     rows = []
+    selected_log = None
     if not refused and choice and topic in ("log", "probes"):
-        ids = lookup.requested(args.question, result, prior=baseline)
+        question = log_request(args.question) if topic == "log" else args.question
+        ids = lookup.requested(question, result, prior=baseline)
+        if not ids and topic == "log" and readings is not None and recorded is not None:
+            kind = list_kind(question)
+            if kind:
+                keys = readings["failed"] if kind=="mismatch" else readings["pending"]
+                ids = [key for key in keys if kind=="mismatch" or
+                       (recorded.get(key)=="skip" if kind=="skip" else key not in recorded)]
+                selected_log = dict(state=kind, count=len(ids), label=LOG_LABELS[kind])
         if ids:
             rows = lookup.cards(result, ids, readings, recorded)
     if refused:
@@ -360,12 +410,21 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         if rows:
             reply["detail"] = rows
         if choice and topic in ("changes", "coverage"):
-            pads = lookup.mentioned(args.question, result["pads"], networks=True, prior=baseline,
-                                    current=result["name"], include_removed=topic=="changes")
+            try:
+                pads = lookup.mentioned(args.question, result["pads"], networks=True, prior=baseline,
+                                        current=result["name"], include_removed=topic=="changes")
+            except lookup.DirectionRequest:
+                pads = topic=="changes" and lookup.paired_labels(
+                    args.question, result["pads"], baseline, result["name"])
+                if not pads:
+                    raise
+                reply["candidateNote"] = lookup.DIRECTION_LIMIT
             if pads:
                 reply["pins"] = lookup.points(result, baseline, pads)
     if raw is not None:
         reply["raw"] = raw
+    if selected_log:
+        reply["logFilter"] = selected_log
     if conflict:
         reply["disagreement"] = dict(index=choice.topic, model=topic)
     explain_choice(args, reply, choice, raw)
@@ -393,12 +452,16 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
             lines = lookup.describe_access(reply["accessGroups"]) + lines
         if "pins" in reply:
             lines = [*map(lookup.describe_point, reply["pins"]), *lines]
+        if "candidateNote" in reply:
+            lines.insert(0,reply["candidateNote"])
         if "detail" in reply:
             joint = lookup.shared_contact(rows) if topic == "probes" else None
             if joint:
                 reply["joint"] = joint
                 lines.insert(0,lookup.describe_shared(joint))
             lines = [lookup.LIMIT, *map(lookup.describe, rows), *lines]
+        if selected_log:
+            lines.insert(0, f"整份记录中{selected_log['label']}的有 {selected_log['count']} 步。")
         if conflict:
             lines.insert(0, f"选题有分歧。模型选择 {topic}，内置分类器建议 {choice.topic}。请核对主题。")
         if args.explain and choice:

@@ -232,10 +232,161 @@ function openDesk(doc, data, initial) {
     const m=speech.sameNet.test(words) && speech.peer.exec(words);
     return m?(m[1]||m[2]).toLowerCase():null;
   }
+  // Keep revision order. "Same contact" follows the source pin only, whereas
+  // "pin numbers in each revision" needs lookups in both real pad tables.
+  const groupRules=data.signalGroups;
+  function revisionMarkers(words,tokens) {
+    const labels=new Map(),marks=[];
+    for (const [prior,name] of [[true,board.old],[false,board.current]]) if (name) {
+      for (const text of [name,name.split("-").pop()]) {
+        const tag=text.toLowerCase();
+        if (!labels.has(tag)) labels.set(tag,new Set());
+        labels.get(tag).add(prior);
+      }
+    }
+    function addTag(i,j,value,expected) {
+      const sides=labels.get(value.toLowerCase());
+      if (!sides || (expected!==undefined && !sides.has(expected)))
+        throw new Error("指定版本与所给图纸不符，请核对基准版和当前版。");
+      if (sides.size!==1) throw new Error("版本简称不能唯一标识图纸，请指定完整版本名。");
+      marks.push([i,j,[...sides][0]]);
+    }
+    for (const [old,pattern] of [[true,data.priorWords],[false,data.currentWords]])
+      for (const m of words.matchAll(new RegExp(pattern,"gi"))) marks.push([m.index,m.index+m[0].length,old]);
+    for (const m of words.matchAll(new RegExp(data.revision,"gi"))) {
+      if (!new RegExp("^"+data.revArticle,"i").test(words.slice(m.index)))
+        addTag(m.index,m.index+m[0].length,m.slice(1).join(""));
+    }
+    for (const m of words.matchAll(new RegExp(groupRules.pair,"gi"))) {
+      const first=m[1]||m[3],second=m[2]||m[4];
+      if (!isUpperName(second) && !labels.has(second.toLowerCase())) continue;
+      const j=m.index+m[0].length, i=m.index+m[0].indexOf(" ")+1;
+      const k=words.indexOf(first,i);
+      addTag(k,k+first.length,first);
+      addTag(j-second.length,j,second);
+    }
+    for (const m of words.matchAll(new RegExp(groupRules.short,"gi"))) {
+      const letter=m[1]||m[2], j=m.index+m[0].length;
+      if (isUpperName(letter)) addTag(j-letter.length,j,letter);
+    }
+    for (const [index,prefix] of groupRules.qualified.entries()) {
+      const pattern=new RegExp("(?:"+prefix+") *([A-Z])(?![a-zA-Z0-9_-])","g");
+      for (const m of words.matchAll(pattern)) {
+        const j=m.index+m[0].length;
+        addTag(j-1,j,m[1],index===0);
+      }
+    }
+    for (const t of tokens) {
+      if (t.lower.includes("-") && (labels.has(t.lower) ||
+          (/\b(?:on|in|from|to) +$/i.test(words.slice(0,t.start)) && [...labels.keys()].some(label=>
+            label.includes("-") && t.lower.slice(0,t.lower.lastIndexOf("-"))===label.slice(0,label.lastIndexOf("-"))))))
+        addTag(t.start,t.end,t.raw);
+    }
+    return marks.sort((a,b)=>a[0]-b[0] || a[1]-b[1] || Number(a[2])-Number(b[2]));
+  }
+  function isUpperName(s) {
+    return /[A-Z]/.test(s) && s===s.toUpperCase();
+  }
+  function signalGroup(words,resolve) {
+    const g=groupRules;
+    if (!new RegExp(g.locate,"i").test(words)) return null;
+    let tokens=[...words.matchAll(new RegExp(g.token,"gi"))].map(m=>({
+      raw:m[0],lower:m[0].toLowerCase(),start:m.index,end:m.index+m[0].length
+    }));
+    const ref=new RegExp("^"+g.ref+"$","i");
+    if (!tokens.some(t=>ref.test(t.raw))) return null;
+    const owners=new Set(Object.keys(board.facts).map(k=>k.split(".")[0].toLowerCase()));
+    if ((words.match(new RegExp(data.selector.guards.CODE,"gi"))||[]).some(t=>!owners.has(t.toLowerCase()))) return null;
+    const names=new Set(Object.values(board.facts).flatMap(p=>[p.current?.net,p.prior?.net])
+      .filter(Boolean).map(n=>n.toLowerCase()));
+    if (!tokens.some(t=>names.has(t.lower))) return null;
+    const marks=revisionMarkers(words,tokens);
+    tokens=tokens.filter(t=>!marks.some(([i,j])=>i<=t.start && t.start<j));
+    const list=new RegExp("^"+g.list+"$","i");
+    const grouped=items=>items.every((item,i)=>!i || list.test(words.slice(items[i-1].end,item.start)));
+    const prefix=new RegExp(g.prefix,"i"),suffix=new RegExp(g.suffix,"i");
+    const candidates=tokens.filter(t=>names.has(t.lower));
+    let nets=candidates.filter(t=>isUpperName(t.raw) || !/^[a-z]+$/i.test(t.raw) ||
+      prefix.test(words.slice(0,t.start)) || suffix.test(words.slice(t.end)));
+    if (!nets.length) return null;
+    if (grouped(candidates)) nets=candidates;
+    const refs=tokens.filter(t=>ref.test(t.raw) && (owners.has(t.lower) || !nets.includes(t)));
+    const last=nets[nets.length-1];
+    if (new RegExp(g.alternative,"i").test(words) || refs.some(t=>!owners.has(t.lower)))
+      throw new Error(g.unbound);
+    if (!refs.length || !grouped(refs) || !grouped(nets)) return null;
+    if (refs.length>1 && !new RegExp(g.shared,"i").test(words)) return null;
+    if (nets.some(t=>refs.includes(t))) throw new Error("网名和位号重名，请用完整焊盘号。");
+    if (refs.length>1 && nets.length>1) throw new Error(g.unbound);
+    if (new Set(nets.map(t=>t.lower)).size<nets.length) throw new Error("网名重复，请明确指定不同的焊盘。");
+    let sides=[...new Set(marks.map(m=>m[2]))];
+    const retain=new RegExp(g.retain,"i").test(words);
+    const trace=new RegExp(g.trace,"i").exec(words);
+    if (trace && !retain && sides.length===1 && trace.index<marks[0][0]) throw new Error(g.mixed);
+    if ((new RegExp(g.both,"i").test(words) || retain) && sides.length<2) sides=[true,false];
+    if (sides.length>1) {
+      if (trace && !retain) {
+        const change=marks.find(m=>m[2]!==sides[0])?.[0]??-1;
+        if (change<last.end || marks.some(([i,j,old])=>old===sides[0] && (i>change || list.test(words.slice(j,change)))))
+          throw new Error(g.mixed);
+        sides=sides.slice(0,1);
+      } else if (!retain && !new RegExp(g.perRevision,"i").test(words)) throw new Error(g.mixed);
+    }
+    for (const token of tokens) {
+      if (refs.includes(token) || nets.includes(token)) continue;
+      for (const t of nets) {
+        const gap=words.slice(Math.min(t.end,token.end),Math.max(t.start,token.start));
+        if (!list.test(gap)) continue;
+        if (isUpperName(token.raw) || token.raw.includes("_") ||
+            (["、","和","与","及","跟","and","&","/"].includes(gap.trim()) &&
+             !["where","which","what","how","then","is","are","do","does"].includes(token.lower)))
+          throw new Error(g.unbound);
+      }
+    }
+    const keys=new Set(),pos=Math.min(nets[0].start,refs[0].start);
+    for (const old of sides.length?sides:[false]) for (const r of refs) for (const n of nets)
+      keys.add(resolve(r.raw,n.raw,false,old,!old));
+    return [...keys].map(key=>[pos,key]);
+  }
+  class DirectionRequest extends Error {}
+  function pairedLabels(question) {
+    const words=references(question), group=[...words.matchAll(new RegExp(groupRules.direction,"gi"))];
+    if (!board.old || group.length!==1 || new RegExp(data.selector.guards.CODE,"i").test(words)
+        || new RegExp(data.pad).test(words)) return [];
+    const refs=new Set((words.toLowerCase().match(new RegExp(data.spoken.ref,"g"))||[]));
+    if (refs.size!==1) return [];
+    const tokens=[...words.matchAll(new RegExp(groupRules.token,"gi"))].map(m=>({
+      raw:m[0],lower:m[0].toLowerCase(),start:m.index,end:m.index+m[0].length
+    }));
+    const marks=revisionMarkers(words,tokens);
+    if (!marks.length) return [];
+    const old=marks[0][2];
+    if (marks.some(m=>m[2]!==old) &&
+        (marks[0][0]>=group[0].index || !new RegExp(groupRules.trace,"i").test(words) ||
+         marks.some(m=>m[2]!==old && m[0]<group[0].index+group[0][0].length))) return [];
+    const matches=[], expr=new RegExp(data.directionCandidate,"i");
+    for (const [key,f] of Object.entries(board.facts)) {
+      if (!refs.has(key.split(".")[0].toLowerCase())) continue;
+      const name=(old?f.prior:f.current)?.net || "";
+      if (speech.directionNet.test(name)) matches.push([key,expr.exec(name.toLowerCase())]);
+    }
+    if (matches.length!==2 || matches.some(m=>!m[1])) return [];
+    const [[a,u],[b,v]]=matches;
+    return a.split(".")[0]===b.split(".")[0] && u[2]!==v[2] && u[1]===v[1] && u[3]===v[3] ?
+      [a,b].sort() : [];
+  }
   function directionHint(words,old) {
     // Candidates are copied from this snapshot. No pin, row or direction
     // assignment is implied, including when there is only one such label.
-    const direction=speech.direction.exec(words);
+    let direction=speech.direction.exec(words);
+    if (!direction && new RegExp(groupRules.locate,"i").test(words)) {
+      direction=new RegExp(groupRules.direction,"i").exec(words);
+      if (direction) {
+        const labels=new Set(board.allPads.map(k=>board.facts[k].current.net?.toLowerCase()));
+        const names=(words.match(new RegExp(groupRules.token,"gi"))||[]).map(n=>n.toLowerCase());
+        if (new Set(names.filter(n=>labels.has(n))).size>=2) return;
+      }
+    }
     if (!direction) return;
     const refs=t=>new Set((t.toLowerCase().match(new RegExp(data.spoken.ref,"g"))||[]).filter(r=>!isStep.test(r)));
     const all=refs(words);
@@ -247,13 +398,13 @@ function openDesk(doc, data, initial) {
     const parts=new Set(board.allPads.map(k=>k.split(".")[0]).filter(r=>target.has(r.toLowerCase())));
     let message="方向描述不能确定真实收发端或唯一焊盘。";
     if (parts.size===1 && target.size===1 && !old &&
-        words.match(new RegExp(data.spoken.direction,"gi")).length===1) {
+        (words.match(new RegExp(data.spoken.direction,"gi"))||[]).length===1) {
       const [ref]=parts;
       const names=[...new Set(board.allPads.filter(k=>k.split(".")[0]===ref).map(k=>board.facts[k].current.net)
         .filter(n=>n && speech.directionNet.test(n)))].sort();
       if (names.length) message+="当前图纸中 "+ref+" 的相关网名有 "+names.slice(0,4).join("、")+(names.length>4?"等。":"。");
     }
-    throw new Error(message+"请注明版本、插座位号和完整网名或脚号。");
+    throw new DirectionRequest(message+"请注明版本、插座位号和完整网名或脚号。");
   }
   function addPeers(words,refs,mates,old,now) {
     const target=peerOwner(words);
@@ -280,10 +431,125 @@ function openDesk(doc, data, initial) {
       mates.push([key,peer]);
     }
   }
-  function spokenHits(words,pool,numbered) {
+  const pinRules=Object.fromEntries(Object.entries(data.pinGroups).map(([k,p])=>[k,new RegExp(p,"i")]));
+  function pinPronoun(words,m) {
+    return m[0].trimStart().startsWith("一") && pinRules.pronoun.test(words.slice(0,m.index).trimEnd());
+  }
+  function pinGroupTail(words,numbered) {
+    const owners=new Set(numbered.map(([,key])=>key.split(".")[0].toLowerCase()));
+    if (owners.size<2) return words;
+    words=words.replace(new RegExp(data.pinGroups.bridge,"gi"),(all,left,pad,join,group)=>{
+      const refs=group.toLowerCase().match(new RegExp(data.spoken.ref,"g"))||[];
+      return refs.every(r=>owners.has(r)) ? left+"·".repeat(join.length)+group : all;
+    });
+    return words.replace(new RegExp(data.pinGroups.tail,"gi"),(all,group,verb)=>{
+      const refs=group.toLowerCase().match(new RegExp(data.spoken.ref,"g"))||[];
+      if (verb===verb.toLowerCase() && refs.every(r=>owners.has(r)))
+        return all.slice(0,-verb.length)+" ".repeat(verb.length);
+      return all;
+    });
+  }
+  function pinGroups(words,pool,numbered,bound) {
+    // Same scopes as pin_groups.py. No implicit pairing across lists.
+    const g=pinRules, all=k=>new RegExp(data.pinGroups[k],"gi");
+    const end=m=>m.index+m[0].length, pad=new RegExp(data.pad,"i");
+    const refs=[...words.matchAll(new RegExp(data.spoken.ref,"gi"))].filter(r=>words[r.index-1]!=="." &&
+      (!isStep.test(r[0].toLowerCase()) || pool.some(key=>key.split(".")[0].toLowerCase()===r[0].toLowerCase())));
+    const slots=[];
+    for (let m of words.matchAll(all("slots"))) {
+      if (bound.some(([lo,hi])=>lo<m.index && m.index<hi && hi<end(m))) {
+        for (const [lo,hi] of bound) if (m.index<lo && lo<end(m) && end(m)<hi) {
+          const pattern=all("slots");
+          pattern.lastIndex=lo;
+          const suffix=pattern.exec(words);
+          if (suffix && suffix.index===lo && end(suffix)===end(m)) { m=suffix; break; }
+        }
+      }
+      const before=words.slice(0,m.index);
+      if (pinPronoun(words,m) || g.order.test(before) ||
+          (g.shorthand.test(m[0]) && !g.labelOwner.test(before))) continue;
+      if (g.invalidNext.test(words.slice(end(m)))) throw new Error("脚号格式有误，请核对位号和脚号。");
+      const nums=(m[0].match(all("digit"))||[]).map(numberOf);
+      if (nums.length!==2 && g.twoPins.test(m[0])) throw new Error("指定脚数与所列脚号不一致。");
+      if (nums.length) slots.push([m,nums]);
+    }
+    const hits=[],consumed=new Set();
+    if (!slots.length) return hits;
+    const assigned=new Set(numbered.map(([,k])=>k.split(".")[0].toLowerCase()));
+    const ambiguous="多个位号和脚号不能唯一配对，请逐个写出位号和脚号。";
+    function bind(pos,owners,nums) {
+      if (new Set(owners.map(r=>r.toLowerCase())).size!==owners.length || new Set(nums).size!==nums.length)
+        throw new Error("重复的位号或脚号，请逐个写出不同的焊盘。");
+      for (const r of owners) for (const n of nums) hits.push([pos,r+"."+n]);
+    }
+    if (refs.length && (speech.orElse.test(words) || slots.some(([m])=>g.alternative.test(words.slice(end(m))))))
+      throw new Error("有多个备选焊盘，请明确指定要核对的脚号。");
+    for (const group of words.matchAll(all("owners"))) {
+      const owners=refs.filter(r=>group.index<=r.index && r.index<end(group)).map(r=>r[0]);
+      if (owners.length<2 || (slots.length>1 && owners.every(r=>assigned.has(r.toLowerCase())))) continue;
+      const candidates=[];
+      for (const [m,nums] of slots) {
+        const first=end(m)<=group.index;
+        const gap=(first?words.slice(end(m),group.index):words.slice(end(group),m.index)).trim();
+        const pos=Math.min(m.index,group.index);
+        const prefix=words.slice(0,pos),suffix=words.slice(Math.max(end(m),end(group)));
+        if (first && g.otherOwner.test(suffix)) continue;
+        if (first && g.after.test(gap) && bound.some(([lo,hi])=>lo<m.index && hi>=end(m)))
+          throw new Error(ambiguous);
+        const distributed=g.each.test(gap) || (first && g.both.test(gap)) ||
+          (!first && g.leading.test(prefix)) || g.trailing.test(suffix);
+        if (!(first?g.after:g.before).test(gap)) {
+          if (refs.length!==owners.length || slots.length!==1 || pad.test(words)) continue;
+          if (!(distributed || g.both.test(gap) || g.both.test(prefix) || g.both.test(suffix) ||
+                (first && g.reverse.test(words.slice(0,group.index))))) continue;
+        }
+        candidates.push([m,nums,pos,gap,distributed,suffix]);
+      }
+      if (candidates.length>1) throw new Error(ambiguous);
+      if (!candidates.length) continue;
+      const [m,nums,pos,gap,distributed,suffix]=candidates[0];
+      if (consumed.has(m.index) || (nums.length>1 && (!distributed || /号 *(?:和|与|、|,)/.test(m[0]))))
+        throw new Error(ambiguous);
+      if (owners.length!==2 && (g.both.test(gap) || g.leadingBoth.test(words.slice(0,pos)) ||
+          g.trailingBoth.test(suffix))) throw new Error("指定两端与所列位号数不一致。");
+      for (const claim of gap.matchAll(all("count"))) {
+        if ((claim[1]==="两"?"2":numberOf(claim[1]))!==String(owners.length))
+          throw new Error("所列位号数与指定插座数不一致。");
+      }
+      if (g.otherNumber.test(suffix) || g.range.test(words.slice(end(m))) ||
+          speech.keyNote.test(suffix.replace(/^ *(?:on|at) +/i,""))) throw new Error(ambiguous);
+      consumed.add(m.index);
+      bind(pos,owners,nums);
+    }
+    for (const [m,nums] of slots) {
+      if (consumed.has(m.index)) continue;
+      const before=words.slice(0,m.index),after=words.slice(end(m));
+      if (g.sameBefore.test(before) || g.sameAfter.test(after)) {
+        const earlier=[...new Set(numbered.filter(([pos])=>pos<m.index).map(([,pin])=>pin.split(".")[0]))];
+        if (earlier.length!==1 || refs.some(r=>end(r)<=m.index && r[0].toLowerCase()!==earlier[0].toLowerCase()))
+          throw new Error("同一插座缺少唯一的前置位号，请写出完整焊盘号。");
+        bind(m.index,earlier,nums);
+      } else if (refs.length===1 && slots.length===1 && !pad.test(words) &&
+                 (nums.length>1 || (!numbered.length && g.label.test(m[0])))) {
+        bind(m.index,[refs[0][0]],nums);
+      } else if (refs.length===2 && end(refs[0])<=m.index && m.index<refs[1].index &&
+                 (g.fan.test(after) || (speech.reference.test(after) && speech.peer.test(after)))) {
+        if (!assigned.has(refs[0][0].toLowerCase()) && !pad.test(before)) bind(m.index,[refs[0][0]],nums);
+      } else if ((consumed.size || (numbered.length && g.more.test(before))) &&
+                 !bound.some(([lo,hi])=>lo<=m.index && end(m)<=hi)) throw new Error(ambiguous);
+    }
+    return hits;
+  }
+  function spokenHits(words,pool,numbered,bound) {
     // Enumerate only explicitly scoped groups. Numeric order must be proved
     // by the embedded pad list before interpreting first/last or a range.
-    const find=k=>speech[k].exec(words);
+    const find=k=>k==="number"?[...words.matchAll(new RegExp(data.spoken.number,"gi"))]
+      .find(m=>!pinPronoun(words,m)):speech[k].exec(words);
+    const position=n=>{
+      const value=numberOf(n);
+      if (!/^[0-9]{1,15}$/.test(value)) throw new Error("指定编号超出焊盘范围。");
+      return Number(value);
+    };
     const hits=[];
     const owners=t=>[...new Set((t.toLowerCase().match(new RegExp(data.spoken.ref,"g"))||[])
       .filter(r=>!isStep.test(r) || pool.some(p=>p.split(".")[0].toLowerCase()===r)))];
@@ -291,29 +557,15 @@ function openDesk(doc, data, initial) {
       if (m[1].toLowerCase()!==m[m.length-1].toLowerCase())
         throw new Error("同一脚号前后标注的位号不一致，请指定完整焊盘号。");
     }
+    const groups=pinGroups(words,pool,numbered,bound);
+    if (groups.length) return groups;
     const separate=new Set(numbered.map(([,k])=>k.toLowerCase())).size>1;
-    const assigned=new Set(numbered.map(([,k])=>k.split(".")[0].toLowerCase()));
-    let shared=false;
-    for (const name of ["shared","sharedAfter"]) {
-      for (const m of words.matchAll(new RegExp(data.spoken[name],"gi"))) {
-        const fields=m.slice(1);
-        const parts=owners(name==="shared"?fields.shift():fields.pop());
-        if (parts.length<2) continue;
-        if (separate && parts.every(r=>assigned.has(r))) continue;
-        if (speech.more.test(words.slice(m.index+m[0].length)))
-          throw new Error("多个位号和脚号不能唯一配对，请逐个写出位号和脚号。");
-        shared=true;
-        const n=numberOf(fields.find(Boolean));
-        for (const ref of parts) hits.push([m.index,ref+"."+n]);
-      }
-    }
-    if (shared) return hits;
     let refs=owners(words);
     if (find("listed") && peerOwner(words)) refs=refs.filter(r=>r!==peerOwner(words));
     const range=find("slots");
     if (range && (!["到","至","to"].includes(range[3].toLowerCase()) || find("each"))) {
-      const start=Number(numberOf(range[2])),end=Number(numberOf(range[4]));
-      if (start===end || Math.max(start,end)>1e15 || Math.abs(end-start)>=pool.length)
+      const start=position(range[2]),end=position(range[4]);
+      if (start===end || Math.abs(end-start)>=pool.length)
         throw new Error("指定脚号范围与焊盘列表不符。");
       const step=end>start?1:-1;
       for (let n=start;n!==end+step;n+=step) hits.push([range.index,range[1]+"."+n]);
@@ -323,7 +575,7 @@ function openDesk(doc, data, initial) {
     if (!separate && span && find("number") && (span[2].toLowerCase()!=="to" || find("each"))) {
       if (refs.length!==2) throw new Error("位号范围之外还有其它位号，请逐个写出焊盘号。");
       const [lo,hi]=refs.map(s=>/^([a-z]+)([0-9]+)$/.exec(s));
-      const family=find("family"),start=Number(lo[2]),end=Number(hi[2]);
+      const family=find("family"),start=position(lo[2]),end=position(hi[2]);
       if (lo[1]!==hi[1] || (family && family[1].toLowerCase()!==lo[1]) ||
           lo[2].length>15 || hi[2].length>15 || Math.abs(end-start)>=pool.length)
         throw new Error("位号范围不能确定完整的焊盘列表，请逐个写出位号。");
@@ -358,15 +610,15 @@ function openDesk(doc, data, initial) {
         if (slots.length<2) throw new Error("该位号缺少两个不同的首尾焊盘。");
         slots=[slots[0],slots[slots.length-1]];
       } else if (reverse) {
-        const pos=Number(numberOf(reverse[1]||reverse[2]));
+        const pos=position(reverse[1]||reverse[2]);
         if (!(pos>0 && pos<=slots.length)) throw new Error("指定脚号超出该位号的焊盘范围。");
         slots=[slots[slots.length-pos]];
       } else if (count) {
-        const size=count[2]==="两"?2:Number(numberOf(count[2]));
+        const size=count[2]==="两"?2:position(count[2]);
         if (!(size>0 && size<=slots.length)) throw new Error("指定脚数超出该位号的焊盘范围。");
         slots=["头","前","first"].includes(count[1].toLowerCase())?slots.slice(0,size):slots.slice(-size);
       } else slots=slots.slice(-1);
-    } else if (whole[1] && Number(numberOf(whole[1]))!==slots.length)
+    } else if (whole[1] && position(whole[1])!==slots.length)
       throw new Error("指定脚数与该位号的焊盘总数不一致。");
     for (const n of slots) hits.push([m.index,ref+"."+n]);
     return hits;
@@ -391,9 +643,41 @@ function openDesk(doc, data, initial) {
     }
     return remaining;
   }
+  function expandPadNames(words,pool,direct=false) {
+    // Match the physical key and check for a conflicting net on this component.
+    const result=words.replace(new RegExp(data.padNames.contact,"gi"),(match,...groups)=>{
+      const ref=groups[0]||groups[7], label=groups.slice(1,7).find(Boolean);
+      if (direct && match.length!==words.length) return match;
+      if (label==="a" && /\ba +(?:pin|pad|contact|terminal)\b/.test(match)) return match;
+      const pins=[];
+      for (const name of label.replace(/ /g,"").split("/")) {
+        const key=ref+"."+name, hits=pool.filter(p=>p.toLowerCase()===key.toLowerCase());
+        const nets=Object.keys(board.facts).filter(p=>p.split(".")[0].toLowerCase()===ref.toLowerCase() &&
+          (direct?["current"]:["current","prior"]).some(side=>
+            board.facts[p][side]?.net?.toLowerCase()===name.toLowerCase()));
+        if (!hits.length && !label.includes("/") && !new RegExp(data.padNames.physical,"i").test(match) &&
+            (nets.length || isStep.test(ref.toLowerCase()) ||
+            (/^[a-z]{2,}$/i.test(name) && name!==name.toUpperCase()))) return match;
+        if (hits.length!==1 || nets.some(p=>!hits.includes(p)))
+          throw new Error("不能唯一确定焊盘 "+key+"，请核对图纸并写出完整焊盘号或位号@网名。");
+        if (pins.includes(hits[0]))
+          throw new Error("重复脚号或位号不明确，请逐个写出完整焊盘号。");
+        pins.push(hits[0]);
+      }
+      return pins.join("/");
+    });
+    if (result!==words && new RegExp(data.padNames.unbound,"i").test(result))
+      throw new Error("位号或脚号不明确，请逐个写出完整焊盘号。");
+    return result;
+  }
   function namedPads(word, all=false, byNet=false, mates=[]) {
-    const part=references(word);
+    let part=references(word).replace(new RegExp(data.pinGroups.hyphen,"gi"),"$1 ")
+      .replace(new RegExp(data.pinGroups.hyphenOwner,"gi"),"$1 ")
+      .replace(new RegExp(data.pinGroups.hash,"gi"),"pin ")
+      .replace(new RegExp(data.pinGroups.same,"gi"),"same-numbered $1 ");
+    if (pinRules.invalid.test(part)) throw new Error("脚号格式有误，请核对位号和脚号。");
     const pool=all?Object.keys(board.facts):board.allPads;
+    part=expandPadNames(part,pool);
     let refs=[];
     for (const [,pin,number] of part.matchAll(new RegExp(data.padClaim,"gi"))) {
       const n=numberOf(number);
@@ -403,18 +687,21 @@ function openDesk(doc, data, initial) {
     for(const m of part.matchAll(new RegExp(data.pad,"gi"))){
       if(pool.includes(m[1]) || !/^V[0-9]+\.[0-9]+$/i.test(m[1])) refs.push([m.index,m[1]]);
     }
+    const bound=[];
     for (const [match,keys] of numericForms(part)) {
+      bound.push([match.index,match.index+match[0].length]);
       const note=new RegExp("^"+data.pinNote,"i").exec(part.slice(match.index+match[0].length));
       if (note && (keys.length!==1 || keys[0].split(".")[1]!==numberOf(note[1])))
         throw new Error("括注的脚号与焊盘不对应，请核对脚号。");
       for (const key of keys) refs.push([match.index,key]);
     }
-    refs=spokenHits(part,pool,refs).concat(refs);
+    refs=spokenHits(part,pool,refs,bound).concat(refs);
     refs.sort((a,b)=>a[0]-b[0]);
     const numbered=refs.map(([pos,key])=>[pos,findKey(key,pool)]);
     refs=numbered.slice();
     let remaining=sameContacts(part,pool,numbered,refs,mates);
     if (byNet) {
+      remaining=pinGroupTail(remaining,numbered);
       let old=new RegExp(data.priorWords,"i").test(part), now=new RegExp(data.currentWords,"i").test(part);
       for (const m of part.matchAll(new RegExp(data.revision,"gi"))) {
         if (new RegExp("^"+data.revArticle).test(part.slice(m.index))) continue;
@@ -444,6 +731,11 @@ function openDesk(doc, data, initial) {
           throw new Error(ref+" 的 "+net+" 在两版中不能确定同一个脚，请指定脚号。");
         if (hits.length!==1) throw new Error(ref+" 不能按"+(fromPrior?"基准":"当前")+"网名 "+net+" 确定唯一焊盘，请改用明确脚号。");
         return hits[0];
+      }
+      const group=numbered.length?null:signalGroup(remaining,resolve);
+      if (group) {
+        refs.push(...group);
+        remaining="";
       }
       const named=[];
       for (const m of remaining.matchAll(new RegExp(data.spoken.there,"gi"))) {
@@ -485,6 +777,10 @@ function openDesk(doc, data, initial) {
         parts=parts.filter(r=>!isStep.test(r.toLowerCase()) ||
           board.allPads.some(p=>p.split(".")[0].toLowerCase()===r.toLowerCase()));
         const nets=groups.slice(3).filter(Boolean);
+        if (nets.length===1 && isStep.test(nets[0].toLowerCase()) &&
+            !new RegExp("@|网名|信号|网络|"+data.signalLabel,"i").test(match[0]) &&
+            !Object.values(board.facts).some(p=>["current","prior"].some(side=>
+              p[side]?.net?.toLowerCase()===nets[0].toLowerCase()))) continue;
         const number=n=>Object.prototype.hasOwnProperty.call(data.numbers,n.toLowerCase()) || /^[0-9]+(?:st|nd|rd|th)?$/i.test(n);
         if (parts.length>1 && nets.length>1) throw new Error("多个位号和网名不能唯一配对，请逐个写出位号和脚号。");
         if (nets.length>1 && new Set(nets.map(n=>n.toLowerCase())).size===1)
@@ -644,9 +940,12 @@ function openDesk(doc, data, initial) {
     byId("pinCount").textContent=!pool.length?"未找到匹配的焊盘":
       (pool.length>10?"显示前 10 个，继续输入可缩小范围。共 ":"共 ")+pool.length+" 个焊盘";
   }
-  function checkOwners(words,pads,selected=[]) {
+  const selection=Object.fromEntries(Object.entries(data.checkSelection).map(([k,p])=>[k,new RegExp(p,"i")]));
+  function checkOwners(words,pads,selected=[],netPair=null) {
+    const references=referenceRows(words,pads);
     const refs = new Set(board.allPads.map(p=>p.split(".")[0].toUpperCase()));
     const owners=new Set(pads.map(p=>p.split(".")[0].toLowerCase()));
+    if (netPair) for (const net of netPair) owners.add(net.toLowerCase());
     for (const key of pads) for (const side of ["current","prior"]) {
       const net=board.facts[key][side]?.net;
       if (net && !refs.has(net.toUpperCase())) owners.add(net.toLowerCase());
@@ -654,44 +953,69 @@ function openDesk(doc, data, initial) {
     for (const m of words.matchAll(new RegExp(data.unbound,"gi"))) {
       if (owners.has(m[1].toLowerCase()) || isStep.test(m[1].toLowerCase())) continue;
       if (!pads.length) {
-        const common=selected.length?selected[0].pins.filter(p=>selected.every(row=>row.pins.some(pin=>pin.key===p.key))):[];
-        if (common.length!==1 || common[0].key.split(".")[0].toLowerCase()!==m[1].toLowerCase())
+        const ref=m[1].toLowerCase(), belongs=p=>p.key.split(".")[0].toLowerCase()===ref;
+        if (!selected.length || !selected.every(row=>row.pins.some(belongs)))
           throw new Error("位号缺少可核对的焊盘，请指定脚号或唯一网名。");
+        if (selected.length>1 && selection.common.test(words)) {
+          const common=selected[0].pins.filter(p=>selected.every(row=>row.pins.some(pin=>pin.key===p.key)));
+          if (common.length!==1 || !belongs(common[0]))
+            throw new Error("指定的位号没有唯一公共焊盘，请核对步骤和脚号。");
+        }
       }
-      if (pads.length && !speech.reference.test(words))
+      if (pads.length && !references.length)
         throw new Error("另一端的位号没有对应脚号，请写出两个完整焊盘号。");
     }
-    if (pads.length===1 && speech.unfinished.test(words) && !speech.reference.test(words))
+    if (pads.length===1 && speech.unfinished.test(words) && !references.length)
       throw new Error("另一端缺少完整焊盘号，不能用其他点对的读数代替。");
     if (pads.length===1) for (const m of words.matchAll(new RegExp(data.spoken.bareEnd,"gi"))) {
       if (((m[2]===m[2].toUpperCase() && /[A-Z]/.test(m[2])) || /^[ .,]*$/.test(words.slice(m.index+m[0].length))) &&
           !isStep.test(m[2].toLowerCase()))
         throw new Error("另一端缺少完整焊盘号，不能用其他点对的读数代替。");
     }
+    return references;
   }
   function referenceRows(words,pads) {
-    if (!speech.reference.test(words)) return [];
+    const has=k=>speech[k].test(words)||selection[k].test(words);
+    if (!pads.length || !has("reference")) return [];
     const pairs=board.topics.probes||{};
     const fixed=pads.filter(k=>Object.prototype.hasOwnProperty.call(pairs,k));
-    if (!pads.length || pads.length>2) return [];
     if (!fixed.length) throw new Error("该焊盘在当前计划中没有双参照步骤。");
+    const supplied=pads.filter(k=>!fixed.includes(k));
+    if (fixed.length>1 && supplied.length) throw new Error("多个固定焊盘与参照点不能唯一配对，请逐对写明。");
+    if (supplied.length) for (const pin of words.matchAll(new RegExp(data.pad,"gi"))) {
+      const label=selection.roleBefore.exec(words.slice(0,pin.index)) ||
+        selection.roleAfter.exec(words.slice(pin.index+pin[0].length));
+      if (label) {
+        const k=findKey(pin[1],board.allPads);
+        const role=speech.previous.test(label[0]) || selection.previous.test(label[0])?1:0;
+        if (supplied.includes(k) && k!==pairs[fixed[0]].anchors[role])
+          throw new Error("标注的参照脚与当前计划的新旧参照不对应。");
+      }
+    }
     const roles=["current","previous"];
-    const specific=roles.filter(k=>speech[k].test(words));
-    const wanted=specific.length && !speech.dual.test(words)?specific:roles;
-    const owners=new Set(pads.map(k=>k.split(".")[0].toLowerCase()));
+    const specific=roles.filter(has), dual=specific.length===2 || has("dual");
+    const wanted=specific.length && !dual?specific:roles;
+    const connector=k=>k.split(".")[0].toLowerCase();
+    const owners=new Set(pads.map(connector)), aliases=new Set();
     for (const key of pads) for (const side of ["current","prior"])
-      owners.add((board.facts[key][side]?.net||"").toLowerCase());
-    const other=(words.toLowerCase().match(new RegExp(data.spoken.ref,"g"))||[])
-      .filter(r=>!isStep.test(r) && !owners.has(r));
-    const rows=[];
+      aliases.add((board.facts[key][side]?.net||"").toLowerCase());
+    const other=new Set((words.toLowerCase().match(new RegExp(data.spoken.ref,"g"))||[])
+      .filter(r=>!isStep.test(r) && !owners.has(r) && !aliases.has(r)));
+    const rows=[], anchors=new Set();
     for (const pin of fixed) for (const role of wanted) {
       const pair=pairs[pin], anchor=pair.anchors[role==="previous"?1:0];
-      if (other.some(r=>r!==anchor.split(".")[0].toLowerCase()))
-        throw new Error("指定的参照位号与计划不符，请核对参照脚号。");
-      if (fixed.length!==pads.length && !pads.includes(anchor)) continue;
-      rows.push(code(pair[role]));
+      if (supplied.length && !supplied.includes(anchor) && !dual) continue;
+      const row=code(pair[role]);
+      if (!row || ![pin,anchor].every(k=>row.pins.some(p=>p.key===k)) ||
+           row.expected!==(role==="current"?"closed":"open"))
+        throw new Error("参照步骤与当前计划的焊盘不一致，请核对计划。");
+      anchors.add(anchor);
+      rows.push(row);
     }
-    if (!rows.length || (fixed.length!==pads.length && speech.dual.test(words)))
+    const expected=new Set([...anchors].map(connector).filter(r=>!owners.has(r)));
+    if (other.size && (other.size!==expected.size || [...other].some(k=>!expected.has(k))))
+      throw new Error("指定的参照位号与计划不符，请核对参照脚号。");
+    if (!rows.length || (supplied.length && (supplied.length!==anchors.size || supplied.some(k=>!anchors.has(k)))))
       throw new Error("指定焊盘与所选参照不符，不能用其他点对的读数代替。");
     return [...new Set(rows)];
   }
@@ -707,39 +1031,137 @@ function openDesk(doc, data, initial) {
     if (used.size!==pads.length || pads.some(p=>!used.has(p))) throw new Error("点对之外还有焊盘，请逐对写出对应脚号。");
     return matches;
   }
-  function related(text) {
-    const part=model.normalize(references(text)), words=expanded(references(text));
-    let mates=[];
-    const pads=namedPads(text,false,true,mates);
+  function rowNumbers(part,pads,original) {
     const refs=new Set(board.allPads.map(p=>p.split(".")[0].toUpperCase()));
-    const names = [];
+    const nets=new Set(pads.flatMap(k=>["current","prior"].map(s=>(board.facts[k][s]?.net||"").toUpperCase())));
+    const names=new Set(), explicit=new Set();
+    const stepId=t=>t[0]+t.slice(1).replace(/[ #]/g,"").padStart(3,"0");
+    let prior;
     for (const m of part.matchAll(new RegExp(data.selector.guards.CODE,"g"))) {
       const token=m[0].toUpperCase();
+      if (nets.has(token)) {
+        const prefix=part.slice(0,m.index);
+        if (selection.netName.test(prefix)) continue;
+        if (!selection.explicit.test(prefix))
+          throw new Error(token+" 也是该焊盘的网名，请明确写出步骤或使用位号@网名。");
+      }
       if (refs.has(token)) {
         if (pads.some(p=>p.split(".")[0].toUpperCase()===token)) continue;
         throw new Error(token+" 也是元件位号，请用右侧编号查步骤，或输入完整焊盘号。");
       }
-      names.push(token[0]+token.slice(1).replace(/[ #]/g,"").padStart(3,"0"));
+      const id=stepId(token);
+      if (selection.incomplete.test(part.slice(m.index+m[0].length)))
+        throw new Error("步骤范围缺少完整终点，请写出两个步骤编号。");
+      if (prior) {
+        const gap=part.slice(prior.end,m.index);
+        if (selection.span.test(gap) &&
+            !(selection.transit.test(gap) && selection.switch.test(part.slice(0,prior.start)))) {
+          if (id[0]!==prior.id[0] || Math.max(id.length,prior.id.length)>16)
+            throw new Error("步骤范围需要同一组中的两个有效编号，请逐项核对。");
+          const a=Number(prior.id.slice(1)), b=Number(id.slice(1));
+          if (!a || !b || Math.abs(a-b)>=steps.size)
+            throw new Error("步骤范围超出当前计划，请核对起止编号。");
+          const d=b>=a?1:-1;
+          for (let n=a+d; d>0?n<b:n>b; n+=d) names.add(id[0]+String(n).padStart(3,"0"));
+        }
+      }
+      names.add(id);
+      explicit.add(id);
+      prior={id,start:m.index,end:m.index+m[0].length};
     }
-    const unknown=names.find(n=>!steps.has(n));
+    if (names.size>explicit.size) {
+      const raw=original.normalize("NFKC");
+      for (const m of raw.matchAll(new RegExp(data.selector.guards.CODE,"gi"))) {
+        const id=stepId(m[0].toUpperCase());
+        if (names.has(id) && (!explicit.has(id) || selection.omit.test(raw.slice(0,m.index))))
+          throw new Error("步骤范围内还有被撤回或排除的编号，请逐项列出需要核对的步骤。");
+      }
+    }
+    const unknown=[...names].find(n=>!steps.has(n));
     if (unknown) throw new Error("当前计划没有步骤 "+unknown+"。请核对上方样板或改用右侧编号。");
-    const selected = [...new Set(names)].map(code);
-    checkOwners(words,pads,selected);
-    const auditAny=speech.auditAny.test(words) && speech.auditState.test(words);
+    return [...names].map(code);
+  }
+  function distributed(words,pads) {
+    if (pads.length!==3) return [];
+    const [a,b,c]=pads, forward=[[a,b],[a,c]], reverse=[[a,c],[b,c]];
+    const hits=[...words.matchAll(new RegExp(data.pad,"gi"))];
+    if (hits.length>3) return [];
+    if (hits.length===3 && hits.every((m,i)=>m[1].toLowerCase()===pads[i].toLowerCase())) {
+      const gaps=hits.slice(1).map((m,i)=>words.slice(hits[i].index+hits[i][0].length,m.index));
+      const directed=gaps.map(g=>selection.arm.test(g));
+      if (directed.every(Boolean)) {
+        if (selection.split.test(gaps[1])) return forward;
+        throw new Error("连续三个焊盘不能唯一配对，请分别列出每一对。");
+      }
+      if (selection.distribute.test(words)) {
+        if (directed.some(Boolean)) return directed[0]?forward:reverse;
+        const marked=gaps.map(g=>selection.marked.test(g));
+        if (marked[0]!==marked[1]) return marked[0]?forward:reverse;
+      }
+    }
+    if (hits.length && hits[0][1].toLowerCase()===a.toLowerCase() &&
+        selection.repeat.test(words.slice(hits[0].index+hits[0][0].length))) return forward;
+    if (speech.fan.test(words)) {
+      const [first,second,last]=pads.map(k=>k.split(".")[0]);
+      if (first!==second && second===last) return forward;
+      if (first===second && second!==last) return reverse;
+    }
+    return [];
+  }
+  function isolationRows(words,pads,selected,netPair) {
+    if (!pads.length && !selected.length && !netPair) return [];
+    let rows=board.cards.filter(row=>row.expected==="open" &&
+      (!netPair || netPair.every(net=>row.pins.some(p=>p.net===net))) &&
+      pads.every(k=>row.pins.some(p=>p.key===k)));
+    if (!selection.extras.test(words)) {
+      const extra=selection.extraOnly.test(words), supplemental=new Set(board.supplemental);
+      if (extra) rows=rows.filter(s=>supplemental.has(s.id));
+      if (selection.regular.test(words) || (!selected.length && pads.length<2 && !extra))
+        rows=rows.filter(s=>!supplemental.has(s.id));
+    }
+    if (selected.length) {
+      if (selected.some(s=>!rows.includes(s))) throw new Error("指定的步骤与隔离点对不对应，请核对计划。");
+      return selected;
+    }
+    if (!rows.length) throw new Error("当前计划没有符合条件的隔离步骤，不能用其他点对的读数代替。");
+    return rows;
+  }
+  function related(text) {
+    const source=expandPadNames(references(text),board.allPads);
+    const part=model.normalize(source), words=expanded(source);
+    let mates=[];
+    const pads=namedPads(text,false,true,mates), selected=rowNumbers(part,pads,text);
+    const isolation=selection.isolation.test(words);
+    const netPair=isolation?namedPair(text):null;
+    if (isolation && !netPair && pairIssue(text))
+      throw new Error("指定网名不能确定唯一隔离点对，请核对计划。");
+    const auditAny=!selection.choose.test(words) && (
+      (selection.each.test(words) && selection.recorded.test(words)) ||
+      ((selection.query.test(words) || speech.auditAny.test(words)) &&
+       (selection.state.test(words) || speech.auditState.test(words))));
     if (selected.length>1 && speech.orElse.test(words) && !auditAny)
       throw new Error("有多个备选步骤，请指定要核对的步骤。");
+    let wanted=checkOwners(words,pads,selected,netPair);
     const groups=[...words.matchAll(new RegExp(data.padPair,"gi"))];
-    if (!mates.length && pads.length===3 && speech.fan.test(words)) {
-      const [a,b,c]=pads.map(k=>k.split(".")[0]);
-      if (a!==b && b===c) mates=[[pads[0],pads[1]],[pads[0],pads[2]]];
-      else if (a===b && b!==c) mates=[[pads[0],pads[2]],[pads[1],pads[2]]];
+    if (!mates.length) mates=distributed(words,pads);
+    if (mates.length) {
+      const paired=plannedPairs(mates,pads);
+      if (wanted.length && (paired.length!==wanted.length || paired.some(s=>!wanted.includes(s))))
+        throw new Error("指定点对与参照步骤不一致，请逐对核对。");
+      wanted=paired;
     }
-    const wanted=mates.length?plannedPairs(mates,pads):referenceRows(words,pads);
+    if (isolation && !wanted.length && pads.length<=2) wanted=isolationRows(words,pads,selected,netPair);
     if (selected.length) {
       const byLabel=raw=>{
         const id=raw[0].toUpperCase()+raw.slice(1).replace(/[ #]/g,"").padStart(3,"0");
         return selected.find(s=>s.id===id);
       };
+      for (const pin of words.matchAll(new RegExp(data.pad,"gi"))) {
+        const label=new RegExp("("+data.selector.guards.CODE+")"+data.checkSelection.label,"i").exec(words.slice(0,pin.index)) ||
+          new RegExp(data.stepAfter,"i").exec(words.slice(pin.index+pin[0].length));
+        if (label && !byLabel(label[1])?.pins.some(p=>p.key===findKey(pin[1],board.allPads)))
+          throw new Error("标注的焊盘与相邻步骤不对应，请逐条核对。");
+      }
       for (const note of words.matchAll(new RegExp(data.stepNote,"gi"))) {
         const s=byLabel(note[1]);
         if (s && namedPads(note[2],false,true).some(k=>!s.pins.some(p=>p.key===k)))
@@ -816,6 +1238,20 @@ function openDesk(doc, data, initial) {
     }
     for (const item of rows) showRow(item);
     add(answer,"p","脚号下方为当前 PCB 的网名、源文件和映射行号。","line quiet");
+  }
+  function logSelection(word) {
+    const normalized=model.normalize(word);
+    const start=new RegExp(data.logScope).exec(normalized);
+    if (start && start.index && normalized.length===word.length &&
+        !new RegExp(data.localRecord).test(normalized.slice(0,start.index))) word=word.slice(start.index);
+    const rows=related(word);
+    if (rows.length || !board.topics.log) return {rows};
+    const input=references(word).toLowerCase();
+    const kinds=Object.entries(data.logLists).filter(([,p])=>new RegExp(p).test(input));
+    if (kinds.length!==1) return {rows};
+    const kind=kinds[0][0];
+    const selected=board.cards.filter(item=>item.result===kind);
+    return {rows:selected,note:"整份记录中"+data.logLabels[kind]+"的有 "+selected.length+" 步。"};
   }
   function renderTopic(t) {
     const {changes,probes,coverage:s,log:r} = board.topics;
@@ -914,11 +1350,14 @@ function openDesk(doc, data, initial) {
     for (const b of choices) b.setAttribute("aria-pressed",String(b.dataset.topic===manual));
     for (const b of byId("quick").children) b.setAttribute("aria-pressed",String(!manual && q === b.textContent));
     try {
-      let route=null, rows=[], direct=null, pins=explicitPin?[explicitPin]:[];
+      let route=null, rows=[], direct=null, pins=explicitPin?[explicitPin]:[], logNote="", candidateNote="";
       if (!topic) {
         const word=model.validate(q);
         const literal=word.normalize("NFKC").replace(/’/g,"'"),normalized=spoken(literal);
-        if (isPadList.test(literal)) {
+        const named=expandPadNames(literal,Object.keys(board.facts),true);
+        if (named!==literal) {
+          pins=named.split("/");topic="pin";
+        } else if (isPadList.test(literal)) {
           const pool=Object.keys(board.facts);
           pins=[...new Set(literal.match(new RegExp(data.pad,"gi")).map(k=>findKey(k,pool)))];
           topic="pin";
@@ -934,8 +1373,17 @@ function openDesk(doc, data, initial) {
           route=model.classify(q); topic=route.choice;
         }
         if (topic==="probes") direct=unplannedDesign(word);
-        if (!direct && ["step","probes","log"].includes(topic)) rows=related(word);
-        if (topic==="changes" || topic==="coverage") pins=namedPads(word,topic==="changes",true);
+        if (topic==="log") ({rows,note:logNote}=logSelection(word));
+        else if (!direct && ["step","probes"].includes(topic)) rows=related(word);
+        if (topic==="changes" || topic==="coverage") {
+          try { pins=namedPads(word,topic==="changes",true); }
+          catch (e) {
+            if (topic!=="changes" || !(e instanceof DirectionRequest)) throw e;
+            pins=pairedLabels(word);
+            if (!pins.length) throw e;
+            candidateNote=data.directionLimit;
+          }
+        }
       }
       explain(route,topic);
       byId("topic").textContent = manual ? "直接查看 · "+data.label[topic] : data.label[topic];
@@ -965,12 +1413,16 @@ function openDesk(doc, data, initial) {
       const warning = !manual && !pair && topic==="coverage" && pairIssue(q);
       if (warning) add(answer,"p",warning,"warn");
       const pairNote = pair && showPair(answer,...pair);
+      if (logNote) add(answer,"p",logNote,"intro");
+      if (candidateNote) add(answer,"p",candidateNote,"warn");
       for (const pin of pins) pinBox(pin);
       if (topic==="pin") byId("headline").textContent=pins.join("、")+" · 网名和计划";
       else if (rows.length) stepAnswer(rows,topic);
       else renderTopic(topic);
       if (topic !== "coverage") byId("safety").textContent=data.limit;
       const lines=[];
+      if (logNote) lines.push(logNote);
+      if (candidateNote) lines.push(candidateNote);
       if (board.texts[topic]) lines.push("--topic "+topic,board.texts[topic]);
       if (topic==="coverage") lines.push(board.scopeText,...board.workText);
       if (pairNote) lines.push("--net-pair "+pair.join(" "),pairNote);
