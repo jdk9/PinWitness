@@ -47,6 +47,14 @@ def main():
                          prompt=query.prompt(q,choice))
         if new:
             reference["plain"] = query.prompt(q,choice,no_hint=True)
+        if "--bindings" in sys.argv[3:]:
+            # Freeze which names this version resolved. Rebuild the physical
+            # facts in the verifier without passing an answer key to the CLI.
+            data = lookup.workload(doc,None)
+            pair = lookup.named_pair(q,data)
+            reference["drawing"] = resolve(lookup.unplanned_design,q,doc,lock) or []
+            reference["isolation"] = pair["nets"] if pair else []
+            reference["warning"] = None if pair else lookup.pair_issue(q,data)
         output.append(reference)
     print(json.dumps(output))
 

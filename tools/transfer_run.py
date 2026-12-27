@@ -80,11 +80,12 @@ def inputs():
     return manifest, cases, goals
 
 
-def reference(root, edition, requests, *, boards=BOARDS):
+def reference(root, edition, requests, *, boards=BOARDS, bindings=False):
     """Use that version's own deterministic selector and reference parser, without model calls."""
     script = ROOT/"tools/transfer_references.py"
     payload = json.dumps([[s,list(boards[s]),q] for s,q in requests],ensure_ascii=False)
-    proc = subprocess.run([sys.executable, "-B", "-I", "-X", "utf8", str(script),str(root),edition],
+    proc = subprocess.run([sys.executable, "-B", "-I", "-X", "utf8", str(script),str(root),edition,
+                           *(["--bindings"] if bindings else [])],
                           input=payload,capture_output=True,encoding="utf8",timeout=180,check=True)
     return json.loads(proc.stdout)
 

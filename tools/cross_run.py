@@ -54,13 +54,13 @@ def seen_questions():
     return seen
 
 
-def validate(cases,goals):
+def validate(cases,goals,*,each=5,excluded=()):
     """Freeze quotas, required fields and identifiers before any answers are captured."""
-    quota={(s,l,t):5 for s in BOARDS for l in ("zh","en") for t in run.LABELS}
+    quota={(s,l,t):each for s in BOARDS for l in ("zh","en") for t in run.LABELS}
     forms={verify.normalized(intent.validate(q)) for _,_,q,_ in cases}
     shapes={shape(q) for _,_,q,_ in cases}
-    seen=seen_questions()
-    if (len(cases)!=200 or len(goals)!=len(cases) or len(forms)!=len(cases) or "" in forms
+    seen=seen_questions().union(excluded)
+    if (len(cases)!=sum(quota.values()) or len(goals)!=len(cases) or len(forms)!=len(cases) or "" in forms
             or len(shapes)!=len(cases) or shapes.intersection(map(shape,seen))
             or forms.intersection(map(verify.normalized,seen)) or Counter((s,l,t) for s,l,_,t in cases)!=quota
             or any(q!=q.strip() or bool(intent.HAN.search(q))!=(l=="zh") for _,l,q,_ in cases)):

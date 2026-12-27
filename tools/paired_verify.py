@@ -70,16 +70,26 @@ def inputs():
     return manifest, cases
 
 
-def current_extras(question, report, base, audit, recorded):
+def current_extras(question, report, base, audit, recorded, binding=None):
     """Compare complete structured summaries only for programs that produce them."""
     def expected(topic, rows, pins):
-        return query.supplement(question, topic, report, audit, recorded, base,
-                                rows if topic in ("probes","log") and rows else [],
-                                pins if topic in ("coverage","changes") else None)
+        extra = query.supplement(question if binding is None else None, topic, report, audit, recorded, base,
+                                 rows if topic in ("probes","log") and rows else [],
+                                 pins if topic in ("coverage","changes") else None)
+        if binding is not None and topic == "coverage":
+            from pinwitness import lookup
+            if binding["isolation"]:
+                pair = lookup.isolation_pair(extra["workload"],*binding["isolation"])
+                extra["netPair"] = pair
+                extra["summary"].insert(0,lookup.pair_text(pair))
+            elif binding["warning"]:
+                extra["pairWarning"] = binding["warning"]
+                extra["summary"].insert(0,binding["warning"])
+        return extra
     return expected
 
 
-def augment(cases, contexts, boards, world):
+def augment(cases, contexts, boards, world, bindings=None):
     """Add current-version checks without changing any archived grading inputs."""
     from pinwitness import native,analysis,lookup
     from pinwitness.__main__ import audit_readings
@@ -95,9 +105,10 @@ def augment(cases, contexts, boards, world):
             audit = audit_readings(report["plan"],log,True)
             cache[scene] = report,base,audit,log["results"]
         report,base,_,_ = cache[scene]
-        extra = dict(options, extras=current_extras(question,*cache[scene]))
+        binding = None if bindings is None else bindings[len(result)]
+        extra = dict(options, extras=current_extras(question,*cache[scene],binding=binding))
         try:
-            keys = lookup.unplanned_design(question,report,base)
+            keys = (lookup.unplanned_design(question,report,base) if binding is None else binding["drawing"])
         except native.BoardError:
             keys = []
         if keys:
