@@ -92,7 +92,14 @@ def current_extras(question, report, base, audit, recorded, binding=None):
 def checked_list(kind, report, audit, recorded, within=None):
     """Recompute a filtered list directly from step kinds and the original record."""
     from pinwitness import lookup
-    if kind not in ("mismatch","skip","pending","match","measured","notSkipped","notBlank","notMismatch"):
+    # The verifier sees only the recorded cell and the join/isolation
+    # requirement. Do not reuse the application's result filter.
+    raw = {"open": ("open", None), "closed": ("closed", None),
+           "openMismatch": ("open", "mismatch"), "closedMismatch": ("closed", "mismatch"),
+           "openMatch": ("open", "match"), "closedMatch": ("closed", "match")}
+    if kind not in raw and kind not in (
+            "mismatch","skip","pending","match","measured","notSkipped","notBlank","notMismatch",
+            "notMatch","unmeasured","notOpen","notClosed"):
         raise ValueError("Unsupported list type")
     matches = []
     for step in report["plan"]["steps"]:
@@ -108,7 +115,11 @@ def checked_list(kind, report, audit, recorded, within=None):
             raise ValueError("Invalid original log")
         if (state == kind or (kind=="measured" and state in ("match","mismatch"))
                 or (kind=="notSkipped" and state!="skip") or (kind=="notBlank" and state!="pending")
-                or (kind=="notMismatch" and state!="mismatch")):
+                or (kind=="notMismatch" and state!="mismatch")
+                or (kind=="notMatch" and state!="match")
+                or (kind=="unmeasured" and state in ("skip","pending"))
+                or (kind=="notOpen" and actual!="open") or (kind=="notClosed" and actual!="closed")
+                or (kind in raw and actual==raw[kind][0] and raw[kind][1] in (None,state))):
             matches.append(key)
     selection = dict(state=kind,count=len(matches),label=query.LOG_LABELS[kind])
     if within:
@@ -140,6 +151,12 @@ def augment(cases, contexts, boards, world, bindings=None):
         binding = None if bindings is None else bindings[len(result)]
         extra = dict(options, extras=current_extras(question,*cache[scene],binding=binding))
         if binding is not None and "logSteps" in binding:
+            if "scopedChange" in binding:
+                if (type(binding["scopedChange"]) is not bool
+                        or not isinstance(binding["changePins"],list)
+                        or (not binding["scopedChange"] and binding["changePins"])):
+                    raise ValueError("Inconsistent scope for a revision comparison")
+                extra["scoped_change"] = binding["scopedChange"]
             _,_,audit,recorded = cache[scene]
             ids,kind = binding["logSteps"],binding["listKind"]
             if ids is not None and (not isinstance(ids,list) or len(ids)!=len(set(ids))):
@@ -180,7 +197,7 @@ def augment(cases, contexts, boards, world, bindings=None):
 def verify_answer(who, expected, row, output, views, local=None, builtin=False, *,
                   validate=fixtures.valid, guide_fn=query.guide, details=None, progress=None, pins=(), scope=None,
                   cover_pins=(), joint=None, access_groups=None, extras=None, drawing=None,
-                  log_details=None, list_filter=None, candidate_note=None):
+                  log_details=None, list_filter=None, candidate_note=None, scoped_change=False):
     """Grade the literal selection. Never credit a wrong raw answer caught by the guard."""
     error = row["error"]
     if error:
@@ -238,9 +255,9 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
                 for key,value in extras(selected,details,pins).items():
                     if key not in reply or reply.pop(key) != value:
                         raise ValueError(f"{who}: changed or missing {key}")
-            if selected in ("changes", "coverage") and pins:
+            if selected in ("changes", "coverage") and (pins or (selected=="changes" and scoped_change)):
                 from pinwitness import lookup
-                if reply.pop("pins", None) != pins:
+                if pins is None or reply.pop("pins", None) != pins:
                     raise ValueError(f"{who}: wrong old or new pin facts")
                 guide = [*map(lookup.describe_point,pins), *guide]
             if details and selected in ("probes", "log"):

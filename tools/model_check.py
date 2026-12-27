@@ -30,7 +30,8 @@ FILES = ["tools/models.json", "tools/model_check.py", LOG,
          *["pinwitness/" + f for f in ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py",
                                        "lookup.py", "intent.py", "terms.tsv", "phrases.tsv", "intent.json",
                                        "bench.py", "placement.py", "pin_groups.py", "signal_groups.py",
-                                       "check_selection.py", "pad_names.py", "subject.py", "plan_query.py")]]
+                                       "check_selection.py", "pad_names.py", "subject.py", "plan_query.py",
+                                       "change_scope.py", "row_scope.py")]]
 
 
 def sha(path):

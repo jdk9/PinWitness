@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 ENGINE = ("__init__.py", "__main__.py", "analysis.py", "native.py", "query.py", "lookup.py", "intent.py", "bench.py",
           "pin_groups.py", "signal_groups.py", "check_selection.py", "pad_names.py",
-          "subject.py", "plan_query.py",
+          "subject.py", "plan_query.py", "change_scope.py", "row_scope.py",
           "phrases.tsv", "terms.tsv", "intent.json", "placement.py", "render.py", "view.html", "desk.py", "desk.html", "desk.js", "selector.js")
 SKILL = "pinwitness-review"
 

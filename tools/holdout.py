@@ -63,9 +63,11 @@ def current_options(views):
                 opts.update(paired_verify.checked_list(query.list_kind(subject),report,audit,log["results"],ids))
             details = lookup.cards(report,ids,audit,log["results"])
             opts.update(details=details,joint=lookup.shared_contact(details))
-        elif selected in ("coverage","changes"):
-            keys = lookup.mentioned(question,report["pads"],networks=True,prior=base,
-                                    current=report["name"],include_removed=selected=="changes")
+        elif selected == "changes":
+            keys = lookup.change_pads(question,report["pads"],base,report["name"],report["issues"])
+            opts.update(pins=lookup.points(report,base,keys or ()),scoped_change=keys is not None)
+        elif selected == "coverage":
+            keys = lookup.mentioned(question,report["pads"],networks=True,prior=base,current=report["name"])
             opts.update(pins=lookup.points(report,base,keys))
             if selected == "coverage":
                 opts["cover_pins"] = opts["pins"]

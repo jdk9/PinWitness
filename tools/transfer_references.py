@@ -69,6 +69,15 @@ def main():
                 reference["listKind"] = query.list_kind(subject) if can_filter else None
                 if scoped and step_ids and reference["listKind"]:
                     reference["scopedFilter"] = True
+                if hasattr(lookup,"change_pads"):
+                    # Distinguish an explicitly empty intersection from a
+                    # whole-board request and from an unresolved reference.
+                    try:
+                        matches = lookup.change_pads(q,doc["pads"],lock,doc["name"],doc["issues"])
+                        reference["changePins"] = [] if matches is None else matches
+                        reference["scopedChange"] = matches is not None
+                    except native.BoardError:
+                        reference["changePins"] = None
                 reference["pairedLabels"] = False
                 if reference["changePins"] is None:
                     try:
