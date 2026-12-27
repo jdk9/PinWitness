@@ -98,7 +98,9 @@ UNBOUND = "多个位号或网名不能唯一配对，请分别写明图纸的位
 
 def grammar():
     """Portable source patterns for the offline snapshot."""
-    return dict(token=TOKEN.pattern, contactToken=CONTACT_TOKEN.pattern,
+    from . import change_scope
+    return dict(change=change_scope.GRAMMAR, changeRewrites=change_scope.REWRITES,
+                token=TOKEN.pattern, contactToken=CONTACT_TOKEN.pattern,
                 ref=REF.pattern, list=LIST.pattern, shared=SHARED.pattern,
                 locate=LOCATE.pattern, trace=TRACE.pattern, perRevision=PER_REVISION.pattern, retain=RETAIN.pattern,
                 assignment=ASSIGNMENT.pattern, motion=MOTION.pattern,

@@ -96,7 +96,9 @@ _SELECTORS = ("first", "firstZh", "bothEnds", "bothEndsEn", "numbered", "equalFa
 
 
 def grammar():
-    return dict(rules=_RULES, selectors=_SELECTORS, channels=_CHANNELS, error=_ERROR)
+    from . import query, row_scope
+    return dict(rules=_RULES, selectors=_SELECTORS, channels=_CHANNELS, error=_ERROR,
+                scope=row_scope.grammar(), readings=query.READING_RULES)
 
 
 def _require(condition):

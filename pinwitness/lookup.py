@@ -633,7 +633,8 @@ def references(text, *, keep_exclusions=False):
                       ", 排除 " if check_selection.matches("listed", text[:m.start()]) else m[0],
                       text, flags=_FLAGS)
     clauses = re.split(r"[，。;；,?!？！]+|(?<!rev)(?<!vs)[.](?=\s)", text, flags=re.I | re.ASCII)
-    keep = [c for c in clauses if c.strip() and not c.strip().lower().startswith(DISMISS)
+    keep = [c for c in clauses if c.strip() and (not c.strip().lower().startswith(DISMISS)
+            or check_selection.matches("keepRowExclusion", c.strip()))
             and not re.search(intent.DEFERRED,c.strip().lower())]
     words = ", ".join(keep).strip()
     if keep_exclusions:
@@ -932,6 +933,12 @@ def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=N
     if aliases and len(keys)==1 and re.search(_JOIN, words[hits[0][0]:hits[-1][0]], re.I | re.ASCII):
         raise BoardError("两端指向同一焊盘，请提供两个不同的脚号")
     return keys
+
+
+def change_pads(text, pool, prior, current, issues=()):
+    """Use only for design changes. Coverage and probe pairs have different scope rules."""
+    from .change_scope import select
+    return select(text, pool, prior, current, issues)
 
 
 def points(doc, baseline, ids, *, reasons=True):
@@ -1237,13 +1244,16 @@ def requested(text, doc, *, aliases=True, prior=None):
 
 def _requested_in_scope(text, doc, *, aliases=True, prior=None, original=None):
     """Resolve explicit steps, one pad or a unique pair of numbered pads in either order."""
-    from . import check_selection, pad_names, plan_query
-    words = references(text) if aliases else unicodedata.normalize("NFKC", text)
+    from . import check_selection, pad_names, plan_query, row_scope
+    words = row_scope.normalize(references(text)) if aliases else unicodedata.normalize("NFKC", text)
 
     def checked(ids, *, broad=False):
         return check_selection.filter_kinds(words, doc, ids, broad=broad) if aliases else ids
 
     if aliases:
+        scoped = row_scope.resolve(words, doc, prior, original or text)
+        if scoped is not None:
+            return scoped
         selected = plan_query.resolve(check_selection.plan_subject(words, STEP_WORD), doc, original or text)
         if selected is not None:
             return checked(selected)

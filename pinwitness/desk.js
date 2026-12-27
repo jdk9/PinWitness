@@ -177,9 +177,163 @@ function openDesk(doc, data, initial) {
   }
   // Only the lookup is narrowed. The model and safety checks see the original question.
   const subjectRules=Object.fromEntries(Object.entries(data.subject).map(
-    ([k,p])=>[k,new RegExp(p,k==="pair"?"":"i")]));
-  const subjectMatches=(key,s)=>[...s.matchAll(new RegExp(data.subject[key],"gi"))];
+    ([k,p])=>[k,new RegExp(p,["pair","label"].includes(k)?"":"i")]));
+  const subjectMatches=(key,s)=>[...s.matchAll(new RegExp(subjectRules[key].source,subjectRules[key].flags+"g"))];
   const subjectKind=s=>subjectRules.step.test(s)?"step":s.includes(".") || subjectRules.pin.test(s)?"pad":"owner";
+  const subjectEnd=m=>m.index+m[0].length;
+  function subjectTerms(text) {
+    const terms=subjectMatches("term",text);
+    for (const m of subjectMatches("label",text))
+      if (!terms.some(t=>t.index<subjectEnd(m) && subjectEnd(t)>m.index)) terms.push(m);
+    return terms.sort((a,b)=>a.index-b.index);
+  }
+  function subjectRole(s) {
+    if (subjectRules.name.test(s)) return subjectKind(s);
+    return subjectRules.pin.test(s)?"pin":"net";
+  }
+  function subjectKey(s) {
+    if (subjectRole(s)==="step") {
+      const compact=s.toLowerCase().replace(/[ #]/g,"");
+      return compact[0]+compact.slice(1).padStart(3,"0");
+    }
+    const pin=subjectRules.pin.exec(s), owner=subjectRules.owner.exec(s);
+    if (pin) {
+      const digit=new RegExp(data.pinGroups.digit,"i").exec(pin[0]);
+      if (digit) return (owner?owner[0].toLowerCase():"")+"."+numberOf(digit[0]);
+    }
+    return s.toLowerCase();
+  }
+  const subjectJoined=(s,a,b)=>subjectRules.slotJoin.test(s.slice(subjectEnd(a),b.index));
+  const subjectBefore=(s,m)=>s.slice(0,m.index+Number(subjectRules.cut.test(m[0]))).trimEnd();
+  function subjectSplice(base,rest) {
+    const r=subjectRules;
+    if (base && rest && r.cut.test(base.slice(-1)) && r.cut.test(rest)) {
+      if (r.weakCut.test(base.slice(-1))) base=base.slice(0,-1);
+      else rest=rest.slice(1);
+    }
+    return (base+rest).trim();
+  }
+  function subjectRepair(text) {
+    const r=subjectRules;
+    if (!r.repairCue.test(text)) return text;
+    const terms=subjectTerms(text);
+    for (const [i,current] of terms.entries()) {
+      const before=text.slice(0,current.index), after=text.slice(subjectEnd(current));
+      if (i) {
+        let old=terms[i-1], replacement=current;
+        const lead=text.slice(0,old.index), gap=text.slice(subjectEnd(old),current.index);
+        const read=r.asWrong.test(gap) && r.retract.exec(lead);
+        let cmd=r.edit.exec(lead);
+        if (read) {
+          if (r.unresolved.test(lead) || r.queryTail.test(after))
+            throw new Error("更正对象尚不确定，请写出要查的编号或网名。");
+          cmd=read;replacement=old;old=current;
+        } else if (r.insert.exec(gap)?.index!==0 || r.ordinalOnly.test(old[0])) cmd=null;
+        if (cmd) {
+          const matches=terms.slice(0,i-1).filter(m=>subjectKey(m[0])===subjectKey(old[0]));
+          if (!matches.length && !read && r.source.test(cmd[0].replace(/^[ ,。;.!]+|[ ,。;.!]+$/g,""))) continue;
+          if (matches.length>1 || subjectRole(old[0])!==subjectRole(replacement[0]) ||
+              (!matches.length && !read && terms.slice(0,i-1).some(t=>subjectRole(t[0])===subjectRole(old[0]))) ||
+              (matches.length && terms.slice(0,i-1).some(t=>!matches.includes(t) && subjectKey(t[0])===subjectKey(replacement[0]))))
+            throw new Error("更正的对象或新编号不明确，请写出完整的步骤、焊盘或网名列表。");
+          const base=subjectBefore(text,cmd), at=matches[0];
+          return at ? subjectSplice(base.slice(0,at.index)+replacement[0]+base.slice(subjectEnd(at)),after) :
+            (base+" "+replacement[0]+after).trim();
+        }
+      }
+      const verb=r.insert.exec(before);
+      if (!verb) continue;
+      let head=before.slice(0,verb.index);
+      const error=r.slotError.exec(head);
+      if (error) head=head.slice(0,error.index);
+      const slot=r.ordinal.exec(head);
+      if (!slot) continue;
+      const lead=head.slice(0,slot.index), cmd=r.edit.exec(lead);
+      if (!(error || cmd)) continue;
+      const base=cmd?subjectBefore(lead,cmd):lead;
+      const members=terms.slice(0,i).filter(m=>subjectRole(m[0])===subjectRole(current[0]));
+      const rank=(slot[1]||slot[2]).toLowerCase();
+      const index=["first","首","第一","第1"].includes(rank)?0:
+        ["second","第二","第2"].includes(rank)?1:["third","第三","第3"].includes(rank)?2:members.length-1;
+      if (members.length<2 || index>=members.length ||
+          (subjectRole(current[0])==="step" && r.rangeCue.test(base)) ||
+          members.some((m,j)=>j && !subjectJoined(text,members[j-1],m)) ||
+          new Set(members.map(t=>subjectKey(t[0]))).size!==members.length ||
+          members.some((t,j)=>j!==index && subjectKey(t[0])===subjectKey(current[0])))
+        throw new Error("不能确定更正的是哪一个对象，请写出完整的步骤、焊盘或网名列表。");
+      const at=members[index];
+      return subjectSplice(base.slice(0,at.index)+current[0]+base.slice(subjectEnd(at)),after);
+    }
+    return text;
+  }
+  function unambiguousSubject(text) {
+    const r=subjectRules;
+    if (!r.repairCue.test(text)) return text;
+    const terms=subjectTerms(text);
+    for (let i=1;i<terms.length;i++) {
+      const a=terms[i-1], b=terms[i], lead=r.confused.exec(text.slice(0,a.index));
+      if (lead && r.mixup.test(text.slice(subjectEnd(a),b.index)) &&
+          (/^[\x00-\x7f]+$/.test(lead[0]) || r.mixedTail.test(text.slice(subjectEnd(b)))))
+        throw new Error("混淆的两个对象无法唯一确定，请写出要查的编号或网名。");
+    }
+    return text;
+  }
+  function omitSubject(text) {
+    const r=subjectRules;
+    if (!r.omitCue.test(text)) return text;
+    const terms=subjectTerms(text);
+    for (const obj of terms) {
+      const head=text.slice(0,obj.index), tail=text.slice(subjectEnd(obj));
+      let cmd=r.dismissOne.exec(head), suffix=r.dismissTail.exec(tail);
+      if (!(cmd && suffix)) {cmd=r.leave.exec(head);suffix=r.leftOut.exec(tail)}
+      if (!(cmd && suffix)) {
+        cmd=null;suffix=r.omitted.exec(tail);
+        if (!suffix) continue;
+      }
+      const role=subjectRole(obj[0]), others=terms.filter(m=>m!==obj && subjectRole(m[0])===role);
+      if (role==="pin") {
+        const qualified=terms.filter(m=>subjectRole(m[0])==="pad");
+        if (qualified.some(m=>subjectKey(m[0]).endsWith(subjectKey(obj[0]))))
+          throw new Error("要排除的脚号缺少位号，请写出完整焊盘号。");
+        others.push(...qualified);
+      }
+      if (!others.length || (role==="step" && r.rangeCue.test(text))) continue;
+      let base=cmd?subjectBefore(text,cmd):head.trimEnd();
+      const rest=text.slice(subjectEnd(obj)+subjectEnd(suffix));
+      const prior=others.filter(m=>subjectKey(m[0])===subjectKey(obj[0]));
+      if (prior.length) {
+        if (prior.length!==1 || others.length===1 || role==="pin")
+          throw new Error("排除后无法确定查找范围，请直接列出保留的对象。");
+        const at=prior[0], j=others.indexOf(at);
+        if (at.index>=base.length) throw new Error("保留和排除的对象重复，请明确查找范围。");
+        if (j && subjectJoined(text,others[j-1],at))
+          base=base.slice(0,subjectEnd(others[j-1]))+base.slice(subjectEnd(at));
+        else if (j+1<others.length && subjectJoined(text,at,others[j+1]))
+          base=base.slice(0,at.index)+base.slice(others[j+1].index);
+        else throw new Error("排除对象不在明确列表中，请明确查找范围。");
+      }
+      return subjectSplice(base,rest);
+    }
+    return text;
+  }
+  function subjectLimited(rest) {
+    if (!subjectRules.limitStart.test(rest)) return false;
+    const sentence=rest.split(subjectRules.sentence,1)[0];
+    return subjectTerms(sentence).some(t=>subjectRules.limitEnd.test(sentence.slice(subjectEnd(t))));
+  }
+  function refocusSubject(before,rest) {
+    const r=subjectRules;
+    if (!r.request.test(before) || r.memory.test(before) || r.mistake.test(before)) return rest;
+    const terms=subjectTerms(rest);
+    if (!terms.length || !r.bareLead.test(rest.slice(0,terms[0].index)) ||
+        !r.bareTail.test(rest.slice(subjectEnd(terms[terms.length-1])))) return rest;
+    const role=subjectRole(terms[0][0]), old=subjectTerms(before).filter(m=>subjectRole(m[0])===role);
+    if (!old.length || terms.some(m=>subjectRole(m[0])!==role)) return rest;
+    for (const [src,items] of [[before,old],[rest,terms]])
+      if (items.some((m,j)=>j && !subjectJoined(src,items[j-1],m))) return rest;
+    return before.slice(0,old[0].index)+rest.slice(terms[0].index,subjectEnd(terms[terms.length-1]))+
+      before.slice(subjectEnd(old[old.length-1]));
+  }
   function subjectScope(text) {
     const rules=subjectRules;
     const cuts=subjectMatches("boundary",text);
@@ -193,19 +347,27 @@ function openDesk(doc, data, initial) {
       const moved=rules.contrast.test(clause) && rules.shifted.test(clause);
       const replaced=rules.historic.test(before) && rules.replace.test(last) && rules.pair.test(clause);
       const relative=rules.relative.test(clause);
-      const refocused=moved || replaced || relative || rules.focus.test(clause);
+      const stated=rules.identify.exec(clause);
+      const named=stated && clause.slice(subjectEnd(stated)).trimStart();
+      const designated=stated && (rules.term.exec(named)?.index===0 || rules.pair.exec(named)?.index===0);
+      const mistake=(rules.mistake.test(last) && !rules.name.test(last)) ||
+        (rules.reset.test(last) && rules.directive.test(clause));
+      const pairChange=rules.pairChange.test(clause) && rules.pair.test(clause) && rules.pair.test(before);
+      const refocused=moved || replaced || relative || rules.focus.test(clause) ||
+        designated || mistake || pairChange || subjectLimited(rest);
       if (!(refocused || rules.discarded.test(last))) continue;
       const names=subjectMatches("name",before).map(m=>m[0]);
       if (!names.length && !rules.pair.test(before)) continue;
       if (!(moved || replaced || relative || rules.discarded.test(last) || rules.historic.test(last)) &&
           rules.stepToken.test(before) && !rules.stepToken.test(clause) &&
-          (rules.stepScope.test(before) || (cut[0]==="," && rules.padFilter.test(clause)))) continue;
+          (rules.stepScope.test(before) || rules.qualifier.test(clause) ||
+           (cut[0]==="," && rules.padFilter.test(clause)))) continue;
       if (rules.name.test(clause) || rules.pair.test(clause)) {
         if (!refocused && i && rules.name.test(last)) {
           const start=cuts[i-1].index+cuts[i-1][0].length;
           if (rules.name.test(text.slice(0,start))) return text.slice(0,start)+" "+rest;
         }
-        return rest;
+        return refocused?refocusSubject(before,rest):rest;
       }
       if (relative || rules.pin.test(clause)) {
         const owners=new Map();
@@ -223,7 +385,8 @@ function openDesk(doc, data, initial) {
   }
   function subjectText(text) {
     const rules=subjectRules;
-    text=subjectScope(text.normalize("NFKC").replace(/’/g,"'").replace(new RegExp(data.subject.corrected,"gi")," "));
+    text=subjectRepair(text.normalize("NFKC").replace(/’/g,"'").replace(new RegExp(data.subject.corrected,"gi")," "));
+    text=omitSubject(unambiguousSubject(subjectScope(text)));
     const pronouns=subjectMatches("pronoun",text);
     if (pronouns.length===1) {
       const [p]=pronouns, prefix=text.slice(0,p.index), suffix=text.slice(p.index+p[0].length);
@@ -256,7 +419,8 @@ function openDesk(doc, data, initial) {
     if (keepExclusions) text=text.replace(new RegExp(data.checkSelection.omitClause,"gi"),
       (match,index)=>selection.listed.test(text.slice(0,index))?", 排除 ":match);
     const keep = text.split(/[，。;；,?!？！]+|(?<!rev)(?<!vs)[.](?=\s)/i)
-      .filter(c=>c.trim() && !data.dismiss.some(p=>c.trim().toLowerCase().startsWith(p)) &&
+      .filter(c=>c.trim() && (!data.dismiss.some(p=>c.trim().toLowerCase().startsWith(p)) ||
+        selection.keepRowExclusion.test(c.trim())) &&
         !new RegExp(data.selector.guards.DEFERRED).test(c.trim().toLowerCase()));
     if (keepExclusions) return keep.join(", ").trim();
     return spoken(keep.join(", ").trim().replace(new RegExp(data.omit,"gi")," ")
@@ -578,6 +742,232 @@ function openDesk(doc, data, initial) {
     }
     return [...keys].map(key=>[pos,key]);
   }
+
+  // Scope a drawing comparison before filtering by the actual net labels.
+  // null means the complete report. [] is a verified empty selection.
+  const changeRules=Object.fromEntries(Object.entries(groupRules.change).map(([k,p])=>[k,new RegExp(p,"i")]));
+  const changeMatches=(key,text)=>[...text.matchAll(new RegExp(groupRules.change[key],"gi"))];
+  function unboundChange() { throw new Error("不能确定换版对照范围，请明确给出位号、脚号或定位网名的版本。"); }
+  function unknownChange() { throw new Error("找不到所指的位号或网名，请核对两版图纸。"); }
+  function invalidSpan() { throw new Error("指定脚号范围与焊盘列表不符，请核对每个端点和中间脚号。"); }
+  function changeFilter(words,omit) {
+    const has=key=>changeRules[key].test(words);
+    const changed=omit || has("onlyDiff"),same=has("onlySame");
+    const keep=changeRules.keep.test(words.replace(new RegExp(groupRules.change.omitSame,"gi")," "));
+    if (changed && (same || keep)) unboundChange();
+    if (keep) return "all";
+    if (same || (!changed && has("select") && has("same"))) return "same";
+    if (has("swap") && has("select") && !has("layout")) return "swap";
+    if (has("purpose") && !has("net") && !changed) return null;
+    if (changed || has("changedPins") || has("restrictive") || (has("compare") && has("net")) || (has("select") &&
+        changeRules.diff.test(words.replace(new RegExp(groupRules.change.notice,"gi")," "))))
+      return has("layout") && !has("net")?"issues":"changed";
+    if (has("select") && has("layout") && !has("net")) return "issues";
+    return null;
+  }
+  function changeSpan(words,refs,pool) {
+    const spans=changeMatches("span",words);
+    if (!spans.length) {
+      if (changeRules.interval.test(words)) invalidSpan();
+      return null;
+    }
+    const m=spans[0],g=changeRules;
+    if (["到","至","to"].includes((m[3]||m[7]).toLowerCase()) &&
+        (m[6] || m[1] && !/s$/i.test(m[1])) && !g.rangeCue.test(words) && !g.select.test(words))
+      return null;
+    const tail=words.slice(m.index+m[0].length), rest=words.slice(0,m.index)+" "+tail;
+    if (!refs.length || spans.length>1 || new RegExp(data.pad).test(words) || pinSlots(rest).length ||
+        /[()@]/.test(words) || ["alternative","otherNumber","invalidNext","range"].some(k=>pinRules[k].test(tail)) ||
+        (refs.length>1 && !g.distributed.test(words))) unboundChange();
+    const nums=[m[2]||m[5],m[4]||m[8]].map(numberOf);
+    if (nums.some(n=>!/^[1-9][0-9]{0,14}$/.test(n))) invalidSpan();
+    const [a,b]=nums.map(Number), step=b>a?1:-1;
+    if (a===b || Math.abs(a-b)>=pool.length) invalidSpan();
+    const keys=[];
+    for (const ref of refs) for (let n=a;n!==b+step;n+=step) keys.push(findKey(ref+"."+n,pool));
+    return keys;
+  }
+  function changeOrder(a,b) {
+    const [x,y]=[a,b].map(k=>k.split(".").pop());
+    const [u,v]=[x,y].map(n=>/^[0-9]{1,15}$/.test(n));
+    if (u && v && Number(x)!==Number(y)) return Number(x)-Number(y);
+    return u!==v?(u?-1:1):x<y?-1:x>y?1:0;
+  }
+  function changePhases(refs,pool) {
+    return refs.flatMap(ref=>{
+      const pairs=["current","prior"].map(side=>{
+        const hits=pool.filter(k=>k.split(".")[0]===ref && changeRules.phaseNet.test(board.facts[k][side]?.net||""));
+        const names=hits.map(k=>board.facts[k][side].net).sort();
+        const parts=names.map(n=>changeRules.phaseNet.exec(n.toLowerCase()));
+        if (hits.length!==2 || parts[0][1]!==parts[1][1] || parts[0][2]!==parts[1][2] || parts[0][3]===parts[1][3])
+          unboundChange();
+        return [hits.sort(changeOrder),names];
+      });
+      if (JSON.stringify(pairs[0])!==JSON.stringify(pairs[1])) unboundChange();
+      return pairs[0][0];
+    });
+  }
+  function changeSource(words,nets,marks) {
+    if (!nets.length) return null;
+    const g=changeRules,head=nets[0],prefix=words.slice(0,head.start),tail=words.slice(head.end);
+    const qualifiers=marks.filter(([i])=>i>=head.end && g.afterNet.test(words.slice(head.end,i)));
+    const end=Math.max(head.end,...qualifiers.map(m=>m[1]));
+    if (nets.slice(1).some(t=>t.lower!==head.lower || !g.aside.test(words.slice(end,t.start)) ||
+        !g.moved.test(words.slice(t.end)))) return null;
+    const rule=(key,text)=>new RegExp(groupRules[key],"i").test(text);
+    if (!(g.anchor.test(words) || rule("trace",words) || rule("physical",tail) ||
+          g.historical.test(prefix) || g.present.test(prefix))) return null;
+    if (rule("retain",words) || rule("perRevision",words) && !g.anchor.test(words)) return null;
+    if (rule("alternative",words) || qualifiers.some(([,j,side])=>marks.some(([i,,other])=>
+        i>=j && side!==other && g.sourcePair.test(words.slice(j,i))))) throw new Error(groupRules.mixed);
+    const after=new Set(qualifiers.map(m=>m[2]));
+    if (after.size>1) throw new Error(groupRules.mixed);
+    if (after.size) {
+      const [old]=after;
+      if (old && g.present.test(prefix) || !old && rule("historical",prefix)) throw new Error(groupRules.mixed);
+      return old;
+    }
+    if (g.present.test(prefix)) return false;
+    if ((g.historical.test(prefix) || rule("historical",prefix)) && !/\bhad +$/i.test(prefix)) return true;
+    const before=new Set(marks.filter(m=>m[1]<=head.start).map(m=>m[2]));
+    return before.size===1 && g.anchor.test(words)?[...before][0]:null;
+  }
+  function changePads(question) {
+    const g=changeRules;
+    question=question.replace(new RegExp(groupRules.change.tags,"gi"),"$1 ");
+    const focused=subjectText(question),omit=g.omitSame.test(focused),excluded=changeMatches("omitPad",focused);
+    if (excluded.length) {
+      const [m]=excluded, tail=focused.slice(m.index+m[0].length);
+      if (excluded.length>1 || g.moreOmitted.test(tail)) unboundChange();
+      question=focused.slice(0,m.index)+" "+tail;
+    }
+    const pool=Object.keys(board.facts),pad=new RegExp(data.pad);
+    let words=normalizedPins(question);
+    for (const [from,to] of groupRules.changeRewrites) words=words.replace(new RegExp(from,"gi"),to);
+    let mode=changeFilter(words,omit);
+    const drawingWords=g.coordinates.test(words)?
+      words.replace(new RegExp(groupRules.change.axes,"gi"),m=>" ".repeat(m.length)):words;
+    const raw=[...drawingWords.matchAll(new RegExp(groupRules.contactToken,"gi"))].map(m=>({
+      raw:m[0],lower:m[0].toLowerCase(),start:m.index,end:m.index+m[0].length
+    }));
+    const marks=revisionMarkers(drawingWords,raw), tagged=i=>marks.some(([a,b])=>a<=i && i<b);
+    const owners=new Map(),byRef=new Map(),names=new Set();
+    for (const k of pool) {
+      const ref=k.split(".")[0],lower=ref.toLowerCase();
+      if (!owners.has(lower)) owners.set(lower,new Set());
+      owners.get(lower).add(ref);
+      if (!byRef.has(ref)) byRef.set(ref,[]);
+      byRef.get(ref).push(k);
+      for (const side of ["current","prior"]) if (board.facts[k][side]?.net)
+        names.add(board.facts[k][side].net.toLowerCase());
+    }
+    const tokens=raw.filter(t=>!tagged(t.start));
+    const bare=[...words.matchAll(new RegExp(data.spoken.ref,"gi"))].filter(m=>
+      !tagged(m.index) && (owners.has(m[0].toLowerCase()) || !names.has(m[0].toLowerCase())));
+    let refs=[];
+    for (const m of bare) {
+      const key=m[0].toLowerCase(), matches=owners.get(key);
+      if (matches?.size!==1) unknownChange();
+      if (names.has(key)) unboundChange();
+      const [ref]=matches;
+      if (!refs.includes(ref)) refs.push(ref);
+    }
+    const parity=new Set(changeMatches("parity",words).map(m=>
+      ["偶","双","even"].includes((m[1]||m[2]||m[3]).toLowerCase())));
+    const prefix=new RegExp(groupRules.prefix,"i"),suffix=new RegExp(groupRules.suffix,"i");
+    const nets=tokens.filter(t=>names.has(t.lower) && (isUpperName(t.raw) || t.raw.includes("_") ||
+      prefix.test(words.slice(0,t.start)) || suffix.test(words.slice(t.end))));
+    if (parity.size>1 || speech.orElse.test(words) || g.orNumber.test(words) || g.badSpan.test(words)) unboundChange();
+    const phase=g.phase.exec(words), sides=new Set(marks.map(m=>m[2]));
+    const separate=g.newSubject.test(words) && nets.length===1 && sides.size===2;
+    const source=refs.length && !pad.test(words) && !separate?changeSource(words,nets,marks):null;
+    let keys=changeSpan(words,refs,pool), direct=keys!==null;
+    if (nets.length && source===null && g.unclear.test(words) && !separate &&
+        !new RegExp(groupRules.perRevision,"i").test(words) && !pad.test(words)) throw new Error(groupRules.mixed);
+    if (direct && (phase || nets.length)) unboundChange();
+    if (phase || source!==null || separate) {
+      const list=new RegExp("^"+groupRules.list+"$","i");
+      if (!refs.length || pad.test(words) || pinSlots(words).length || words.includes("(") ||
+          (refs.length>1 && bare.some((m,i)=>i && !list.test(words.slice(bare[i-1].index+bare[i-1][0].length,m.index)))) ||
+          (phase && (nets.length || changeMatches("phase",words).length>1))) unboundChange();
+      direct=true;
+      if (phase) keys=changePhases(refs,pool);
+      else {
+        const extra=g.unknownTail.exec(words.slice(nets[0].end));
+        if (extra && !owners.has(extra[1].toLowerCase())) unboundChange();
+        keys=[];
+        for (const side of separate?sides:[source]) for (const ref of refs) {
+          const hits=byRef.get(ref).filter(k=>
+            (board.facts[k][side?"prior":"current"]?.net||"").toLowerCase()===nets[0].lower);
+          if (hits.length!==1) unboundChange();
+          if (!keys.includes(hits[0])) keys.push(hits[0]);
+        }
+      }
+    }
+    if (!direct) {
+      let target=parity.size?question.replace(new RegExp(groupRules.change.parity,"gi")," "):question;
+      if (mode && !nets.length) target=target.replace(new RegExp(groupRules.change.adjective,"gi"),"");
+      keys=namedPads(target,true,true);
+      if (keys.length) {
+        const selected=new Set(keys.map(k=>k.split(".")[0].toLowerCase()));
+        for (const m of bare) if (!selected.has(m[0].toLowerCase())) {
+          const clause=words.slice(0,m.index).split(",").pop()+words.slice(m.index).split(",")[0];
+          if (!g.report.test(clause)) unboundChange();
+        }
+      }
+    }
+    if (excluded.length && !refs.length && !keys.length) unboundChange();
+    if (!keys.length && !refs.length && !mode && !parity.size) {
+      if (pinSlots(words).length) unboundChange();
+      return null;
+    }
+    if (direct || !keys.length) {
+      const versions=new Set([board.old,board.current].filter(Boolean)
+        .flatMap(n=>[n,n.split("-").pop()]).map(s=>s.toLowerCase()));
+      for (const t of tokens) {
+        if (owners.has(t.lower) || nets.includes(t) || t.raw==="I" || g.drawing.test(words.slice(t.start)) ||
+            versions.has(t.lower) && g.labelSubject.test(words.slice(t.start)) ||
+            phase && phase.index<=t.start && t.start<phase.index+phase[0].length) continue;
+        if (isUpperName(t.raw) || t.raw.includes("_")) unknownChange();
+      }
+      if (!keys.length) {
+        if (nets.length || pinSlots(words).length || parity.size && !refs.length || g.role.test(words)) unboundChange();
+        if (!refs.length && [null,"all","issues"].includes(mode)) return null;
+        if (!refs.length)
+          refs=[...new Set(pool.filter(k=>board.facts[k].compared).map(k=>k.split(".")[0]))].sort();
+        keys=refs.flatMap(ref=>byRef.get(ref).sort(changeOrder));
+        if (!mode && !(parity.size || g.all.test(words) || g.net.test(words))) mode="issues";
+      }
+    }
+    if (board.partial && keys.some(k=>!board.facts[k].compared))
+      throw new Error("所查位号超出基准锁定范围，不能比较网名。");
+    if (excluded.length) {
+      const [m]=excluded;
+      let drop=m[1];
+      if (!drop) {
+        const bound=new Set(keys.map(k=>k.split(".")[0]));
+        if (bound.size!==1) unboundChange();
+        drop=[...bound][0]+"."+numberOf(m[2]||m[3]);
+      }
+      drop=findKey(drop,pool);
+      if (!keys.includes(drop)) unboundChange();
+      keys=keys.filter(k=>k!==drop);
+    }
+    if (parity.size) {
+      if (keys.some(k=>!/^[1-9][0-9]{0,14}$/.test(k.split(".").pop()))) invalidSpan();
+      keys=keys.filter(k=>parity.has(Number(k.split(".").pop())%2===0));
+    }
+    if (["changed","same"].includes(mode) && !excluded.length && !parity.size && keys.length===1 &&
+        (source!==null || pad.test(words)) && !omit && !g.onlyDiff.test(words) && !g.onlySame.test(words))
+      return keys;
+    if (["changed","same"].includes(mode)) keys=keys.filter(k=>{
+      const {current,prior}=board.facts[k];
+      return current && prior && (current.net!==prior.net)===(mode==="changed");
+    });
+    if (mode==="issues") keys=keys.filter(k=>board.facts[k].changes.length);
+    if (mode==="swap") keys=keys.filter(k=>board.facts[k].changes.includes("swap"));
+    return keys;
+  }
   class DirectionRequest extends Error {}
   function pairedLabels(question) {
     const words=references(question), group=[...words.matchAll(new RegExp(groupRules.direction,"gi"))];
@@ -688,12 +1078,8 @@ function openDesk(doc, data, initial) {
       return all;
     });
   }
-  function pinGroups(words,pool,numbered,bound) {
-    // Same scopes as pin_groups.py. No implicit pairing across lists.
-    const g=pinRules, all=k=>new RegExp(data.pinGroups[k],"gi");
-    const end=m=>m.index+m[0].length, pad=new RegExp(data.pad,"i");
-    const refs=[...words.matchAll(new RegExp(data.spoken.ref,"gi"))].filter(r=>words[r.index-1]!=="." &&
-      (!isStep.test(r[0].toLowerCase()) || pool.some(key=>key.split(".")[0].toLowerCase()===r[0].toLowerCase())));
+  function pinSlots(words,bound=[]) {
+    const g=pinRules, all=k=>new RegExp(data.pinGroups[k],"gi"), end=m=>m.index+m[0].length;
     const slots=[];
     for (let m of words.matchAll(all("slots"))) {
       if (bound.some(([lo,hi])=>lo<m.index && m.index<hi && hi<end(m))) {
@@ -712,6 +1098,15 @@ function openDesk(doc, data, initial) {
       if (nums.length!==2 && g.twoPins.test(m[0])) throw new Error("指定脚数与所列脚号不一致。");
       if (nums.length) slots.push([m,nums]);
     }
+    return slots;
+  }
+  function pinGroups(words,pool,numbered,bound) {
+    // Same scopes as pin_groups.py. No implicit pairing across lists.
+    const g=pinRules, all=k=>new RegExp(data.pinGroups[k],"gi");
+    const end=m=>m.index+m[0].length, pad=new RegExp(data.pad,"i");
+    const refs=[...words.matchAll(new RegExp(data.spoken.ref,"gi"))].filter(r=>words[r.index-1]!=="." &&
+      (!isStep.test(r[0].toLowerCase()) || pool.some(key=>key.split(".")[0].toLowerCase()===r[0].toLowerCase())));
+    const slots=pinSlots(words,bound);
     const hits=[],consumed=new Set();
     const span=g.reverseSpan.exec(words);
     if (span && (span[3].toLowerCase()!=="to" || /s$/i.test(span[1]) || speech.each.test(words))) {
@@ -921,12 +1316,16 @@ function openDesk(doc, data, initial) {
       throw new Error("位号或脚号不明确，请逐个写出完整焊盘号。");
     return result;
   }
-  function namedPads(word, all=false, byNet=false, mates=[], withinNote=false) {
+  function normalizedPins(word) {
     let part=references(word).replace(new RegExp(data.pinGroups.hyphen,"gi"),"$1 ")
       .replace(new RegExp(data.pinGroups.hyphenOwner,"gi"),"$1 ")
       .replace(new RegExp(data.pinGroups.hash,"gi"),"pin ")
       .replace(new RegExp(data.pinGroups.same,"gi"),"same-numbered $1 ");
     if (pinRules.invalid.test(part)) throw new Error("脚号格式有误，请核对位号和脚号。");
+    return part;
+  }
+  function namedPads(word, all=false, byNet=false, mates=[], withinNote=false) {
+    let part=normalizedPins(word);
     const pool=all?Object.keys(board.facts):board.allPads;
     part=expandPadNames(part,pool);
     let refs=[];
@@ -1391,12 +1790,13 @@ function openDesk(doc, data, initial) {
     if (!rows.length) throw new Error("当前计划没有符合条件的隔离步骤，不能用其他点对的读数代替。");
     return rows;
   }
-  function rowNet(words) {
+  function rowNet(words,scoped=false) {
     const aliases=new Map(Object.entries(board.pairKeys)), names=new Set();
     if (aliases.get("ground")==="GND")
       for (const alias of ["接地","地网","地线"]) aliases.set(alias,"GND");
     for (const m of words.matchAll(new RegExp(data.checkSelection.rowNet,"gi"))) {
       const token=m[0].toLowerCase().replace(/[.]+$/,"");
+      if (scoped && !aliases.has(token) && selection.scopeContext.test(token)) continue;
       const after=words.slice(m.index+m[0].length);
       const target=selection.netPrefix.test(words.slice(0,m.index)) &&
         ((/[A-Z]/.test(m[0]) && !/[a-z]/.test(m[0])) || !after.trim());
@@ -1411,17 +1811,21 @@ function openDesk(doc, data, initial) {
   // as stated, regardless of the reading reported against that row.
   function filterKinds(words,rows,broad=false) {
     words=words.replace(new RegExp(data.checkSelection.retest,"gi")," ");
+    const familyWords=words.replace(new RegExp(data.planQuery.rules.first,"gi")," ");
+    const families=new Set([...familyWords.matchAll(new RegExp(data.planQuery.scope.rules.prefix,"gi"))]
+      .map(m=>m.slice(1).join("").toUpperCase()));
     const join=selection.joinRows.test(words), isolate=selection.isolation.test(words);
-    const include=selection.extras.test(words), exclude=selection.noExtras.test(words);
+    const include=selection.extras.test(words) || selection.bothFamilies.test(words), exclude=selection.noExtras.test(words);
     const extra=!include && !exclude && (selection.extraOnly.test(words) || selection.extraRows.test(words));
-    let regular=exclude || selection.regular.test(words);
+    let regular=exclude || (selection.regular.test(words) && !selection.bothFamilies.test(words));
     if ((join && isolate) || (extra && regular) || selection.kindList.test(words))
       throw new Error("请分别指定各类检查的步骤或点对，避免混用不同的读数。");
-    if (!join && !isolate && !extra && !regular) return rows;
+    if (!join && !isolate && !extra && !regular && !families.size) return rows;
     if (broad && isolate && !include && !extra) regular=true;
     const all=broad && !rows.length, net=all?rowNet(words):null;
     const supplemental=new Set(board.supplemental);
     const result=(all?board.cards:rows).filter(row=>
+      (!families.size || families.has(row.id[0])) &&
       (!net || row.pins.some(p=>p.net===net)) && (!join || row.expected==="closed") && (!isolate || row.expected==="open") &&
       (!regular || !supplemental.has(row.id)) && (!extra || supplemental.has(row.id)));
     if (!broad && rows.length!==result.length)
@@ -1687,8 +2091,134 @@ function openDesk(doc, data, initial) {
     if (!kept.length) throw new Error("排除后没有可核对的步骤，请确认范围。");
     return kept;
   }
+  const locationRules=data.planQuery.scope.rules;
+  const locationMatch=(k,words)=>new RegExp(locationRules[k],"i").test(words);
+  function rowSubject(words) {
+    words=words.replace(new RegExp(locationRules.expectedChoice,"gi")," ");
+    if (locationMatch("consistency",words)) words=words.replace(new RegExp(locationRules.observations,"gi")," ");
+    return words;
+  }
+  // Match locations independently of electrical state. A one-ended scope is
+  // inclusive of checks with both tips there unless a cross-header rule applies.
+  function locationRows(words,original) {
+    const cfg=data.planQuery.scope;
+    if (!locationMatch("collection",words) || locationMatch("implicitPin",words)) return null;
+    const rules=[...cfg.pairs,...cfg.local,...cfg.touch,"inside","across","numbers","avoid"];
+    const stripSteps=text=>text.replace(new RegExp(data.selector.guards.CODE,"gi")," ");
+    if (!rules.some(k=>locationMatch(k,stripSteps(words)))) return null;
+    if (locationMatch("pair",words) && new RegExp(data.planQuery.rules.sequence,"i").test(words)) return null;
+    if (selection.reference.test(words) || speech.reference.test(words)) return null;
+    const requireScope=ok=>{if (!ok) throw new Error(cfg.error);};
+    const getRef=key=>key.split(".")[0];
+    const owners=[...new Set(board.allPads.map(getRef))], aliases=new Map(Object.entries(board.pairKeys));
+    const routes=[...expanded(words).matchAll(new RegExp(data.planQuery.rules.route,"gi"))];
+    if (routes.length>1 || routes.some(m=>aliases.has(m[1].toLowerCase()))) return null;
+    function owner(token) {
+      const matches=owners.filter(ref=>ref.toLowerCase()===token.toLowerCase());
+      requireScope(matches.length===1 && !aliases.has(token.toLowerCase()) && !isStep.test(token.toLowerCase()));
+      return matches[0];
+    }
+    const refs=new Set(), relations=new Set(), numbers=new Set(), avoid=new Set();
+    let rest=expanded(words);
+    for (const rule of rules) {
+      rest=rest.replace(new RegExp(locationRules[rule],"gi"),(match,...args)=>{
+        const index=args[args.length-2], start=rest.slice(0,index);
+        const neg=locationMatch("negative",start) || locationMatch("opposite",rest.slice(index+match.length));
+        if (rule==="avoid") {
+          requireScope(!neg);
+          avoid.add(findKey(args[0],board.allPads));
+        } else if (rule==="numbers") {
+          requireScope(!neg && !numbers.size);
+          const labels=args[0].match(/[0-9]+/g);
+          for (const n of labels) numbers.add(n);
+          requireScope(labels.length===numbers.size);
+        } else if (rule==="inside" || rule==="across") {
+          relations.add((rule==="inside")!==neg?"inside":"across");
+          if (neg) return " exclude ";
+        } else {
+          requireScope(!neg);
+          const names=args.slice(0,-2).filter(Boolean).map(owner);
+          if (cfg.pairs.includes(rule)) {
+            requireScope(new Set(names).size===2);
+            relations.add("across");
+          } else if (cfg.local.includes(rule) && !locationMatch("include",start)) relations.add("inside");
+          for (const name of names) refs.add(name);
+        }
+        return " ";
+      });
+    }
+    if (!refs.size && !relations.size && !numbers.size && !avoid.size) return null;
+    requireScope(relations.size<=1 && (refs.size<=1 || (refs.size===2 && relations.has("across"))));
+    if (refs.size) rest=rest.replace(new RegExp(locationRules.at,"gi"),(match,a,b,index)=>{
+      requireScope(!locationMatch("negative",rest.slice(0,index)) && refs.has(owner(a||b)));
+      return " ";
+    });
+    const hasPad=new RegExp(data.pad,"i").test(rest), hasStep=new RegExp(data.selector.guards.CODE,"i").test(rest);
+    if (hasPad || hasStep) requireScope((refs.size || relations.size || avoid.size) && !(hasPad && hasStep));
+    requireScope(!new RegExp(data.priorWords,"i").test(words));
+    for (const m of words.matchAll(new RegExp(data.revision,"gi"))) {
+      if (new RegExp("^"+data.revArticle).test(words.slice(m.index))) continue;
+      const tag=m.slice(1).join("").toLowerCase();
+      const matches=name=>name && [name,name.split("-").pop()].some(s=>s.toLowerCase()===tag);
+      requireScope(matches(board.current) && !matches(board.old));
+    }
+    rest=rest.replace(new RegExp(data.revision,"gi")," ");
+    if (board.current) {
+      const escaped=board.current.replace(/[.*+?^$()|[\]{}\\]/g,"\\$&");
+      rest=rest.replace(new RegExp("(?<![a-z0-9_-])"+escaped+"(?![a-z0-9_-])","gi")," ");
+    }
+    rest=rest.replace(new RegExp("\\bexclude *"+locationRules.andKind,"gi")," exclude ");
+    const join=locationMatch("notIsolate",rest);
+    rest=rest.replace(new RegExp(locationRules.notIsolate,"gi")," ");
+    const isolate=locationMatch("notJoin",rest);
+    rest=rest.replace(new RegExp(locationRules.notJoin,"gi")," ");
+    if (isolate) rest+=" 隔离检查";
+    if (join || locationMatch("join",rest)) rest+=" 同网检查";
+    const pads=new Set([...rest.matchAll(new RegExp(data.pad,"gi"))].map(m=>findKey(m[1],board.allPads)));
+    requireScope(pads.size<=1 && ![...pads].some(p=>avoid.has(p)));
+    rest=rest.replace(new RegExp(data.pad,"gi")," ");
+    const explicit=rowNumbers(model.normalize(rest),[],original);
+    let remaining=stripSteps(rest);
+    const net=rowNet(remaining,true);
+    for (const m of remaining.matchAll(new RegExp(locationRules.named,"gi")))
+      requireScope(aliases.has(m[1].toLowerCase()) || locationMatch("context",m[1]));
+    remaining=remaining.replace(new RegExp(data.checkSelection.rowNet,"gi"),(token,index)=>{
+      if (!aliases.has(token.toLowerCase().replace(/[.]+$/,""))) return token;
+      requireScope(!locationMatch("negatedName",remaining.slice(0,index)));
+      return " ";
+    });
+    const counts=[];
+    remaining=remaining.replace(new RegExp(data.planQuery.rules.count,"gi"),(match,n,both)=>{
+      const raw=n||both;
+      counts.push(["两","both"].includes(raw.toLowerCase())?"2":numberOf(raw));
+      return " ";
+    });
+    for (const key of ["eitherValue","bothUnread"])
+      remaining=remaining.replace(new RegExp(data.planQuery.readings[key],"gi")," ");
+    requireScope(!locationMatch("remaining",remaining) && !locationMatch("alternative",remaining));
+    for (const m of remaining.matchAll(new RegExp(locationRules.uppercase,"g")))
+      requireScope(aliases.has(m[0].toLowerCase()) || ["ID","IDs"].includes(m[0]));
+    if (numbers.size) for (const ref of refs.size?refs:[null]) {
+      const labels=new Set(board.allPads.filter(k=>!ref || getRef(k)===ref).map(k=>k.split(".")[1]));
+      requireScope([...numbers].every(n=>labels.has(n)));
+    }
+    const rows=(explicit.length?explicit:board.cards).filter(row=>{
+      const keys=row.pins.map(p=>p.key), ports=new Set(keys.map(getRef));
+      return [...refs].every(r=>ports.has(r)) && [...pads].every(p=>keys.includes(p)) &&
+        !keys.some(k=>avoid.has(k)) && (!net || row.pins.some(p=>p.net===net)) && (!relations.has("inside") || ports.size===1) &&
+        (!relations.has("across") || ports.size===2) && (!numbers.size || keys.every(k=>numbers.has(k.split(".")[1])));
+    });
+    requireScope(rows.length);
+    if (explicit.length && rows.length!==explicit.length)
+      requireScope((subjectRules.stepScope.test(words) || subjectRules.padFilter.test(words)) && !selection.common.test(words));
+    const result=filterKinds(rest,rows,!explicit.length);
+    requireScope((result.length===1 || !locationMatch("singular",words)) && counts.every(n=>n===String(result.length)));
+    return result;
+  }
   function relatedInScope(text,original=text) {
-    const scope=references(text);
+    const scope=rowSubject(references(text));
+    const scoped=locationRows(scope,original);
+    if (scoped) return scoped;
     const subject=selection.joinRows.test(scope)?
       scope.replace(new RegExp(data.selector.guards.CODE,"gi"),"($&)"):scope;
     const planned=planQuery(subject,original);
@@ -1806,44 +2336,62 @@ function openDesk(doc, data, initial) {
     const normalized=model.normalize(word);
     const start=new RegExp(data.logScope).exec(normalized);
     if (start && start.index && normalized.length===word.length &&
+        /[^ .,?!。？！]/.test(normalized.slice(start.index+start[0].length)) &&
         !new RegExp(data.localRecord).test(normalized.slice(0,start.index))) word=word.slice(start.index);
     const rows=related(word);
     if (!board.topics.log) return {rows};
     const raw=references(word,true);
     const kept=raw.replace(new RegExp(data.checkSelection.exclude,"gi")," ");
     let input=(kept===raw ? references(word) : kept).toLowerCase();
-    if (new RegExp(data.logJudgement).test(input)) return {rows};
+    const opt=data.planQuery.readings;
+    input=input.split(new RegExp(opt.revise)).pop();
+    if (new RegExp(opt.summary).test(input) || new RegExp(opt.replay).test(input) ||
+        locationMatch("consistency",input)) return {rows};
+    input=input.replace(new RegExp(opt.distinguish,"g")," ")
+      .replace(new RegExp(opt.omitPair,"g"),"omit $1 and omit $2").replace(new RegExp(data.logJudgement,"g")," ");
     const modifiers=new Set();
-    if (new RegExp(data.logAsk).test(input)) {
-      for (const [name,pattern] of Object.entries(data.logModifiers)) {
-        input=input.replace(new RegExp(pattern,"g"),()=>{modifiers.add(name);return " ";});
-      }
-    }
-    const kinds=Object.entries(data.logLists).filter(([,p])=>new RegExp(p).test(input)).map(([name])=>name);
+    const ask=new RegExp(data.logAsk).test(input);
+    if (ask) for (const [name,pattern] of Object.entries(data.logModifiers))
+      input=input.replace(new RegExp(pattern,"g"),()=>{modifiers.add(name);return " ";});
+    if (ask) input=input.replace(new RegExp(opt.bothUnread,"g"),()=>{modifiers.add("unmeasured");return " ";});
+    input=input.replace(new RegExp(opt.includeBlank,"g")," ");
+    const alternatives=input.replace(new RegExp(opt.eitherValue,"g"),"value");
+    const unrestricted=new RegExp(opt.eitherAllowed).test(input);
+    const kinds=Object.entries(data.logLists).filter(([name,p])=>
+      ["open","closed","unmeasured"].includes(name)?
+        (ask && (name==="unmeasured" || !unrestricted) && new RegExp(p).test(alternatives)):
+        new RegExp(p).test(input)).map(([name])=>name);
     if (modifiers.size===1 && modifiers.has("notSkipped") && !kinds.length &&
         new RegExp(data.logMissing).test(input)) kinds.push("pending");
-    if (kinds.length>1 || (!kinds.length && !modifiers.size) ||
-        (modifiers.size+kinds.length>1 && new RegExp(data.logEither).test(input))) return {rows};
-    const requests=[...modifiers,...kinds].map(k=>data.logAccepts[k]);
+    const requests=[...new Set([...modifiers,...kinds])].map(k=>data.logAccepts[k]);
+    if (!requests.length || (requests.length>1 && new RegExp(data.logEither).test(alternatives))) return {rows};
     const allowed=requests[0].filter(s=>requests.every(states=>states.includes(s)));
     const kind=Object.keys(data.logAccepts).find(k=>data.logAccepts[k].length===allowed.length &&
       data.logAccepts[k].every(s=>allowed.includes(s)));
     if (!kind) return {rows};
-    const selected=(rows.length ? rows : board.cards).filter(item=>allowed.includes(item.result));
+    const selected=(rows.length ? rows : board.cards).filter(item=>{
+      const state=item.result;
+      return allowed.includes(["match","mismatch"].includes(state)?
+        item.recorded+state[0].toUpperCase()+state.slice(1):state);
+    });
     const where=rows.length ? "指定的 "+rows.length+" 步中" : "整份记录中";
-    return {rows:selected,note:where+data.logLabels[kind]+"的有 "+selected.length+" 步。"};
+    return {rows:selected,within:rows.map(r=>r.id),note:where+data.logLabels[kind]+"的有 "+selected.length+" 步。"};
   }
-  function renderTopic(t) {
-    const {changes,probes,coverage:s,log:r} = board.topics;
+  function renderTopic(t,selected=null) {
+    const {probes,coverage:s,log:r} = board.topics;
     const head = byId("headline");
     if (t === "changes") {
-      head.textContent = changes.length ? "接口有 "+changes.length+" 项差异" : "比较范围内没有发现变化";
-      add(answer, "p", board.old+" → "+board.current+"　·　"+board.status,"intro");
+      const changes=selected===null?board.topics.changes:board.topics.changes.filter(item=>selected.has(item.key));
+      head.textContent = selected===null ? (changes.length ? "接口有 "+changes.length+" 项差异" : "比较范围内没有发现变化") :
+        !selected.size ? "限定范围内没有符合筛选条件的焊盘" :
+        changes.length ? "所选 "+selected.size+" 个焊盘有 "+changes.length+" 项差异" : "所选焊盘没有发现变化";
+      add(answer, "p", board.old+" → "+board.current+"　·　"+(selected===null?"":"完整比较 ")+board.status,"intro");
+      if (selected!==null) button(answer,"查看完整比较",()=>run("changes"),"quiet");
       const pin = p=>p?(p.net||"未分配"):"无此焊盘";
       for(const item of changes) {
         const box = add(answer, "div", null, "line");
         add(box,"strong",item.key+"　"+data.kinds[item.kind]+"　"+pin(item.old)+" → "+pin(item.new),"mono");
-        if (item.partner) add(box,"p","互换脚 "+item.partner,"quiet");
+        if (item.partner && (selected===null || selected.has(item.partner))) add(box,"p","互换脚 "+item.partner,"quiet");
         if (item.mm!=null) add(box,"p","位移 "+item.mm+" mm","quiet");
         if (item.kind==="peers") add(box,"p","远端移除 "+item.removed.join("、")+"　新增 "+item.added.join("、"),"quiet");
         if (board.facts[item.key]) button(box,"查 "+item.key,()=>{input.value=item.key;run("pin",item.key);});
@@ -1930,7 +2478,8 @@ function openDesk(doc, data, initial) {
     for (const b of choices) b.setAttribute("aria-pressed",String(b.dataset.topic===manual));
     for (const b of byId("quick").children) b.setAttribute("aria-pressed",String(!manual && q === b.textContent));
     try {
-      let route=null, rows=[], direct=null, pins=explicitPin?[explicitPin]:[], logNote="", candidateNote="";
+      let selectedChanges=null;
+      let route=null, rows=[], direct=null, pins=explicitPin?[explicitPin]:[], logNote="", within=[], candidateNote="";
       if (!topic) {
         const word=model.validate(q);
         const literal=word.normalize("NFKC").replace(/’/g,"'"),normalized=spoken(literal);
@@ -1953,14 +2502,21 @@ function openDesk(doc, data, initial) {
           route=model.classify(q); topic=route.choice;
         }
         if (topic==="probes") direct=unplannedDesign(word);
-        if (topic==="log") ({rows,note:logNote}=logSelection(word));
+        if (topic==="log") ({rows,note:logNote,within=[]}=logSelection(word));
         else if (!direct && ["step","probes"].includes(topic)) rows=related(word);
         if (topic==="changes" || topic==="coverage") {
-          try { pins=namedPads(word,topic==="changes",true); }
+          try {
+            if (topic==="changes") {
+              const scoped=changePads(word);
+              if (scoped!==null) selectedChanges=new Set(scoped);
+              pins=scoped||[];
+            } else pins=namedPads(word,false,true);
+          }
           catch (e) {
             if (topic!=="changes" || !(e instanceof DirectionRequest)) throw e;
             pins=pairedLabels(word);
             if (!pins.length) throw e;
+            selectedChanges=new Set(pins);
             candidateNote=data.directionLimit;
           }
         }
@@ -1998,12 +2554,21 @@ function openDesk(doc, data, initial) {
       for (const pin of pins) pinBox(pin);
       if (topic==="pin") byId("headline").textContent=pins.join("、")+" · 网名和计划";
       else if (rows.length) stepAnswer(rows,topic);
-      else renderTopic(topic);
+      else if (logNote) {
+        byId("headline").textContent="没有符合条件的记录";
+        if (within.length) add(answer,"p","筛选范围　"+within.join("、"),"line");
+        add(answer,"p","只核对这次筛选。结果为零不能证明其他步骤合格。","quiet");
+      }
+      else renderTopic(topic,selectedChanges);
       if (topic !== "coverage") byId("safety").textContent=data.limit;
       const lines=[];
-      if (logNote) lines.push(logNote);
+      if (logNote) {
+        lines.push(logNote);
+        if (within.length) lines.push("筛选范围　"+within.join("、"));
+      }
       if (candidateNote) lines.push(candidateNote);
-      if (board.texts[topic]) lines.push("--topic "+topic,board.texts[topic]);
+      if (selectedChanges!==null) lines.push(board.old+" → "+board.current,byId("headline").textContent);
+      else if (!logNote && board.texts[topic]) lines.push("--topic "+topic,board.texts[topic]);
       if (topic==="coverage") lines.push(board.scopeText,...board.workText);
       if (pairNote) lines.push("--net-pair "+pair.join(" "),pairNote);
       if (warning) lines.push(warning);

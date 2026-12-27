@@ -43,7 +43,7 @@ PATTERNS = dict(
             r" +[0-9]| *(?:或(?:者)?|\bor\b) *#? *[0-9])",
     pinOrCount=r"^ *(?:号|个|脚|针|焊盘|接点|触点|孔|端子|组|次|" + _UNIT_STEP +
                r"|(?:pins?|pads?|contacts?|terminals?|positions?|times|rows?|steps?)\b)",
-    relative=r"(?:(?<![补写抄填记])上|(?<![剩余留])下|前|后|前后各?|[前后]移|隔) *(?:面的? *)?(?:那|这)? *(?:" + _NUMBER + r"|几)? *个? *" + _UNIT_STEP +
+    relative=r"(?:(?<![补写抄填记表纸图单板面页册卡])上|(?<![剩余留])下|前|后|前后各?|[前后]移|隔) *(?:面的? *)?(?:那|这)? *(?:" + _NUMBER + r"|几)? *个? *" + _UNIT_STEP +
              r"|第 *" + _NUMBER + r" *个? *" + _UNIT_STEP + r"|(?:步骤|检查项|\bnumber) *#? *[0-9]|"
              + CODE + r" *的? *(?:之前|之后|前面|后面|前后|[上下前后]一个)" +
              r"|\b(?:next|previous|prior|following|preceding|last) +(?:[0-9]+ +|one +|two +|three +)?" + _ROWS +
@@ -113,7 +113,17 @@ PATTERNS = dict(
     retest=r"(?:需(?:要)?|[应须该要待得再去未没]|计划去|接下来|跳过后|漏测后) *补测|"
            r"补测 *(?:什么|哪些?|哪几|后|完|过|了|一次|一下|吗|呢|回来|顺序|次序|优先级|安排|清单)|"
            r"\b(?:need(?:s|ed)?|require[ds]?) +(?:an? +)?(?:" + _EXTRA_EN + r")\b",
-    extras=r"(?<!不)(?:包含|包括|含) *补测|(?:全部|所有)(?:的)?(?:隔离|跨网)|常规(?:和|及|与|、)补测|"
+    bothFamilies=r"(?:常规|普通|基本)(?:测项|检查|步骤|项|行)?(?:和|与|及|、|以及|连同)(?:补测|额外|附加)|"
+                 r"\b(?:regular|ordinary|standard|normal)(?:" + _ENTRY + r")? +(?:and|plus|with|including) +"
+                 r"(?:the +|all +)?(?:" + _EXTRA_EN + r")\b",
+    keepRowExclusion=r"^(?:(?:leave out|ignor(?:e|ing)) +(?:(?:the|all|any|explicit|recorded|marked|as) +){0,4}"
+                     r"(?:isolat(?:ion|e)|continuity|same[- ]net|cross[- ]net|skip(?:s|ped)?|blanks?|empty|"
+                     r"unfilled|mismatches|failures|supplemental|extra|additional|supplementary)\b|"
+                     r"(?:忽略|不查|别查|别看|不看|先不看)(?:补测|额外|跳过|已跳过|空白|留空|未填|没填|隔离|同网))",
+    extras=r"(?<![不未])(?:包含|包括|含|算上|加上) *(?:" + _EXTRA + r")|(?:补测|额外核查|额外检查)(?:也|一并|都)(?:要|算|查|列|含|包括)|"
+           r"(?:常规|普通|基本)(?:测项|检查|步骤)?(?:和|与|及|、)(?:补测|额外|附加)|"
+           r"\b(?:include[sd]?|including|with|plus|and) +(?:the +|all +)?(?:" + _EXTRA_EN + r")\b|"
+           r"(?:全部|所有)(?:的)?(?:隔离|跨网)|常规(?:和|及|与|、)补测|"
            r"\ball (?:the )?(?:isolation|cross[- ]net)\b|\bincluding (?:the )?(?:" + _EXTRA_EN + r")\b",
     extraOnly=r"(?:" + _EXTRA + r") *(?:的)?(?:" + _CROSS + r"|" + _SAME + r")|"
               r"\b(?:" + _EXTRA_EN + r") (?:isolation|cross[- ]net|continuity|same[- ]net)\b",
@@ -122,8 +132,8 @@ PATTERNS = dict(
               r"\b(?:" + _EXTRA_EN + r")(?:" + _ENTRY + r"| +only\b)",
     regular=r"常规(?:的)?(?:" + _CROSS + r"|" + _SAME + r")|常规" + _ROW +
             r"|\b(?:regular|ordinary|normal|standard)(?: (?:isolation|cross[- ]net|same[- ]net|continuity)\b|" + _ENTRY + r")",
-    noExtras=r"(?:不[含算加]|不包括|不包含|排除|除去|去掉|非) *补测|除补测外|"
-             r"\b(?:without|excluding|except(?: for)?) +(?:the +)?(?:" + _EXTRA_EN + r")\b",
+    noExtras=r"(?:不[含算加]|不包括|不包含|排除|除去|去掉|非|不要|别带上?) *(?:" + _EXTRA + r")|除补测外|"
+             r"\b(?:omit|exclude|without|excluding|except(?: for)?|no|leave out|ignore|ignoring|not including|not) +(?:the +|all +)?(?:" + _EXTRA_EN + r")\b",
     kindList=r"(?:" + _SAME + r"|" + _CROSS + r"|补测)(?:" + _ROW + r")? *(?:与|和|及|以及|或|、) *"
              r"(?:常规)?(?:" + _SAME + r"|" + _CROSS + r"|补测)|"
              r"\b(?:same[- ]net|continuity|isolation|supplemental)(?:" + _ENTRY +
@@ -132,6 +142,7 @@ PATTERNS = dict(
     netSuffix=r"^ *(?:的|网络?|信号)? *(?:常规|补测|同网|导通|隔离|跨网|额外|补充|附加)",
     netPrefix=r"(?:网名|信号|网络|@|\b(?:for|on|involving) +(?:the +)?(?:(?:net|signal) +)?) *$",
     rowContext=r"^(?:all|board|plan|sheet|worksheet|table|log|file|records?|readings?|mismatches?|errors?|failures?)$",
+    scopeContext=r"^(?:exclude|it|them|these|this|that|those|the|each|pairs?|checks?|tests?|links?|entries|rows?|steps?)$",
 )
 
 
@@ -147,7 +158,7 @@ def plan_subject(words, step_pattern):
     return words
 
 
-def _row_net(words, doc):
+def _row_net(words, doc, *, scoped=False):
     """A named signal in an otherwise unaddressed request limits the search."""
     from .lookup import pair_keys
     selected = set(doc["plan"].get("summary", {}).get("selected", ()))
@@ -158,6 +169,8 @@ def _row_net(words, doc):
     names = set()
     for m in re.finditer(PATTERNS["rowNet"], words, FLAGS):
         token = m[0].lower().rstrip(".")
+        if scoped and token not in aliases and matches("scopeContext", token):
+            continue
         target = matches("netPrefix", words[:m.start()]) and (m[0].isupper() or not words[m.end():].strip())
         if (token in aliases or matches("netSuffix", words[m.end():]) or
                 target and not matches("rowContext", token)):
@@ -173,14 +186,18 @@ def filter_kinds(words, doc, ids, *, broad=False):
     Whether a check was added for diagnosis is independent of its expected
     continuity. Neither property is inferred from the reported reading.
     """
+    from . import plan_query, row_scope
     words = re.sub(PATTERNS["retest"], " ", words, flags=FLAGS)
+    family_words = re.sub(plan_query._RULES["first"], " ", words, flags=FLAGS)
+    families = {"".join(m.groups("")).upper() for m in re.finditer(row_scope.RULES["prefix"], family_words, FLAGS)}
     join, isolate = matches("joinRows", words), matches("isolation", words)
-    include, exclude = matches("extras", words), matches("noExtras", words)
+    include = matches("extras", words) or matches("bothFamilies", words)
+    exclude = matches("noExtras", words)
     extra = not (include or exclude) and (matches("extraOnly", words) or matches("extraRows", words))
-    regular = exclude or matches("regular", words)
+    regular = exclude or matches("regular", words) and not matches("bothFamilies", words)
     if join and isolate or extra and regular or matches("kindList", words):
         raise BoardError("请分别指定各类检查的步骤或点对，避免混用不同的读数")
-    if not (join or isolate or extra or regular):
+    if not (join or isolate or extra or regular or families):
         return ids
     if broad and isolate and not (include or extra):
         regular = True
@@ -190,7 +207,8 @@ def filter_kinds(words, doc, ids, *, broad=False):
     candidates = bank if broad and not ids else ids
     for ident in candidates:
         row = bank[ident]
-        if ((net and net not in row["nets"]) or (join and row["kind"] != "join") or
+        if ((families and ident[0] not in families) or (net and net not in row["nets"]) or
+                (join and row["kind"] != "join") or
                 (isolate and row["kind"] != "isolate") or
                 (regular and row.get("supplemental")) or (extra and not row.get("supplemental"))):
             if not broad:
