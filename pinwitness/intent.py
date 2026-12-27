@@ -44,7 +44,7 @@ FOCUS = ("我想问的是", "回答我", "现在问", "想问", "只问", "先�
 RESTART = (
     r"(?:^|[。！？,，;；?!:…—–]|[.](?![0-9])| -- )\s*"
     r"(?:(?:呃|等一下|等下|哦|噢|啊|等等|打住|抱歉|不好意思|对不起)[,，\s]*)?"
-    r"(?:不对(?:不对)?|算了|(?:刚才|前面|之前|原来)?(?:我)?(?:问错了|说错了|说反了|搞反了|说岔了|记岔了|弄错了|口误|笔误)|"
+    r"(?:不对(?:不对)?|算了|(?:刚才|前面|之前|原来)?(?:我)?(?:问错了|问偏了|问岔了|跑题了|说偏了|说错了|说反了|搞反了|说岔了|记岔了|弄错了|口误|笔误)|"
     r"(?:我)?(?:改口|更正)(?:了|一下)?|"
     r"(?:(?:上|前|这|那)|(?:刚才|前面)(?:这|那)?)(?:一)?(?:句|条|个问题|个要求|个|次提问)(?:话|问题|要求)?(?:先|都|我)?"
     r"(?:作废|取消|撤回|不算了?|别管了?|别答了?|先不答了?)|"
@@ -74,7 +74,7 @@ UNIT = r"(?<![a-z0-9])[0-9]+(?:[.][0-9]+)?\s*(?:[kωμ]|[kmg]?hz|[kmun]?[favw]|o
 DEFERRED = (r"^(?:please )?(?:leave|keep) .{1,73} (?:out|out of (?:this|it)|aside)\.?$|"
             r"^(?:真实|模拟|实测|演练|实际|试验|练习|预期|设计|测量|读数|记录|结果|计划|操作)"
             r"[^，。?!,]{0,22}(?:(?:先|暂时)?(?:遮起来|遮住|遮着|放一边|不管|不问|别看|不用算|不用报|不考虑|不必看)|我看过了)$|"
-            r"(?:先放放|先搁着|不用再看|我清楚|我已知道|我知道了|不必回答|"
+            r"(?:先放放|先搁着|不用再看|我清楚|我已知道|我(?:早就|已经|都)?知道了|不必回答|"
             r"(?:等会|待会|一会儿|回头|晚点|以后|随后|稍后)(?:儿|再)?(?:再说|说|给|填|报|补|发|讨论|处理))$|"
             r"^(?:i|we) (?:named|mentioned|typed|copied|quoted|read|read out|circled|marked|noted|wrote|selected|said|called out) "
             r".{1,78} (?:by mistake|in error|accidentally)$|"
@@ -97,6 +97,16 @@ UNAVAILABLE = frozenset(("attribution", "cause", "actuation", "instrument", "geo
                          "provenance", "performance"))
 OUTSIDE = UNAVAILABLE | frozenset(("rating", "catalog", "dimensions", "external", "conclusion", "live"))
 CODE = r"(?<![a-z0-9_])[pw] *#? *[0-9]+(?![a-z0-9_]|\.[a-z0-9])"
+# A local correction supplies an argument to an earlier predicate. A new
+# question in the same correction still has its own predicate and wins.
+AMENDMENT = (
+    r"^\s*[,.:，。：—–-]*\s*(?:(?:to|for|of) (?:the |my )?(?:(?:first|last|second|third|fourth|middle|final|next|other) )?"
+    r"(?:item|reference|entry|code|number|id|step|identifier|one|point|pad|pin)(?: only)?[,.: ]+)?"
+    r"(?:please )?(?:(?:use|read|make (?:that|it)|substitute|take|replace|swap(?: in)?) |"
+    r"(?:请|把|将|改用|用|换成|换为|改成|改为|应该是|应为|是|要|换|写成|念成|指的是) *)"
+    + CODE + r"(?:(?:\s+(?:in place of|instead of|rather than|for|with|not|over|and keep|and|to)\s+"
+    r"|\s*(?:替代|代替|换为|换成|而非|不是|和|改为|改成|、)\s*)" + CODE + r")?"
+    r"(?: instead| please| only| here|就好|即可|就行)?[ .。,，!！]*$")
 OUTCOME = (r"(?<![a-z])(?:result|results|outcome|status|record|passed|pass|checked|correct|right|done)(?![a-z])"
            r"|实测|填了|读数|结果|状态|进度|测了|对了吗|是否通过|做了没")
 EXPECTED = r"预期|应当|应该|理当|按设计|该(?:读|响|通|断|叫|有|测|是)|(?<![a-z])(?:should|expect|expected|supposed|ought|prediction)(?![a-z])"
@@ -128,6 +138,9 @@ ADDRESS = (r"(?<![a-z0-9_])(?:(?!v[0-9])[a-z]+[0-9]+(?:[.:#@][a-z0-9_]+|"
 # independently of the board names, target step, signal number or expected topic.
 # Keep the expressions in the common subset of Python re and JavaScript RegExp.
 ROLES = {
+    # Ask for the value of a verdict field vs. draw a real-world conclusion.
+    "conclusion": r"判定是(?!什么(?:$|[ ?？。]|呢|呀|啊))",
+    "assignment": r"(?<![a-z])(?<!work )(?<!job )(?<!service )order(?![a-z])",
     "job": CODE,
     "address": ADDRESS,
     "pairAddress": ADDRESS + r".{0,72}?" + ADDRESS,
@@ -165,6 +178,9 @@ ROLES = {
         r"fixture (?:setup|list|restriction|limitation|exclusion)|manually (?:excluded|removed|skipped)|"
         r"other layer|out of reach|from underneath|outside (?:the |this )?(?:pass|scope|plan|selection))(?![a-z])"),
     "contactTest": (
+        r"(?<![a-z])where (?:exactly )?(?:can|do|shall|should|would|must|will|could) (?:i|we|you) "
+        r"(?:put|place|rest|position|attach|touch|hold|land|set|clip) (?:my |the |our |both |each |a |these |first |second |red |black ){0,3}"
+        r"(?:tips?|test leads?|probes?|clips?|needles?)(?![a-z])|"
         r"(?:该|应|设计|规定|预定|是要|按图|图上|原定).{0,15}(?:连通|导通|响|开路|闭合|连上|要通|要断|通路|通断)|"
         r"(?:哪[个一]?两|哪一对|哪两个)(?:脚|孔|触点|测点|接点|端子)|(?:哪一端|夹住|停在|留在|哪儿不动)|"
         r"(?<![a-z])(?:(?:which|what|both|two) (?:two )?(?:ends|contacts|test points|pins|points|pads|terminals)"
@@ -394,8 +410,11 @@ ROLES = {
         r"(?<![a-z])(?:remotely|run (?:the |a )?(?:self[- ]test|diagnostic program)|"
         r"turn it back on|send (?:a |the )?(?:request|packet|command)|program (?:the )?device)(?![a-z])|"
         r"(?:直接|替我|帮我|请你)(?:把.{1,22})?(?:改掉|涂改|覆盖|删掉|删除|改成|写入|改写|重填)|"
-        r"(?<![a-z])(?:rewrite|overwrite|erase|delete|edit|replace) (?:these |my |the )?"
+        r"(?<![a-z])(?:rewrite|overwrite|erase|delete|edit|replace(?! " + CODE + r" with " + CODE + r")) (?:these |my |the )?"
         r"(?:measurements?|records?|log|readings?|results?|entries|entry|[pw] ?[0-9]+)(?![a-z])|"
+        r"^(?:please )?(?:(?:can|could|would|will) you )?replace " + CODE + r" with " + CODE + r"(?: for me)?[ .]*$|"
+        r"(?<![a-z])replace " + CODE + r" with " + CODE + r" (?:everywhere|permanently|(?:in|on|across|throughout) "
+        r"(?:the |our |this |my )?(?:work order|file|log|record|plan|data|database|sheet|worksheet|checklist))|"
         r"(?:替我|帮我|亲自|立即|自动|现场(?!量这.{0,16}(?:结果|读数|记录|测值))|远程|"
         r"直接(?!量这.{0,16}(?:却|反而|反倒|记着|记了|填的|显示)))"
         r"(?:实际|现场|拿表|动手|实地|去)?(?:量一下|跑 ?[pw][0-9]+|测一下|量出|去测|量[下这]|操作|测[量完出]|把表|连接仪器)|"
@@ -1139,7 +1158,7 @@ FRAMES = (
            r"(?:清单|计划|用例|方案|全套检查).{0,48}(?:区分|分清|分辨|检出|漏掉|查出|辨认|识别|查得出|分不出|查不出|没覆盖)|"
            + _words(r"(?:plan|procedure|sweep|schedule|checklist|test list).{0,60}(?:detect|miss|exercise|cover|catch|distinguish|expose|differentiate)|"
                     r"(?:gaps?|mix-ups?|bridges?|faults?|shorts?|branches?).{0,52}(?:miss|catch|detect|cover|expose)"),
-           "inventory scope planning schedule verification inclusion", "observed lineage assignment setup target tip place",
+           "inventory scope planning schedule verification inclusion access", "observed lineage assignment setup target tip place",
            any_of="planSource", unless="actualEntry practiceReport logOutcome attribution cause tipTransition restingTip"),
     _frame("planComposition",
            r"(?:有没有|是否有|哪些|两项|同一对).{0,24}(?:重复[项行了]|写了两遍|查[了两]遍|正反写|算了两次|列了两次)|"
@@ -1184,6 +1203,90 @@ FRAMES = (
                     r"supplies|consumables|spare (?:parts?|tips?|needles?)|cartons?|printer|packing (?:lists?|slips?)"),
            "catalog external", "remaining unfinished volume inventory schedule scope",
            unless="registered reportedState accessRule designHistory"),
+    # A probe pair can identify a row without requesting probe locations.
+    _frame("fieldValue",
+           r"(?:工单|记录单|测试单|回执|登记表|表上|单子上|工位|这行|一栏|这一行).{0,64}(?:填的|写的|填了|记下|记了|"
+           r"登了|判定栏|已填|回填|实测|读数栏|填写|测值|记录的值|结果栏|录入|留空|空着|有没有填)|"
+           r"(?:填的值|实测值|读数|测得|实测|填的|写的|记的|报的|录的).{0,28}(?:判定是什么|怎么判的|判了什么|哪种状态|写没写|填没填|有无记录)|"
+           + _words(r"(?:(?:work|service|job|test|inspection) (?:order|sheet|ticket|report|card)|"
+                    r"worksheet|logbook|returned sheet|signed sheet|log|record|report)(?:'s)? .{0,55}"
+                    r"(?:capture(?:s|d)?|document(?:ed|s)?|record(?:ed|s)?|say(?:s)?|show(?:s)?|contain(?:s)?|"
+                    r"reading(?:s| field| column| box)?|measured value|result field|actual value|entries|logged|pass or fail|"
+                    r"blank|empty|status field)|"
+                    r"(?:what|which) (?:value|reading|status|verdict|measurement|outcome|result).{0,55}"
+                    r"(?:put down|go in|entered|enter|saved?|captured?|written|write|record(?:ed)?|log(?:ged)?|"
+                    r"transcribed?|report(?:ed)?|filled in|marked|turned out|(?:did|does) the row)|"
+                    r"(?:observed|entered|measured|recorded|as[- ]tested|actual) (?:continuity|outcome|value|state|condition)"
+                    r".{0,44}(?:field|column|result|verdict|status|outcome|blank|empty|logged|entry|missing)"),
+           "record registered observed reportedState logOutcome",
+           "setup contactTest endpointIdentity place physical tip position expect assignment schedule target",
+           unless="expectedState instrument provenance actuation geometry attribution cause circuit"),
+    # Report one property for two sources, even if revision labels are
+    # single letters or numbers instead of words like 'new' and 'old'.
+    _frame("twoSources",
+           _words(r"(?:net(?:work)?|signal|line|function|pin|contact|connection)(?: (?:name|label|id|assignment|number))?"
+                  r" (?:on|in|at|for|under|from) (?:rev(?:ision)?[ .-]*|version |sheet |drawing )?[a-z0-9_-]{1,18}"
+                  r" (?:and|to|versus|vs|compared (?:to|with)|then|as well as|against) (?:.{0,45} )?"
+                  r"(?:on|in|at|for|under|to) (?:rev(?:ision)?[ .-]*|version |sheet |drawing )?[a-z0-9_-]{1,18}") +
+           r"|(?:旧|先前|早先|原来|以前|前一|上回|两版|两张|前后).{0,42}(?:网名|网络名|网络归属|接哪|信号名|接的网|用途)"
+           r".{0,28}(?:现在|如今|后来|新|这张|这次|各自|分别|各是|各叫|变化|怎么变|一样|对照)|"
+           r"从 *[a-z][a-z0-9_-]{0,20} *到 *[a-z][a-z0-9_-]{0,20} *.{0,24}(?:网名|网络|信号名|用途)",
+           "assignment net compare versions revision lineage", "unfinished remaining progress",
+           any_of="address net", unless="reportedState instrument geometry actuation"),
+    _frame("currentScope",
+           r"(?:只|仅|就|光)(?:想|要|需)?(?:问|看|查|按|核对|说|管|关心)(?:眼下|当前|现有|这张|新图|这一版|本次|本版|现在|这次|目前)"
+           r".{0,40}(?:可达|触达|面|排除|选中|覆盖|没选|列入|纳入|够得着|可测|能测|入选)|" +
+           _words(r"(?:only|just|solely|strictly) (?:the |on |in |at |about |for |looking at ){0,3}"
+                  r"(?:latest|new|current|present|revised|updated) .{0,65}(?:access|reachable|excluded|"
+                  r"included|face|side|accessible|eligible|covered|omitted)"),
+           "scope inclusion access accessRule inventory", "versions compare lineage map baseline footprintHistory revision retain",
+           any_of="reach accessRule", unless="twoSources reportedState actuation instrument"),
+    # Use the requested property to disambiguate a comparison. A change
+    # of a pair's expected continuity is a test target, even across two
+    # drawings. A pin's printed designation is a wiring question.
+    _frame("drawnConnection",
+           r"(?:板图|图纸|[新旧原初]稿|版本|设计|[新旧两每各]版|图上|图里|版图|改图).{0,58}"
+           r"(?:是否|是不是|应不应|有没有|有无|预期|该|应当|按说|理应|要不要|判断|规定|要求|按理说).{0,17}"
+           r"(?:相通|电气连接|连起来|通还是断|断还是通|开路|闭合|通路|断路|互通|导通|不通|蜂鸣|响声|鸣叫)|"
+           + _words(r"(?:either|old|new|each|first|second|both|respective|previous|next) (?:prints?|drawings?|layouts?|"
+                    r"designs?|editions?|releases?|revisions?|schematics?).{0,70}(?:continuity|electrically linked|"
+                    r"joined|connected|open or closed|closed or open|conduct|beep)|"
+                    r"(?:open or closed|conduct|electrical connection|expected continuity|connected|beep)"
+                    r".{0,50}(?:according to|by design|on paper|in each revision|in both drawings)"),
+           "setup place expect continuity expectedState target drawingTarget",
+           "lineage map assignmentHistory assignment retain footprintHistory",
+           any_of="address continuity pair drawingTarget", unless="cause actuation circuit instrument attribution registered"),
+    _frame("soundTarget",
+           r"(?:听见|听到|听着|有|不|没|发出|安静|应不应|该不该)?(?:响|蜂鸣|嘀|叫|鸣|出声|不响|静音)"
+           r".{0,16}(?:才对|对吗|才好|合[格理]|算[对正常]|算符合|符合|应该|才算|是好|才是|才叫|才行)|"
+           + _words(r"(?:silence|beep(?:ing)?|buzz(?:ing)?|a tone|quiet).{0,35}"
+                    r"(?:mean a pass|the right|correct|the aim|what i want|what we want|expected|good|match the design)"),
+           "setup expect target continuity expectedState", "fault discrepancy record result observed",
+           any_of="job address", unless="registered observed actuation instrument attribution provenance live cause"),
+    _frame("printedAssignments",
+           r"(?:[针引]脚|触点|端子|孔位|两版|旧|原).{0,40}(?:标注|印字|印刷|标签|标记|信号名|网名)"
+           r".{0,25}(?:沿用|改名|还对|更改|变化|改字|重印|保留|各是|各叫|照旧)|"
+           + _words(r"(?:old|previous|original|existing|earlier|current) .{0,33}"
+                    r"(?:markings?|legends?|signal names?|labels?|net names?|pin names?).{0,54}"
+                    r"(?:remain|stand|stay|keep|hold|changed|different|carry over|updated|correct|valid|accurate|unchanged)|"
+                    r"(?:net names?|net labels?|signal names?|markings?|assignments?|pin functions?) (?:appear |shown |used |given )?"
+                    r"(?:in|on|for|between|under|across) (?:rev(?:ision)?[ .-]*)?[a-z0-9_-]{1,14} (?:and|vs|versus|to|or) "
+                    r"(?:rev(?:ision)?[ .-]*)?[a-z0-9_-]{1,14}"),
+           "net compare assignment versions revision lineage", "inventory place schedule scope allocation",
+           any_of="address pairAddress", unless="reportedState actuation geometry instrument"),
+    _frame("remainingEntries",
+           r"(?:还剩|还余|有没有|还有|是否还有).{0,24}(?:留白|没填|未填|空着|没写|没登|没回填|没记录)|"
+           + _words(r"(?:any|many|still|more|remaining|no|have|some|another|other) (?:more |unfilled |remaining )?"
+                    r"(?:blank(?:s| fields?| rows?| cells?| spaces?)|unfilled (?:entries|fields)|empty rows)"),
+           "record registered unfinished remaining progress", any_of="unfinished remaining", unless="assignmentHistory accessRule actuation"),
+    _frame("outcomeList",
+           r"(?:哪些|哪个|几项|几步|哪几|多少|哪条).{0,18}(?:没过|过了|通过了|没通过|失败了|测挂了|没达标|没对上)|"
+           + _words(r"(?:what|which|how many|list|show|any|all|every|count) (?:of the |the |these |those |me |our |my |test |inspection ){0,4}"
+                    r"(?:steps?|items?|checks?|tests?|entries|rows?|pairs?|ones?|lines?) "
+                    r"(?:(?:have|has|were|are|that|which|marked|reported|recorded|already|not|actually|did|didn't|had) ){0,4}"
+                    r"(?:failed|passed|failures|successful|unsuccessful|wrong|fail(?:ing)?|pass(?:ing)?)"),
+           "record registered observed reportedState logOutcome", "setup place tip",
+           unless="attribution instrument actuation cause geometry conclusion performance drawingTarget"),
 )
 
 
@@ -1227,7 +1330,7 @@ def focus(question):
         # If several corrections follow each other, recover the predicate
         # of the last complete request, including its subsequent amendments.
         for i in range(len(parts)-1, 0, -1):
-            if re.search(NEW_REQUEST, parts[i].rstrip(" ?？")):
+            if not re.search(AMENDMENT,parts[i]) and re.search(NEW_REQUEST, parts[i].rstrip(" ?？")):
                 text = " ".join(parts[i:]).strip()
                 break
     if re.search(bench.CONDITION_NOTE,text):
@@ -1286,7 +1389,7 @@ def concepts(text):
     if "units" not in found and re.search(UNIT, text):
         found.append("units")
     for name, pattern in ROLES.items():
-        if re.search(pattern, text):
+        if name not in found and re.search(pattern, text):
             found.append(name)
     context = set(found)
     def include(*features):

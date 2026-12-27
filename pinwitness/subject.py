@@ -161,6 +161,70 @@ PATTERNS.update(
            r"copied|noted|marked|draft|notes)\b|刚才|原本|本来|之前|上次|先前|上一|昨天|先写|先圈|原来",
     ordinalOnly=r"^(?:first|second|third|last) +(?:pin|pad|contact|terminal)$",
 )
+# List edits are read before broad retractions ("I meant ..."). Bind literal
+# identifiers first so that neither an English verb nor an ordinal can become
+# an invented net. The two private delimiters never occur in printable input.
+_ID = r"\x01[0-9]+\x02"
+_RANK = (r"(?:(?:the +)?(?:first|second|third|last|middle|former|latter|1st|2nd|3rd)\b"
+         r"(?: +(?:one|item|entry|end|endpoint|point|pin|pad|contact|terminal|net|signal|label|line|name|step|row)s?\b)?|"
+         r"(?:第[一二三123]|最后|末尾|开头|中间|正中间|首|末|前|后)(?:的)?(?:那|这|一)?"
+         r"(?:[个位项只根端处点条路者]|焊盘|脚号|网名|端点|个点)(?:的)?(?:焊盘|端点|脚号|尾号|编号|网名|线名|步骤)?|"
+         r"(?:正?中间|末尾|最后|开头)(?:的)?)")
+_ITEM = r"(?:" + _RANK + r"(?: *" + _ID + r")?|" + _ID + r")"
+_DROP = (r"(?:(?:drop|ignore|omit|remove|skip|forget|discard|delete|strike(?: +out)?|cross +out|leave +out)\b|"
+         r"去掉|删去|删除|删掉|去除|划掉|略过|跳过|拿掉|撤掉|不要了|不要|不算)")
+_KEEP = (r"(?:(?:(?:only|just) +)?(?:keep|retain)(?: +only)?(?: +the +original)?\b|"
+         r"(?:只|仅)?(?:保留|留下?|照旧|(?:保持)?不变))")
+_CHANGE = (r"(?:(?:replace|swap|correct|change|use|make +that|(?:i +)?mean(?:t)?|"
+           r"(?:i +)?(?:misread|mistook|miscopied))\b|把|将|用|不是|换成|改成|应为|应该是|更正为)")
+_BACK = r"(?:in +place +of|instead +of|rather +than|替换掉?|取代|代替|(?:误|错)?[写看抄念记读]成了?|as)"
+_FWD = (r"(?:with|to|for|(?:and +)?(?:use|make +that|replace +it +with|change +it +to|(?:i +)?mean(?:t)?)|"
+        r"(?:改|换|更正|替换|改写)(?:为|成)|应为|应(?:该|当)?是|才是)")
+_MISTAKE = (r"(?:(?:我|我们)?(?:把)?(?:尾号|编号|网名|脚号)?(?:我)?[看写说抄念读记报填]"
+            r"(?:错|串|岔|反|偏|重|漏)(?:[行列号字])?了?|错了|有误|"
+            r"(?:was|is) +(?:wrong|incorrect|a +typo)|(?:i +)?(?:misread|mistyped) +it)")
+_TARGETS = _ITEM + r"(?:(?: *, *(?:and +)?| +and +| *[、及与和&] *)" + _ITEM + r"(?! *" + _FWD + r"))*"
+_EDIT_START = r"(?:^|[,;。!?:—–]|[.] +| +(?:but|and|then) +) *(?:then +|please +|请|再|然后|我|先)? *"
+_SWAP = r"(?:换成|改成|改为|应为|应当是|应该是|更正为|替换为|替换成|才是)"
+PATTERNS.update(
+    memberPad=_PAD,
+    memberNet=r"(?<![a-z0-9_.@])(?:[a-z0-9_+-]+|接地|地网|地线|地|屏蔽网|屏蔽线)(?![a-z0-9_]|\.[a-z0-9])",
+    memberCue=_DROP + "|" + _KEEP + "|" + _CHANGE + "|换成|改为|替换为|代替|取代|in +place +of|instead +of|rather +than",
+    memberID=_ID, memberItem=_ITEM, memberRank="^" + _RANK,
+    memberEdit=_EDIT_START +
+               r"(" + _DROP + "|" + _KEEP + "|" + _CHANGE + r")? *(" + _TARGETS + r")"
+               r"(?: *(?:(" + _MISTAKE + r") *[,;:。.—-]?|[,;:—-]?) *(" + _BACK + "|" + _FWD + r") *(" + _ITEM + r")|"
+               r" *(" + _DROP + "|" + _KEEP + r"|留着|照旧|不动|不改|不换|out|stays?)(?:了)?)?"
+               r"(?: +(?:from|off) +(?:(?:the|my|our|that|this) +)?(?:request|list|comparison|query|notes?|set|group))?"
+               r"(?: +(?:only|instead|please)|即可|就行|吧)?(?= *(?:[,;。!?]|[.](?: |$)|$|(?:and|but|then) +"
+               r"(?:then +)?(?:" + _DROP + "|" + _KEEP + "|" + _CHANGE + "|" + _ITEM + r" +(?:with|to)\b)))",
+    memberDrop="^" + _DROP + "$|^out$",
+    memberKeep="^" + _KEEP + "$|^(?:留着|照旧|不动|不改|不换|stays?)$",
+    memberReverse="^" + _BACK + "$",
+    memberMisread=r"misread|mistook|miscopied",
+    memberAs=r"^(?:as|for)$",
+    memberSwap="^" + _SWAP + "$",
+    memberContinue=r"^ *(?:and|then) +",
+    memberLink=r"^(?:with|to)$",
+    memberReset=r"^(?:(?:i +)?mean(?:t)?|make +that|use|换成|改成|应为|应该是|更正为)$",
+    memberIncomplete=_EDIT_START + r"(?:(?:replace|swap|correct|change) +" + _ITEM +
+                     r" +(?:with|to|for)\b|(?:把|将)? *" + _ITEM + r" *" + _SWAP + ")",
+    memberNetRank=r"\b(?:nets?|signals?|lines?)\b|网名|线名",
+    memberPadRank=r"\b(?:pads?|pins?|contacts?|terminals?)\b|焊盘|脚号",
+    memberStepRank=r"\b(?:steps?|rows?)\b|步骤",
+    memberOnly=r"(?:\b(?:only|just)\b|只|仅)",
+    memberInvalid=r"(?:\b(?:maybe|possibly|perhaps|unsure|uncertain|not +sure)\b|也许|可能是|不确定|说不准)",
+    memberRepairLead=r"(?:^|[,;。!?]|[.] +) *(?:correction|(?:我|我们)?(?:刚才|刚刚|先前)?"
+                     r"[抄看读念报填记说听](?:错|串|岔|反)(?:了)?) *$",
+    memberPairRank=r"^[前后]|\b(?:former|latter)\b",
+    memberAside=r"^(?:omit|ignore|skip|略过|跳过)$",
+    memberRankFirst=r"^(?:the +)?(?:first|former|1st|前|第一|第1|首|开头)",
+    memberRankSecond=r"^(?:the +)?(?:second|2nd|第二|第2)",
+    memberRankThird=r"^(?:the +)?(?:third|3rd|第三|第3)",
+    memberMiddle=r"middle|中间",
+    memberRecap=r"\b(?:the +)?(?:first|second|third|last|middle|former|latter) +(?:pad|contact|pin) +and +"
+                r"(?:the +)?(?:corrected|replacement|revised|new) +(?:one|pad|contact|pin)\b",
+)
 _PAT = {k: re.compile(v, re.ASCII if k in ("label","pair") else _FLAGS) for k, v in PATTERNS.items()}
 
 
@@ -238,6 +302,170 @@ def _key(token):
 
 def _joined(text, a, b):
     return _has("slotJoin", text[a.end():b.start()])
+
+
+def _listed_contacts(text):
+    """Expand a single attached, explicitly numbered list only for an edit."""
+    owner = _has("owner", text)
+    if not owner:
+        return text
+    unit = re.search(GRAMMAR["slots"], text, _FLAGS)
+    if not unit:
+        return text
+    a, b = sorted((owner, unit), key=lambda m: m.start())
+    if (a.end() > b.start() or _has("memberPad", text[:a.start()]) or
+            not _PAT["attach"].fullmatch(text[a.end():b.start()])):
+        return text
+    nums = re.findall(GRAMMAR["digit"], unit[0], _FLAGS)
+    if len(nums) < 2:
+        return text
+    pads = "、".join(owner[0] + "." + _number(n) for n in nums)
+    return text[:a.start()] + pads + text[b.end():]
+
+
+def edit_members(text, aliases=None):
+    """Apply explicit edits to one written list, in order, before retractions.
+
+    With aliases the caller supplies board net names. Otherwise only fully
+    qualified pads can be edited. The remaining identifiers are subsequently
+    checked by the ordinary board, revision, and plan resolvers.
+    """
+    nets = aliases is not None
+    if (not _has("memberCue", text) or "\x01" in text or "\x02" in text or
+            (not nets and _has("stepToken", text))):
+        return text
+    original = text
+    # Bound backtracking at optional joins even for pasted, padded columns.
+    text = re.sub(" +", " ", text)
+    if not nets:
+        text = _listed_contacts(text)
+
+    def key(name):
+        return (aliases.get(name.lower()) if nets else None) or name.lower()
+    def literal(m):
+        return not nets or m[0].lower() in aliases or m[0].isupper() and len(m[0]) > 1
+    pattern = _PAT["memberNet" if nets else "memberPad"]
+    tokens = [m for m in pattern.finditer(text) if literal(m)]
+    count = 1
+    while count < len(tokens) and _joined(text, tokens[count-1], tokens[count]):
+        count += 1
+    if count < 2 or nets and count != 2:
+        return original
+    group = tokens[:count]
+    members = [m[0] for m in group]
+    invalid = "更正后的焊盘或网名不明确，请按顺序写出要保留的完整列表"
+    # Preserve the identity and case of each mention even when a name is
+    # repeated. Markers are used only in the edit clauses, never in lookup.
+    tail = text[group[-1].end():]
+    identifiers = []
+    def mark(m):
+        if not literal(m):
+            return m[0]
+        identifiers.append(m[0])
+        return "\x01" + str(len(identifiers)-1) + "\x02"
+    tail = pattern.sub(mark, tail)
+    def name(m):
+        return identifiers[int(m[0][1:-1])]
+    def position(item, *, aside=False):
+        rank = _has("memberRank", item)
+        token = _has("memberID", item)
+        size = len(members)
+        if rank:
+            if (size < 2 or size != 2 and _has("memberPairRank", item) or
+                    _has("memberStepRank", item) or _has("memberPadRank" if nets else "memberNetRank", item)):
+                raise BoardError(invalid)
+            if _has("memberMiddle", item):
+                if size % 2 == 0:
+                    raise BoardError(invalid)
+                index = size // 2
+            else:
+                index = next((i for i, k in enumerate(("First", "Second", "Third"))
+                              if _has("memberRank"+k, item)), size-1)
+            if index >= size or token and key(name(token)) != key(members[index]):
+                raise BoardError(invalid)
+            return index
+        found = [j for j, val in enumerate(members) if key(val) == key(name(token))]
+        if not found and aside:
+            return None
+        if len(found) != 1:
+            raise BoardError(invalid)
+        return found[0]
+
+    edits = list(_PAT["memberEdit"].finditer(tail))
+    swapped = False
+    retained = set()
+    pieces, end = [], 0
+    for edit in edits:
+        verb, targets, mistake, via, other, suffix = (part or "" for part in edit.groups())
+        drop = _has("memberDrop", suffix or verb)
+        keep = _has("memberKeep", suffix or verb)
+        reverse = _has("memberReverse", via)
+        if _has("memberAs", via):
+            if not verb or via.lower() == "as" and not _has("memberMisread", verb):
+                continue
+            reverse = _has("memberMisread", verb)
+        link = _has("memberLink", via)
+        if link and _has("memberReset", verb):
+            continue  # "Make that A with B" is a complete replacement, not a slot edit.
+        swap = via and (verb or mistake or _has("memberSwap", via) or reverse
+                        or swapped and link and _has("memberContinue", edit[0]))
+        if not (swap or drop or keep):
+            continue
+        if len({key(v) for v in members}) != len(members) or _has("memberInvalid", tail):
+            raise BoardError(invalid)
+        items = _PAT["memberItem"].findall(targets)
+        if swap:
+            if len(items) != 1 or keep:
+                raise BoardError(invalid)
+            old, new = (other, items[0]) if reverse else (items[0], other)
+            fresh = _PAT["memberID"].fullmatch(new)
+            if not fresh:
+                raise BoardError(invalid)
+            index = position(old)
+            if (key(members[index]) in retained or
+                    any(j != index and key(val) == key(name(fresh)) for j, val in enumerate(members))):
+                raise BoardError(invalid)
+            members[index] = name(fresh)
+            swapped = True
+        else:
+            slots = [position(item, aside=_has("memberAside", verb)) for item in items]
+            if None in slots:
+                if len(slots) > 1:
+                    raise BoardError(invalid)
+                continue  # An unrelated "ignore X" is handled by the subject parser.
+            if len(set(slots)) != len(slots):
+                raise BoardError(invalid)
+            # "Keep B, replace A with C" confirms B. "Keep only B" narrows.
+            if keep:
+                retained.update(key(members[j]) for j in slots)
+            if drop or _has("memberOnly", edit[0]) or (verb and len(edits) == 1):
+                members = [v for j, v in enumerate(members) if (j in slots) != bool(drop)]
+                if not members or not retained <= {key(v) for v in members}:
+                    raise BoardError(invalid)
+        pieces.extend((_PAT["memberRepairLead"].sub("", tail[end:edit.start()]), ", "))
+        end = edit.end()
+    rest = "".join(pieces) + tail[end:]
+    if _has("memberIncomplete", rest):
+        raise BoardError(invalid)
+    if not end:
+        return original
+    repeats = [key(name(m)) for m in _PAT["memberID"].finditer(rest)]
+    active = [key(v) for v in members]
+    if repeats and repeats != active and not (nets and repeats == active[::-1]):
+        raise BoardError(invalid)
+    rest = _PAT["memberID"].sub(name, rest)
+    if not nets:
+        rest = _PAT["memberRecap"].sub(" ", rest)
+    head = text[:group[0].start()]
+    if repeats and not nets:
+        # A complete, ordered restatement already contains the surviving
+        # pads. Keep that occurrence and its notes, not a second endpoint.
+        return head + rest
+    for i, value in enumerate(members):
+        if i:
+            head += text[group[i-1].end():group[i].start()]
+        head += value
+    return head + rest
 
 
 def _before(text, marker):
@@ -466,5 +694,5 @@ def _scope(text):
 def select(text):
     """Recognise an explicit change of subject. A later mention alone never wins."""
     text = unicodedata.normalize("NFKC", text).replace("’", "'")
-    text = _repair(_PAT["corrected"].sub(" ", text))
+    text = _repair(_PAT["corrected"].sub(" ", edit_members(text)))
     return _pronoun(_omit(_unambiguous(_scope(text))))

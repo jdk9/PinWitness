@@ -11,7 +11,7 @@ from .native import BoardError, revision_labels
 def selector_conditions():
     """Keep the coefficient-free safety tests on the same grammar as the desk."""
     patterns = ("UNIT", "CODE", "OUTCOME", "EXPECTED", "OBSERVATION", "FUTURE", "DEFERRED",
-                "RESTART", "NEW_REQUEST")
+                "RESTART", "NEW_REQUEST", "AMENDMENT")
     return dict(auxiliaries=intent.bench.AUXILIARIES, hanWeights=intent.HAN_WEIGHTS,
                 guards={**intent.bench.patterns(), **{k:getattr(intent,k) for k in patterns}})
 

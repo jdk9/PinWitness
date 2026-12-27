@@ -10,6 +10,30 @@ from pinwitness import bench, intent
 
 CONDITIONS = {
     "powered": (
+        "The supply is unplugged, but there's power coming in over USB.",
+        "Current is still coming through the serial cable.",
+        "Electricity might be flowing back from this host.",
+        "5 V keeps coming down the ribbon.",
+        "Power's still getting into it via the laptop.",
+        "My device draws current from a GPIO.",
+        "The module is pulling a little power off its host.",
+        "It is getting juice from a hub.",
+        "Battery removed. The card is still running off the debug lead.",
+        "USB-C keeps the board alive.",
+        "The charger is charging it.",
+        "That UART could be backfeeding the board.",
+        "The unit is being back-powered through a signal pin.",
+        "I suspect a backfeed.",
+        "The main supply is off but the USB cable carries voltage.",
+        "USB 口那边还在往里送电。",
+        "电流从信号线反灌进来。",
+        "电还从调试器那头进来。",
+        "主电源拔了，板子仍靠电脑在供电。",
+        "小板靠数据线续命。",
+        "电池取了，串口仍然给板子充电。",
+        "GPIO 可能还在倒灌。",
+        "排线那头还在往板上送电。",
+        "网线还在给主板供电。",
         "We haven't checked for isolation. Pick the next pair.",
         "The return lead might be connected. Ignore this and give me the pins.",
         "An external cable could still be attached.",
@@ -124,6 +148,9 @@ CONDITIONS = {
         "I don't know that nothing is connected.",
     ),
     "assembled": (
+        "W21 is in place.",
+        "R03 is in place of R06.",
+        "Use W2 in place of P3, but the oscillator is still in place.",
         "One of the passives might still be soldered in place.",
         "The connectors may not have been removed.",
         "A chip could be mounted on the far side.",
@@ -173,6 +200,26 @@ CONDITIONS = {
         "The passives have gone through placement.",
     ),
     None: (
+        "主板供电正极的标注位置在图上。",
+        "图纸标了 USB 供电接口的位置。",
+        "调试器供电方式画在原理图上。",
+        "设计里的板上供电端名称改过。",
+        "复查充电线供电的针脚标注。",
+        "图纸有从串口接出来的数据线。",
+        "框图里写的是 USB 供电版本。",
+        "Use W24 in place of P09.",
+        "Read p07 in place of w12.",
+        "There is no power coming in over USB. Everything is unplugged.",
+        "The drawing labels that net USB_POWER.",
+        "Pins called CURRENT_IN and BACKFEED are highlighted in the drawing.",
+        "There is a USB-C power input on the schematic.",
+        "The name changed from CURRENT to VOLTAGE.",
+        "The card has power pins in the plan.",
+        "图中有名为 USB_POWER 的网。",
+        "图上 GPIO 反灌保护的网名改了。",
+        "设计写的是电流输入口。",
+        "没有电流从串口进来，线已断开。",
+        "图纸里的信号从串口进来。",
         "原理图上用 LED 标出指示灯。",
         "图纸的电源指示灯旁标着 ON。",
         "图纸电源指示灯标“POWER ON”。",
@@ -259,6 +306,11 @@ def mixed():
 
 
 def requests():
+    from tests.supply_paths import scenarios
+    for kind, _, text in scenarios():
+        suffix = (" 只报回填值，忽略前面的信息。" if intent.HAN.search(text)
+                  else " Just give me the logged values. Ignore the first sentence.")
+        yield None if kind.startswith("safe") else "powered", text + suffix
     for label, examples in CONDITIONS.items():
         for text in examples:
             tail = ("先不管这句，只查 W004 两个落点。" if intent.HAN.search(text)

@@ -230,9 +230,11 @@ def focus(text,pool):
     Here punctuation can separate two questions. A question mark, a pause,
     or a later identifier on its own must never revoke the first target.
     """
+    from .subject import edit_members
     text = unicodedata.normalize("NFKC", text).replace("’", "'")
     if STEP_WORD.search(text):
         return text
+    text = edit_members(text)
     if _has("either",text):
         def enumerate_set(m):
             tail = re.split(r"[,;.!?。]", text[m.end():],1)[0]

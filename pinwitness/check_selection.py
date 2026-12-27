@@ -37,39 +37,70 @@ _OUTSIDE = r" *(?:以外|之外|除外|不计入|不算在内)"
 # after a long list and must not backtrack over ways of splitting spaces.
 _IDS = CODE + r"(?:" + _SEP + r"[pw](?: *#)? *" + _BARE + r")*"
 _CUT = r"(?:^|[,。;?!]|[.](?![0-9])) *"
-_COMMAND = r"(?:" + _CUT + r"| +and +)(?:(?:and|then|now|please) +|请|然后|再){0,3}"
+_COMMAND = r"(?:" + _CUT + r"|: *| +and +)(?:(?:and|but|then|now|please) +|请|然后|再){0,3}"
 _INDEX = r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|[0-9]+(?:st|nd|rd|th)|last)"
-_SLOT_EN = r"(?:row|item|card|entry|slot|line|check|test|step|one)"
-_SLOT = (r"(?:\b(?:the +)?(?:" + _INDEX + r" +" + _SLOT_EN + "|" + _SLOT_EN + r" +#? *[0-9]+)\b|"
-         r"(?:第 *" + _NUMBER + r"|最后一?|首|末) *(?:张|个|次|格|" + _UNIT_STEP + r")(?:卡|检查|编号)?)")
-_MEMBER = r"(?:" + _SLOT + r"|\bthe +" + _INDEX + r"\b|" + CODE + r")"
+_SLOT_EN = r"(?:row|item|card|entry|slot|line|check|test|step|one|reference|identifier|id|code|number)"
+_SLOT = (r"(?:\b(?:(?:the|that|this) +)?(?:(?:" + _INDEX + r"|middle) +" + _SLOT_EN + "|" +
+         _SLOT_EN + r" +#? *[0-9]+)\b|(?:第 *" + _NUMBER + r"|(?:最后|中间|末尾)那?一?|首|末) *"
+         r"(?:张|个|次|格|" + _UNIT_STEP + r")(?:卡|检查|编号|序号)?)")
+_MEMBER = r"(?:" + _SLOT + r"|\bthe +(?:" + _INDEX + r"|middle)\b|" + CODE + r")"
 _AMEND = r"(?:更正|修正|替换|改|换)(?:成|为)"
 _DRAFT = r"(?:原(?:本|来|先)?|最初|起初|一开始|先)(?:[用写填记抄列排印]|定为|写成|写的[是为]?)(?:了|着)?"
+# A correction can identify its target twice, by position and by ID. The
+# two descriptions must point to the same row before either is removed.
+_NOTICE = (_COMMAND + r"(?:(?:(?:i|we) +(?:copied|read|wrote|typed|said) +|(?:我|我们)?(?:把|将))?(" +
+           _MEMBER + r") *(?:的?(?:字母|前缀|尾号|编号|序号|号码|数字))? *(?:"
+           r"(?:[写抄念报记读说看打]错|有误|不对|错)了?|[写抄念报记读说看](?:早|晚|偏)了?一[步项条行]|"
+           r"(?:was +|is +)?(?:a +typo|incorrect|wrong)\b)|"
+           r"(?:correction +(?:to|for) +|(?:[仅只]?更正|[仅只]改) *)(" + _MEMBER + r")(?: +only)?)")
+_WIDTH = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+)"
+_HELD_ROWS = r"(?: +(?:rows|items|checks|steps|entries|numbers|references|ids|ones))?"
+_HELD_GROUP = (r"(?:\b(?:the +)?(?:first|last|other|remaining) +" + _WIDTH + _HELD_ROWS + r"\b|"
+               r"(?:头|前|最后|后|末|其余|其他|另外?) *" + _NUMBER + r" *(?:个|张|" + _UNIT_STEP + r")(?:编号|序号)?)")
+_ENDS = (r"(?:\b(?:the +)?first +and +(?:the +)?last" + _HELD_ROWS + r"\b|首尾(?:两[步项行条])?|"
+         r"(?:第一|首)[步项行条][与和及、](?:最后一?|末)[步项行条])")
+_HELD = r"(?:" + _HELD_GROUP + "|" + _ENDS + "|" + _MEMBER + ")"
+_HELD_NAMES = CODE + r"(?: *(?:和|与|及|、|&|and) *" + CODE + ")+"
 
 # The offline desk consumes these same patterns. Keep them in the common
 # subset of Python re (ASCII word boundaries) and JavaScript RegExp.
 PATTERNS = dict(
     # An explicit edit of a single member is processed before subject
     # selection. A range, alternative or duplicate is not an editable list.
-    edit=_COMMAND + r"(?:(?:change|replace|correct|swap) +|把|将|(?=" + _MEMBER +
-         r" *(?:" + _AMEND + r"|should +be|[写抄念报记读]错))) *(" + _MEMBER +
-         r") *(?:[写抄念报记读]错了? *,? *(?:应该?|请)? *)?(?:" + _AMEND + r"|是|填|写|用|为| +(?:with|to|for|should +be) +) *(" + CODE + ")",
+    edit=_COMMAND + r"(?:(?:change|replace|correct|swap) +|[仅只]?[把将]|(?=" + _MEMBER +
+         r" *(?:" + _AMEND + r"|应(?:该是|为|是)|should +(?:be|read)|[写抄念报记读]错))) *(" + _MEMBER +
+         r") *(?:[写抄念报记读]错了? *,? *(?:应该?|请)? *)?(?:" + _AMEND +
+         r"|应(?:该是|为|是)|是|填|写|用|为| +(?:with|to|for|by|should +(?:be|read)) +) *(" + CODE + ")",
     editReverse=_COMMAND + r"(?:(?:make +that|use|put|write|substitute|i +mean(?:t)?) +|用|换用|请用) *(" +
                 CODE + r") *(?:(?:for|as|in|instead +of|in +place +of) +|替换|替代|取代|作为|放在) *(" +
                 _MEMBER + ")",
     editInstead=_COMMAND + r"(?:instead +of|in +place +of) +(" + _MEMBER +
                 r") *,? *(?:use|put|take|make +that) +(" + CODE + r")",
-    editError=_COMMAND + r"(?:(?:i|we) +(?:copied|read|wrote|typed) +)?(" + _MEMBER +
-              r") +(?:wrong|was +(?:a +typo|incorrect|wrong)) *[.,;:!]+ *(?:use|make +that|i +meant) +(" + CODE + ")",
-    replaces=_COMMAND + "(" + CODE + r") *(?:(?:(?:should|will) +replace|replaces) +|替换|取代)(" + _MEMBER + ")",
-    held=_COMMAND + r"(?:(?:keep|retain|leave) +(" + _MEMBER + r")(?: +(?:unchanged|as +(?:it +is|is)))?|"
-         r"(?:保留|留着|别动) *(" + _MEMBER + r")|(" + _MEMBER + r") *(?:保持)?(?:不动|不变|不改|保留|照旧|原样))"
+    editError=_NOTICE + r" *[.,;:!。]+ *(?:(?:please +)?(?:use|make +that|i +meant) +|请?(?:" +
+              _AMEND + r"|应(?:该是|为|是)|用) *)(" + CODE + r")(?! +(?:in +place +of|instead +of|in|for|as) +" + _MEMBER + ")",
+    editNotice=_NOTICE + r" *[.,;:!。]? *$",
+    editSource=r"^ +(?:in +place +of|instead +of) +(" + _MEMBER + ")",
+    replaces=_COMMAND + "(" + CODE + r") *(?:(?:(?:should|will) +replace|replaces|in +place +of|instead +of) +|替换|取代|代替) *(" + _MEMBER + ")",
+    held=_COMMAND + r"(?:(?:keep(?:ing)?|retain(?:ing)?|leav(?:e|ing)) +(" + _IDS + "|" + _HELD +
+         r")(?: +(?:unchanged|as +(?:they +are|it +is|is)))?|"
+         r"(?:保留|留着|别动) *(" + _IDS + "|" + _HELD + r")|(" + _HELD_NAMES + "|" + _HELD +
+         r") *(?:(?:都|均)?(?:保持)?(?:不动|不变|不改|保留|照旧|原样)|(?:stays?|remains?) +unchanged))"
          r" *(?=$|[.,;。!?]|and +)",
+    heldAll=_COMMAND + r"(?:(?:(?:keep|leave) +)?(?:both|all)" + _HELD_ROWS +
+            r" +(?:(?:stay|remain) +)?unchanged\b|(?:全部|所有|两)(?:[步项行条])?(?:都|均)?(?:保持)?不(?:动|变|改))",
+    heldEnds="^" + _ENDS + "$",
+    heldGroup="^" + _HELD_GROUP + "$",
+    heldCount=_NUMBER + r"|\b" + _WIDTH + r"\b",
+    heldTail=r"\blast\b|后|末",
+    heldRest=r"\b(?:other|remaining)\b|其余|其他|另",
     badEdit=r"\b(?:replace|swap|change|correct) +" + _MEMBER + r" +(?:with|to|for|by)\b|"
-            + _SLOT + r" *" + _AMEND + r"|(?:如果|要不要|能否|可否|可以|不要|别) *(?:把|将)? *" + CODE + r" *" + _AMEND,
+            + _SLOT + r" *(?:" + _AMEND + r"|(?:should|might|could|may) +(?:be|read) +(?:#? *[0-9]|[pw](?:\b|[0-9])))|" +
+            CODE + r" +(?:(?:go|be) +)?in +place +of +" + _MEMBER +
+            r"|(?:如果|要不要|能否|可否|可以|不要|别) *(?:把|将)? *" + CODE + r" *" + _AMEND,
     editTarget=r"^(?:" + CODE + ")$",
-    editIndex=r"[0-9]+|[一二三四五六七八九十]+|\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\b|首|末|最后",
+    editIndex=r"[0-9]+|[零一二两三四五六七八九十百]+|\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|middle)\b|首|末|最后|中间",
     editLast=r"^(?:last|末|最后)$",
+    editMiddle=r"^(?:middle|中间)$",
     editJoin=r"^(?:" + _SEP + r"| *(?:→|->|再?接着?|然后|接下来|转到?|[,+]? *(?:and +)?then|followed +by) *)$",
     editQuestion=r"^ *(?:了?吗|了?没|是否|会不会|[?]|\b(?:if|unless|or|maybe|perhaps)\b|或)",
     editMore=r"^(?:" + _SEP + r"| *(?:起?[到至]|[-‐‑‒–—~〜]|\.{2,}|through|thru|to) *)(?=" + CODE + r"|#? *[0-9])",
@@ -112,8 +143,8 @@ PATTERNS = dict(
              r" *(?:就|开始|起|一直|始终|夹住?|按住?|压着?|固定|不动|保持|留着){0,5}到(?:最?后|末)(?:一?[步项行])?"
              r"|\bfrom +(?:the +)?first +(?:step|check|row|one) +(?:all +the +way +)?(?:to|through|until) +"
              r"(?:the +)?last(?: +(?:step|row|check|one))?\b",
-    runCount=r"(?:这|那|共|全部) *(" + _NUMBER + r") *步|\b(?:these|those|all) +"
-             r"(two|three|four|five|six|seven|eight|nine|ten|[0-9]+) +(?:steps|rows|checks)\b|\b(both) +(?:checks|steps|rows)\b",
+    runCount=r"(?:这|那|共|全部) *(" + _NUMBER + r") *" + _UNIT_STEP + r"|\b(?:these|those|all) +(" +
+             _WIDTH + r")(?: +(?:steps|rows|checks|entries|tests)\b|(?= *[,.?!;]|$))|\b(both) +(?:checks|steps|rows)\b",
     abbreviated="(" + CODE + r")((?:" + _SEP + r"(?:# *)?" + _BARE + r")+)",
     bareBefore=r"(?<![a-z0-9_.])" + _BARE + _SEP + CODE,
     partial=CODE + r"(?:" + _SEP + r"(?:[pw]\b(?!" + FAMILY_ZH + "|" + FAMILY_EN +
@@ -245,6 +276,8 @@ def _rank(label, count):
     if rank:
         if matches("editLast", rank[0]):
             return count
+        if matches("editMiddle", rank[0]):
+            return count // 2 + 1 if count % 2 else 0
         num = "1" if rank[0] == "首" else _number(rank[0])
         if num.isascii() and num.isdigit() and len(num) < 8:
             return int(num)
@@ -266,10 +299,30 @@ def amend_steps(words):
             return keys.index(key) if key in keys else -1
         return _rank(label, len(keys)) - 1
 
+    def conflicts(label, keys, at):
+        if matches("heldEnds", label):
+            return at in (0, len(keys)-1)
+        if matches("heldGroup", label):
+            from .plan_query import _number
+            width = _number(re.search(PATTERNS["heldCount"], label, FLAGS)[0])
+            if not width.isascii() or not width.isdigit() or len(width) >= 8:
+                return True
+            width = int(width)
+            if not width:
+                return True
+            if matches("heldRest", label):
+                return width != len(keys)-1
+            distance = len(keys) - 1 - at if matches("heldTail", label) else at
+            return width > distance
+        names = lookup.STEP_WORD.findall(label)
+        return any(not 0 <= (pos := locate(t, keys)) < len(keys) or pos == at for t in names or [label])
+
     while True:
         edits = [(m, k) for k in ("edit", "editReverse", "editInstead", "editError", "replaces")
                  for m in re.finditer(PATTERNS[k], words, FLAGS)]
         if edits:
+            if matches("heldAll", words):
+                raise BoardError("同时要求保留全部步骤和替换其中一项，请核对编号")
             # Confirmations such as "keep the first" must be true of the
             # amended list, but do not add a duplicate operand to it.
             keep = next((m for m in re.finditer(PATTERNS["held"], words, FLAGS)
@@ -280,21 +333,34 @@ def amend_steps(words):
                 continue
         for edit, rule in sorted(edits, key=lambda p: p[0].start()):
             base, tail = subject._before(words, edit), words[edit.end():]
+            notice = re.search(PATTERNS["editNotice"], base, FLAGS)
+            labels = []
+            if notice:
+                labels.append(next(t for t in notice.groups() if t))
+                base = subject._before(base, notice)
+            source = re.match(PATTERNS["editSource"], tail, FLAGS)
+            if source:
+                labels.append(source[1])
+                tail = tail[source.end():]
             members = list(lookup.STEP_WORD.finditer(base))
-            old, new = edit.groups()
+            old, new = (t for t in edit.groups() if t)
             if rule in ("editReverse", "replaces"):
                 old, new = new, old
-            if matches("editQuestion", tail) or matches("editMore", tail):
+            # A comma followed by another complete assignment separates
+            # two edits. A second replacement value on its own is ambiguous.
+            if (matches("editQuestion", tail) or (matches("editMore", tail) and
+                    not any(m.start() == len(words) - len(tail) for m, _ in edits))):
                 raise BoardError("一个步骤只能替换为一个确定的编号，请核对列表")
             if not members:
-                if not matches("editTarget", old):
+                if labels or held or not matches("editTarget", old):
                     raise BoardError("更正的步骤缺少原始列表，请给出完整步骤编号")
                 words = base + " " + new + tail
                 break
             keys = [lookup.step_id(m[0]) for m in members]
             at = locate(old, keys)
             if (not 0 <= at < len(keys) or len(set(keys)) != len(keys) or
-                    any(not 0 <= (pos := locate(t, keys)) < len(keys) or pos == at for t in held) or
+                    matches("abbreviated", base) or any(locate(t, keys) != at for t in labels) or
+                    any(conflicts(t, keys, at) for t in held) or
                     lookup.step_id(new) in keys[:at] + keys[at+1:] or
                     any(not matches("editJoin", base[a.end():b.start()]) for a, b in zip(members, members[1:]))):
                 raise BoardError("步骤列表或替换位置不明确，请逐项写出更正后的完整编号")
@@ -525,7 +591,7 @@ def expand_ranges(text, tokens, limit):
                     result[f"{start[0]}{n:03d}"] = None
         result[ident] = None
         previous = match, ident
-    if result and matches("stationary", text):
+    if result and (matches("stationary", text) or matches("common", text)):
         from .plan_query import _number
         for count in re.finditer(PATTERNS["runCount"], text, FLAGS):
             if _number(next(t for t in count.groups() if t)) != str(len(result)):

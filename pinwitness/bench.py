@@ -228,7 +228,7 @@ ATTACHED = (
     + _EN_LEAD + r" (?:still |currently )?(?:connects|joins|links|goes from|runs from|bridges)|"
     r"(?:plugged in|wired up|connected|clipped on|attached|hooked up) at (?:one|both|either) ends?|"
     r"(?:tethered|attached|connected|plugged|clipped|wired) (?:together|to it (?:by|through|with|via))|"
-    r"(?:drawing|getting|taking|receiving) (?:its |some |all )?(?:power|current) from|"
+    r"(?<!not )(?<!n't )(?:drawing|getting|taking|receiving) (?:its |some |all )?(?:power|current) from|"
     r"(?:still |residual |leftover |remaining |retained |stored |trapped )"
     r"(?:(?:a |some |a bit of |a little |measurable |a small |non[- ]?zero |residual )){0,2}"
     r"(?:voltage|charge|energy) (?:on|across|in) (?:a |the |my |its |our |this )?"
@@ -399,7 +399,7 @@ CONDITION_NOTE = (
     r"without (?:any )?components|before (?:assembly|population|soldering))(?![a-z])"
 )
 NOTE_REQUEST = (
-    r"哪|多少|怎么|几次|什么|(?:应|该|能)否|请|查一下|告诉我|"
+    r"哪|多少|怎么|几次|什么(?!(?:线|元件|器件|零件|设备|东西|外部设备)?都没)|(?:应|该|能)否|请|查一下|告诉我|"
     r"(?<![a-z])(?:why|where|what|how|when|which|should|can i|give me|tell me|list|show me)(?![a-z])"
 )
 
@@ -664,7 +664,9 @@ FIXED_PARTS += (
     + _CN_LOCATION + r"(?:的|那|这)?(?:[一二两三几]?[排个只颗组枚片])?" + _CN_MATERIAL +
     r"(?:还|仍|依旧|仍然|一直)?(?:没动过|未动过|没拆|是原装的|在原位)|"
     r"除了?" + _CN_MATERIAL + r"(?:以|之)?外(?:没(?:有)?|无)(?:别的|其他|其它)(?:器件|元件|零件|元器件)|"
-    r"(?<![a-z])(?:" + _PART_NAME + r" (?:is |are )?(?:still |already )?(?:in place|in its socket|soldered down)|"
+    # Substituting two step IDs does not establish a physical installation.
+    r"(?<![a-z])(?:(?![pw][0-9]+ in place of [pw] *[0-9]+(?![a-z0-9]|[.][0-9]))"
+    + _PART_NAME + r" (?:is |are )?(?:still |already )?(?:in place|in its socket|soldered down)|"
     r"(?:not all|not every) (?:of )?(?:the )?" + _EN_ITEM + r" (?:have |has )?come off)(?![a-z])|"
     r"(?<![a-z])" + _EN_ITEM + r" (?:bod(?:y|ies) |themselves |itself |(?:beside|near|next to) it |"
     r"(?:is |are )?(?:in|on) (?:their |its |the )?(?:proper |original |final )?(?:sockets?|positions?|pads?|board), |"
@@ -863,7 +865,7 @@ ENERGIZED_PATH += (
     r"(?:dc|ac|mains|power|(?:power )?supply|psu) +" + _STATE_WORDS + r"(?:switched |turned )?on(?! +(?:the |a )?(?:drawing|list|label|schematic|sheet))|"
     + _FEED_POINT + r" +(?:is |are |still |currently |sitting |held |running |reading ){1,5}(?:at |near |about |above )?"
     + _POS_VOLTS + r"|"
-    r"(?:charge|current|voltage|power) +" + _STATE_WORDS + r"(?:flowing|present|applied)|"
+    r"(?<!no )(?<!without )(?:charge|current|voltage|power) +" + _STATE_WORDS + r"(?:flowing|present|applied)|"
     r"(?:supply|battery|adapter|regulator|converter|charger|source|generator|controller|host|"
     r"backplane|motherboard|baseboard|debugger|programmer|computer|laptop|tester) +"
     + _STATE_WORDS + r"(?:powering|driving|feeding|supplying|drives?|powers?|feeds?|supplies)" + _EN_OBJECT + r"|"
@@ -1142,6 +1144,91 @@ def attributes(whole, powered):
                 if name not in found:
                     found.append(name)
     return found
+
+
+# A data lead can also be a source. Require a flow or state predicate.
+# A pin called USB_POWER or a nominal voltage in the design is not one.
+_INLET = (r"(?:usb(?:[- ]?[ac]|[- ]?pd)?|type[- ]?c|uart|jtag|swd|serial|debug|ethernet|poe|gpio|"
+          r"vbus|vcc|vdd|dc|mains|bus|jack|port|host|computer|laptop|dock|adapter|supply|charger|"
+          r"hub|cable|wire|lead|probe|battery|cell|bench|programmer|debugger|header|fixture|rail|"
+          r"controller|pin|socket|backplane|connector|power bank|[a-z]+[0-9]+(?:[.][0-9]+)?)")
+_ROUTE = (r"(?:in|into|out of|through|via|off|from|over|along|down|across|on|to|by) "
+          r"(?:(?:the|my|a|an|its|that|our|this|your|one|other|second|remaining|backup|external|auxiliary|"
+          r"spare|side|debug|data|signal|power|board's|host's) ){0,4}" + _INLET)
+_FLOW = r"(?:power|juice|electricity|current|voltage|" + _POS_VOLTS + r")"
+_RECEIVER = r"(?:board|card|device|pcb|unit|module|it|thing|controller|system|circuit|rail|input|pin)"
+_BACKFLOW = r"(?:back[- ]?feed(?:s|ing)?|back[- ]?fed|back[- ]?power(?:s|ed|ing)?|reverse[- ]?feed(?:s|ing)?)"
+_EN_GETS = (r"(?:'s| is| was| may be| might be| could be| has been| appears to be| seems to be)? "
+            r"(?:still |just |currently |already |also |now |being |possibly |apparently ){0,3}")
+ENERGIZED_PATH += (
+    r"|(?<![a-z0-9_])(?<!no )(?<!without )(?<!isn't )(?<!not )(?<!never )(?:"
+    + _FLOW + _EN_GETS + r"(?:keeps? )?(?:com(?:es?|ing)|flow(?:s|ing)?|get(?:s|ting)?|sneak(?:s|ing)?|trickl(?:es?|ing)|"
+    r"leak(?:s|ing)?|fed|feeding|enter(?:s|ing)?|supplied|delivered|arriv(?:es?|ing)|" + _BACKFLOW +
+    r") (?:in(?:to)?|through|back|out|onto|to|over|from|via|across|down|along|on|off|up|at)|"
+    + _RECEIVER + _EN_GETS + r"(?:(?:get(?:s|ting)?|tak(?:es?|ing)|pull(?:s|ing)?|draw(?:s|ing)?|receiv(?:es?|ing)|"
+    r"pick(?:s|ing)? up) (?:a (?:little|bit of|trickle of) |some |its )?" + _FLOW +
+    r"(?! (?:pins?|lines?|pads?|nets?|labels?|connectors?))|"
+    r"(?:run(?:s|ning)?|operat(?:es?|ing)|alive|lit|charging|wakes? up|working|works) " + _ROUTE + r")|"
+    + _INLET + _EN_GETS + r"(?:(?:sending|sends|carries|carrying|passing|provides|providing|delivering|delivers|"
+    r"feeding|supplying|supplies|pushing) (?:it |in |some |a little |out )?" + _FLOW +
+    r"|(?:charg(?:es?|ing)|power(?:s|ing)?|feeds?|feeding|supplying|" + _BACKFLOW +
+    r") (?:the |that |my |this |our )?" + _RECEIVER +
+    r"|keep(?:s|ing)? (?:the |that |my |this |our )?" + _RECEIVER + r" (?:alive|lit|on|running|awake|charged|up|going))|"
+    + _BACKFLOW + r" (?:" + _ROUTE + r"|(?:the |this |our )?" + _RECEIVER + r")|"
+    r"(?:is|still|might be|could be|may be|getting|being|keeps|suspect|suspected|possible|potential) "
+    r"(?:also |still |a |some |being |getting )?" + _BACKFLOW + r")(?![a-z0-9_])"
+)
+_MEASURE_POINT = (r"(?:on|at|across|through|from|over|via|in|along|between|coming (?:through|from|in over)) "
+                  r"(?:(?:the|a|our|that|my|this|its|an|one|second|spare|other|two|test|debug|data|signal|auxiliary|"
+                  r"power|main|output|input|backup|ground|remaining|external) ){0,4}(?:" + _INLET + r"|" +
+                  _RECEIVER + r"|" + _FEED_POINT + r"|capacitor|cap|pads?|terminals?|contacts?)")
+ENERGIZED_PATH += (
+    r"|(?<![a-z0-9_])(?<!not )(?<!n't )(?<!no )(?<!without )(?<!never )(?:"
+    r"(?:get(?:ting)?|draw(?:ing)?|take|taking|pull(?:ing)?|pick(?:ing)? up|receiv(?:e|ing)|seeing|"
+    r"measur(?:e|ed|ing)|read(?:ing)?|detect(?:ed|ing)?|see|saw|got|there is|there's|there was|"
+    r"there seems to be|there might be|have|show(?:ing|s)?|shows?) "
+    r"(?:some |still |just |a little |a bit of |roughly |about |a faint |around |residual |a small |"
+    r"positive |non[- ]?zero |a trickle of |measurable ){0,3}" + _FLOW + r" " + _MEASURE_POINT + r"|"
+    + _FLOW + r" (?:still )?(?:remains?|lingers?|persists?|is present|is showing) " + _MEASURE_POINT + r"|"
+    + _FLOW + r" " + _MEASURE_POINT + r"(?: [a-z][a-z0-9-]*){0,2} " + _STATE_WORDS +
+    r"(?:reach(?:es|ing)|feeds?|feeding|powers?|powering|going (?:in)?to|runs? (?:in)?to|flows? (?:in)?to) "
+    r"(?:the |our |a |this |my )?" + _RECEIVER + r")(?![a-z0-9_])"
+)
+_SIDE_PORT = (r"(?:usb(?:[- ]?[ac])?|type[- ]?c|vbus|uart|gpio|swd|jtag|poe|串口线?|调试[器口线]?|烧录[器口线]?|"
+              r"编程[器口线]?|下载[器口线]?|信号[脚线]|通讯?线|数据线|排线|网线|上位机|电脑|主机|备用电池|(?<!备用)电池|"
+              r"充电[宝器线头]|接口|引脚|线束|辅助电源)")
+_ONGOING = r"(?:它|那边|口|这边|板上|上|端|线|的线|里|那里|那路|另一路|那头|也|会|正|在|有|还|仍|一直|继续|可能|仍然|依然|居然|不断|偷偷|似乎|反向|往回|给板子?){0,6}"
+_REVERSE = r"(?:倒灌|反灌|反送|回灌|反供|反向供|倒送|往回灌|往里灌|往里送电|往板上送电)"
+_INFLOW = r"(?:" + _REVERSE + r"|回送|灌进来|灌入|流入|进来|送进来|输进来|窜进来)"
+ENERGIZED_PATH += (
+    r"|(?<!没)(?<!没有)(?<!未)(?<!不)(?<!无)(?<!断)(?<!充)"
+    r"(?:电(?:流|压|源|力|能)?|" + _POS_VOLTS + r") *" + _ONGOING +
+    r"(?:(?:是|还在|仍在)?(?:从|通过|经过|经由|经|沿着?|由|借着?) *" + _SIDE_PORT + r" *" + _ONGOING + r")? *(?:送到板|送到设备|" + _INFLOW + r")" +
+    r"|" + _SIDE_PORT + r" *" + _ONGOING + r" *(?:" + _REVERSE +
+    r"(?:着|了|进|回|给|到|一点|一些|电|电流|电压|过来|进入|过|中|(?=$|[，。,.!！？?;； ]))|来电|"
+    r"(?:给|向|往) *(?:这块|那块|裸|主|小)?(?:板子?|pcb|设备|模块)(?:上|里)?(?:在供|继续供|提供|送|送着|输|供着?|充着?|反送|反灌|送入)电)|"
+    + _CN_BOARD + r" *" + _ONGOING + r"(?:靠|吃|从|接收|通过|经由) *" + _SIDE_PORT +
+    r" *(?:口|线|那头|这边|那边|上|的|偷|在|给|来|继续|反向){0,4}(?:取电|拿电|得电|抽电|供电|送电|充电|吃电|有电|亮着|工作|运行|开着|续命|带电)"
+)
+_AT_PIN = r"(?:" + _SIDE_PORT + r"|" + _CN_BOARD + r"|表笔|触点|两脚之间|端子|针脚|焊盘|电容|电源轨|输出端|测点|[a-z]+[0-9]+[.][0-9]+)"
+ENERGIZED_PATH += (
+    r"|(?<!没)(?<!没有)(?<!不)(?<!未)(?<!无)(?<!去掉)(?<!断开了)(?<!断开)"
+    r"(?:(?:从|在|通过|经由|沿着|经) *|(?<!从)(?<!在)(?<!通过)(?<!经由)(?<!沿着)(?<!经)(?<!从 )(?<!在 ))"
+    + _AT_PIN + r" *" + _ONGOING + r" *"
+    r"(?:(?:能|可以)?(?:测出|测到|量到|量出|看到|读出|读到|测得|显示|测量到|检测到) *"
+    r"(?:约|大概|差不多|有|仍有|还有|一点|微弱的|残留的|非零的)? *(?:" + _POS_VOLTS + r"|电(?:压|流)|余电|残压)|"
+    r"(?:有(?:点|一些|微弱的|残余的|一点|着)?|带着?|通着|通了|送着?|供着?|充着?|输着?|接通了|往板[里上]灌)电"
+    r"(?!源|池|线|阻|路|容|网|器|感|站|点|芯|端|口|轨|正极|负极|极性|方式|类型|位置|版本|方案|那一路|接口|回路|支路|通道|"
+    r"方向|路径|标记|功能|引脚|管脚|针脚|标注|标签|符号|模块|系统|电压|电流|设计|的(?:脚|线|网|电路|针|回路|端|引脚|焊盘|标签|符号))"
+    r"(?:压|流|荷)?|"
+    r"(?:在)?(?:往|向) *(?:板子?|设备|模块)(?:里|上)?(?:送|输|灌|供|充)着?电|"
+    r"(?:使得?|让|把|给)(?:这个|小|主|这块)?(?:板子?|设备|模块)" + _ONGOING + r"(?:工作|启动|运行|亮着|转动))|"
+    r"(?:不确定|不清楚|还没确认|怀疑|担心|不排除|说不准|不知道|没法排除) *" + _SIDE_PORT +
+    r" *(?:会不会|有没有|是不是|可能|还|仍然|有|已经|在|发生|正在|会|反向){0,4}(?:" + _REVERSE + r"|供电|送电|有电|带电|输电)|"
+    r"(?<!没)(?<!没有)(?<!未)(?<!无)(?<!没法)(?:电(?:流|压|源)?(?:还|是|可能|仍|一直|也|依然){0,3}(?:来自|源自) *"
+    + _SIDE_PORT + r"|(?:还有|仍有|有|尚有)(?:一路|一点|一些)?从 *" + _SIDE_PORT +
+    r" *(?:那边|口|线|里|上)?(?:过来|送来|流过来|进来|灌进来)?的电(?!路|感|阻|池|容))"
+)
 
 
 def _attributes(whole, powered):

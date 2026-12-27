@@ -29,7 +29,7 @@ HINTS = {"changes":"pinout", "probes":"probe pair", "log":"readings",
 # A request for a list concerns the original checked observations. A skipped
 # step is outstanding and does not belong to either pass or failure lists.
 # Serialize these expressions for the offline viewer as well.
-_WRONG_READING = (r"(?:相反|不符|不符合|不相符|不一致|不匹配|不吻合|不一样|对不上|异常|[测填记量录写]错|[填记录]反|"
+_WRONG_READING = (r"(?:相反|不符|不符合|不相符|不一致|不匹配|不吻合|不一样|对不上|异常|有出入|错项|[测填记量录写]错|[填记录]反|"
                   r"不达标|未通过|没通过|没对上|失败|偏差|有误|错(?:误)?的?(?:读数|实测值|填报值|记录))")
 _PICK = (r"(?:哪些|哪[几些]|只抄|只要|我要|凡是|逐[条项行]|列[出个来一下]|[只仅](?:想|要|需)?[列看查给挑取筛留报]|"
          r"挑出|找出|筛出|选出|标出|圈出|报出|单独|所有|每[项条行]|全部|摘(?:一下|出|给|下)|"
@@ -39,21 +39,25 @@ _RIGHT_READING = (r"(?:[填量测记录写]对(?!应|照|比|着|方|象|预期|
 _MEASURED = (r"(?:已(?:经)?(?:[测量][过完]|实测|[填记录写](?:过|了)?(?:通断|[实测读]数|实测值))|"
              r"(?<![没未所])(?:有(?:了)?(?:实测值|通断值|实测结果|实测读数|通断读数|测量值|读数)|"
              r"(?:真正|实际|确实|真的)(?:测|量)(?:了|过)|实测过|[填记录写](?:了|过)(?:通断值?|读数)))")
-_LIST_EN = (r"(?<![a-z])(?:all|show|which|list|extract|give|return|identify|pull|every|only|flag|find|display|audit|select|filter|where did|"
+_BLANK = (r"(?:空着没填|空白|空着|留空|空项|空格|未填写?|没(?:有)?填[过写]?|漏填|"
+          r"没写(?:字|过|(?=$|[的了吗呀,。?!]))|没动过)")
+_BLANK_EN = r"(?:blanks?|empty|unfilled|untouched|missing entr(?:y|ies))"
+_LIST_EN = (r"(?<![a-z])(?:all|show|which|list|extract|give|return|identify|pull|every|only|flag|find|display|audit|select|filter|where did|report|i (?:want|need)|"
             r"what (?:entries|steps|rows|readings|checks|results|are(?= (?:the )?(?:incorrect|wrong|failed|skipped|blank|mismatched))))(?![a-z])")
 _TO_STATE = r"(?:(?![.]\s)[^?!。？！]){0,140}"
 _SHOW = r"(?:" + _LIST_EN + r"|\b(?:isolate|print|each)\b)" + _TO_STATE
 LOG_LISTS = {
     "mismatch": (_PICK + r".{0,56}" + _WRONG_READING + r"|" +
                  _WRONG_READING + r".{0,24}(?:哪[几些]|逐[条项行]|单独|列[出个来一下]|编号)|" +
-                 _SHOW + r"(?:mismatch(?:ed|es)?|disagree(?:d|s)?|differ(?:ed|s)? from|(?:went|go|going) against|"
+                 _SHOW + r"(?:mismatch(?:ed|es)?|disagree(?:d|s)?|differ(?:ed|s|ent)? from|(?:went|go|going) against|"
+                 r"fail(?:s|ed)? to (?:match|agree)|"
                  r"at odds with|(?:did not|didn't|don't|doesn't|do not|does not) (?:match|agree|meet)|"
                  r"(?:wrong|incorrect|erroneous) (?:readings?|entries|values?|results?)|"
                  r"(?:(?:recorded|entered|filled in|logged) (?:incorrectly|wrong))|(?:not |in)consistent with|"
                  r"exceptions?|failures?|failed)(?![a-z])"),
     "match": (_PICK + r".{0,56}" + _RIGHT_READING + r"|" +
               _RIGHT_READING + r".{0,24}(?:哪[几些]|列出|筛出|挑出)|" +
-              _SHOW + r"(?<![a-z])(?<!not )(?<!n't )(?<!never )(?<!not a )"
+              _SHOW + r"(?<![a-z])(?<!not )(?<!n't )(?<!never )(?<!not a )(?<!fail to )(?<!fails to )(?<!failed to )"
               r"(?:match(?:es|ed|ing)?(?: (?:the |our |a )?(?:design|expectation|expected|drawing|prediction|plan|specification|schematic)|(?=[,.]|$))|"
               r"agree(?:d|s)? with|consistent with|passed|(?:correct|matched) (?:readings?|entries|values?|results?)|"
               r"(?:recorded|entered|logged) correctly)(?![a-z])"),
@@ -66,10 +70,10 @@ LOG_LISTS = {
              r"(?:跳过|略过|跳测)(?:的)?(?:记录|项|那些|步骤|行|条|请|单独){0,4}(?:摘给|挑出|列出|报出|筛出)|"
              r"\b(?:skips?|skip(?:ped)? (?:marks?|rows?|entries|checks?)) only\b|"
              + _LIST_EN + _TO_STATE + r"\b(?:skips?|skipped|marked skip)\b"),
-    "pending": (_PICK + r".{0,48}(?:没填过?|空白|空着|未填写?|留空|没写字|没写过|没动过)|"
-                r"(?:没填过?|空白|空着|未填写?|留空).{0,22}(?:列出|挑出|摘出|找出|列个|哪几|哪些|步骤号)|"
-                r"(?<![a-z])(?:list|show|which|only(?! (?:have|know|had|remember|need to know))|identify|extract|give|pull|find|return|select|filter|display)"
-                r".{0,96}\b(?:blanks?|empty|untouched|unfilled)\b"),
+    "pending": (_PICK + r".{0,48}" + _BLANK + "|" +
+                _BLANK + r".{0,22}(?:列出|挑出|摘出|找出|列个|哪几|哪些|步骤号)|"
+                r"(?<![a-z])(?:list|show|which|only(?! (?:have|know|had|remember|need to know))|identify|extract|give|pull|find|return|select|filter|display|report|i (?:want|need)|what (?:rows|entries|readings))"
+                r".{0,96}\b" + _BLANK_EN + r"\b"),
 }
 LOG_LABELS = {
     "mismatch":"已填通断与设计预期相反", "skip":"明确跳过", "pending":"未填且未标跳过",
@@ -108,7 +112,7 @@ def log_accepts(kind, card):
 
 LOG_ASK = _PICK + "|" + _LIST_EN + r"|\bjust\b"
 _NEG_ENTRY = (r"(?<![a-z])(?:no|not|never|weren't|wasn't|isn't|aren't|didn't|did not|haven't been|hasn't been|"
-              r"except(?: for)?|excluding|exclude|without|other than|omit(?:ting)?|leav(?:e|ing) out|"
+              r"except(?: for)?|excluding|exclude|without(?: counting| including)?|other than|omit(?:ting)?|leav(?:e|ing) out|"
               r"(?:don't|do not) (?:include|count|copy|show|list)|ignore|ignoring) "
               r"(?:(?:the|all|any|both|those|ones|are|been|marked|as|an?|explicit|explicitly|were|entries|rows|"
               r"that|left|completely|recorded|written|entered|logged|show|read|measure) ){0,5}")
@@ -124,8 +128,11 @@ LOG_MODIFIERS = {
                   r"(?:的|项|行|这些|步骤|那些|记录){0,3}(?:算入|算进|列入|包括|算上|混进|计入|算作)|"
                   + _CN_EXCEPT + r"(?:跳过|跳测|略过|标跳|打跳)|"
                   + _NEG_ENTRY + r"(?:skips?|skipped|marked skip)(?![a-z])|(?<![a-z])(?:unskipped|non[- ]?skipped)(?![a-z])"),
-    "notBlank":(_CN_EXCEPT + r"(?:空白|空着|留空|空项|未填|没填)|"
-                + _NEG_ENTRY + r"(?:blanks?|unfilled|empty|untouched)(?![a-z])|(?<![a-z])non[- ]?(?:blank|empty)(?![a-z])"),
+    "notBlank":(_CN_EXCEPT + _BLANK + "|" + _NEG_ENTRY +
+                r"(?:whose (?:results?|(?:result )?cells?) (?:are|were|remain) )?" + _BLANK_EN + r"(?![a-z])|"
+                r"(?<![a-z])non[- ]?(?:blank|empty)(?![a-z])|"
+                r"\b(?:as opposed to|instead of|rather than|not) (?:just |simply |merely )?left " + _BLANK_EN + r"\b|"
+                r"\bskip(?:ping)? (?:(?:the|all|any|completely) ){0,3}" + _BLANK_EN + r"\b"),
     "notMismatch":(_CN_EXCEPT + _WRONG_READING + r"|"
                    + _NEG_ENTRY + r"(?:mismatch(?:ed|es)?|errors?|wrong|incorrect|erroneous|exceptions?|failures?|failed)(?![a-z])"),
 }
@@ -158,14 +165,20 @@ LOCAL_RECORD = (r"(?:[pw] *#? *[0-9]+(?![0-9a-z])|\b[a-z]+[0-9]+[._:/-][a-z0-9]+
 def _log_revision(question, *, addressing):
     """A withdrawn filter can leave the original row selection intact.
 
-    Discard an earlier scope only if a complete new log request supplies its
-    own positive step(s). Bare ID edits belong to the regular address parser.
+    Discard an earlier scope only for a complete new log request with its
+    own positive steps or an explicit reset to the whole sheet. Bare ID
+    edits belong to the regular address parser.
     """
     from . import check_selection
-    source = unicodedata.normalize("NFKC", question).replace("’", "'")
     rules = READING_RULES
+    question = re.sub(rules["blankTail"], "未填", question)
+    source = unicodedata.normalize("NFKC", question).replace("’", "'")
     for cut in reversed(list(re.finditer(rules["withdraw"], source, lookup._FLAGS))):
         before, after = source[:cut.start()].lower(), source[cut.end():].strip()
+        if (re.search(rules["wholeLog"], after, lookup._FLAGS) and
+                not re.search(rules["sameScope"], after, lookup._FLAGS) and
+                re.search(rules["logCue"], after, lookup._FLAGS)):
+            return after
         if not re.search(rules["logCue"], before, re.ASCII):
             continue
         target = lookup.STEP_WORD.search(after)
@@ -212,24 +225,31 @@ _OPEN_CN, _CLOSED_CN = r"(?:断(?!电)[开路]?|开路|不导?通(?!过)|\bopen\
 _OPEN_EN = r"(?:opens?|open circuits?|break|disconnect(?:ed|ion)?|no continuity)\b"
 _CLOSED_EN = r"(?:closed|connected|continuity|short)\b"
 _LOG_OPEN = _OBS_CN + _OPEN_CN + "|" + _OBS_EN + _OPEN_EN
-_LOG_CLOSED = _OBS_CN + _CLOSED_CN + "|" + _OBS_EN + _CLOSED_EN
+# "Recorded continuity disagrees" compares the continuity field itself.
+# "Recorded continuity instead of an open" names a positive observation.
+_CONTINUITY_NOUN = r"(?:actual|recorded|measured|logged|entered|observed|reported) continuity\b"
+_CONTINUITY_FIELD = (r"(?:(?<=the )|(?<=their )|(?<=its ))" + _CONTINUITY_NOUN + "|" +
+                     _CONTINUITY_NOUN + r" (?:(?:state|reading|value|result|check|test|measurement)s?|"
+                     r"(?:and|versus|vs[.]?) (?:the )?(?:expected|planned|specified)|"
+                     r"(?:that |which )?(?:is |was )?(?:(?:mis)?match(?:es|ed)?|(?:dis)?agree[ds]?|"
+                     r"differ(?:s|ed|ent)?|(?:not |in)?consistent with|fail(?:s|ed)? to|"
+                     r"(?:does|did|do)(?: not|n't)))\b")
+_LOG_CLOSED = _OBS_CN + _CLOSED_CN + "|(?!" + _CONTINUITY_FIELD + ")" + _OBS_EN + _CLOSED_EN
 _NO_VALUE = (r"(?:还)?(?:没(?:有)?|尚无|未有|没有给出|无)(?:(?:通断值?|实测值?|实际|有效)?读数|实测结果|通断值|实测值)|"
              r"\b(?:with(?:out| no)|have no|has no|lacks?|lacking|no|missing) (?:an? |any )?"
              r"(?:(?:actual|measured|recorded|meter|open or closed|closed or open) ){0,2}"
              r"(?:readings?|measurements?|results?|values?)\b|\bunmeasured\b")
 # The same pair of labels under a single exclusion means measured only.
 # Match this before removing either individual negative.
-_BLANK = r"(?:空着没填|空白|空着|留空|空项|空格|未填|没填|没写字|没写过|没动过)"
 _SKIP = r"(?:跳过|跳测|略过|标跳|打跳)"
 _SKIP_EN = r"(?:skips?|skipped)"
-_BLANK_EN = r"(?:blanks?|empty|unfilled|untouched)"
 _AND_CN = r"(?:的)?(?:项|行|步骤)? *(?:以及|和|与|及|或|、|还是) *(?:明确|标了|填了|写了|记了|仍然|完全|还)?"
 _AND_EN = (r"(?: rows| entries| ones| cells| boxes)? (?:and|or|nor|plus|separately from|versus) "
            r"(?:(?:the|those|rows|entries|ones|explicit|marked|as|left|still|completely) ){0,5}")
 _UNREAD_PAIR = ("(?:" + _BLANK + _AND_CN + _SKIP + "|" + _SKIP + _AND_CN + _BLANK + ")")
 _UNREAD_PAIR_EN = (r"\b(?:" + _BLANK_EN + _AND_EN + _SKIP_EN + "|" +
                    _SKIP_EN + _AND_EN + _BLANK_EN + r")\b")
-_OMIT_EN = r"(?: rows| entries| ones)? (?:do not|don't|should not|shouldn't) (?:count|belong|qualify|appear|apply)\b"
+_OMIT_EN = r"(?: rows| entries| ones| cells| boxes)? (?:do not|don't|should not|shouldn't) (?:count|belong|qualify|appear|apply)\b"
 # Only distribute a shared omission over adjacent, fully recognized state
 # names. An intervening step, connector, or arbitrary clause ends the list.
 _STATE_CN = "(?:" + "|".join((_SKIP, _BLANK, _WRONG_READING, r"相符|一致|吻合|填对")) + ")"
@@ -282,19 +302,27 @@ LOG_LISTS["mismatch"] += (r"|\b(?:despite|instead of|rather than|contrary to) "
                           r"(?:(?:an?|the|expected|expecting|planned|intended|expectation of) ){0,3}"
                           r"(?:continuity|open|closed|isolation|break)\b")
 READING_RULES = dict(
+    # Canonicalize a complete trailing status object for the address guard.
+    # A number after 排除 must always be validated as a row exclusion.
+    blankTail=_BLANK + r"值?(?=(?:的|记录|行|项){0,3}(?:都|均|一律)?(?:先|暂时)?排除[ 。.?!？！]*$)",
     withdraw=r"(?:^|[,。;?!:.…]) *(?:(?:其实|等等|等一下|actually|wait|hang on|sorry|no) *[,.:] *)?"
              r"(?:(?:scratch|strike|cancel|drop|withdraw|forget|retract|disregard) (?:that|this|the previous)"
              r"(?: (?:filter|question|request|selection))?\b|"
              r"(?:that|this) was (?:my |the )?(?:previous|last|earlier|yesterday's) (?:question|request)\b|"
              r"(?:clear|remove|cancel|drop) (?:the |my |that )?(?:status |result )?filter\b|"
-             r"(?:change|switch|replace) (?:the |my |that )?(?:status |result )?(?:filter|condition) (?:to|with)\b|"
+             r"(?:change|switch|replace) (?:the |my |that )?(?:status |result )?(?:filter|condition)(?: (?:to|with)\b|(?= *[.,;:!?]))|"
+             r"no *, *(?=(?:i (?:need|want|meant)|show|give|list|read|tell|report)\b)|"
              r"(?:现在|这回|这次|请)?(?:改成|改为|换成|换为)(?= *(?:只|仅|请|列出|找出|筛出|挑出|查|报|看|列|给我))|"
-             r"(?:先|暂时)?(?:别筛|不筛选?|取消筛选|撤回筛选|改问|重新问|问错了|说反了)|"
+             r"(?:先|暂时)?(?:别筛|不筛选?|取消筛选|撤回筛选|改问|改查|改看|重新问|问错了|说反了|算了(?=[,。;?!:.… ]))|"
              r"(?:上|前|刚才)(?:一|那一?)?(?:个问题|句|条|次筛选|个条件)(?:作废|撤回|不算了?))"
              r"[,。;?!:.… ]*(?:and +)?",
-    logCue=r"工单|记录|结果|实测|读数|判定|跳过|空白|空着|留空|没填|未填|没测|未测|测错|不符|相符|没过|错误|异常|"
-           r"\b(?:log|readings?|entries|results?|recorded|entered|measured|failed|failures?|pass(?:ed)?|"
-           r"skipped|skip|blank|empty|mismatch(?:es)?|disagree[ds]?|[pw] rows)\b",
+    logCue=r"工单|记录|结果|实测|读数|判定|跳过|空白|空着|留空|没填|未填|漏填|没测|未测|测错|不符|相符|没过|错误|异常|有出入|错项|"
+           r"\b(?:log|worksheet|work order|readings?|entries|results?|recorded|entered|measured|failed|failures?|pass(?:ed)?|"
+           r"skipped|skips?|blanks?|empty|exceptions?|mismatch(?:es)?|disagree[ds]?|[pw] rows)\b",
+    wholeLog=r"(?:全单|全表|整[张份个本套](?:工单|表单?|日志|记录|单子))|"
+             r"\b(?:whole|full|entire|complete) (?:(?:test|measurement|inspection) )?(?:work ?order|worksheet|sheet|table|log|record)\b",
+    sameScope=r"(?:原来?的?|同一)(?:范围|[一这那]?组|几[个行项步])|[这那](?:些|几|组)|"
+              r"\b(?:same (?:set|group|range|rows|scope)|(?:of|among|for) (?:those|these|them))\b",
     filterOnly=r"筛选?|条件|\b(?:filter|condition)\b",
     newAsk=LOG_ASK + r"|读|念|各自|分别|怎么|什么|\b(?:read|what|tell|how|report|check|recite)\b",
     quotes=r"""["“”‘’「」『』]|(?<![a-z])'|'(?![a-z])""",
@@ -339,9 +367,6 @@ READING_RULES = dict(
            r"(?:原记录|记录|实填|原始值)(?:逐[个行项条]|分别|依次|都|全部)*(?:念|读|报|复述|照抄)|"
            r"(?:逐[条项行个]|每一?[条项行个]|分别|各自|都[要报])[^,]{0,38}.{0,18}"
            r"(?:没测|未测|没填|未填|空白|跳过)(?:的|了)?(?:也|都|同样)(?:请|要)?(?:说|报|读|念|写|标|列|显示|算)|"
-           r"\b(?:for each|each (?:one|row|entry)|every (?:entry|row)|all (?:(?:log|logged|test) )?(?:rows|entries|readings)|one by one|row by row)\b.{0,68}"
-           r"\b(?:including|even if|even the|also include|include) (?:(?:the|any|all|those|marked) ){0,4}"
-           r"(?:blanks?|empty|skips?|skipped|unmeasured|(?:with no|without) (?:an? )?readings?)\b|"
            r"\bwith and without (?:an? )?(?:readings?|measurements?)\b|\b(?:blank|empty|skipped|measured) or not\b|"
            r"(?:看不清|分不清|没看懂).{0,28}(?:还是|或者).{0,48}(?:逐[个行项条]|分别|依次)",
     # Keep the plan grammar's narrow exception for "or" limited to these
@@ -351,14 +376,22 @@ READING_RULES = dict(
                r"\b(?:skips?|skipped)(?: rows| entries| ones)? (?:and|or) (?:left )?(?:blanks?|unfilled|empty)\b|"
                r"\b(?:blanks?|unfilled|empty)(?: rows| entries| ones)? (?:and|or) (?:explicit )?(?:skips?|skipped)\b",
     pairedStates=_UNREAD_PAIR + "|" + _UNREAD_PAIR_EN,
+    # "Include blanks and skips" annotates a readback. An independent
+    # predicate, such as "list rows without a reading", still applies.
+    includePair=r"(?:包括|包含|算上|一并列出)" + _UNREAD_PAIR + "|" +
+                _UNREAD_PAIR + r"(?:的|了)?(?:也|同样)(?:请|要|帮我){0,2}(?:列|报|标|注明|算|显示)|"
+                r"\b(?:include|including|also show) (?:(?:the|any|all|explicit) ){0,3}" + _UNREAD_PAIR_EN +
+                r"|\bwith " + _UNREAD_PAIR_EN + r"(?: rows| entries| cells)? (?:too|as well)\b|"
+                r"\b(?:include|including|even if|even the) (?:(?:the|any|all|those|with) ){0,4}no reading\b",
     splitUnread=r"哪[些几][^,]{0,32} *(?:,|、|和|以及) *哪[些几]|"
                 r"\bwhich\b[^,]{0,65}(?:, *| and )(?:and )?which\b|"
                 r"\b(?:split|group|divide|sort)\b[^,]{0,40}\b(?:into|by)\b|"
                 r"分开(?:报|抄|列)|分成|分两组|两类都|两种都",
-    includeSkip=r"(?:跳过|跳测|略过)(?:的|了)?(?:也|同样)(?:请|要)?(?:算|列|报|包括|包含|在内)|"
+    includeSkip=r"(?:跳过|跳测|略过)(?:的|了)?(?:也|同样)(?:请|要|帮我){0,2}(?:算|列|报|标|注明|包括|包含|在内)|"
                 r"(?:包括|包含|算上)(?:标了|记了|写了)?跳过|"
                 r"\beven if (?:it is|it's|marked|recorded) (?:an? |as )?skip\b|"
-                r"\b(?:include|including|also show) (?:(?:the|all|those|ones|explicit|marked|as|rows) ){0,5}"
+                r"\b(?:include|including|also show|even the|even if) "
+                r"(?:(?:the|all|any|those|ones|explicit|explicitly|marked|as|rows|entries|that|were|are) ){0,7}"
                 r"(?:skips?|skipped)\b",
     perRow=r"逐[条行项个]|每一?[条行项个]|分别|各自|\b(?:each|every|all|one by one|row by row|read back|read off)\b",
     # Enumerating possible answers to a question about a cell does not
@@ -380,8 +413,12 @@ READING_RULES = dict(
     eitherValue=r"\b(?:open or closed|closed or open)(?: (?:state|circuit))?\b|(?:通还是断|断还是通|通或断|断或通)",
     distinguish=r"(?:区分|分清|分开列|分别说明|区别).{0,25}(?:空白|留空|未填|没填|跳过)|"
                 r"\b(?:distinguish|tell apart|separate)\b.{0,44}\b(?:skips?|skipped|blanks?|empty)\b",
-    includeBlank=r"(?:留空|空白|没填|未填)(?:的|了)?(?:也|同样)(?:请|要|帮我)?(?:标|写|报|算|保留|列|包括|说明|显示)|"
-                 r"\b(?:include|including|even if|also show) (?:the |all )?(?:blank|empty|unfilled)s?\b",
+    includeBlank=_BLANK + r"(?:的|了|项|行|格子|单元格){0,3}(?:(?:也|同样)(?:请|要|帮我|给我|一并){0,3}"
+                 r"(?:标|写|报|算|保留|列|包括|说明|显示|说|指出|注明|备注|提醒|别漏)|算进|计入|别漏掉)|"
+                 r"(?:包括|包含|算上|一并列出)(?:所有|那些|尚|还)?" + _BLANK + r"|"
+                 r"\b(?:include|including|even if|even the|also show) "
+                 r"(?:(?:the|any|all|those|left|still|rows|cells|entries|that|are|were) ){0,6}" +
+                 _BLANK_EN + r"\b|\b" + _BLANK_EN + r"(?: rows| entries| cells)? (?:too|as well)\b",
     eitherAllowed=r"(?:不限|无论|不管|不分|不区分|不论)(?:实填|实测|填|测|记)?(?:了|为|是)?(?:通还是断|断还是通|通或断|断或通)|"
                   r"\b(?:whether|irrespective of|regardless of) (?:recorded |read |entered )?(?:open or closed|closed or open)\b",
     # A single exclusion verb may govern a pair of states.
@@ -449,6 +486,7 @@ def list_kind(question):
             words, count = re.subn(pattern, " ", words, flags=re.ASCII)
             if count:
                 modifiers.add(kind)
+        words = re.sub(rules["includePair"], " ", words, flags=re.ASCII)
         words, count = re.subn(rules["pairedStates"], " ", words, flags=re.ASCII)
         if count:
             modifiers.add("unmeasured")
@@ -778,12 +816,15 @@ def respond(args, result, readings, names, verdict, recorded=None, baseline=None
         return 0
     if args.question and not args.model and not args.runner:
         raw = intent.validate(args.question)
-        pool = set(result["pads"])
-        if baseline:
-            pool.update(baseline["pins"])
-        pins = lookup.pin_expression(raw, pool, result["pads"])
-        if not pins and lookup.STEP_WORD.fullmatch(intent.normalize(raw)):
-            exact = lookup.steps_in(intent.normalize(raw), result["pads"], ())
+        # A shortcut must never change how the complete physical statement
+        # is handled. Let choose() report the reason before decoding targets.
+        if not intent.bench.state(intent.normalize(raw), intent.powered):
+            pool = set(result["pads"])
+            if baseline:
+                pool.update(baseline["pins"])
+            pins = lookup.pin_expression(raw, pool, result["pads"])
+            if not pins and lookup.STEP_WORD.fullmatch(intent.normalize(raw)):
+                exact = lookup.steps_in(intent.normalize(raw), result["pads"], ())
     if pins:
         if args.runner or args.model:
             raise BoardError("--pin 直接按焊盘查询，无需指定模型")

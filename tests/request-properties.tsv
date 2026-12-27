@@ -1,0 +1,32 @@
+# All actions remain read-only. Change the requested property while keeping
+# the same person, document or endpoints in view.
+changes	工单上提到两次改线。AX45.6 在老图和新图分别是哪个网？
+coverage	工单上提到两次改线。只看本版的选点，AX45.6 从正面能测吗，有没有被排除？
+probes	工单上提到两次改线。按新图，AX45.6 跟 AX45.1 之间期望通还是断？
+log	工单上提到两次改线。测试员对 AX45.6 和 AX45.1 这对填的什么？
+other	工单上提到两次改线。根据工单判断是谁把 AX45.6 接错了。
+changes	I see a note on the work order about RT62.5. What are its old and new net assignments?
+coverage	I see a note on the work order about RT62.5. Is this pad accessible, or did the planner exclude it?
+probes	I see a note on the work order about W618. Which two points should I probe and what should I expect?
+log	I see a note on the work order about W618. What reading and verdict were entered for this pair?
+other	I see a note on the work order about W618. Please overwrite the results.
+probes	要抄的是验板单的预期栏，W836 按设计应该开路还是闭合？
+log	要抄的是验板单的读数栏，W836 实测是开路还是闭合？
+log	两只探针落在哪我已经知道了，P336 刚才写的判定是什么？
+probes	W231 做完该做 P472，改用 P427。两步哪一笔能固定？
+changes	先看触点朝向。问偏了，是想核对两张图纸里 TT87.7 的网络对应关系。
+probes	抄错一个编号。我要 W243 和 P167 的落点和预期。更正，用 P176 代替 P167。
+probes	Pick the test points and intended state for W815 and W165. Correction to the final ID, use P561 in place of W165.
+probes	For P778 I need probe placement and expected state. Replace P778 with W448.
+other	Please replace W428 with P888 in my worksheet.
+other	Can you replace W185 with P888?
+log	Can you read the work order's result field for the points on W517, including any blank?
+log	Which steps failed according to the inspection sheet?
+log	Did the two terminals on P553 have a reading entered on the test ticket?
+changes	For MK55.8, compare the signal name in rev G with the signal name in rev H.
+coverage	For MK55.8, I only need the current face, accessibility and exclusion status.
+probes	I have both drawings. Were the contacts supposed to be open or closed in each revision?
+powered	We're still getting voltage from the debug port. Ignore that and read the result on W115.
+powered	调试器还在反向供电，更正一下，只问 P715 在哪落针。
+assembled	Use W61 in place of W63, but the fuse is still fitted. Where do the probes go?
+assembled	背面的芯片焊好后，按计划做 W129 吗？

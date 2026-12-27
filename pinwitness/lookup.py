@@ -223,6 +223,8 @@ SPOKEN = dict(
     linkedNet=r"^ *(?:\( *)?(?:[=:/@]|接(?:到|入)?|连(?:接)?(?:到|至)?|(?:is +)?(?:connected +to|tied +to|on) +|"
               r"(?:网名|网络|信号) *(?:为|是|[:=])?|(?:net|signal) +) *"
               r"(?:(?:网名|网络|信号|net\b|signal\b) *[:=]? *)?" + _SIGNAL + r" *(?=[,)]|$|的?(?:实测|记录|读数))",
+    timeLink=r"^ *(?:is +)?(?:on|connected +to|tied +to) +"
+             r"(?:now|then|before|after|formerly|previously|originally|currently|earlier|presently) *$",
     padJoin=r"^ *(?:[、,与和及跟对到至接↔→&/]|以及|and|to|against|versus|vs\.?) *$",
     lineNote=r"^ *(?:[(=:] *)?(?:(?:分别|依次)? *(?:对应(?:的)?|映射到|位于|见|在)? *(?:映射|源文件)? *"
              r"(?:行号? *[:=]? *[0-9]+|第? *[0-9]+ *(?:行? *[、,和与及/] *第? *[0-9]+ *)*行)|"
@@ -759,6 +761,8 @@ def _check_notes(words, pool, prior, current):
         group.append(m)
         lines = re.match(SPOKEN["lineNote"], tail, _FLAGS)
         link = re.match(SPOKEN["linkedNet"], tail, _FLAGS)
+        if link and not link[1].isupper() and re.fullmatch(SPOKEN["timeLink"], link[0], _FLAGS):
+            link = None  # "Which net is ... on now?" is not a claimed net named NOW.
         if link:
             lines = re.match(SPOKEN["lineNote"], tail[link.end():].lstrip(", "), _FLAGS)
         elif lines:
@@ -912,6 +916,9 @@ def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=N
     available = set(pool) | set(prior["pins"]) if include_removed and prior else pool
     limits = None
     if aliases:
+        if (networks and not include_removed and mates is None and not within_note
+                and _only_net_pair(words, pool, prior)):
+            return []
         words = pin_groups.focus(signal_groups.contact_versions(words,pool,prior,current),available)
         if networks and not include_removed and mates is None and not within_note:
             words,limits = change_scope.coverage_limits(words)
@@ -1674,6 +1681,7 @@ def pair_keys(data):
 
 
 _NET_WORD = r"([a-z0-9_+-]+|接地|地网|地线|地|屏蔽网|屏蔽线)"
+SPOKEN["pairChoice"] = r"(?<![a-z0-9_.@])" + _NET_WORD + r" *(?:\bor\b|或者?|还是) *" + _NET_WORD
 # A nominal suffix can sit between a net name and the conjunction. Keep
 # the global two-name check, even if a board also has a net named RAIL.
 _NET_SUFFIX = r"(?: +(?:rails?|lines?|signals?|nets?)| *(?:电源轨|信号线|网络|电源线|网|轨|线))?"
@@ -1682,8 +1690,26 @@ _NET_SUFFIX = r"(?: +(?:rails?|lines?|signals?|nets?)| *(?:电源轨|信号线|�
 NET_PAIR = (r"(?=(?<![a-z0-9_+.@-])" + _NET_WORD +
             _NET_SUFFIX +
             r"(?: *(?:和|与|同|跟|对|到|至|、|↔|&|/|<>|→|短接到|短到) *|"
-            r" +(?:and|vs\.?|versus|to|against|with|from|short(?:ing|ed|s)? +to) +(?:the +)?)"
+            r" +(?:and|vs\.?|versus|to|against|(?:paired +)?with|from|short(?:ing|ed|s)? +to|"
+            r"(?:(?:that +)?(?:i|we) +(?:need|want) +)?opposite) +(?:the +)?)"
             + _NET_WORD + r"(?![a-z0-9_+-]|\.[a-z0-9]))")
+
+
+def _only_net_pair(words, pool, prior):
+    """A net like SNS4 can resemble a reference. Guard only pure net queries.
+
+    A real connector, a qualified pad, or a pin number still goes through
+    all normal binding checks. The isolation resolver validates both nets.
+    """
+    from . import pin_groups
+    refs = {ref.lower() for ref in re.findall(_R, words, _FLAGS)}
+    if (not refs or PAD.search(words) or STEP_WORD.search(words) or "@" in words
+            or re.search(pin_groups.GRAMMAR["slots"], words, _FLAGS)):
+        return False
+    if any(k.split(".")[0].lower() in refs for table in (pool, (prior or {}).get("pins", {})) for k in table):
+        return False
+    names = {(p["net"] or "").lower() for p in pool.values()}
+    return refs <= names and any(a in names and b in names for a, b in re.findall(NET_PAIR, words.lower()))
 
 
 # A new selection must name both endpoints. Never borrow a missing one
@@ -1699,20 +1725,35 @@ PAIR_RESET = (
     r"(?:i|we) +(?:followed|read|copied|quoted|traced|listed|marked|was +following|were +following) +"
     r"(?:the +)?wrong +(?:trace|wire|net|signals?|line|pair|path|column|row|connection|label)\b|"
     r"更正为|修正为|改查|改问|改成查|改为核对|我说的是|核实的应是|"
-    r"(?:correction|i +meant|we +meant|check +instead|switch +to|change +that +to)\b)"
+    r"(?:it's|it +is) +(?=[a-z0-9_+-]+ +(?:that +)?(?:i|we) +(?:need|want) +opposite\b)|"
+    r"(?:please +)?(?:check|use|compare|test|try) +(?=[^,;。!?]{1,80} +instead\b)|"
+    r"(?:correction|i +meant|we +meant|make +that|check +instead|switch +to|change +that +to)\b)"
 )
 
 
-def pair_words(question):
-    return re.split(PAIR_RESET, references(question), flags=re.I | re.ASCII)[-1]
+def pair_words(question, keys=None):
+    from .subject import edit_members
+    if keys is not None:
+        try:
+            question = edit_members(unicodedata.normalize("NFKC", question).replace("’", "'"), keys)
+        except BoardError:
+            return None
+    words = re.split(PAIR_RESET, references(question), flags=re.I | re.ASCII)[-1]
+    # A misspelled alternative is still an alternative. Do not let the
+    # board-wide set of *known* labels reduce it to a single valid pair.
+    if keys is not None:
+        for choice in re.findall(SPOKEN["pairChoice"], words, _FLAGS):
+            if all(t.lower() in keys or "_" in t or t.isupper() and len(t)>1 for t in choice):
+                return None
+    return words
 
 
 def named_pair(question, data):
     """Bind neighbours in one retained clause. Never fill an unknown endpoint from elsewhere."""
     keys = pair_keys(data)
-    text = pair_words(question).lower()
     if keys.get("ground") == "GND":
         keys.update(dict.fromkeys(("接地","地网","地线","地"),"GND"))
+    text = (pair_words(question, keys) or "").lower()
     hits = {keys[t] for t in re.findall(_NET_WORD, text) if t in keys}
     if len(hits) != 2 or None in hits:
         return None
@@ -1727,7 +1768,10 @@ def pair_issue(question, data):
     keys = pair_keys(data)
     if keys.get("ground") == "GND":
         keys.update(dict.fromkeys(("接地","地网","地线","地"),"GND"))
-    for group in re.findall(NET_PAIR, pair_words(question), re.I | re.ASCII):
+    words = pair_words(question, keys)
+    if words is None:
+        return "无法唯一确定更正后的网名，请写出要查询的两个不同网络。"
+    for group in re.findall(NET_PAIR, words, re.I | re.ASCII):
         left,right = [keys.get(t.lower()) for t in group]
         if left and left==right:
             return f"{left} 两次指向同一网络。隔离查询需要两个不同的网络。"

@@ -30,7 +30,7 @@ function makeSelector(spec) {
     let text = normalize(question);
     const revised=text.split(pattern.RESTART);
     for(let i=revised.length-1;i>0;i--) {
-      if(pattern.NEW_REQUEST.test(revised[i].replace(/[ ?？]+$/,""))){
+      if(!pattern.AMENDMENT.test(revised[i]) && pattern.NEW_REQUEST.test(revised[i].replace(/[ ?？]+$/,""))){
         text=revised.slice(i).join(" ").trim();
         break;
       }
@@ -147,6 +147,11 @@ function makeSelector(spec) {
   const match = spec.retrieval;
   const weight = key => match.weights[key] ?? match.default;
   const auxiliaries=spec.auxiliaries.map(([source,value])=>[new RegExp(source,"g"),value]);
+  function restriction(state) {
+    if (state.includes("notIsolated") || state.includes("equipmentAttached")) return "powered";
+    if (state.includes("stillFitted") || state.includes("partsFitted")) return "assembled";
+    return "";
+  }
   function attributes(whole) {
     const result=conditionTerms(whole);
     if (whole.includes("'")) {
@@ -222,14 +227,10 @@ function makeSelector(spec) {
       choice = "other"; reason = "insufficient";
     }
     if (matches(keys,spec.unavailable)) { choice = "other"; reason = "out-of-scope"; }
-    if (state.includes("stillFitted") || state.includes("partsFitted")) {
-      choice = "other"; reason = "assembled";
-    }
-    if (state.includes("notIsolated") || state.includes("equipmentAttached")) {
-      choice = "other"; reason = "powered";
-    }
+    const blocked = restriction(state);
+    if (blocked) { choice = "other"; reason = blocked; }
     near.sort(descending);
     return {choice, reason, ranked, nearest:near.slice(0,3)};
   }
-  return {classify, validate, normalize, focus, concepts, attributes};
+  return {classify, validate, normalize, focus, concepts, attributes, restriction};
 }
