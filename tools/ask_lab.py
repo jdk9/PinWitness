@@ -31,6 +31,9 @@ SCENES = (
     ("motion", "编码器 · 移位与换网", "motion-test/N.epcb2", "motion-test/M.epcb2",
      "motion-test/readings.json", dict(face="bottom",skip=["EX7.6","EX10.7","EX13.8"],isolation=4),
      "P007", "motion", ["P007","W001","P006","W002","P003","P021"]),
+    ("relay", "继电器接口 · 旋转与双参照", "relay-test/V.epcb2", "relay-test/U.epcb2",
+     "relay-test/readings.json", dict(face="top",skip=["RM12.5"],isolation=4),
+     "P002", "relay", ["P002","W002","P004","W001","P008","P011"]),
 )
 
 

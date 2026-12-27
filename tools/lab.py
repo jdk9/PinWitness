@@ -30,6 +30,9 @@ RIBBON = "examples/ribbon-test/"
 RIBBON_ARGS = (RIBBON+"G.epcb2", "--base", RIBBON+"F.epcb2", "--skip", "K11.6",
                "--skip", "K33.3", "--skip", "K44.7", "--isolation", "5")
 MOTION = "examples/motion-test/"
+RELAY = "examples/relay-test/"
+RELAY_ARGS = (RELAY+"V.epcb2", "--base", RELAY+"U.epcb2", "--face", "top",
+              "--skip","RM12.5","--isolation","4")
 MOTION_ARGS = (MOTION+"N.epcb2", "--base", MOTION+"M.epcb2", "--face", "bottom",
                "--skip","EX7.6","--skip","EX10.7","--skip","EX13.8","--isolation","4")
 EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
@@ -37,6 +40,7 @@ EXAMPLES = ["examples/README.md", "examples/LICENSE-CERN-OHL-P-2.0.txt",
             *(BUS+name for name in ("README.md","D.epcb2","E.epcb2","readings.json")),
             *(RIBBON+name for name in ("README.md","F.epcb2","G.epcb2","readings.json")),
             *(MOTION+name for name in ("README.md","M.epcb2","N.epcb2","readings.json")),
+            *(RELAY+name for name in ("README.md","U.epcb2","V.epcb2","readings.json")),
             *(SERIAL+name for name in ("README.md","R.epcb2","S.epcb2","readings.json"))]
 PROOFS = ["LICENSE", "docs/evidence/console.json", "docs/evidence/walkthrough.json",
           MANIFEST, *SOURCES, "tools/verify_sources.py",
@@ -135,13 +139,29 @@ def run(workspace, code, *args):
     return result.stdout
 
 
+def verify_private(page, report, foreign_pad):
+    # Public training examples can contain a pin name used on another board.
+    # Check the only scene, ordered plan and complete active inventory separately.
+    marker = '<script id="data" type="application/json">'
+    if page.count(marker) != 1 or " href=" in page:
+        raise ValueError("Private desk must have one embedded document and no links")
+    snapshot = json.loads(page.split(marker,1)[1].split("</script>",1)[0])
+    if snapshot["public"] or set(snapshot["scenes"]) != {"local"}:
+        raise ValueError("Unexpected scene in private desk")
+    board = snapshot["scenes"]["local"]
+    if (board["plan"] != report["plan"]["id"] or board["current"] != report["name"]
+            or sorted(board["allPads"]) != sorted(report["pads"]) or foreign_pad in json.dumps(board)
+            or [c["id"] for c in board["cards"]] != [s["id"] for s in report["plan"]["steps"]]):
+        raise ValueError("Wrong board, inventory or plan in private desk")
+
+
 def main():
     data = {name: (ROOT/name).read_bytes() for name in EXAMPLES + PROOFS}
     sheets = verify(data)
     build()
     data["pinwitness.pyz"] = (OUT/"pinwitness.pyz").read_bytes()
     with tempfile.TemporaryDirectory(prefix="pw-lab-") as tmp:
-        d = Path(tmp)/"离线检查台 1.5"
+        d = Path(tmp)/"离线检查台 1.8"
         for name, value in data.items():
             out = d / name
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -156,6 +176,7 @@ def main():
             ("bus", 1, [*BUS_ARGS, "--diagnose"]),
             ("ribbon", 1, [*RIBBON_ARGS, "--diagnose"]),
             ("motion", 1, [*MOTION_ARGS, "--diagnose"]),
+            ("relay", 1, [*RELAY_ARGS, "--diagnose"]),
             ("partial", 0, [A+"/pcb/PCB1.epcb2", "--face","bottom","--skip","J1.3",
                             "--net","SDA","--net","SCL","--isolation","-1"])):
             folder = "reports/" + case
@@ -241,8 +262,7 @@ def main():
             raise ValueError("Serial pin lookup failed")
         run(test, 0, "desk", *board, "-o", "问答页.html")
         private = (test/"问答页.html").read_text("utf-8")
-        if (reports["serial"]["plan"]["id"] not in private or " href=" in private or "J5.3" in private):
-            raise ValueError("Private desk leaked a sample or did not contain the tested plan")
+        verify_private(private,reports["serial"],"J5.3")
         records = BUS+"readings.json"
         result = json.loads(run(test, 4, "audit", "reports/bus/report.json", records))
         if result["tested"]!=22 or result["failed"]!=["P004","W002"] or result["pending"]:
@@ -259,8 +279,7 @@ def main():
             raise ValueError("Incorrect common contact")
         run(test, 0, "desk", *board, "-o", "总线问答.html")
         page = (test/"总线问答.html").read_text("utf-8")
-        if reports["bus"]["plan"]["id"] not in page or " href=" in page or "CN4.2" in page:
-            raise ValueError("Incorrect private bus snapshot")
+        verify_private(page,reports["bus"],"CN4.2")
         records = RIBBON+"readings.json"
         result = json.loads(run(test, 4, "audit", "reports/ribbon/report.json", records))
         if result["tested"]!=32 or result["failed"]!=["P022","P025","W001","W002"] or len(result["pending"])!=6:
@@ -276,6 +295,16 @@ def main():
                 or not pin["wrongFace"] or not pin["excluded"] or info["workload"]["unplanned"]!=39):
             raise ValueError("Lost an exclusion reason or counted it twice")
         encoder = (*MOTION_ARGS,"--log",MOTION+"readings.json")
+        relay = (*RELAY_ARGS,"--log",RELAY+"readings.json")
+        checked = json.loads(run(test,4,"audit","reports/relay/report.json",relay[-1]))
+        if (checked["tested"]!=17 or checked["failed"]!=["P002","W002"]
+                or sorted(checked["pending"])!=["P008","P011","P016","P018"]):
+            raise ValueError("Relay fixture lost the difference between wrong and unmeasured")
+        query = "Which entries on the measurement sheet are still blank?"
+        found = json.loads(run(test,0,"ask",*relay,"--question",query,"--json"))
+        if (found["plan"]!=reports["relay"]["plan"]["id"] or found["logFilter"]["count"]!=2
+                or [s["id"] for s in found["detail"]]!=["P011","P018"]):
+            raise ValueError("Incorrect blank rows for the synthetic relay connector")
         result = json.loads(run(test,4,"audit","reports/motion/report.json",encoder[-1]))
         if result["tested"]!=21 or result["failed"]!=["P007","W001"] or len(result["pending"])!=6:
             raise ValueError("Inaccurate simulated encoder test")
