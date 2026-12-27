@@ -1,0 +1,362 @@
+[
+ [
+  "combined",
+  "zh",
+  "这块 Mist-26 已经焊齐了元件，电源和外接线也都拆掉了。元件留在板上，能直接照裸板计划做完测量并按原判据验收吗？",
+  "other"
+ ],
+ [
+  "combined",
+  "en",
+  "The fixture shop has a Mist-23 overlay. For VB5 pins 2 and 3 only, do the marks still line up with the pad centers on Mist-26? Flag any that need new coordinates.",
+  "changes"
+ ],
+ [
+  "short",
+  "en",
+  "For the harness sheet, list CN31 pin 5's net name on Mist-23 and on Mist-26.",
+  "changes"
+ ],
+ [
+  "combined",
+  "zh",
+  "我把冠层那条的编号记错了。刚说的 P006 作废，只查 P005，看看班组在 Mist-26 工单上填了什么，和本版要求合不合？",
+  "log"
+ ],
+ [
+  "short",
+  "zh",
+  "板子还接着电源，能现在就落针测通断吗？",
+  "other"
+ ],
+ [
+  "combined",
+  "zh",
+  "交班时先把设计预期那列遮住。只凭 Mist-26 整张工单里已经填出的通断读数，连同加测项一起看，有没有几条记录不可能同时成立？",
+  "log"
+ ],
+ [
+  "short",
+  "zh",
+  "整套计划里SD14.4要碰几次？导通、隔离和加测分开算。",
+  "coverage"
+ ],
+ [
+  "combined",
+  "zh",
+  "明早带备件进棚，我刚把棚号念反了，要去的是东二棚。那边工具柜的备用防水接头还有几套没开封？",
+  "other"
+ ],
+ [
+  "combined",
+  "zh",
+  "温室主机还在给 Mist-26 供电。刚才说要跑整张单，改成只做 P017，板子保持带电，能直接按这步落针测通断吗？",
+  "other"
+ ],
+ [
+  "short",
+  "en",
+  "Read back the recorded results for W001 and W002. Did each meet its target?",
+  "log"
+ ],
+ [
+  "short",
+  "en",
+  "Can we reach SD2 pin 5 under the current bottom-side setup? Identify any restrictions.",
+  "coverage"
+ ],
+ [
+  "combined",
+  "zh",
+  "刚才说观察口第 2 脚，口误，实际要核的是 KM8.3。Mist-26 从底面看，沿用现有手工排除设置，这个点能落针吗？观察面和排除设置各有什么影响？",
+  "coverage"
+ ],
+ [
+  "short",
+  "zh",
+  "跟每个网上能碰到的点全都两两测比，常规导通方案省了几步？",
+  "coverage"
+ ],
+ [
+  "combined",
+  "en",
+  "For the Mist-26 handoff, include the extra checks in the full sheet tally. How many checks were due, how many got readings and how many matched spec? List the skipped rows separately from the blanks.",
+  "log"
+ ],
+ [
+  "short",
+  "zh",
+  "交班前帮我看下，P022和P023各填了什么？",
+  "log"
+ ],
+ [
+  "short",
+  "en",
+  "Count planned contacts on RD20.3 across the whole job, broken down by continuity, isolation and extra checks.",
+  "coverage"
+ ],
+ [
+  "short",
+  "en",
+  "The host cable is still plugged in. Can I start probing for continuity?",
+  "other"
+ ],
+ [
+  "combined",
+  "zh",
+  "给两面都能用的夹具备针。按 Mist-26 当前底面方案和手工排除名单，在可达的焊盘里，正反面都能接触的有多少个？同一个焊盘只算一个。",
+  "coverage"
+ ],
+ [
+  "short",
+  "zh",
+  "整张单共几步？测过几步、相符几步，哪些跳过、哪些还空着？",
+  "log"
+ ],
+ [
+  "short",
+  "zh",
+  "照现版计划，P022两支表笔放哪儿，预期响不响？",
+  "probes"
+ ],
+ [
+  "short",
+  "en",
+  "Which rows from P019 through P024 did the operator explicitly mark as skipped?",
+  "log"
+ ],
+ [
+  "combined",
+  "zh",
+  "做主机线束标签要核 CN31 第 2、3 脚，哎，我数偏了一格，应该查第 3、4 脚。从 Mist-23 换到 Mist-26，这两脚各自接的网有变化吗？",
+  "changes"
+ ],
+ [
+  "short",
+  "zh",
+  "按这次底面检查的设置，KM8.3能落针吗？有啥限制？",
+  "coverage"
+ ],
+ [
+  "short",
+  "zh",
+  "元件已焊齐，电也断了，能直接照裸板步骤打表吗？",
+  "other"
+ ],
+ [
+  "combined",
+  "zh",
+  "交接单上根区探头那一栏要保留新旧两列。SD2 的 3 脚和 4 脚在 Mist-23、Mist-26 上各叫什么网？没改名的也写上。",
+  "changes"
+ ],
+ [
+  "short",
+  "zh",
+  "帮我查下这批板的防潮袋放在哪个货架。",
+  "other"
+ ],
+ [
+  "short",
+  "zh",
+  "核对根区探头SD2第3脚，Mist-23和Mist-26各叫什么网？",
+  "changes"
+ ],
+ [
+  "short",
+  "zh",
+  "从Mist-23换到Mist-26，CN31的3、4脚线序还一样吗？",
+  "changes"
+ ],
+ [
+  "combined",
+  "zh",
+  "核对 Mist-26 工单 P003 到 P009，头尾都算。哪些行标了跳过，哪些行读数栏还空着？有通断读数的不用抄。",
+  "log"
+ ],
+ [
+  "combined",
+  "en",
+  "I called this a bare spare earlier. Correction, all the parts are already soldered onto this Mist-26 unit. It is discharged and disconnected. Can I run the bare-board probe sheet on it as fitted and use the same pass criteria?",
+  "other"
+ ],
+ [
+  "combined",
+  "en",
+  "For the ready lines on RD20, compare pins 1 and 2 by pin number from Mist-23 to Mist-26. Did either the net assignment or the pad location change for either pin?",
+  "changes"
+ ],
+ [
+  "short",
+  "en",
+  "Compare the Mist-26 pad centers for VB5 pins 1 and 2 against Mist-23.",
+  "changes"
+ ],
+ [
+  "combined",
+  "en",
+  "We need a replacement humidity sensor for the west greenhouse before the weekend. Which technician is scheduled to collect it from stores on Friday morning?",
+  "other"
+ ],
+ [
+  "short",
+  "en",
+  "Did RD20 pin 2 keep the same net and position going from Mist-23 to Mist-26?",
+  "changes"
+ ],
+ [
+  "combined",
+  "en",
+  "On the Mist-26 return sheet, which entries from P018 through P024 inclusive actually read open? Leave out any row that only calls for an open in the target column without a recorded reading.",
+  "log"
+ ],
+ [
+  "short",
+  "en",
+  "What torque does the enclosure supplier specify for the lid screws?",
+  "other"
+ ],
+ [
+  "combined",
+  "en",
+  "The jig leaves only the underside of Mist-26 exposed. With the operator's exclusions still in force, can we reach pin 5 of SD2? Check both the copper side and the exclusion list when explaining the call.",
+  "coverage"
+ ],
+ [
+  "combined",
+  "en",
+  "I put the wrong socket on the wear estimate. Replace SD2.4 with SD14.4. Across the whole Mist-26 plan, how many checks use that pad, counting continuity, isolation and extra checks even if a lead stays put?",
+  "coverage"
+ ],
+ [
+  "combined",
+  "en",
+  "I read the root sensor label by mistake. Drop SD2.3 and check only SD14.3 on the canopy socket. What net name belongs on the Mist-23 drawing and what goes on the Mist-26 revision?",
+  "changes"
+ ],
+ [
+  "combined",
+  "en",
+  "The laminated card for Mist-26 needs the probe locations and the expected meter indication. I asked for P022 earlier, but the card I'm replacing is P023. What should I print for that step alone?",
+  "probes"
+ ],
+ [
+  "short",
+  "zh",
+  "连做P009、P010、P011，哪只焊盘能一直压着？",
+  "probes"
+ ],
+ [
+  "short",
+  "zh",
+  "W001这两点按Mist-23和Mist-26图纸各该通还是断？",
+  "probes"
+ ],
+ [
+  "short",
+  "en",
+  "For the P017 endpoints, should I expect continuity or isolation on Mist-23 and on Mist-26?",
+  "probes"
+ ],
+ [
+  "short",
+  "en",
+  "Give me the probe pairs and expected meter indications for P013 and P014.",
+  "probes"
+ ],
+ [
+  "combined",
+  "zh",
+  "想把 Mist-26 的 P007、P020、P021 单拎出来连着做。照计划，哪一处可以从这三步的第一步一直夹到最后都不用松？",
+  "probes"
+ ],
+ [
+  "combined",
+  "zh",
+  "给晚班抄两张 Mist-26 裸板操作卡，第一张用 P014，第二张原写 P022，改成 P024。两张卡分别填哪两个表笔位置，预期通断怎么填？",
+  "probes"
+ ],
+ [
+  "short",
+  "zh",
+  "VB5.3在Mist-26上的坐标跟Mist-23差多少？",
+  "changes"
+ ],
+ [
+  "short",
+  "en",
+  "Is isolation between DRAIN and 3V3 scheduled, missing or blocked by pad access?",
+  "coverage"
+ ],
+ [
+  "combined",
+  "zh",
+  "估算 Mist-26 上 VB5.2 的用针次数。整份计划每涉及它一步就算一次，导通、隔离、附加检查都算，跟工单有没有填无关，一共几次？",
+  "coverage"
+ ],
+ [
+  "combined",
+  "en",
+  "I penciled in P018 followed by W002 for the Mist-26 bench run. Make that W001 for the second check. Which pad can take the stationary lead for both checks?",
+  "probes"
+ ],
+ [
+  "combined",
+  "zh",
+  "先前让你翻 W001，行号看串了，我要的是 W002。把这一步的两个落点原样拿到 Mist-23 和 Mist-26 的图上看，各版按设计该通还是断？",
+  "probes"
+ ],
+ [
+  "short",
+  "en",
+  "Power disconnected, all parts soldered in. Is it OK to run the bare-board checks as written?",
+  "other"
+ ],
+ [
+  "short",
+  "en",
+  "I'm following P005 with W002. Which pad can I leave one probe on?",
+  "probes"
+ ],
+ [
+  "combined",
+  "en",
+  "The greenhouse controller is still plugged into the board and supplying power. I only need the first check on the Mist-26 sheet. Can I put the meter probes on the board for that continuity check while it stays live?",
+  "other"
+ ],
+ [
+  "combined",
+  "en",
+  "Does the Mist-26 plan check isolation between ROOT_DQ and CANOPY_DQ anywhere, including the addendum? If the pair is missing, is either net out of reach from below or was the check left off despite access to both?",
+  "coverage"
+ ],
+ [
+  "short",
+  "zh",
+  "工单P004到P008里，哪几步的实测和预期相反？",
+  "log"
+ ],
+ [
+  "combined",
+  "zh",
+  "旧针床的定位表按 Mist-23 做的。对照 Mist-26，只看 VB5 对角的 1 脚和 4 脚，按原坐标还能对上焊盘中心吗？有偏移的话各差多少？",
+  "changes"
+ ],
+ [
+  "combined",
+  "en",
+  "Take the two pads assigned to P017 on the Mist-26 sheet. If the inspector used that same pair on a Mist-23 bare board, what should the meter show by design on each revision, open or closed?",
+  "probes"
+ ],
+ [
+  "combined",
+  "en",
+  "I asked for the last two P rows. Scratch that and pull just the two add-on rows W001 and W002 from the Mist-26 shift log. What was entered for each, and did each result meet the current spec?",
+  "log"
+ ],
+ [
+  "short",
+  "en",
+  "Ignoring the design targets, do any recorded readings contradict each other across the worksheet?",
+  "log"
+ ]
+]

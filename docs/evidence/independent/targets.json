@@ -1,0 +1,404 @@
+[
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "VB5.2",
+   "VB5.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN31.5"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "consistency",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "visits@SD14.4",
+  "items": [
+   "SD14.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "",
+  "items": [
+   "W001",
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD2.5"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "KM8.3"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "saved",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "progress",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P022",
+   "P023"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "visits@RD20.3",
+  "items": [
+   "RD20.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "both",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "progress",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P022"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P019",
+   "P022"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN31.3",
+   "CN31.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "KM8.3"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD2.3",
+   "SD2.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD2.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN31.3",
+   "CN31.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P004",
+   "P008"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "RD20.1",
+   "RD20.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "VB5.1",
+   "VB5.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "RD20.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P020",
+   "P021",
+   "P024"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD2.5"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "visits@SD14.4",
+  "items": [
+   "SD14.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD14.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P023"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P009",
+   "P010",
+   "P011"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "design@W001",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P017",
+  "items": [
+   "P017"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P013",
+   "P014"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P007",
+   "P020",
+   "P021"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P014",
+   "P024"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "VB5.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "pair@3V3@DRAIN",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "visits@VB5.2",
+  "items": [
+   "VB5.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P018",
+   "W001"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "design@W002",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005",
+   "W002"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "pair@CANOPY_DQ@ROOT_DQ",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "VB5.1",
+   "VB5.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P017",
+  "items": [
+   "P017"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W001",
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "consistency",
+  "items": [],
+  "need": ""
+ }
+]

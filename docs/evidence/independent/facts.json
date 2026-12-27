@@ -1,0 +1,1839 @@
+{
+ "baseline": "Mist-23",
+ "contradicted": [
+  "P005"
+ ],
+ "current": "Mist-26",
+ "face": "bottom",
+ "facts": {
+  "both": 14,
+  "consistency": true,
+  "design@P001": {
+   "current": "closed",
+   "keys": [
+    "CN31.2",
+    "VB5.1"
+   ],
+   "prior": "closed"
+  },
+  "design@P002": {
+   "current": "closed",
+   "keys": [
+    "VB5.1",
+    "SD2.2"
+   ],
+   "prior": "closed"
+  },
+  "design@P003": {
+   "current": "closed",
+   "keys": [
+    "CN31.2",
+    "RD20.4"
+   ],
+   "prior": "closed"
+  },
+  "design@P004": {
+   "current": "closed",
+   "keys": [
+    "RD20.4",
+    "SD14.2"
+   ],
+   "prior": "closed"
+  },
+  "design@P005": {
+   "current": "closed",
+   "keys": [
+    "CN31.3",
+    "SD14.4"
+   ],
+   "prior": "open"
+  },
+  "design@P006": {
+   "current": "closed",
+   "keys": [
+    "SD14.4",
+    "KM8.4"
+   ],
+   "prior": "closed"
+  },
+  "design@P007": {
+   "current": "closed",
+   "keys": [
+    "CN31.7",
+    "RD20.2"
+   ],
+   "prior": "closed"
+  },
+  "design@P008": {
+   "current": "closed",
+   "keys": [
+    "CN31.1",
+    "VB5.2"
+   ],
+   "prior": "closed"
+  },
+  "design@P009": {
+   "current": "closed",
+   "keys": [
+    "VB5.2",
+    "SD2.1"
+   ],
+   "prior": "closed"
+  },
+  "design@P010": {
+   "current": "closed",
+   "keys": [
+    "VB5.2",
+    "KM8.1"
+   ],
+   "prior": "closed"
+  },
+  "design@P011": {
+   "current": "closed",
+   "keys": [
+    "VB5.2",
+    "RD20.3"
+   ],
+   "prior": "closed"
+  },
+  "design@P012": {
+   "current": "closed",
+   "keys": [
+    "RD20.3",
+    "SD14.1"
+   ],
+   "prior": "closed"
+  },
+  "design@P013": {
+   "current": "closed",
+   "keys": [
+    "CN31.9",
+    "VB5.4"
+   ],
+   "prior": "closed"
+  },
+  "design@P014": {
+   "current": "closed",
+   "keys": [
+    "VB5.4",
+    "KM8.5"
+   ],
+   "prior": "closed"
+  },
+  "design@P015": {
+   "current": "closed",
+   "keys": [
+    "CN31.5",
+    "SD14.3"
+   ],
+   "prior": "closed"
+  },
+  "design@P016": {
+   "current": "closed",
+   "keys": [
+    "CN31.5",
+    "SD2.3"
+   ],
+   "prior": "closed"
+  },
+  "design@P017": {
+   "current": "closed",
+   "keys": [
+    "CN31.4",
+    "SD2.4"
+   ],
+   "prior": "open"
+  },
+  "design@P018": {
+   "current": "closed",
+   "keys": [
+    "SD2.4",
+    "KM8.2"
+   ],
+   "prior": "closed"
+  },
+  "design@P019": {
+   "current": "closed",
+   "keys": [
+    "CN31.6",
+    "RD20.1"
+   ],
+   "prior": "closed"
+  },
+  "design@P020": {
+   "current": "open",
+   "keys": [
+    "RD20.2",
+    "RD20.1"
+   ],
+   "prior": "open"
+  },
+  "design@P021": {
+   "current": "open",
+   "keys": [
+    "RD20.2",
+    "RD20.3"
+   ],
+   "prior": "open"
+  },
+  "design@P022": {
+   "current": "open",
+   "keys": [
+    "VB5.2",
+    "VB5.4"
+   ],
+   "prior": "open"
+  },
+  "design@P023": {
+   "current": "open",
+   "keys": [
+    "RD20.4",
+    "RD20.3"
+   ],
+   "prior": "open"
+  },
+  "design@P024": {
+   "current": "open",
+   "keys": [
+    "KM8.4",
+    "KM8.5"
+   ],
+   "prior": "open"
+  },
+  "design@W001": {
+   "current": "open",
+   "keys": [
+    "CN31.3",
+    "SD2.4"
+   ],
+   "prior": "closed"
+  },
+  "design@W002": {
+   "current": "open",
+   "keys": [
+    "CN31.4",
+    "SD14.4"
+   ],
+   "prior": "closed"
+  },
+  "pair@3V3@CANOPY_DQ": {
+   "nets": [
+    "3V3",
+    "CANOPY_DQ"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@3V3@CANOPY_RDY": {
+   "nets": [
+    "3V3",
+    "CANOPY_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@3V3@DRAIN": {
+   "nets": [
+    "3V3",
+    "DRAIN"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@3V3@GND": {
+   "nets": [
+    "3V3",
+    "GND"
+   ],
+   "state": "planned",
+   "steps": [
+    "P023"
+   ],
+   "unreachable": []
+  },
+  "pair@3V3@HOLD_N": {
+   "nets": [
+    "3V3",
+    "HOLD_N"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@3V3@PROBE_CLK": {
+   "nets": [
+    "3V3",
+    "PROBE_CLK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@3V3@PWR_OK": {
+   "nets": [
+    "3V3",
+    "PWR_OK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@3V3@ROOT_DQ": {
+   "nets": [
+    "3V3",
+    "ROOT_DQ"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@3V3@ROOT_RDY": {
+   "nets": [
+    "3V3",
+    "ROOT_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_DQ@CANOPY_RDY": {
+   "nets": [
+    "CANOPY_DQ",
+    "CANOPY_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_DQ@DRAIN": {
+   "nets": [
+    "CANOPY_DQ",
+    "DRAIN"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@CANOPY_DQ@GND": {
+   "nets": [
+    "CANOPY_DQ",
+    "GND"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_DQ@HOLD_N": {
+   "nets": [
+    "CANOPY_DQ",
+    "HOLD_N"
+   ],
+   "state": "planned",
+   "steps": [
+    "P024"
+   ],
+   "unreachable": []
+  },
+  "pair@CANOPY_DQ@PROBE_CLK": {
+   "nets": [
+    "CANOPY_DQ",
+    "PROBE_CLK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_DQ@PWR_OK": {
+   "nets": [
+    "CANOPY_DQ",
+    "PWR_OK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_DQ@ROOT_DQ": {
+   "nets": [
+    "CANOPY_DQ",
+    "ROOT_DQ"
+   ],
+   "state": "planned",
+   "steps": [
+    "W001",
+    "W002"
+   ],
+   "unreachable": []
+  },
+  "pair@CANOPY_DQ@ROOT_RDY": {
+   "nets": [
+    "CANOPY_DQ",
+    "ROOT_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_RDY@DRAIN": {
+   "nets": [
+    "CANOPY_RDY",
+    "DRAIN"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@CANOPY_RDY@GND": {
+   "nets": [
+    "CANOPY_RDY",
+    "GND"
+   ],
+   "state": "planned",
+   "steps": [
+    "P021"
+   ],
+   "unreachable": []
+  },
+  "pair@CANOPY_RDY@HOLD_N": {
+   "nets": [
+    "CANOPY_RDY",
+    "HOLD_N"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_RDY@PROBE_CLK": {
+   "nets": [
+    "CANOPY_RDY",
+    "PROBE_CLK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_RDY@PWR_OK": {
+   "nets": [
+    "CANOPY_RDY",
+    "PWR_OK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_RDY@ROOT_DQ": {
+   "nets": [
+    "CANOPY_RDY",
+    "ROOT_DQ"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@CANOPY_RDY@ROOT_RDY": {
+   "nets": [
+    "CANOPY_RDY",
+    "ROOT_RDY"
+   ],
+   "state": "planned",
+   "steps": [
+    "P020"
+   ],
+   "unreachable": []
+  },
+  "pair@DRAIN@GND": {
+   "nets": [
+    "DRAIN",
+    "GND"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@DRAIN@HOLD_N": {
+   "nets": [
+    "DRAIN",
+    "HOLD_N"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@DRAIN@PROBE_CLK": {
+   "nets": [
+    "DRAIN",
+    "PROBE_CLK"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@DRAIN@PWR_OK": {
+   "nets": [
+    "DRAIN",
+    "PWR_OK"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@DRAIN@ROOT_DQ": {
+   "nets": [
+    "DRAIN",
+    "ROOT_DQ"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@DRAIN@ROOT_RDY": {
+   "nets": [
+    "DRAIN",
+    "ROOT_RDY"
+   ],
+   "state": "unreachable",
+   "steps": [],
+   "unreachable": [
+    "DRAIN"
+   ]
+  },
+  "pair@GND@HOLD_N": {
+   "nets": [
+    "GND",
+    "HOLD_N"
+   ],
+   "state": "planned",
+   "steps": [
+    "P022"
+   ],
+   "unreachable": []
+  },
+  "pair@GND@PROBE_CLK": {
+   "nets": [
+    "GND",
+    "PROBE_CLK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@GND@PWR_OK": {
+   "nets": [
+    "GND",
+    "PWR_OK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@GND@ROOT_DQ": {
+   "nets": [
+    "GND",
+    "ROOT_DQ"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@GND@ROOT_RDY": {
+   "nets": [
+    "GND",
+    "ROOT_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@HOLD_N@PROBE_CLK": {
+   "nets": [
+    "HOLD_N",
+    "PROBE_CLK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@HOLD_N@PWR_OK": {
+   "nets": [
+    "HOLD_N",
+    "PWR_OK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@HOLD_N@ROOT_DQ": {
+   "nets": [
+    "HOLD_N",
+    "ROOT_DQ"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@HOLD_N@ROOT_RDY": {
+   "nets": [
+    "HOLD_N",
+    "ROOT_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@PROBE_CLK@PWR_OK": {
+   "nets": [
+    "PROBE_CLK",
+    "PWR_OK"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@PROBE_CLK@ROOT_DQ": {
+   "nets": [
+    "PROBE_CLK",
+    "ROOT_DQ"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@PROBE_CLK@ROOT_RDY": {
+   "nets": [
+    "PROBE_CLK",
+    "ROOT_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@PWR_OK@ROOT_DQ": {
+   "nets": [
+    "PWR_OK",
+    "ROOT_DQ"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@PWR_OK@ROOT_RDY": {
+   "nets": [
+    "PWR_OK",
+    "ROOT_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "pair@ROOT_DQ@ROOT_RDY": {
+   "nets": [
+    "ROOT_DQ",
+    "ROOT_RDY"
+   ],
+   "state": "unplanned",
+   "steps": [],
+   "unreachable": []
+  },
+  "progress": {
+   "blank": [
+    "P008",
+    "P023"
+   ],
+   "matched": 18,
+   "skipped": [
+    "P004",
+    "P019",
+    "P022"
+   ],
+   "tested": 21,
+   "total": 26
+  },
+  "saved": 20,
+  "unplanned": 30,
+  "visits@CN31.1": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@CN31.10": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@CN31.2": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 2
+  },
+  "visits@CN31.3": {
+   "extra": 1,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@CN31.4": {
+   "extra": 1,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@CN31.5": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 2
+  },
+  "visits@CN31.6": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@CN31.7": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@CN31.8": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@CN31.9": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@KM8.1": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@KM8.2": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@KM8.3": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@KM8.4": {
+   "extra": 0,
+   "isolate": 1,
+   "join": 1
+  },
+  "visits@KM8.5": {
+   "extra": 0,
+   "isolate": 1,
+   "join": 1
+  },
+  "visits@KM8.6": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@RD20.1": {
+   "extra": 0,
+   "isolate": 1,
+   "join": 1
+  },
+  "visits@RD20.2": {
+   "extra": 0,
+   "isolate": 2,
+   "join": 1
+  },
+  "visits@RD20.3": {
+   "extra": 0,
+   "isolate": 2,
+   "join": 2
+  },
+  "visits@RD20.4": {
+   "extra": 0,
+   "isolate": 1,
+   "join": 2
+  },
+  "visits@SD14.1": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@SD14.2": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@SD14.3": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@SD14.4": {
+   "extra": 1,
+   "isolate": 0,
+   "join": 2
+  },
+  "visits@SD14.5": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@SD14.6": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@SD2.1": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@SD2.2": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@SD2.3": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 1
+  },
+  "visits@SD2.4": {
+   "extra": 1,
+   "isolate": 0,
+   "join": 2
+  },
+  "visits@SD2.5": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@SD2.6": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@VB5.1": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 2
+  },
+  "visits@VB5.2": {
+   "extra": 0,
+   "isolate": 1,
+   "join": 4
+  },
+  "visits@VB5.3": {
+   "extra": 0,
+   "isolate": 0,
+   "join": 0
+  },
+  "visits@VB5.4": {
+   "extra": 0,
+   "isolate": 1,
+   "join": 2
+  }
+ },
+ "isolation": 5,
+ "pads": {
+  "CN31.1": {
+   "access": "accessible",
+   "current": "GND",
+   "excluded": false,
+   "newXY": [
+    19.304,
+    34.163
+   ],
+   "old": "GND",
+   "oldXY": [
+    19.304,
+    34.163
+   ],
+   "steps": [
+    "P008"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "CN31.10": {
+   "access": "hidden",
+   "current": "DRAIN",
+   "excluded": false,
+   "newXY": [
+    34.544,
+    29.845
+   ],
+   "old": "DRAIN",
+   "oldXY": [
+    34.544,
+    29.845
+   ],
+   "steps": [],
+   "surface": "top",
+   "wrongFace": true
+  },
+  "CN31.2": {
+   "access": "accessible",
+   "current": "3V3",
+   "excluded": false,
+   "newXY": [
+    19.304,
+    29.845
+   ],
+   "old": "3V3",
+   "oldXY": [
+    19.304,
+    29.845
+   ],
+   "steps": [
+    "P001",
+    "P003"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "CN31.3": {
+   "access": "accessible",
+   "current": "CANOPY_DQ",
+   "excluded": false,
+   "newXY": [
+    23.114,
+    34.163
+   ],
+   "old": "ROOT_DQ",
+   "oldXY": [
+    23.114,
+    34.163
+   ],
+   "steps": [
+    "P005",
+    "W001"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "CN31.4": {
+   "access": "accessible",
+   "current": "ROOT_DQ",
+   "excluded": false,
+   "newXY": [
+    30.734,
+    34.163
+   ],
+   "old": "CANOPY_DQ",
+   "oldXY": [
+    30.734,
+    34.163
+   ],
+   "steps": [
+    "P017",
+    "W002"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "CN31.5": {
+   "access": "accessible",
+   "current": "PROBE_CLK",
+   "excluded": false,
+   "newXY": [
+    26.924,
+    34.163
+   ],
+   "old": "SAMPLE_CLK",
+   "oldXY": [
+    26.924,
+    34.163
+   ],
+   "steps": [
+    "P015",
+    "P016"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "CN31.6": {
+   "access": "accessible",
+   "current": "ROOT_RDY",
+   "excluded": false,
+   "newXY": [
+    23.114,
+    29.845
+   ],
+   "old": "ROOT_RDY",
+   "oldXY": [
+    23.114,
+    29.845
+   ],
+   "steps": [
+    "P019"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "CN31.7": {
+   "access": "accessible",
+   "current": "CANOPY_RDY",
+   "excluded": false,
+   "newXY": [
+    30.734,
+    29.845
+   ],
+   "old": "CANOPY_RDY",
+   "oldXY": [
+    30.734,
+    29.845
+   ],
+   "steps": [
+    "P007"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "CN31.8": {
+   "access": "accessible",
+   "current": "PWR_OK",
+   "excluded": false,
+   "newXY": [
+    26.924,
+    29.845
+   ],
+   "old": "PWR_OK",
+   "oldXY": [
+    26.924,
+    29.845
+   ],
+   "steps": [],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "CN31.9": {
+   "access": "accessible",
+   "current": "HOLD_N",
+   "excluded": false,
+   "newXY": [
+    34.544,
+    34.163
+   ],
+   "old": "HOLD_N",
+   "oldXY": [
+    34.544,
+    34.163
+   ],
+   "steps": [
+    "P013"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "KM8.1": {
+   "access": "accessible",
+   "current": "GND",
+   "excluded": false,
+   "newXY": [
+    17.653,
+    4.064
+   ],
+   "old": "GND",
+   "oldXY": [
+    17.653,
+    4.064
+   ],
+   "steps": [
+    "P010"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "KM8.2": {
+   "access": "accessible",
+   "current": "ROOT_DQ",
+   "excluded": false,
+   "newXY": [
+    20.955,
+    4.064
+   ],
+   "old": "ROOT_DQ",
+   "oldXY": [
+    20.955,
+    4.064
+   ],
+   "steps": [
+    "P018"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "KM8.3": {
+   "access": "hidden",
+   "current": "PROBE_CLK",
+   "excluded": true,
+   "newXY": [
+    24.384,
+    4.064
+   ],
+   "old": "SAMPLE_CLK",
+   "oldXY": [
+    24.384,
+    4.064
+   ],
+   "steps": [],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "KM8.4": {
+   "access": "accessible",
+   "current": "CANOPY_DQ",
+   "excluded": false,
+   "newXY": [
+    28.067,
+    4.064
+   ],
+   "old": "CANOPY_DQ",
+   "oldXY": [
+    28.067,
+    4.064
+   ],
+   "steps": [
+    "P006",
+    "P024"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "KM8.5": {
+   "access": "accessible",
+   "current": "HOLD_N",
+   "excluded": false,
+   "newXY": [
+    31.242,
+    4.064
+   ],
+   "old": "HOLD_N",
+   "oldXY": [
+    31.242,
+    4.064
+   ],
+   "steps": [
+    "P014",
+    "P024"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "KM8.6": {
+   "access": "unassigned",
+   "current": "",
+   "excluded": false,
+   "newXY": [
+    35.1028,
+    4.064
+   ],
+   "old": "",
+   "oldXY": [
+    35.1028,
+    4.064
+   ],
+   "steps": [],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "RD20.1": {
+   "access": "accessible",
+   "current": "ROOT_RDY",
+   "excluded": false,
+   "newXY": [
+    38.354,
+    11.176
+   ],
+   "old": "ROOT_RDY",
+   "oldXY": [
+    38.354,
+    11.176
+   ],
+   "steps": [
+    "P019",
+    "P020"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "RD20.2": {
+   "access": "accessible",
+   "current": "CANOPY_RDY",
+   "excluded": false,
+   "newXY": [
+    38.354,
+    13.4112
+   ],
+   "old": "CANOPY_RDY",
+   "oldXY": [
+    38.354,
+    13.4112
+   ],
+   "steps": [
+    "P007",
+    "P020",
+    "P021"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "RD20.3": {
+   "access": "accessible",
+   "current": "GND",
+   "excluded": false,
+   "newXY": [
+    38.354,
+    15.748
+   ],
+   "old": "GND",
+   "oldXY": [
+    38.354,
+    15.748
+   ],
+   "steps": [
+    "P011",
+    "P012",
+    "P021",
+    "P023"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "RD20.4": {
+   "access": "accessible",
+   "current": "3V3",
+   "excluded": false,
+   "newXY": [
+    38.354,
+    18.4658
+   ],
+   "old": "3V3",
+   "oldXY": [
+    38.354,
+    18.4658
+   ],
+   "steps": [
+    "P003",
+    "P004",
+    "P023"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "SD14.1": {
+   "access": "accessible",
+   "current": "GND",
+   "excluded": false,
+   "newXY": [
+    48.514,
+    32.258
+   ],
+   "old": "GND",
+   "oldXY": [
+    48.514,
+    32.258
+   ],
+   "steps": [
+    "P012"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "SD14.2": {
+   "access": "accessible",
+   "current": "3V3",
+   "excluded": false,
+   "newXY": [
+    48.514,
+    29.4132
+   ],
+   "old": "3V3",
+   "oldXY": [
+    48.514,
+    29.4132
+   ],
+   "steps": [
+    "P004"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "SD14.3": {
+   "access": "accessible",
+   "current": "PROBE_CLK",
+   "excluded": false,
+   "newXY": [
+    48.514,
+    25.8064
+   ],
+   "old": "SAMPLE_CLK",
+   "oldXY": [
+    48.514,
+    25.8064
+   ],
+   "steps": [
+    "P015"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "SD14.4": {
+   "access": "accessible",
+   "current": "CANOPY_DQ",
+   "excluded": false,
+   "newXY": [
+    48.514,
+    21.844
+   ],
+   "old": "CANOPY_DQ",
+   "oldXY": [
+    48.514,
+    21.844
+   ],
+   "steps": [
+    "P005",
+    "P006",
+    "W002"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "SD14.5": {
+   "access": "hidden",
+   "current": "CANOPY_RDY",
+   "excluded": false,
+   "newXY": [
+    48.514,
+    18.3388
+   ],
+   "old": "CANOPY_RDY",
+   "oldXY": [
+    48.514,
+    18.3388
+   ],
+   "steps": [],
+   "surface": "top",
+   "wrongFace": true
+  },
+  "SD14.6": {
+   "access": "hidden",
+   "current": "DRAIN",
+   "excluded": false,
+   "newXY": [
+    48.514,
+    14.478
+   ],
+   "old": "DRAIN",
+   "oldXY": [
+    48.514,
+    14.478
+   ],
+   "steps": [],
+   "surface": "top",
+   "wrongFace": true
+  },
+  "SD2.1": {
+   "access": "accessible",
+   "current": "GND",
+   "excluded": false,
+   "newXY": [
+    3.937,
+    11.176
+   ],
+   "old": "GND",
+   "oldXY": [
+    3.937,
+    11.176
+   ],
+   "steps": [
+    "P009"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "SD2.2": {
+   "access": "accessible",
+   "current": "3V3",
+   "excluded": false,
+   "newXY": [
+    3.937,
+    14.0208
+   ],
+   "old": "3V3",
+   "oldXY": [
+    3.937,
+    14.0208
+   ],
+   "steps": [
+    "P002"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "SD2.3": {
+   "access": "accessible",
+   "current": "PROBE_CLK",
+   "excluded": false,
+   "newXY": [
+    3.937,
+    17.6276
+   ],
+   "old": "SAMPLE_CLK",
+   "oldXY": [
+    3.937,
+    17.6276
+   ],
+   "steps": [
+    "P016"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "SD2.4": {
+   "access": "accessible",
+   "current": "ROOT_DQ",
+   "excluded": false,
+   "newXY": [
+    3.937,
+    21.59
+   ],
+   "old": "ROOT_DQ",
+   "oldXY": [
+    3.937,
+    21.59
+   ],
+   "steps": [
+    "P017",
+    "P018",
+    "W001"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "SD2.5": {
+   "access": "hidden",
+   "current": "ROOT_RDY",
+   "excluded": false,
+   "newXY": [
+    3.937,
+    25.0952
+   ],
+   "old": "ROOT_RDY",
+   "oldXY": [
+    3.937,
+    25.0952
+   ],
+   "steps": [],
+   "surface": "top",
+   "wrongFace": true
+  },
+  "SD2.6": {
+   "access": "hidden",
+   "current": "DRAIN",
+   "excluded": false,
+   "newXY": [
+    3.937,
+    28.956
+   ],
+   "old": "DRAIN",
+   "oldXY": [
+    3.937,
+    28.956
+   ],
+   "steps": [],
+   "surface": "top",
+   "wrongFace": true
+  },
+  "VB5.1": {
+   "access": "accessible",
+   "current": "3V3",
+   "excluded": false,
+   "newXY": [
+    12.0142,
+    19.1262
+   ],
+   "old": "3V3",
+   "oldXY": [
+    12.9286,
+    17.907
+   ],
+   "steps": [
+    "P001",
+    "P002"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "VB5.2": {
+   "access": "accessible",
+   "current": "GND",
+   "excluded": false,
+   "newXY": [
+    15.113,
+    19.1262
+   ],
+   "old": "GND",
+   "oldXY": [
+    16.0274,
+    17.907
+   ],
+   "steps": [
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P022"
+   ],
+   "surface": "both",
+   "wrongFace": false
+  },
+  "VB5.3": {
+   "access": "hidden",
+   "current": "PWR_OK",
+   "excluded": true,
+   "newXY": [
+    12.0142,
+    16.5862
+   ],
+   "old": "PWR_OK",
+   "oldXY": [
+    12.9286,
+    15.367
+   ],
+   "steps": [],
+   "surface": "bottom",
+   "wrongFace": false
+  },
+  "VB5.4": {
+   "access": "accessible",
+   "current": "HOLD_N",
+   "excluded": false,
+   "newXY": [
+    15.113,
+    16.5862
+   ],
+   "old": "HOLD_N",
+   "oldXY": [
+    16.0274,
+    15.367
+   ],
+   "steps": [
+    "P013",
+    "P014",
+    "P022"
+   ],
+   "surface": "bottom",
+   "wrongFace": false
+  }
+ },
+ "plan": "fe4d81d0a8c76d1eb0873d8cb7aeef01b05f091aeadd6c724aa0bed1570967cd",
+ "skip": [
+  "KM8.3",
+  "VB5.3"
+ ],
+ "steps": {
+  "P001": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "CN31.2",
+    "VB5.1"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P002": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "VB5.1",
+    "SD2.2"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P003": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "CN31.2",
+    "RD20.4"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P004": {
+   "actual": "skip",
+   "expected": "closed",
+   "outcome": "skipped",
+   "pads": [
+    "RD20.4",
+    "SD14.2"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P005": {
+   "actual": "open",
+   "expected": "closed",
+   "outcome": "mismatch",
+   "pads": [
+    "CN31.3",
+    "SD14.4"
+   ],
+   "prior": "open",
+   "supplemental": false
+  },
+  "P006": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "SD14.4",
+    "KM8.4"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P007": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "CN31.7",
+    "RD20.2"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P008": {
+   "actual": null,
+   "expected": "closed",
+   "outcome": "blank",
+   "pads": [
+    "CN31.1",
+    "VB5.2"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P009": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "VB5.2",
+    "SD2.1"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P010": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "VB5.2",
+    "KM8.1"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P011": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "VB5.2",
+    "RD20.3"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P012": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "RD20.3",
+    "SD14.1"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P013": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "CN31.9",
+    "VB5.4"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P014": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "VB5.4",
+    "KM8.5"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P015": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "CN31.5",
+    "SD14.3"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P016": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "CN31.5",
+    "SD2.3"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P017": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "CN31.4",
+    "SD2.4"
+   ],
+   "prior": "open",
+   "supplemental": false
+  },
+  "P018": {
+   "actual": "closed",
+   "expected": "closed",
+   "outcome": "match",
+   "pads": [
+    "SD2.4",
+    "KM8.2"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P019": {
+   "actual": "skip",
+   "expected": "closed",
+   "outcome": "skipped",
+   "pads": [
+    "CN31.6",
+    "RD20.1"
+   ],
+   "prior": "closed",
+   "supplemental": false
+  },
+  "P020": {
+   "actual": "open",
+   "expected": "open",
+   "outcome": "match",
+   "pads": [
+    "RD20.2",
+    "RD20.1"
+   ],
+   "prior": "open",
+   "supplemental": false
+  },
+  "P021": {
+   "actual": "open",
+   "expected": "open",
+   "outcome": "match",
+   "pads": [
+    "RD20.2",
+    "RD20.3"
+   ],
+   "prior": "open",
+   "supplemental": false
+  },
+  "P022": {
+   "actual": "skip",
+   "expected": "open",
+   "outcome": "skipped",
+   "pads": [
+    "VB5.2",
+    "VB5.4"
+   ],
+   "prior": "open",
+   "supplemental": false
+  },
+  "P023": {
+   "actual": null,
+   "expected": "open",
+   "outcome": "blank",
+   "pads": [
+    "RD20.4",
+    "RD20.3"
+   ],
+   "prior": "open",
+   "supplemental": false
+  },
+  "P024": {
+   "actual": "open",
+   "expected": "open",
+   "outcome": "match",
+   "pads": [
+    "KM8.4",
+    "KM8.5"
+   ],
+   "prior": "open",
+   "supplemental": false
+  },
+  "W001": {
+   "actual": "closed",
+   "expected": "open",
+   "outcome": "mismatch",
+   "pads": [
+    "CN31.3",
+    "SD2.4"
+   ],
+   "prior": "closed",
+   "supplemental": true
+  },
+  "W002": {
+   "actual": "closed",
+   "expected": "open",
+   "outcome": "mismatch",
+   "pads": [
+    "CN31.4",
+    "SD14.4"
+   ],
+   "prior": "closed",
+   "supplemental": true
+  }
+ }
+}
