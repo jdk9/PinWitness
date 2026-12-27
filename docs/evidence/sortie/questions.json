@@ -1,0 +1,362 @@
+[
+ [
+  "sortie",
+  "en",
+  "Across the whole work order, which steps have recorded readings that disagree with the Sortie-B drawing, and what was entered versus what was expected for each?",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "先把图纸放一边，光看工单里已经填的结果，把记为导通的路径串起来，有没有哪条断开记录会和它们互相矛盾？如果有，涉及哪些步骤？",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "计划里的 P017 是哪两个焊盘之间的检查？同一对点按新图和老图分别应该通还是断？",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "I'm grouping P010 and W002 on the probe plan. Which pad can one probe stay on, and which pad takes the other probe for each step?",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "How often does the plan use PJ12 pin 2 as an endpoint? What's the breakdown by same-net checks, isolation checks and supplemental checks?",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "zh",
+  "工位上的直流电源还在给板子供电，眼下能直接照这份裸板通断计划核对吗？",
+  "other"
+ ],
+ [
+  "sortie",
+  "zh",
+  "HC8 中间那一脚标的是哪一面可接触？这份顶面计划把它列进检查范围了吗，有什么依据？",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "zh",
+  "看图纸的话，P003 两头的位号和脚号是什么，这一对在改版前后各该通还是该断？",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "What did the technician enter on the work order for each of the supplemental checks? Could I get the step IDs with those entries?",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "这版计划连同补测一起看，有没有哪一步是直接跨 COL_1 和 COL_3 这两条网查隔离的？有的话对应哪个编号？",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "zh",
+  "道具组在核算单套成本，光凭这份工程和工单，能知道外接常开按键的实际采购单价是多少吗？",
+  "other"
+ ],
+ [
+  "sortie",
+  "en",
+  "Which calibration certificate number covers the meter the technician used for the readings on this work order?",
+  "other"
+ ],
+ [
+  "sortie",
+  "en",
+  "Is pad 1 on TS3 on the exclusion list for this check plan? Which board face or faces can a probe reach it from?",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "en",
+  "For P010 in the inspection plan, which two pads am I comparing and what continuity should I expect from the old and new layouts respectively?",
+  "probes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "退回来的键盘板已经装配完，仍固定在抽屉面板里，所有供电和外接线缆都断开了。眼下能直接按裸板顶面计划验吗？",
+  "other"
+ ],
+ [
+  "sortie",
+  "en",
+  "The drawer controller is still supplying power to the keypad through the harness right now. Can the bare-board checks be used as written in that state?",
+  "other"
+ ],
+ [
+  "sortie",
+  "zh",
+  "交班前我只找工单里结果栏还空着的行，写了跳过的另算。所有空白行对应哪些步骤号？",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "我在统计计划里用到 TS3 的 4 号焊盘的次数。常规的同网导通和隔离检查各有几步用到它？单列的补测里又有几步？",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "zh",
+  "我在抄工单原始记录，P009 跟补测的 W001 各填了什么结果？",
+  "log"
+ ],
+ [
+  "sortie",
+  "en",
+  "I'm reviewing top-side access at TB4 pin 4. Which side or sides carry that pad, and does the plan specifically list it as excluded?",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "en",
+  "This is a fully populated spare from the parts bin, with all power sources disconnected and no external cables attached. Do the bare-board inspection criteria apply directly to it?",
+  "other"
+ ],
+ [
+  "sortie",
+  "zh",
+  "我在核抽屉按键的接线表，PJ12 的 3 脚在 Sortie-A 和 Sortie-B 上各接哪条网？",
+  "changes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "我翻的是新版，想跟原图对一下，PJ13 的 1 号焊盘现在接的网叫什么，原来叫什么？",
+  "changes"
+ ],
+ [
+  "sortie",
+  "en",
+  "What's in the result box for P005 on the work order, if anything?",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "HR7.4 从板子的哪些面能碰到？这份顶面计划里，它有没有被明确排除，实际算不算检查点，为什么？",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "en",
+  "I'm checking the paperwork for the link between HR7 pin 2 and PJ12 pin 1. How does the work order show the status of that check?",
+  "log"
+ ],
+ [
+  "sortie",
+  "en",
+  "Which side or sides of the board is the pad for HR7.3 on? Does the top-side plan explicitly exclude it?",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "zh",
+  "排工位顺序时想把 P003 和 P017 挨着放。一支表笔可以留在哪个焊盘不动，另一支在这两步里分别对应哪个焊盘？",
+  "probes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "补测那栏的 W002 对应哪一对点？要是拿这两个点回查旧图，旧版应当是什么通断状态，新版呢？",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "For the shift handoff, how many checks does the work order show as tested, and how many of those matched the design? Which step IDs were left blank and which were explicitly marked skipped, in separate lists?",
+  "log"
+ ],
+ [
+  "sortie",
+  "en",
+  "Which two pads does supplemental check W001 cover, and should there be continuity between them on Sortie-A and on Sortie-B according to the drawings?",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "For the stockroom audit, what was the factory lot number of the most recent shipment of Sortie-B boards?",
+  "other"
+ ],
+ [
+  "sortie",
+  "en",
+  "Which step IDs on the work order still have no test reading, including anything marked as skipped as well as any empty result boxes?",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "工单里 W002 这笔补测记录能对上现版预期吗？当时填的和按图该有的通断结果各是什么？",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "交接表里 TS3.2 这一格还没抄，基线版和现版的网络名各是什么？",
+  "changes"
+ ],
+ [
+  "sortie",
+  "en",
+  "Where do both probes land for P006 in the plan? For that same pair, do the drawings show an electrical connection on Sortie-A? And on Sortie-B?",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "All the connectors have been soldered onto this assembled board. Power is disconnected and every external lead is unplugged. Can we use the bare-board checks unchanged?",
+  "other"
+ ],
+ [
+  "sortie",
+  "zh",
+  "核顶面检查计划时我想确认一下，TB4 的 2 号焊盘能从哪一面接触？这次算不算在可检查的点里，有没有被单独列为排除项？",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "zh",
+  "这张工单上明确填了“跳过”的步骤都有哪几步？没写结果的那些不算。",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "要核的是 PJ12 上的两个偶数脚。按 2 脚、4 脚分开看，每个脚在 A 版和 B 版分别归到哪条网？",
+  "changes"
+ ],
+ [
+  "sortie",
+  "en",
+  "For P009 I need the drawing callout for each end. Which pads are they, and does each design, Sortie-A and Sortie-B, put them on the same net or keep them isolated?",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "The bench supply is still on and feeding this keypad board. Is the bare-board check plan valid as it stands?",
+  "other"
+ ],
+ [
+  "sortie",
+  "en",
+  "Which net did pin 4 of PJ12 go to on Sortie-A, and which one does it go to on Sortie-B?",
+  "changes"
+ ],
+ [
+  "sortie",
+  "en",
+  "For HC8.2, what's the net on the current Sortie-B layout and what was it on the original Sortie-A layout?",
+  "changes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "这块已经焊好全部接插件了，电源和外接线束都已断开。装配后的板子能直接沿用这份裸板检查表吗？",
+  "other"
+ ],
+ [
+  "sortie",
+  "zh",
+  "顶面计划里 P019 的两个落点分别在哪个焊盘，按 Sortie-A 和 Sortie-B 两份图纸看，这一对各自应当通还是断？",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "I'm updating the pad labels for TB4. What's the exact net name assigned to pad 3 in each revision, Sortie-A and Sortie-B?",
+  "changes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "我想把 P005 写进换版对照表，这一步的两端是哪两个脚，Sortie-A、Sortie-B 各自预期的通断情况怎样？",
+  "probes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "TB4.5 的网名两版一样吗？我这边要把新旧两栏都填全，各填什么？",
+  "changes"
+ ],
+ [
+  "sortie",
+  "en",
+  "Does HR7.4 have a net assigned on Sortie-A? How about on Sortie-B? What's the name wherever one is assigned?",
+  "changes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "HR7 挪过位置，按脚号对就行。第 3 脚在旧图和新图上分别标的什么网名？",
+  "changes"
+ ],
+ [
+  "sortie",
+  "en",
+  "Could I get the Sortie-A and Sortie-B net names side by side for each of the two middle pins on PJ12, pins 2 and 3?",
+  "changes"
+ ],
+ [
+  "sortie",
+  "zh",
+  "要追溯这批键盘板的生产批次，现有工程和检查工单能查出板厂给的批次号是多少吗？",
+  "other"
+ ],
+ [
+  "sortie",
+  "zh",
+  "只算本次顶面计划可用的焊盘，跟每条网上的焊盘两两都查一遍导通相比，现在的同网检查一共省了几次？",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "en",
+  "I'm filling in the design columns for P002. What are the two probe points and the expected open or closed state for each revision, A and B?",
+  "probes"
+ ],
+ [
+  "sortie",
+  "en",
+  "Of the pads used in this inspection plan, how many can be contacted from both sides of the board?",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "zh",
+  "工单上 TS3.2 和 PJ12.2 这对点记的是什么通断状态？按 Sortie-B 图纸这两点应该通还是断，跟记录对得上吗？",
+  "log"
+ ],
+ [
+  "sortie",
+  "zh",
+  "抽屉这边的主电源关了，可另一头的控制器还在通过线束给板子送电。现在还能直接套用裸板核对流程吗？",
+  "other"
+ ],
+ [
+  "sortie",
+  "en",
+  "Does the plan have a direct isolation check between ROW_A and ROW_C?",
+  "coverage"
+ ],
+ [
+  "sortie",
+  "en",
+  "I'm tracing the first pin of HR7 across the drawings. What does each drawing call the net at that pin, starting with Sortie-A and then Sortie-B?",
+  "changes"
+ ]
+]

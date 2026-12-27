@@ -1,0 +1,10 @@
+{
+  "profile": {
+    "pcbs": {
+      "sortie-demo-b": {
+        "uuid": "sortie-demo-b",
+        "title": "Tray-B"
+      }
+    }
+  }
+}
