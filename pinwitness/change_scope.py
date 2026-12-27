@@ -28,7 +28,7 @@ _POS = r"(?:[a-z]+[0-9]+)"
 # Canonicalize only syntactically inclusive intervals. "A.1 to B.5"
 # still denotes two addresses. Backreferences require the same owner.
 REWRITES = (
-    (r"(?<![a-z0-9_.])(" + _POS + r")\.([0-9]+) *(?:through|thru|至|~|–|—|-|\.{2}) *"
+    (r"(?<![a-z0-9_.])(" + _POS + r")\.([0-9]+) *(?:through|thru|至|~|–|—|-|\.{2,}) *"
      r"(?:\1\.)?([0-9]+)" + pins._NUM_END, "$1 pins $2 through $3"),
     (_UNIT + r" +(?:numbered|from|in +(?:the +)?range) +(?=#? *" + pins._N + r" *" + _SEP + r")","$1 "),
     (_UNIT + r" +between +" + _N + r" +and +" + _N + r" +inclusive\b","$1 $2 through $3"),
@@ -43,9 +43,11 @@ GRAMMAR = dict(
     span=r"(?<![a-z0-9_.])(?:(?:(" + _EN + r") +#? *" + _N + _SEP +
          r"(?:" + _EN + r" +)?#? *" + _N + pins._NUM_END + r")|(?:第? *" + _N +
          r" *(" + pins._ZH_PIN + r")?" + _SEP + r"(?:第 *)?" + _N + r" *" + pins._ZH_PIN + r"))",
-    rangeCue=r"区间|范围|逐[脚个]|每[个一]?脚|\b(?:range|throughout|inclusive|each|every|between)\b",
+    rangeCue=r"区间|范围|逐[脚个一]|每[个一]?脚|各[自覆盖测]|分别[覆查列]|都(?:有|被|在|能|可|覆盖|排)|"
+             r"\b(?:range|throughout|inclusive|each|every|between)\b",
     parity=r"(?:([奇偶])数(?:号)?|([单双])号)(?:的)? *(?:" + _ZH + r"|位)|"
            r"\b(odd|even)(?:[- ]numbered)? +" + _EN + r"\b",
+    numberedParity=r"^ *#? *"+pins._N+pins._NUM_END,
     interval=r"\b(?:pins?|pads?|contacts?|terminals?|positions?|slots?|range) +(?:from +|between +)?"
              + pins._N + r" *(?:through|thru|to|~|–|—|-) *|"
              r"(?<![a-z0-9_.])" + _POS + r"\.[0-9]+ *(?:through|thru|至|~|–|—|-|\.{2}) *(?:[a-z0-9]|$)",
@@ -70,7 +72,8 @@ GRAMMAR = dict(
     drawing=r"^(?:pcb|cad|eda|ecad) +(?:files?|drawings?|designs?|layouts?|revisions?|versions?|documents?)\b",
     labelSubject=r"^[a-z0-9-]+ +(?:had|has|showed|shows|listed|lists|uses|used|called|calls|puts|put)\b",
     coordinates=r"坐标|位移|轴向|偏移|平移|\b(?:axes|axis|coordinate[s]?|displacement|offset|shift(?:ed)?|mm)\b",
-    compare=r"\b(?:what +(?:has +)?changed|which +(?:net|label|signal)s? +(?:have +)?changed)\b|哪些改动|改了哪|变了哪",
+    compare=r"\b(?:what +(?:has +)?changed|which +(?:(?:net|signal|pin) +)?(?:net|label|signal|assignment|name)s? +"
+            r"(?:have +)?changed)\b|哪些改动|改了哪|变了哪",
     axes=r"\b(?:in|along|on) +(?:the +)?(?:x +and +(?:(?:in|along|on) +)?y|y +and +(?:(?:in|along|on) +)?x)\b",
     report=r"\b(?:annotation|report|footnote|drawing +note|caption|background|reference +column)\b|"
            r"抄反|写反|认反|弄反|混淆|看错|误写|笔误|备注|注记",
@@ -82,6 +85,8 @@ GRAMMAR = dict(
             r"(?:除了?|不算|排除|去掉|跳过|略过) *)(?:" + pins.PAD.pattern + r"|"
             r"(?:" + pins._EN_PIN + r" +#? *" + _N + pins._NUM_END + r"|第? *" + _N + r" *" + pins._ZH_PIN +
             r")) *(?:以外|之外|外)?",
+    omitNumber=r"\b((?:except +(?:for +)?|excluding +|skip +|omit +|leave +out +))(?=[0-9]+" +
+               pins._NUM_END+r" *(?:[,;.!?]|$))",
     moreOmitted=r"^ *(?:、|, *(?=(?:pin|pad|[0-9]|第|[a-z]+[0-9]))|和|与|及|and +|or +|to +|至|到|~|-)",
     unclear=r"改版前后|换版前后|新旧两?版|旧新两?版|\b[a-z] +(?:versus|vs\.?) +[a-z]\b",
     restrictive=r"\b(?:where|that|whose|which) +(?:the +|their +|its +)?(?:net|label|assignment)s? +"
@@ -126,6 +131,7 @@ UNBOUND = "不能确定换版对照范围，请明确给出位号、脚号或定
 UNKNOWN = "找不到所指的位号或网名，请核对两版图纸"
 OUTSIDE = "所查位号超出基准锁定范围，不能比较网名"
 INVALID = "指定脚号范围与焊盘列表不符，请核对每个端点和中间脚号"
+LIMIT_ERROR = "不能确定限定的焊盘范围，请明确列出要保留的位号和脚号"
 
 
 def _filter(words, omit=False):
@@ -152,7 +158,7 @@ def _filter(words, omit=False):
     return None
 
 
-def _span(words, refs, available):
+def _span(words, refs, available, *, contacts=False):
     spans = list(RULES["span"].finditer(words))
     if not spans:
         if RULES["interval"].search(words):
@@ -162,14 +168,14 @@ def _span(words, refs, available):
     # A singular "pin n to pin m" can be a pair. Never fill its interior
     # without a plural unit, an explicit range cue, or an inclusive separator.
     if ((m[3] or m[7]).lower() in ("到","至","to") and (m[6] or m[1] and not m[1].lower().endswith("s"))
-            and not RULES["rangeCue"].search(words) and not RULES["select"].search(words)):
+            and not RULES["rangeCue"].search(words) and (contacts or not RULES["select"].search(words))):
         return None
     rest = words[:m.start()] + " " + words[m.end():]
     if (not refs or len(spans)>1 or pins.PAD.search(words) or list(pin_groups._slots(rest))
             or re.search(r"[()@]", words)
             or any(pin_groups._has(name,words[m.end():]) for name in ("alternative","otherNumber","invalidNext","range"))
             or len(refs)>1 and not RULES["distributed"].search(words)):
-        raise BoardError(UNBOUND)
+        raise BoardError(LIMIT_ERROR if contacts else UNBOUND)
     numbers = [pins._number(n) for n in (m[2] or m[5],m[4] or m[8])]
     if not all(re.fullmatch(r"[1-9][0-9]{0,14}", n) for n in numbers):
         raise BoardError(INVALID)
@@ -246,23 +252,80 @@ def _order(key):
     return (0,int(n),n) if re.fullmatch(r"[0-9]{1,15}",n) else (1,n)
 
 
+def _exclusions(text):
+    excluded = list(RULES["omitPad"].finditer(text))
+    if excluded:
+        m = excluded[0]
+        if len(excluded)>1 or RULES["moreOmitted"].search(text[m.end():]):
+            raise BoardError(LIMIT_ERROR)
+        text = text[:m.start()]+" "+text[m.end():]
+    return text,excluded
+
+
+def _parity(words):
+    return {(m[1] or m[2] or m[3]).lower() in ("偶","双","even")
+            for m in RULES["parity"].finditer(words)}
+
+
+def _units(text):
+    return RULES["parity"].sub(lambda m:" pins " if m[3] else " 脚号 ",text)
+
+
+def coverage_limits(question):
+    """Pin-level restrictions on a range do not remove or add plan rows."""
+    if not (RULES["parity"].search(question) or RULES["omitPad"].search(question) or
+            RULES["omitNumber"].search(question)) or pins.STEP_WORD.search(question):
+        return question,None
+    words = pin_groups.normalize(question,validate=False)
+    if not RULES["span"].search(words):
+        return question,None
+    text,excluded = _exclusions(RULES["omitNumber"].sub(r"\1pin ",question))
+    return _units(text),(words,excluded,_parity(words))
+
+
+def restrict(keys, available, words, excluded, parity, direct=True):
+    """Check the whole requested interval before excluding or filtering any pad."""
+    if excluded:
+        m = excluded[0]
+        if m[1]:
+            drop = m[1]
+        else:
+            bound = {k.split(".")[0] for k in keys}
+            if len(bound)!=1:
+                raise BoardError(LIMIT_ERROR)
+            drop = bound.pop()+"."+pins._number(m[2] or m[3])
+        drop = pins.canonical(drop,available)
+        if drop not in keys:
+            raise BoardError(LIMIT_ERROR)
+        keys = [key for key in keys if key!=drop]
+    if parity:
+        if len(parity)>1 or any(not re.fullmatch(r"[1-9][0-9]{0,14}",k.split(".")[-1]) for k in keys):
+            raise BoardError(INVALID)
+        kept = [k for k in keys if (int(k.split(".")[-1])%2==0) in parity]
+        for m in RULES["parity"].finditer(words):
+            count = pin_groups._has("orderCount",words[:m.start()])
+            if count and pins._number(count[1])!=str(len(kept)):
+                raise BoardError(LIMIT_ERROR)
+            if not direct and len(kept)!=len(keys) and RULES["numberedParity"].match(words[m.end():]):
+                raise BoardError(LIMIT_ERROR)
+        keys = kept
+    return keys
+
+
 def select(question, pool, prior, current, issues=()):
     """Bind the scope independently of the plan, face, hidden and skipped pins."""
     from .subject import select as subject
-    question = RULES["tags"].sub(r"\1 ",question)
-    focused = subject(question)
-    omit = bool(RULES["omitSame"].search(focused))
-    excluded = list(RULES["omitPad"].finditer(focused))
-    if excluded:
-        m = excluded[0]
-        if len(excluded)>1 or RULES["moreOmitted"].search(focused[m.end():]):
-            raise BoardError(UNBOUND)
-        question = focused[:m.start()]+" "+focused[m.end():]
-    words = pin_groups.normalize(pins.references(question))
-    for pattern, template in REWRITES:
-        words = re.sub(pattern,re.sub(r"\$([0-9]+)",r"\\g<\1>",template),words,flags=pins._FLAGS)
     old = (prior or {}).get("pins",{})
     available = set(old) | set(pool)
+    question = RULES["tags"].sub(r"\1 ",pin_groups.focus(nets.contact_versions(question,pool,prior,current),available))
+    focused = subject(question)
+    omit = bool(RULES["omitSame"].search(focused))
+    if RULES["omitNumber"].search(focused) and RULES["span"].search(pin_groups.normalize(focused,validate=False)):
+        focused = RULES["omitNumber"].sub(r"\1pin ",focused)
+    positive,excluded = _exclusions(focused)
+    if excluded:
+        question = positive
+    words = pin_groups.normalize(pins.references(question),comparison=True)
     tables = (pool,old)
     mode = _filter(words,omit)
     # Coordinate pairs use the same single letters as revision suffixes.
@@ -289,8 +352,7 @@ def select(question, pool, prior, current, issues=()):
         ref, = matches
         if ref not in refs:
             refs.append(ref)
-    parity = {(m[1] or m[2] or m[3]).lower() in ("偶","双","even")
-              for m in RULES["parity"].finditer(words)}
+    parity = _parity(words)
     signals = [m for m in tokens if m[0].lower() in names and (m[0].isupper() or "_" in m[0]
                or nets.PREFIX.search(words[:m.start()]) or nets.SUFFIX.search(words[m.end():]))]
     if (len(parity)>1 or re.search(pins.SPOKEN["orElse"],words,pins._FLAGS)
@@ -329,7 +391,7 @@ def select(question, pool, prior, current, issues=()):
                         keys.append(hits[0])
     if not direct:
         # "odd-numbered contacts" is a predicate, not a literal signal name.
-        target = RULES["parity"].sub(" ",question) if parity else question
+        target = _units(question) if parity else question
         if mode and not signals:
             target = RULES["adjective"].sub("",target)
         keys = pins.mentioned(target,pool,networks=True,prior=prior,current=current,include_removed=True)
@@ -374,23 +436,7 @@ def select(question, pool, prior, current, issues=()):
     locked = (prior or {}).get("refs")
     if locked and any(k.split(".")[0] not in locked for k in keys):
         raise BoardError(OUTSIDE)
-    if excluded:
-        m = excluded[0]
-        if m[1]:
-            drop = m[1]
-        else:
-            bound = {k.split(".")[0] for k in keys}
-            if len(bound)!=1:
-                raise BoardError(UNBOUND)
-            drop = bound.pop()+"."+pins._number(m[2] or m[3])
-        drop = pins.canonical(drop,available)
-        if drop not in keys:
-            raise BoardError(UNBOUND)
-        keys.remove(drop)
-    if parity:
-        if any(not re.fullmatch(r"[1-9][0-9]{0,14}",k.split(".")[-1]) for k in keys):
-            raise BoardError(INVALID)
-        keys = [k for k in keys if (int(k.split(".")[-1])%2==0) in parity]
+    keys = restrict(keys,available,words,excluded,parity,direct)
     if (mode in ("changed","same") and not excluded and not parity and len(keys)==1 and (source is not None or pins.PAD.search(words))
             and not (omit or RULES["onlyDiff"].search(words) or RULES["onlySame"].search(words))):
         return keys

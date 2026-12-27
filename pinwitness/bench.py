@@ -394,7 +394,8 @@ MOUNTED = (
 CONDITION_NOTE = (
     r"裸板|空板|断电|断开|已拆|未装|没装|装配前|未通电|没通电|没电|无残压|"
     r"(?<![a-z])(?:bare (?:board|pcb)|empty board|unpopulated|unassembled|unpowered|"
-    r"disconnected|de-energized|de-energised|isolated|unplugged|discharged|no (?:residual )?(?:power|voltage|charge)|"
+    r"disconnected|de-energized|de-energised|isolated|unplugged|discharged|no (?:residual |stored )?(?:power|voltage|charge|energy)|"
+    r"(?:never|not) (?:been )?(?:soldered|mounted|fitted|populated|assembled|powered|energized|wired)|"
     r"without (?:any )?components|before (?:assembly|population|soldering))(?![a-z])"
 )
 NOTE_REQUEST = (
@@ -863,10 +864,15 @@ ENERGIZED_PATH += (
     + _FEED_POINT + r" +(?:is |are |still |currently |sitting |held |running |reading ){1,5}(?:at |near |about |above )?"
     + _POS_VOLTS + r"|"
     r"(?:charge|current|voltage|power) +" + _STATE_WORDS + r"(?:flowing|present|applied)|"
-    r"(?:supply|battery|adapter|regulator|converter|charger|source|generator|controller) +"
-    + _STATE_WORDS + r"(?:powering|driving|feeding|supplying)" + _EN_OBJECT + r"|"
+    r"(?:supply|battery|adapter|regulator|converter|charger|source|generator|controller|host|"
+    r"backplane|motherboard|baseboard|debugger|programmer|computer|laptop|tester) +"
+    + _STATE_WORDS + r"(?:powering|driving|feeding|supplying|drives?|powers?|feeds?|supplies)" + _EN_OBJECT + r"|"
     r"(?:pcb|panel|board|unit|terminal|target) +(?:has |have )?(?:still )?got +(?:a |some )?(?:voltage|power|charge))"
     r"(?![a-z])|"
+    r"(?:主机|上位机|主板|母板|底板|调试器|烧录器|电脑|控制器|控制板)(?:仍然?|仍旧|还|一直|继续|正在|在){0,3}"
+    r"(?:(?:通过|经由|从|经)(?:那根|这根|那条|这条|外接|信号|数据|调试|扁平|连接|usb|排|带状){0,3}线)?"
+    r"(?:驱动|供电给|回灌|反灌|馈电)(?:着|到|给|这块|那块|此|这片|被测|测试|的){0,3}"
+    r"(?:板子?|电路板|裸板|目标板|模块|pcb|信号线|端口)|"
     r"(?:电源轨|供电轨|电压轨|电源端|供电端|端子上|接线端|总线|引脚上|焊盘上|vcc|vdd|vbus)"
     r"(?:目前|此时|依然|还是|仍然|还|仍|现在)?(?:保持在|测得|有|是|为|带着|在|读到|测到) *" + _POS_VOLTS
 )

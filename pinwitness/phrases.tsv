@@ -2155,3 +2155,203 @@ probes	要把清单上的字转给同事看，P712 那对缩写各指哪个端�
 log	把所有模拟记录合起来看，有没有哪个版本能同时解释每一笔有效填值？	Taking the mock log as a whole, is either revision consistent with every valid entry?
 coverage	有人拿通过率回答我，我其实问的是隔离计划里多少个网完全没被选中？	I got a pass rate for an answer. How many nets were omitted altogether from the isolation plan?
 other	外接线没拔，板上还有模块，表里偏偏记了“通”。能认定是裸板铜箔短接吗？	Cables and a module are attached, and the log says closed. Does that prove a short in the bare copper?
+changes	换到试制图以后，第三孔还走原来的信号吗	After the prototype update, does cavity three still carry its old signal?
+changes	只对图。AG218 的第六焊盘从哪条线改到了哪条线上	Which net did pad six on AG218 leave, and which one did it join?
+changes	这张端子清单是上版的，帮我圈出新板要改字的地方	I've got the previous terminal legend. Flag any entries that need relabeling on the new board.
+changes	先找时钟。等等我拿反了，按第二版的插座顺序报各针名	Look for clock. Hang on, I flipped the print. Read the pin names in socket order on revision two.
+changes	图一和图二上第八脚各标的什么信号	What signal is printed against pin eight on each of the two drawings?
+changes	护罩要改，先给我接口两端相对老图的坐标偏移	I'm updating a shroud. How far did the two end contacts move from their original coordinates?
+changes	刚才指错口了。只看侧边那个口，各脚的网络分配跟首版一致吗	I pointed to the wrong plug. Does the contact assignment on the side header still match the first release?
+changes	厂内的接线单还写着原网名，新图对应位置叫啥	The cable sheet uses an older signal designation. What's the corresponding name in the latest artwork?
+changes	想知道这排端子只是改了标注，还是改了连接关系	Did they relabel this row or actually wire it differently?
+changes	两个版本上，温控口第九个孔分别接的哪路	Which line serves cavity nine of the thermostat connector on either revision?
+changes	先别算线长，量一下图纸里这次孔心平移了多少	Set the cable length aside. Find the displacement of the hole center in the artwork.
+changes	这个新位号看起来眼熟，核实一下两版的脚序	That ref looks familiar. Can you compare the contact order in both issues?
+changes	我抄漏了一位，按更正后的位号查基准到当前的管脚映射	I left a digit off. Compare the baseline and current pin maps using the corrected reference.
+changes	发的是错图，重新按版本表检查一对相邻脚是否交叉	I sent the wrong sheet. Check the two neighboring connections for a crossover between releases.
+changes	旧线束上白芯对应的那根针，到本版还接原网吗	Does the pin for the white wire on our old loom retain its net on this issue?
+changes	两版板上接口旁标注换了，帮忙核一下是整体重命名吗	The interface label differs. Is this a net-wide rename across the revisions?
+changes	改动清单看哪两个脚交换了去向	Pick the two contacts whose destinations traded places on the change list.
+changes	我看成了别的器件，查 RF216 头尾两脚从原版到送审版的变化	I misread the reference. Compare the outer pins on RF216 from the original to the review revision.
+changes	只写板上这枚针的网络沿革，别加测量结果	Just give me the net history for this contact without any bench results.
+changes	当时接插件被挪了，按旧版中心算图上的偏移	Our plug was repositioned. Give the offset relative to the center in the original drawing.
+changes	图签上的尺寸不用管，核对焊盘坐标变更	Ignore the title block dimensions and check which land coordinates changed.
+changes	旧图第七脚和新图同位置，印了两个什么名字	Which two signal names appear at contact seven between the original and the revised prints?
+changes	接口靠左那一列在改版后有哪些脚换网	Which terminals in the left column were reassigned in the layout revision?
+changes	图里的端子是原地旋转了，还是连脚位分配都变过了	Did the header just turn in place or did the signal assignments change too?
+changes	手误勾成了量产版。我得查工程样机相对首版的换脚项	I ticked production by accident. Find the prototype's pin swaps against the first issue.
+changes	坐标系沿用旧版，两个定位焊盘现在在哪儿	Where are both locator pads now, in the original coordinate frame?
+changes	接线册准备重新印，列出新旧两套网络标识	The wiring booklet is going to print. List the signal labels before and after the update.
+changes	修订前后这个观测点在网表里的归属变了没	Was the monitor pad reassigned in the revised netlist?
+changes	说错了，基准是前一批。现在有哪些原本独立的网接到了一起	I meant the previous batch as baseline. Have any previously separate nets been merged?
+changes	把老版的每条引线落点跟新版接头的定义逐一对比	Compare each original lead destination with the definitions on the revised connector.
+changes	两张底图里这对触点的中心位置差了多少	Compare the contact centers across the two layout plots.
+changes	旧稿上两根线是接反的，能核对新版究竟换回了哪两针吗	My previous draft had the leads crossed. Which pins were swapped back in this revision?
+changes	同一引脚在初稿和终稿叫什么，按顺序读一下	For this pad, give the initial and final net names in that order.
+changes	两版的板号都在这，检查这几个孔各自对应的网络有没有换	I've supplied two board revisions. Check whether the net assignments changed at these holes.
+changes	先前圈了错误那一排，按改正后的焊盘号再对旧板	I circled the wrong row. Compare the corrected pad numbers against the old board.
+changes	那条共地线改名没，变动涉及原来的全部成员吗	Did the common return get renamed for all of its original members?
+changes	把两次发布之间的端口变动按位号列出来	Group the port changes between the two releases by reference.
+changes	批号别抄了，我要的是两个版本各针的网络标记	Skip the batch code. It's the net labels for each contact in both releases that I need.
+changes	厂里改了一次插座方向，帮我对照原图核对几何位置	The shop flipped the connector orientation. Compare the terminal geometry to the first print.
+changes	接口定义复核，只需原图和现图的对应连接名	Interface review only. Give the corresponding signal labels from the reference and current drawings.
+probes	量完前一项紧接着做后面两项，夹子在哪个点能留着	Which contact can stay clipped while I run the next two checks after the first?
+probes	把这几个动作连起来做，找一个不必抬起来的针尖落点	Find a tip position I can leave in place for this sequence.
+probes	从 P843 转到 P849 哪一端不必挪	Which end stays put from P843 to P849?
+probes	工艺卡上这三步，能把黑笔从头到尾压在同一个点上吗	Do these three operations on the card have a common landing for the black lead?
+probes	刚说的是第一道。等下，按末道的两个点，图纸预期什么响声	I meant the last check. What should the meter do at the pair on the drawing?
+probes	我要补一张检验卡，给我设计规定的开合结果	I'm replacing an inspection card. Supply the expected open or closed state.
+probes	顺着做 P817 再做 W855，哪一侧需要换地方	Running P817 and then W855, which end needs to move?
+probes	先别调工单。按两套设计，这一对各自该不该连上	Leave the worksheet alone. Would each design connect this pair?
+probes	黑夹子连跨四次不用松，选计划里哪只孔	Where should I anchor the clip for all four operations?
+probes	这几道有什么共同落点，最好让其中一支笔一直别动	Is there a common contact in this set so one probe needn't move?
+probes	交接单上的实测列先空着，替我写应有的读数	Keep the measured column blank. Write in the readings called for by the design.
+probes	图上测 P891 的两只脚，哪一版应当导通	Which revision should connect the two pins used for P891?
+probes	表笔一直放着的那一脚，从前一步到后一步会换吗	Does the stationary probe have to change contacts between the two operations?
+probes	给计划里增补的两个点对各写一行操作位置	Write one line of contact positions for each supplemental check in the plan.
+probes	关心的是测试动作，把夹具两个落针坐标按步列出来	I need the procedure. List both needle locations for each check.
+probes	刚才看的是错页，不用查旧记录。按现图做这一项该有声音吗	I had the wrong page open. According to the active drawing, should this check sound?
+probes	不看填的格子。我要核对理论上哪一对应该断开	Leave the entries alone. Which pair is supposed to be isolated?
+probes	手上是装订好的作业指导书，两个触点分别在哪里落下	My work instruction is bound already. Where does it put each of the two leads?
+probes	这两项都经过哪个孔位，测的时候能让一头保持原地吗	What hole is common to these operations so I can keep one end fixed?
+probes	我只换红色表笔，按这段计划黑色表笔放哪儿	If I move only the red tip, which contact anchors the black tip through this sequence?
+probes	旧稿是怎样画的，当前图又怎么画，W818 这一对分别预期什么	What state should the W818 contacts show under the original artwork and under today's?
+probes	点对参考上次的计划，读数按新版该是多少	Use the pair on the previous schedule. What does the latest design call for?
+probes	把这几处底面的落针步骤打印在工位卡上	List the underside probing operations for the work card.
+probes	查的是断电裸板的计划，指定两支笔之间应不应该通	For the isolated bare board, should I expect continuity between the scheduled endpoints?
+probes	作业还没开始，先对一下两版对这一个步骤规定的通断	Before anyone starts, compare the two design targets for this single check.
+probes	说明书里 P903 应该去找哪两个接点	Which two contacts does the procedure specify for P903?
+probes	步骤编号抄错了。把 P902 换成 W903，其他两组按原来走	I copied a check number incorrectly. Replace P902 with W903 and keep the other two probe pairs.
+probes	从左往右做这三道通断检查，找出可以持续接触的位置	Which point could remain in contact through these three continuity checks?
+probes	固定端压在那儿之后，接下来两次活动端移到哪	Once the anchor is down, where does the moving probe land on the next two checks?
+probes	两支表笔能沿用上一步中的一支吗	Can either lead stay on a contact from the preceding test?
+probes	我问的是夹具探针的落点，能按顺序读一下每对的编号吗	It's the test needle positions I want. Can you read out each pin pair in order?
+probes	这一路在新图上画成隔离了吗，只查 W870 对应两端	Check only the endpoints of W870. Does the revised design keep them apart?
+probes	我想把这组三次量测做成一个连续动作，哪个点是三次共有的	I'm turning these three checks into one continuous move. Identify the contact common to all three.
+probes	先列这排触点的两两测法，后续我再填结果	Show the planned contact pairs on this header before I fill in the observations.
+probes	换个问法，若照旧板的连接来测，当前计划这一步该是什么状态	Rephrasing, what state should this planned check show if the wiring followed the original board?
+probes	按图纸预期填目标栏，别引用之前录进去的值	Fill the target field from the artwork without using earlier entries.
+probes	在检验单印刷之前，先核实这两个针位是应该响还是保持安静	Before printing the form, check if the specified pair is meant to beep or stay silent.
+probes	下一支笔挪去哪，查点测计划里的第二对即可	Where does the next tip go? Use only the second scheduled pair.
+probes	这两对位置固定的那端相同吗，分别是哪一脚	Do these two pairs share an anchor contact, and which pin is it?
+probes	电源已拆、裸板已隔离，现在按计划该把两个夹头接到哪	With the unpopulated board isolated and the supply removed, where does the plan put the two clips?
+log	填好的两格各写的通还是断	Which of the two filled cells says open and which says closed?
+log	工序卡退回来了，通路栏跟图上要求对不上的是哪几项	The job sheet is back. Which continuity entries disagree with the drawing?
+log	先不验整批，帮我把 W843 和 P890 的实测栏抄过来	Leave the batch alone and copy the as-tested fields for W843 and P890.
+log	把测量结果里原本分开却响了的项筛出来	Filter the readings to the ones that beeped even though the two ends were meant to be separate.
+log	我改问返工记录。图要求接通，实际写开路的有几笔	Switch to the rework log. How many entries show open against a closed target?
+log	单独看编号八百五十的那次，现场有没有测到断路	Take check eight hundred and fifty on its own. Was an open observed at the bench?
+log	两项测值互换过吗先不追究，给我现在纸面上的值	Leave the possible mixup aside. Tell me what values are currently on the sheet.
+log	按工单给 W813、W857 各加一句通过或没通过	Use the work order to mark W813 and W857 individually as passing or failing.
+log	若 P849 和 P850 有一项没写数，告诉我是哪项	If either P849 or P850 has no reading entered, tell me which.
+log	跳过与没填是两回事，这张回执上分别有几条	Skipped is different from left blank. How many of each do we have on this return?
+log	哪条规定要通，拿回来的记录也恰好写了通	Where do we have both a continuity target and a positive reading on the returned sheet?
+log	看实际值，应该隔离的这组有没有全都没响	According to the actual results, did every isolation check in this group stay silent?
+log	帮我对两张测量单，只看两边都有实测值的编号	Compare these worksheets for check IDs with recorded readings on both.
+log	把没人碰过的空格从有意暂缓的项中分开	Separate untouched blanks from checks deliberately put on hold.
+log	我在查表里判错的项，别把完全没量的混进来	I am looking for failed rows in the sheet, excluding anything never measured.
+log	只给盖过完成章但实测和规定相反的编号	Just the signed-off IDs with a recorded state opposite to the requested one.
+log	这次记的是断还是跳项，原定该通不通不用解释	Was this logged as open or skipped? Leave out the original continuity requirement.
+log	暂且不管后两条，让我看看头一项当时记下了什么	Ignore the final two for a moment. What did we write down for the first check?
+log	图纸的说法我知道，现场回填的这三项有谁不同	I know the drawing. Which of these three reports a different result from the bench?
+log	纸上判了不合格的，有几行本来要求隔开	Of those marked as failures on paper, how many had an open target?
+log	只找计划在内、交上来的数据里还没有读数的项	Show planned items that still have no reading in the returned data.
+log	通断检查那栏有填东西的占几格	Count the populated cells in the continuity results column.
+log	看勾过免测的地方，列编号就行	Where was the skip box ticked? The check IDs will do.
+log	圈出读数与期望相同的行，不含空的	Circle rows with matching actual and expected states and omit the blanks.
+log	今天交过来的检查表中哪个编号对应意外蜂鸣	Which check ID corresponds to an unexpected beep in the worksheet handed in today?
+log	七号插座相关的几次，操作者都写了同一个结果吗	Did the operator enter the same outcome for every check involving socket seven?
+log	已完成里挑出该分离却被填成了闭合的	Among completed checks pick the entries filled as closed when separation was required.
+log	读一下开路组里被记成导通的那一栏	Read off the entries recorded as conducting in the group expected to be open.
+log	我问的空指没录入，这种有多少	By empty I mean nothing entered. How many like that?
+log	翻到手写记录，哪几项确实给出了通断值	Turn to the handwritten record. Which items actually have an open or closed value?
+log	前面报错编号了，查 W889 退回来的判定就行	I called out the wrong ID. Just look up the returned verdict for W889.
+log	剩几笔待测，另外多少已经明说不用量	How many tests are pending and how many were explicitly waived?
+log	画个勾算通过的话，按照记录该给哪几行画勾	If a tick means pass, which lines should get one based on these recorded results?
+log	哪些失败属于不该响反倒响了的那一类	Which failures fall into the category of a beep where there should have been silence?
+log	两笔回填结果各自跟设计目标合得上吗	Does each of the two entered results agree with its design target?
+log	先拿掉 P881，余下的实测中还有没过的吗	Set P881 aside. Any failed measurements left in the rest?
+log	我不需要换针路线，给出每条实际听到的蜂鸣和结论	Forget the route between tests. Report the actual buzzer state and verdict for each.
+log	表上断的那些有几个其实符合要求	How many entries shown as open on the form actually meet the requirement?
+log	只比较交班单上的实测栏，前后两个编号都填了没	Compare only the measured fields on the handover form. Were both check IDs filled in?
+log	同一组里已量且合格的列出来，把待补测的另列	For this group list measured passes and put the rows awaiting measurement in a separate list.
+coverage	对着任务清单画圈，八号口这四个脚里哪几个要用到	Looking down the task list, which of the four pins on port eight should I circle as used?
+coverage	哪几只铜点虽然朝上却没被选进这轮	Check which upward-facing contacts have been left off this round.
+coverage	计划要求碰到的焊盘去重后有几个	How many distinct pads does the schedule require us to touch?
+coverage	把工装挡着的和本来就不安排测的分开数	Count contacts obstructed by the fixture separately from those simply left unscheduled.
+coverage	盘点可落针的点，临时封住的也单独写一行	Take an inventory of available contacts with a separate line for those temporarily masked.
+coverage	夹具不翻面时，AZ280 第六孔算得上可达吗	Is cavity six on AZ280 accessible if we never turn the fixture over?
+coverage	只算目前从背面能够着的脚，哪些在表里没安排	Among contacts reachable from below, which are missing from the check schedule?
+coverage	我在审计划，跨网那一块还有几种组合没排进来	I am reviewing the plan. How many combinations across nets have no scheduled check?
+coverage	只用现有工位的开口，背面触点还能用到几个	Using just the available fixture openings, how many back contacts are usable?
+coverage	在表上划掉暂不开放的探测面，剩下的能覆盖几条网	Cross the disabled test face off the plan. How many nets can the remaining face cover?
+coverage	这两根线的所有点清单里都有提到吗	Does the check list include every contact on both of these nets?
+coverage	不用查谁测了，查会不会漏掉任何一个同网分支	Leave the operator out of it. Does the schedule miss any branch within a net?
+coverage	两组连接器的针脚各有多少在计划中露过面	For each connector group, how many pins appear in the plan?
+coverage	从上方看不到的焊盘，清单还要求用它们吗	Does the schedule still call for pads unavailable from above?
+coverage	我想确认限用清单有没有把调试座的第一脚划掉	Has pin one of the debug header been removed by the access restrictions?
+coverage	统计有资格落针却没派上用场的接触点	Count contacts eligible for probing yet unused by the plan.
+coverage	别把漏排和挡住混了，两种各占几个孔	How many cavities were left out of the schedule and how many are obstructed? Count them separately.
+coverage	只看图上能接触的区域，给我计划选中的焊点集合	Within the accessible area of the drawing, give me the set of solder pads selected for the plan.
+coverage	没有分到任务的那几条网是不是都只有一只脚	Do all nets without an assigned check have just one pad each?
+coverage	这些通断步骤有没有照顾到六号座上的每个端子	Does this sequence of continuity checks cover every terminal on socket six?
+coverage	别按执行完的算，整套方案需要挪多少次表笔	How many probe moves are budgeted for the full schedule regardless of completion?
+coverage	先不问工单，排进去的开路检查覆盖了哪些不同网络对	Leave the work order aside. What distinct net pairs are covered by scheduled isolation checks?
+coverage	目前允许落针的一面是朝上还是朝下	Is the face enabled for probing currently up or down?
+coverage	把人工禁用也算进去，能接近的触点总共剩几个	How many contacts remain reachable once manual restrictions are taken into account?
+coverage	针脚这么多，被计划选为端点的一共有多少个	Out of all these pins, how many are chosen as endpoints in the schedule?
+coverage	一整套做完，按路线预计得重新落几回针	How many fresh probe placements will the scheduled route require end to end?
+coverage	贴着屏蔽边的那一片允许安排接触吗	Is the region beside the shield eligible for planned contact?
+coverage	先查有没有安排，不用告诉我怎么放表笔	Just check whether it is scheduled. Leave probe positioning for later.
+coverage	对外壳接地点看一下方案里有没有漏点	Check the chassis ground contacts for omissions from the plan.
+coverage	这几只落在背面的测试盘全是因为面别才没选中吗	Were all these rear test pads excluded solely because of the selected side?
+coverage	只算表中明确列了两端的隔离项，一共排了几项	How many isolation checks with two specified endpoints were scheduled overall?
+coverage	我想分清哪些是根本碰不到，哪些只是这份方案没用	I want to distinguish contacts we cannot reach from ones this plan just does not use.
+coverage	这三根相邻信号两两之间是否都留了一次检查	Is there a check scheduled between each pair of these three adjacent signals?
+coverage	给我列出上夹具之后只能从另一面接近的脚	List the pins accessible only from the opposite face once the fixture is in place.
+coverage	按网络整理排程表，同网检查数最少的是哪条线	Group the plan by net. Which net gets the fewest internal continuity checks?
+coverage	把两排都盘一下，当前方案会碰到哪些孔位	Review both rows and name the cavities that the current schedule touches.
+coverage	图上单点的线有多少条没法形成同网检查	How many singleton nets on the drawing cannot form a same-net check?
+coverage	这套安排拿掉被屏蔽的点，是否还能把全部端子纳入	Can the plan include every terminal after masked points are removed?
+coverage	焊盘总数不是我要的，能参与本次测试的有多少	Skip the total pad count. How many pads are eligible for this round of testing?
+coverage	接线柱下面那颗接触点没排到，是受限还是被省了	The contact below the terminal is absent from the schedule. Is it restricted or simply omitted?
+other	那卷给插座贴标用的纸还够印多少张	How many more stickers can we print on the roll used for labelling sockets?
+other	蓝色防静电箱是放在几层的架子上	What shelf level holds the blue antistatic bin?
+other	领料台那边还有几盒没拆的端子	How many unopened cartons of terminals are left at the parts counter?
+other	帮我找找备用测试针收在哪个抽屉	Find which drawer holds the spare test needles.
+other	工装上那块铭牌到底归谁保管	Who has custody of the nameplate for this fixture?
+other	把这一批的领用数量和账上库存对一遍	Reconcile the quantity issued for this batch with the stock on the books.
+other	套住排针用的那种泡棉，库房还有几包	How many bags of the foam used over pin headers are still in the stockroom?
+other	我得填发运单，帮我看看装箱后整批有多重	I need the packed weight of the shipment for a dispatch form.
+other	看下吸塑托盘还剩几摞，不问板上的东西	How many stacks of shipping trays are left? The board itself can wait.
+other	这批治具套筒什么时候能从供应商那边到	When are the guide sleeves for these fixtures expected from the supplier?
+other	机台旁边那把钳子是几点借出去的	What time was the crimp tool beside the machine checked out?
+other	返工完的板放在哪个周转筐里面	Which tote contains the boards that have been reworked?
+other	旧工单的纸质原件存到几号档案柜了	Which filing cabinet holds the original paper copies of the old job cards?
+other	库管说少了一只转接头，能查到是谁取走的吗	Can you tell who took the adapter missing from the stock count?
+other	我在算费用，采购这两款探头的历史单价各是多少	What were the historical unit prices paid for these two styles of probe?
+other	明天哪位同事值夜班看着这个工位	Which colleague is covering the night shift at this station tomorrow?
+other	线束胶带外包装上还有多少个月的保质期	How many months of shelf life are left on this reel of harness tape?
+other	谁给厂里那台打标机换的墨盒	Who replaced the ink cartridge on the shop label printer?
+other	退货箱要贴哪个快递公司的面单	Which carrier label belongs on the returns carton?
+other	我想确认压针弹簧在这套工装里能用几年	How many years will the probe springs last in this fixture?
+other	图纸只画了焊盘，实际钻完的孔径偏了多少	The drawing shows the pads. What was the actual hole diameter error after drilling?
+other	这批插针镀层厚度符合供方承诺吗	Does the thickness of the plating on these pins meet the supplier's promise?
+other	看一下收到的板有没有肉眼可见的划伤	Check the delivered boards for visible scratches.
+other	切换打样厂后阻焊油墨配方变了吗	Did the solder mask formulation change when we switched prototype shops?
+other	帮忙确认插拔一千次以后的接触电阻	What is the contact resistance after a thousand mating cycles?
+other	哪套制程造成了那一批断线	Which manufacturing process caused the broken traces in that batch?
+other	我只要工位那张照片里烧焦的元件名	Name the scorched part in the workstation photo.
+other	这个连接器的配对插头带锁扣还是不带	Does the matching plug for this connector have a latch?
+other	帮我判一下线束内部那几根线的绝缘皮颜色	Identify the insulation colours of the individual wires inside the harness.
+other	飞针机每小时实际能跑多少片这种拼板	How many of these panels does the flying probe machine actually process in an hour?
+other	端子压接完成后能承受几牛的拉力	What tensile force in newtons can the crimped terminal withstand?
+other	组装完的成品通过了哪几项温湿度试验	Which environmental chamber tests has the finished assembly passed?
+other	这个测试针的替换料号在供应商目录里是哪项	What is the replacement code for this test needle in the vendor catalogue?
+other	需要追溯这批覆铜板的原料产地	Trace the raw material origin of the laminate in this batch.
+other	我说的型号是收纳盒的，请帮忙核对包装上的规格	The model number I meant was for the storage case. Check its packaging specification.
+other	查一下测试台电脑留了多少硬盘空间	How much disk space is left on the workstation computer?
+other	我问的是那条延长线有多长，板上的信号不用看	How long is the extension lead itself? Leave the board signals out of it.
+other	请告诉我那张返工单是哪天寄给客户的	On which day did we mail that rework form to the customer?
+other	图上写的料号目前在哪些门店有现货	Which shops currently stock the part number printed on the drawing?
+other	这批样板外袋条码是用什么字体打的	What font was used for the barcode text on the sample bags?

@@ -20,6 +20,12 @@ _ROWS = r"(?:rows?|entries|checks?|readings?|results?|records?|tests?|steps?|pai
 _NOT = (r"(?:别带上?|不要带上?|不[含算]|不包含|不包括|排除|除去|去掉|不要|别列|不列|不看|忽略|"
         r"\b(?:except(?: for)?|exclude|excluding|omit|omitting|without|ignore|skip|leave out|not|no)\b)"
         r" *(?:(?:the|any|all) +)?")
+# Family exclusions describe which rows may be used. They imply neither
+# an electrical state nor a change to the current measurement plan.
+_NO_SERIES = (r"(?:不(?:要|用|必|需(?:要)?)?|别|无需)(?:再|另|另外)?"
+              r"(?:加[入上]?|添加|列入|计入|纳入|带上?|算上?|查|看|列|考虑)")
+_NO_SERIES_EN = (r"\b(?:(?:do +not|don't|not|never) +(?:add|include|count|list|mix +in)|"
+                 r"without +(?:adding|including|counting)) +(?:(?:the|any|all) +)?")
 _ERROR = "无法唯一确定步骤范围，请核对位号、网名、脚号和检查类别"
 # These are serialized with the rest of the plan grammar. Use only syntax
 # shared with JavaScript and include no fixture names or fixed pin counts.
@@ -89,9 +95,14 @@ RULES = dict(
             + _NOT + r"(?:same[- ]net|continuity)(?: +" + _ROWS + r")?\b",
     # Only the first conjunct of a coordinated exclusion carries its verb.
     andKind=r"(?:,|and|or|及|和|与|、|的) *(?=(?:isolation|continuity|same[- ]net|隔离|同网|导通))",
-    prefix=r"(?<![a-z0-9_])([pw]) *(?:字母)?(?:开头|起头|打头|前缀)|"
+    prefix=r"(?<![a-z0-9_])([pw])" + check_selection.FAMILY_ZH + "|"
            r"\b(?:starting|beginning|prefixed|start|begin) +with +(?:the +letter +)?([pw])\b|"
-           r"\b([pw])[- ](?:rows|entries|checks|steps|readings)\b",
+           r"\b([pw])" + check_selection.FAMILY_EN,
+    sharedPrefix=r"(?<![a-z0-9_])([pw]) *(?:和|与|及|、|&|/|and\b) *$",
+    noFamily=r"(?:" + _NOT + "|" + _NO_SERIES + r" *|" + _NO_SERIES_EN +
+             r")(?:(?:rows?|checks?|steps?|entries|tests?) +|[以按] *)?$",
+    familySuffix=r"^ *(?:的?(?:记录|检查|步骤|测项|行))?(?:除外|不含|不计|(?:先|暂时)?"
+                 + _NO_SERIES + r"|(?:are +)?(?:excluded|omitted)\b)",
 )
 _PAIRS = ("pair", "pairZh", "pairTips", "pairTipsZh")
 _LOCAL = ("local", "localZh")

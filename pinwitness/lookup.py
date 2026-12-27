@@ -138,7 +138,7 @@ REVISION = (r"(?<![a-z0-9_-])(?:rev(?:[.:_-] *| +)([a-z0-9-]+)|(?:(?:revision|ve
 
 # Distinguish an indefinite article ("a revision difference") from an
 # explicit identifier ("revision A", "the A revision", "A 版").
-REV_ARTICLE = r"a +(?:revision|version)(?= +(?:difference|change|comparison|mismatch|update|history|diff|issue)s?\b)"
+REV_ARTICLE = r"a +(?:revision|version)(?= +(?:difference|change|comparison|mismatch|update|history|diff|issue|check|review|report|notice)s?\b)"
 PIN_ROLE = r"(?:power|supply|ground|signal)"
 CONNECTOR = (_REF + r"(?: *(?:(?:那|这)(?:个)?)?(?:连接器|接插件|接口|插座|排针|端子排|插头|排|座子)(?= *(?:上|的|第|引脚|针脚|[0-9]))"
              r"| +(?:connector|header|socket)(?= +" + _EN_PIN + r"s? +))")
@@ -625,7 +625,13 @@ def spoken(text):
 def references(text, *, keep_exclusions=False):
     """Drop a clause the user explicitly sets aside, retaining case and pin separators."""
     from . import check_selection, subject
-    text = subject.select(text)
+    # Collapse spacing before clause matching, including the exclusion pass.
+    # Repeated spaces have no meaning inside a row identifier.
+    normalized = re.sub(" +", " ", unicodedata.normalize("NFKC", text).replace("’", "'"))
+    if check_selection.step_scope(normalized):
+        text = check_selection.active_steps(subject.select(check_selection.amend_steps(normalized)))
+    else:
+        text = subject.select(normalized)
     if keep_exclusions:
         # A trailing instruction on an existing list is an exclusion. A
         # leading "ignore X" still belongs to the discarded context.
@@ -674,6 +680,7 @@ def steps_in(text, pool, pads, *, limit=None, original=None, prior=None):
     explicit = {ident for _, ident in matches}
     if original and len(ids) > len(explicit):
         raw = unicodedata.normalize("NFKC", original)
+        raw = raw[check_selection.replaced_range(raw):]
         for item in STEP_WORD.finditer(raw):
             code = step_id(item[0])
             if code in ids and (code not in explicit or check_selection.matches("omit", raw[:item.start()])):
@@ -695,7 +702,7 @@ def canonical(key, pool):
 
 def pin_expression(text, pool, board=None):
     """A standalone contact expression is a direct lookup. Never discard extra words."""
-    from . import pad_names
+    from . import pad_names, pin_groups
     raw = unicodedata.normalize("NFKC", text).replace("’", "'")
     if re.fullmatch(PAD_LIST,raw,_FLAGS):
         return list(dict.fromkeys(canonical(key,pool) for key in PAD.findall(raw)))
@@ -707,6 +714,9 @@ def pin_expression(text, pool, board=None):
         return [canonical(raw, pool)]
     if any(re.fullmatch(pattern, raw, re.I | re.ASCII) for pattern, _ in FORMS):
         return mentioned(raw, pool)
+    normal = pin_groups.normalize(raw,validate=False)
+    if pin_groups.standalone(normal):
+        return mentioned(raw,pool)
     if board and any(re.fullmatch(pattern, raw, re.I | re.ASCII) for pattern, _ in SIGNAL_FORMS):
         return mentioned(raw, board, networks=True)
     return []
@@ -782,7 +792,7 @@ def _spoken_hits(words, pool, numbered, bound=()):
     A through-range is a claim about every intermediate designator. Never
     silently shorten a range or turn the order of input records into pin order.
     """
-    from . import pin_groups
+    from . import pin_groups, change_scope
 
     def find(key):
         return next((m for m in re.finditer(SPOKEN[key], words, _FLAGS)
@@ -805,12 +815,19 @@ def _spoken_hits(words, pool, numbered, bound=()):
     for m in re.finditer(SPOKEN["doubleOwner"], words, _FLAGS):
         if m[1].lower()!=m.groups()[-1].lower():
             raise BoardError("同一脚号前后标注的位号不一致，请指定完整焊盘号")
+    refs = owners(words)
+    if (len(refs)==1 and change_scope.RULES["span"].search(words)
+            and not pin_groups._has("reverseSpan",words) and not STEP_WORD.search(words)):
+        keys = change_scope._span(words,refs,pool,contacts=True)
+        if keys is not None:
+            for key in keys:
+                yield 0,key
+            return
     grouped = pin_groups.grouped(words, pool, numbered, bound)
     if grouped:
         yield from grouped
         return
     separate = len({k.lower() for _,k in numbered})>1
-    refs = owners(words)
     if find("listed") and _peer(words):
         refs = [r for r in refs if r!=_peer(words)]
     slots = find("slots")
@@ -890,10 +907,15 @@ def _spoken_hits(words, pool, numbered, bound=()):
 
 def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=None,
               include_removed=False, mates=None, within_note=False):
-    from . import pad_names, pin_groups
-    words = pin_groups.normalize(references(text)) if aliases else unicodedata.normalize("NFKC", text)
+    from . import pad_names, pin_groups, signal_groups, change_scope
+    words = unicodedata.normalize("NFKC", text)
     available = set(pool) | set(prior["pins"]) if include_removed and prior else pool
+    limits = None
     if aliases:
+        words = pin_groups.focus(signal_groups.contact_versions(words,pool,prior,current),available)
+        if networks and not include_removed and mates is None and not within_note:
+            words,limits = change_scope.coverage_limits(words)
+        words = pin_groups.normalize(references(words))
         words = pad_names.expand(words, available, pool, prior)
     hits = [(m.start(), m[1]) for m in PAD.finditer(words)
             if m[1] in pool or not re.fullmatch(r"[vV][0-9]+\.[0-9]+", m[1])]
@@ -932,6 +954,10 @@ def mentioned(text, pool, *, aliases=True, networks=False, prior=None, current=N
         raise BoardError("有多个备选焊盘，请明确指定要核对的脚号")
     if aliases and len(keys)==1 and re.search(_JOIN, words[hits[0][0]:hits[-1][0]], re.I | re.ASCII):
         raise BoardError("两端指向同一焊盘，请提供两个不同的脚号")
+    if limits:
+        keys = change_scope.restrict(keys,available,*limits)
+        if not keys:
+            raise BoardError("限定范围内没有可查询的焊盘，请核对位号和脚号")
     return keys
 
 
@@ -1660,10 +1686,31 @@ NET_PAIR = (r"(?=(?<![a-z0-9_+.@-])" + _NET_WORD +
             + _NET_WORD + r"(?![a-z0-9_+-]|\.[a-z0-9]))")
 
 
+# A new selection must name both endpoints. Never borrow a missing one
+# from a withdrawn question or choose between simultaneous alternatives.
+PAIR_RESET = (
+    r"(?:^|[,。;?!:—]) *(?:"
+    r"(?:我|我们)?(?:真正|实际|现在)?(?:要|想|需要|打算)(?:核对?|问|看|查|确认|比较|对照)"
+    r"的是(?:这对|这组|两个网|这一对)?|"
+    r"(?:这|那)?(?:一对网|网名|线名|信号名|栏|列|项|端点|条线)?"
+    r"(?:我|我们)?(?:刚才|刚刚|先前)?(?:抄|看|读|念|报|填|记|说|听)(?:错|串|岔|反)(?:了)?(?= *[,。;?!:—]| *$)|"
+    r"(?:the +)?(?:network +|net +|signal +|line +)?pair +(?:(?:i|we) +(?:actually +|really +)?"
+    r"(?:need|want|mean|meant|intended|am +checking|are +checking)|to +(?:check|compare|inspect|use)) +is\b|"
+    r"(?:i|we) +(?:followed|read|copied|quoted|traced|listed|marked|was +following|were +following) +"
+    r"(?:the +)?wrong +(?:trace|wire|net|signals?|line|pair|path|column|row|connection|label)\b|"
+    r"更正为|修正为|改查|改问|改成查|改为核对|我说的是|核实的应是|"
+    r"(?:correction|i +meant|we +meant|check +instead|switch +to|change +that +to)\b)"
+)
+
+
+def pair_words(question):
+    return re.split(PAIR_RESET, references(question), flags=re.I | re.ASCII)[-1]
+
+
 def named_pair(question, data):
     """Bind neighbours in one retained clause. Never fill an unknown endpoint from elsewhere."""
     keys = pair_keys(data)
-    text = references(question).lower()
+    text = pair_words(question).lower()
     if keys.get("ground") == "GND":
         keys.update(dict.fromkeys(("接地","地网","地线","地"),"GND"))
     hits = {keys[t] for t in re.findall(_NET_WORD, text) if t in keys}
@@ -1680,7 +1727,7 @@ def pair_issue(question, data):
     keys = pair_keys(data)
     if keys.get("ground") == "GND":
         keys.update(dict.fromkeys(("接地","地网","地线","地"),"GND"))
-    for group in re.findall(NET_PAIR, references(question), re.I | re.ASCII):
+    for group in re.findall(NET_PAIR, pair_words(question), re.I | re.ASCII):
         left,right = [keys.get(t.lower()) for t in group]
         if left and left==right:
             return f"{left} 两次指向同一网络。隔离查询需要两个不同的网络。"

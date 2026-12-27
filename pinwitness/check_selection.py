@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .intent import CODE
+from .intent import CODE, RESTART
 from .native import BoardError
 
 
@@ -20,12 +20,15 @@ _ENTRY = r"[ -](?:checks?|tests?|steps?|rows?|entr(?:y|ies)|readings?|measuremen
 _SAME = r"(?<![不非])同(?:一)?网(?:络)?|网内"
 _CROSS = r"隔离|跨网|异网|[不非]同网(?:络)?|网间隔离"
 _EXTRA = r"补测|额外|附加|补充"
-_EXTRA_EN = r"extra|supplemental|supplementary|additional"
+_EXTRA_EN = r"extra|supplemental|supplementary|additional|add[- ]on"
 _SEP = r" *(?:[,、/&+](?: *(?:and\b|和))?|和|与|以及|及|\band\b) *"
 _BARE = r"[0-9]+(?![a-z0-9_]|\.[a-z0-9])"
 _UNIT_STEP = r"(?:步(?:骤)?|条|行|项|笔)"
 _NUMBER = r"[零一二两三四五六七八九十百0-9]+"
 _ROWS = r"(?:steps?|rows?|checks?|entries|entry|readings?|one)"
+# A complete family heading after an ID list is not a truncated identifier.
+FAMILY_ZH = r" *(?:字母)?(?:开头|起头|打头|前缀|组|类|系列|区|行|步骤|检查项)"
+FAMILY_EN = r"[- ](?:series|group|prefix|rows?|entries|entry|checks?|steps?|tests?|readings?)\b"
 _EXCEPT = (r"(?:排除掉?|除去|去除|去掉|剔除|扣除|删去|不含|不包括|不包含|除了?|"
            r"\b(?:except(?: +for)?|other +than|apart +from|excluding|exclude|without|omit(?:ting)?|"
            r"leaving +out)\b(?: +(?:the +)?" + _ROWS + r"\b)?) *(?:步骤|检查项)? *")
@@ -33,13 +36,88 @@ _OUTSIDE = r" *(?:以外|之外|除外|不计入|不算在内)"
 # Keep spaces on one side of each optional marker. The suffix can fail
 # after a long list and must not backtrack over ways of splitting spaces.
 _IDS = CODE + r"(?:" + _SEP + r"[pw](?: *#)? *" + _BARE + r")*"
+_CUT = r"(?:^|[,。;?!]|[.](?![0-9])) *"
+_COMMAND = r"(?:" + _CUT + r"| +and +)(?:(?:and|then|now|please) +|请|然后|再){0,3}"
+_INDEX = r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|[0-9]+(?:st|nd|rd|th)|last)"
+_SLOT_EN = r"(?:row|item|card|entry|slot|line|check|test|step|one)"
+_SLOT = (r"(?:\b(?:the +)?(?:" + _INDEX + r" +" + _SLOT_EN + "|" + _SLOT_EN + r" +#? *[0-9]+)\b|"
+         r"(?:第 *" + _NUMBER + r"|最后一?|首|末) *(?:张|个|次|格|" + _UNIT_STEP + r")(?:卡|检查|编号)?)")
+_MEMBER = r"(?:" + _SLOT + r"|\bthe +" + _INDEX + r"\b|" + CODE + r")"
+_AMEND = r"(?:更正|修正|替换|改|换)(?:成|为)"
+_DRAFT = r"(?:原(?:本|来|先)?|最初|起初|一开始|先)(?:[用写填记抄列排印]|定为|写成|写的[是为]?)(?:了|着)?"
 
 # The offline desk consumes these same patterns. Keep them in the common
 # subset of Python re (ASCII word boundaries) and JavaScript RegExp.
 PATTERNS = dict(
+    # An explicit edit of a single member is processed before subject
+    # selection. A range, alternative or duplicate is not an editable list.
+    edit=_COMMAND + r"(?:(?:change|replace|correct|swap) +|把|将|(?=" + _MEMBER +
+         r" *(?:" + _AMEND + r"|should +be|[写抄念报记读]错))) *(" + _MEMBER +
+         r") *(?:[写抄念报记读]错了? *,? *(?:应该?|请)? *)?(?:" + _AMEND + r"|是|填|写|用|为| +(?:with|to|for|should +be) +) *(" + CODE + ")",
+    editReverse=_COMMAND + r"(?:(?:make +that|use|put|write|substitute|i +mean(?:t)?) +|用|换用|请用) *(" +
+                CODE + r") *(?:(?:for|as|in|instead +of|in +place +of) +|替换|替代|取代|作为|放在) *(" +
+                _MEMBER + ")",
+    editInstead=_COMMAND + r"(?:instead +of|in +place +of) +(" + _MEMBER +
+                r") *,? *(?:use|put|take|make +that) +(" + CODE + r")",
+    editError=_COMMAND + r"(?:(?:i|we) +(?:copied|read|wrote|typed) +)?(" + _MEMBER +
+              r") +(?:wrong|was +(?:a +typo|incorrect|wrong)) *[.,;:!]+ *(?:use|make +that|i +meant) +(" + CODE + ")",
+    replaces=_COMMAND + "(" + CODE + r") *(?:(?:(?:should|will) +replace|replaces) +|替换|取代)(" + _MEMBER + ")",
+    held=_COMMAND + r"(?:(?:keep|retain|leave) +(" + _MEMBER + r")(?: +(?:unchanged|as +(?:it +is|is)))?|"
+         r"(?:保留|留着|别动) *(" + _MEMBER + r")|(" + _MEMBER + r") *(?:保持)?(?:不动|不变|不改|保留|照旧|原样))"
+         r" *(?=$|[.,;。!?]|and +)",
+    badEdit=r"\b(?:replace|swap|change|correct) +" + _MEMBER + r" +(?:with|to|for|by)\b|"
+            + _SLOT + r" *" + _AMEND + r"|(?:如果|要不要|能否|可否|可以|不要|别) *(?:把|将)? *" + CODE + r" *" + _AMEND,
+    editTarget=r"^(?:" + CODE + ")$",
+    editIndex=r"[0-9]+|[一二三四五六七八九十]+|\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last)\b|首|末|最后",
+    editLast=r"^(?:last|末|最后)$",
+    editJoin=r"^(?:" + _SEP + r"| *(?:→|->|再?接着?|然后|接下来|转到?|[,+]? *(?:and +)?then|followed +by) *)$",
+    editQuestion=r"^ *(?:了?吗|了?没|是否|会不会|[?]|\b(?:if|unless|or|maybe|perhaps)\b|或)",
+    editMore=r"^(?:" + _SEP + r"| *(?:起?[到至]|[-‐‑‒–—~〜]|\.{2,}|through|thru|to) *)(?=" + CODE + r"|#? *[0-9])",
+    selfEdit=r"^ *, *(?:(?:oops|sorry) *, *)?(?:correction|i +meant|make +that|改口|更正|口误|不对|说错了)"
+             r" *[,:]? *(?:应(?:为|该是)|是)? *$",
+    incompleteEdit=_CUT + r"(?:correction|i +meant|make +that|改口|更正|口误|" + _AMEND + r") *[,:]? *#? *[0-9]",
+    draft=_DRAFT + r" *$",
+    adjacent=r"^ *(?:[写抄念报记读]错了? *)?[,。;.!?:–—-]+ *(?:不对 *,? *)?" + _AMEND + r" *$",
+    newList=_CUT + _AMEND + r" *$",
+    # A strong discursive reset can start after a question mark. A wait
+    # word, an unexpected reading, or another number alone is insufficient.
+    restart=_CUT + r"(?:(?:wait|actually|hang +on|hold +on|sorry|oops) *,? +|"
+            r"(?:等等|等一下|等下|等会儿?|稍等|不对|抱歉) *,? *)?"
+            r"(?:(?:我|我们)?(?:把|将)?(?:刚才|这个|那个|末尾|最后)?(?:那一?|这一?)?"
+            r"(?:(?:尾号|编号|序号|顺序|行号|单子|步骤|页码|单号|范围|位置)?"
+            r"(?:[念抄说写看报记读拿选弄]错了?|[抄写读拿看]串了?|[抄写读拿看](?:到|成)了?[上下]一[组行页项条张步])|"
+            r"(?:范围|顺序|次序|编号|安排|步骤|列表|清单|计划)(?:又|临时|刚刚|已经)?"
+            r"(?:[改换变]了|有变|变更了?|调整了?|报[宽窄大小]了)|"
+            r"(?:问题|范围|顺序|次序|列表|清单|计划|步骤)" + _AMEND + r"|"
+            r"(?:这次|现在)?(?:改为|换成|改成)(?=只[看查要列报读]|仅[查看列]|从)|"
+            r"(?:工单|清单|卡片|[复核测操交检][核查作试接]?单)上(?:实际|现在)?(?:排|写|列|标)的是)|"
+            r"\b(?:(?:i|we) +(?:have|had|got|(?:am|was|were) +(?:on|reading|using)|picked|read|copied) +"
+            r"(?:the +|a +)?wrong +(?:row|line|entry|sheet|card|page|ticket|order|number|step|list|pair|handoff)|"
+            r"(?:that|this|it) +was +(?:yesterday's|an? +earlier|the +previous|last +[a-z]+'s) +"
+            r"(?:question|list|order|request|job|ticket|card)|"
+            r"(?:back +up|go +back|move +back) +(?:one|a|[0-9]+) +(?:line|row|step|entry)s?|"
+            r"(?:the +)?(?:order|sequence|range|list|scope|schedule) +(?:has +)?(?:changed|was +wrong))\b)",
+    revised=_CUT + r"(?:(?:actually|sorry|no|oops) *,? +)?"
+            r"(?:(?:i|we) +(?:really +|actually +)?mean(?:t)? +"
+            r"(?:(?:the|those|two|pair|points?|row|step|one|check|number|card|under|on|in|for|at) +){0,6}|"
+            r"(?:其实|实际|我|我们|真正|本来|要|想){0,5}(?:指|问|说|查|看|抄)的是 *)$",
+    historic=r"(?:刚才|本来|原来|之前|先前|上次|先写|早先|\b(?:earlier|originally|previously|yesterday|last +time)\b)",
+    contrast=_CUT + r"(?:but +|however +|但(?:是)?|不过)(?=[^,;。?!]{0,60}(?:是|为|\b(?:is|are|need|want)\b) *$)",
+    withdrawn=r"^ *(?:这(?:一)?(?:项|行|条|步))?(?:先|暂时|这次|本次)?(?:不用了|作废了?|取消了?|不[列看查算]了)"
+              r" *(?=$|[,;。!]|[.](?= |$))",
+    # Order labels describe already named rows, never additional rows.
+    ordinalLabel="(" + _SLOT + r") *(?:(?:" + _DRAFT + r"|用|是|填|写|为|查|做|测|[:=]|"
+                 r"is|uses?|was|should +be) *)?(?=" + CODE + ")",
+    wholeRun=r"(?:从|由) *(?:这" + _NUMBER + r"步的?)?(?:第一|首)(?:步|项|行)"
+             r" *(?:就|开始|起|一直|始终|夹住?|按住?|压着?|固定|不动|保持|留着){0,5}到(?:最?后|末)(?:一?[步项行])?"
+             r"|\bfrom +(?:the +)?first +(?:step|check|row|one) +(?:all +the +way +)?(?:to|through|until) +"
+             r"(?:the +)?last(?: +(?:step|row|check|one))?\b",
+    runCount=r"(?:这|那|共|全部) *(" + _NUMBER + r") *步|\b(?:these|those|all) +"
+             r"(two|three|four|five|six|seven|eight|nine|ten|[0-9]+) +(?:steps|rows|checks)\b|\b(both) +(?:checks|steps|rows)\b",
     abbreviated="(" + CODE + r")((?:" + _SEP + r"(?:# *)?" + _BARE + r")+)",
     bareBefore=r"(?<![a-z0-9_.])" + _BARE + _SEP + CODE,
-    partial=CODE + r"(?:" + _SEP + r"(?:[pw]\b|#|[0-9]|第? *[一二三四五六七八九十](?![个步项条行共起样]))|"
+    partial=CODE + r"(?:" + _SEP + r"(?:[pw]\b(?!" + FAMILY_ZH + "|" + FAMILY_EN +
+            r")|#|[0-9]|第? *[一二三四五六七八九十](?![个步项条行共起样]))|"
             r" +[0-9]| *(?:或(?:者)?|\bor\b) *#? *[0-9])",
     pinOrCount=r"^ *(?:号|个|脚|针|焊盘|接点|触点|孔|端子|组|次|" + _UNIT_STEP +
                r"|(?:pins?|pads?|contacts?|terminals?|positions?|times|rows?|steps?)\b)",
@@ -59,22 +137,31 @@ PATTERNS = dict(
            + CODE + _SEP + "(?:" + CODE + "|" + _BARE + ")",
     badExclude=_EXCEPT + r"(?:$|#|[0-9]|第|[pw]\b|[a-z]+ *#? *[0-9])|" + _BARE + _OUTSIDE +
                r"|\b(?:but +)?not +#? *[0-9]",
+    # In a trailing status predicate the object precedes the verb. This
+    # exemption never consumes an address or a following exclusion target.
+    stateTail=r"(?:跳过|略过|跳测|空着|空白|未填|没填|留空|未测|没测|有通断值|有实测值|不符|相符|异常)"
+              r"(?:的|记录|步骤|读数|行|项|条){0,3}(?:均|都|一律|全部)?(?:先|暂时)?排除 *$",
     moreExcluded=r"^(?:" + _SEP + r"(?:#|[0-9]|第|[pw]\b|[a-z]+ *[0-9])| *(?:到|至|[-‐‑‒–—~〜]|\.{2,}|through|thru|to\b))",
     negative=r"(?:不要|不必|不用|别|未|不|\b(?:not|never|don't)) *$",
     collection=r"记录|读数|实测|填报|测量|步骤|异常|哪些|所有|全部|"
                r"\b(?:list|all|which|every|readings?|entries|results?|measurements?|mismatches|failures?|checks?|steps?|rows?)\b",
-    span=r"^ *(?:到|至|[-‐‑‒–—~〜]|\.{2,}|through|thru|to) *$",
+    span=r"^ *(?:起?(?:一直)?[到至]|[-‐‑‒–—~〜]|\.{2,}|(?:through|thru)(?: +to)?|to|up +to(?: +and +including)?) *$",
     transit=r"^ *(?:to|到|至) *$",
-    incomplete=r"^ *(?:(?:through|thru|to)\b|到|至|[-‐‑‒–—~〜]|\.{2,}) *(?:$|,|#? *[0-9]|[pw] *#? *(?:$|,))",
+    incomplete=r"^ *(?:(?:(?:through|thru)(?: +to)?|to|up +to(?: +and +including)?)\b|起?(?:一直)?[到至]|[-‐‑‒–—~〜]|\.{2,}) *(?:$|,|#? *[0-9]|[pw] *#? *(?:$|,))",
+    unanchored=r"(?:第|倒数第?) *" + _NUMBER + r" *个? *" + _UNIT_STEP +
+               r"|\b(?:" + _INDEX + r" +(?:check|entry|row|step)|(?:check|row|step) +#? *[0-9]+)\b",
     omit=r"(?:不含|不要查|不查|略过|跳过|排除|除去|别看|不包括|去掉|除了?|剔除|"
          r"\b(?:except(?: for)?|exclude|excluding|not|without|skip|omit|leave out|ignore)(?: +step)?) *$",
     netName=r"(?:@|网名|信号|网络|\b(?:net|signal) +) *$",
     explicit=r"(?:步骤|检查项|第|\b(?:step|row|check) +) *$",
     switch=r"(?:切换|直接跳|跳转|换档|换挡|转接|跳|换) *(?:从|由)? *$|"
            r"\b(?:(?:switch|jump|transition)(?:ing|ed)?|skip(?:ping|ped)?|(?:mov|chang)(?:e|ing|ed)) +(?:from +)?$",
-    go=r"\b(?:go|going|went|proceed|proceeding|crossing|pass|passing) +(?:directly |straight )?from +$|(?:直接|接着)?从 *$",
-    stationary=r"(?:共(?:用|有|同)|保持|不(?:挪|动|换)|原地|按住|固定一)|"
-               r"\b(?:common|shared|stationary|fixed|in place|leave|keep|hold|stay|without moving)\b",
+    go=r"\bfrom +$|(?:直接|接着)?从 *$",
+    stationary=r"共[用有同]|保持|不[用必需]?[挪动换松抬]|原地|按住|固定|[压夹按]着|(?:一直|始终)[压夹按]|留在|"
+               r"\b(?:common|shared|stationary|fixed|in place|stay|without moving|"
+               r"(?:leave|keep|hold) +(?:(?:the|a|one|same|either|my|other|first|second|black|red) +){0,4}"
+               r"(?:tip|probe|lead|contact|pad|pin))\b",
+    interval=r"范围|起止|区间|逐[条行项步]|为止|含首尾|两头都算|\b(?:inclusive|range|every +(?:row|step|check))\b",
     choose=r"二选一|选哪|挑哪|任选|先(?:测|查|做|量)|\b(?:choose|pick|instead|next|rather than)\b",
     each=r"分别|各自|逐[行项条笔]|每[行项条笔]|两[行项条笔]都|"
          r"\b(?:both|each|individually|separately|respectively)\b",
@@ -118,8 +205,9 @@ PATTERNS = dict(
                  r"(?:the +|all +)?(?:" + _EXTRA_EN + r")\b",
     keepRowExclusion=r"^(?:(?:leave out|ignor(?:e|ing)) +(?:(?:the|all|any|explicit|recorded|marked|as) +){0,4}"
                      r"(?:isolat(?:ion|e)|continuity|same[- ]net|cross[- ]net|skip(?:s|ped)?|blanks?|empty|"
-                     r"unfilled|mismatches|failures|supplemental|extra|additional|supplementary)\b|"
-                     r"(?:忽略|不查|别查|别看|不看|先不看)(?:补测|额外|跳过|已跳过|空白|留空|未填|没填|隔离|同网))",
+                     r"unfilled|mismatches|failures|supplemental|extra|additional|supplementary|[pw][- ](?:rows|checks|steps|entries|series))\b|"
+                     r"(?:忽略|不查|别查|别看|不看|先不看) *(?:补测|额外|跳过|已跳过|空白|留空|未填|没填|隔离|同网|[pw] *(?:组|系列|开头|类|行))|"
+                     r"(?:先|暂时)?不(?:用|要)?(?:再|另)?(?:加[入上]?|添加|带上?|计入|列入|纳入|算上?) *[pw] *(?:组|系列|开头|类|行|步骤|检查项))",
     extras=r"(?<![不未])(?:包含|包括|含|算上|加上) *(?:" + _EXTRA + r")|(?:补测|额外核查|额外检查)(?:也|一并|都)(?:要|算|查|列|含|包括)|"
            r"(?:常规|普通|基本)(?:测项|检查|步骤)?(?:和|与|及|、)(?:补测|额外|附加)|"
            r"\b(?:include[sd]?|including|with|plus|and) +(?:the +|all +)?(?:" + _EXTRA_EN + r")\b|"
@@ -127,11 +215,11 @@ PATTERNS = dict(
            r"\ball (?:the )?(?:isolation|cross[- ]net)\b|\bincluding (?:the )?(?:" + _EXTRA_EN + r")\b",
     extraOnly=r"(?:" + _EXTRA + r") *(?:的)?(?:" + _CROSS + r"|" + _SAME + r")|"
               r"\b(?:" + _EXTRA_EN + r") (?:isolation|cross[- ]net|continuity|same[- ]net)\b",
-    extraRows=r"(?:" + _EXTRA + r")" + _ROW + r"|(?:的|只看|只查|仅看|仅查|仅|额外|那条|这条|所有|全部|"
+    extraRows=r"(?:" + _EXTRA + r")(?:" + _ROW + r"|组|系列|区|栏)|(?:的|只看|只查|仅看|仅查|仅|额外|那条|这条|所有|全部|"
               r"同网|隔离|跨网) *补测|"
-              r"\b(?:" + _EXTRA_EN + r")(?:" + _ENTRY + r"| +only\b)",
-    regular=r"常规(?:的)?(?:" + _CROSS + r"|" + _SAME + r")|常规" + _ROW +
-            r"|\b(?:regular|ordinary|normal|standard)(?: (?:isolation|cross[- ]net|same[- ]net|continuity)\b|" + _ENTRY + r")",
+              r"\b(?:" + _EXTRA_EN + r")(?: +[pw])?(?:" + _ENTRY + r"| +only\b)",
+    regular=r"(?:常规|普通|标准|基本)(?:的)?(?:" + _CROSS + r"|" + _SAME + r"|" + _ROW + r"|组|系列|区|栏)" +
+            r"|\b(?:regular|ordinary|normal|standard)(?: +[pw])?(?: (?:isolation|cross[- ]net|same[- ]net|continuity)\b|" + _ENTRY + r")",
     noExtras=r"(?:不[含算加]|不包括|不包含|排除|除去|去掉|非|不要|别带上?) *(?:" + _EXTRA + r")|除补测外|"
              r"\b(?:omit|exclude|without|excluding|except(?: for)?|no|leave out|ignore|ignoring|not including|not) +(?:the +|all +)?(?:" + _EXTRA_EN + r")\b",
     kindList=r"(?:" + _SAME + r"|" + _CROSS + r"|补测)(?:" + _ROW + r")? *(?:与|和|及|以及|或|、) *"
@@ -141,7 +229,7 @@ PATTERNS = dict(
     rowNet=r"(?<![a-z0-9_+./@#-])[a-z0-9_+./#-]{2,64}(?![a-z0-9_+./@#-])|接地|地网|地线|屏蔽网|屏蔽线",
     netSuffix=r"^ *(?:的|网络?|信号)? *(?:常规|补测|同网|导通|隔离|跨网|额外|补充|附加)",
     netPrefix=r"(?:网名|信号|网络|@|\b(?:for|on|involving) +(?:the +)?(?:(?:net|signal) +)?) *$",
-    rowContext=r"^(?:all|board|plan|sheet|worksheet|table|log|file|records?|readings?|mismatches?|errors?|failures?)$",
+    rowContext=r"^(?:all|board|plan|sheet|worksheet|table|log|file|records?|readings?|mismatches?|errors?|failures?|rows?|checks?|entries|steps?|tests?)$",
     scopeContext=r"^(?:exclude|it|them|these|this|that|those|the|each|pairs?|checks?|tests?|links?|entries|rows?|steps?)$",
 )
 
@@ -149,6 +237,139 @@ PATTERNS = dict(
 def matches(rule, text, spoken=None):
     return bool(re.search(PATTERNS[rule], text, FLAGS) or
                 spoken and re.search(spoken[rule], text, FLAGS))
+
+
+def _rank(label, count):
+    from .lookup import _number
+    rank = re.search(PATTERNS["editIndex"], label, FLAGS)
+    if rank:
+        if matches("editLast", rank[0]):
+            return count
+        num = "1" if rank[0] == "首" else _number(rank[0])
+        if num.isascii() and num.isdigit() and len(num) < 8:
+            return int(num)
+    return 0
+
+
+def amend_steps(words):
+    """Apply a named or ordinal substitution in place, without inventing a step.
+
+    Only a contiguous, duplicate-free list can be edited by position. Each pass
+    consumes one directive, so several changes retain the original order.
+    """
+    from . import lookup, subject
+    held = set()
+
+    def locate(label, keys):
+        if matches("editTarget", label):
+            key = lookup.step_id(label)
+            return keys.index(key) if key in keys else -1
+        return _rank(label, len(keys)) - 1
+
+    while True:
+        edits = [(m, k) for k in ("edit", "editReverse", "editInstead", "editError", "replaces")
+                 for m in re.finditer(PATTERNS[k], words, FLAGS)]
+        if edits:
+            # Confirmations such as "keep the first" must be true of the
+            # amended list, but do not add a duplicate operand to it.
+            keep = next((m for m in re.finditer(PATTERNS["held"], words, FLAGS)
+                         if lookup.STEP_WORD.search(words[:m.start()])), None)
+            if keep:
+                held.add(next(t for t in keep.groups() if t))
+                words = subject._splice(subject._before(words, keep), words[keep.end():])
+                continue
+        for edit, rule in sorted(edits, key=lambda p: p[0].start()):
+            base, tail = subject._before(words, edit), words[edit.end():]
+            members = list(lookup.STEP_WORD.finditer(base))
+            old, new = edit.groups()
+            if rule in ("editReverse", "replaces"):
+                old, new = new, old
+            if matches("editQuestion", tail) or matches("editMore", tail):
+                raise BoardError("一个步骤只能替换为一个确定的编号，请核对列表")
+            if not members:
+                if not matches("editTarget", old):
+                    raise BoardError("更正的步骤缺少原始列表，请给出完整步骤编号")
+                words = base + " " + new + tail
+                break
+            keys = [lookup.step_id(m[0]) for m in members]
+            at = locate(old, keys)
+            if (not 0 <= at < len(keys) or len(set(keys)) != len(keys) or
+                    any(not 0 <= (pos := locate(t, keys)) < len(keys) or pos == at for t in held) or
+                    lookup.step_id(new) in keys[:at] + keys[at+1:] or
+                    any(not matches("editJoin", base[a.end():b.start()]) for a, b in zip(members, members[1:]))):
+                raise BoardError("步骤列表或替换位置不明确，请逐项写出更正后的完整编号")
+            item = members[at]
+            words = subject._splice(base[:item.start()] + new + base[item.end():], tail)
+            break
+        else:
+            if matches("badEdit", words) or matches("incompleteEdit", words):
+                raise BoardError("步骤替换尚不明确，请直接给出要核对的编号列表")
+            # A correction directly attached to the last operand in a
+            # continuing list has a single local antecedent.
+            refs = list(lookup.STEP_WORD.finditer(words))
+            if len(refs) > 2:
+                a, b, c = refs[-3:]
+                if matches("editJoin", words[a.end():b.start()]) and matches("selfEdit", words[b.end():c.start()]):
+                    if (any(lookup.step_id(t[0]) == lookup.step_id(c[0]) for t in refs[:-2]) or
+                            matches("editQuestion", words[c.end():])):
+                        raise BoardError("更正后的步骤重复或不明确，请核对计划")
+                    return words[:b.start()] + words[c.start():]
+            return words
+
+
+def step_scope(words):
+    """A family heading alone can be the subject of a canceled request."""
+    from . import lookup, row_scope, plan_query
+    return (lookup.STEP_WORD.search(words) or row_scope._has("prefix", words) or
+            matches("extraRows", words) or matches("regular", words) or
+            re.search(plan_query._RULES["position"], words, FLAGS))
+
+
+def active_steps(words):
+    """Distinguish a revoked request from a corrected argument of the same request."""
+    from . import lookup
+    items = list(lookup.STEP_WORD.finditer(words))
+    if items and matches("withdrawn", words[items[-1].end():]):
+        raise BoardError("最后一个步骤已撤回，请明确写出保留的编号")
+    # A canceled request can have just a family heading and no individual
+    # identifiers. Never retire an earlier scope on a bare "wait" or "only".
+    resets = [m for rule in (PATTERNS["restart"], RESTART)
+              for m in re.finditer(rule, words, FLAGS)]
+    for marker in sorted(resets, key=lambda m: m.end(), reverse=True):
+        before = words[:marker.start()]
+        after = words[marker.end():].lstrip(" .,;:。!?")
+        if not step_scope(before) or not step_scope(after):
+            continue
+        if matches("editQuestion", words[marker.end():]):
+            continue
+        return after
+    for i in range(len(items)-1, 0, -1):
+        old, new = items[i-1:i+1]
+        before, gap, tail = words[:old.start()], words[old.end():new.start()], words[new.end():]
+        if matches("withdrawn", gap) and len({lookup.step_id(t[0]) for t in items[:i]}) == 1:
+            cancel = re.search(PATTERNS["withdrawn"], gap, FLAGS)
+            if lookup.step_id(old[0]) == lookup.step_id(new[0]):
+                raise BoardError("撤回与保留的步骤相同，请明确需要的编号")
+            # Keep the intervening family requirement if there was a repeated cancellation.
+            return (words[items[0].end():old.start()] + gap[cancel.end():] + words[new.start():]).strip()
+        repair = re.search(PATTERNS["revised"], gap, FLAGS)
+        if not repair and matches("historic", words[:new.start()]):
+            repair = re.search(PATTERNS["contrast"], gap, FLAGS)
+        adjacent = matches("adjacent", gap)
+        if len(items) > i+1 and matches("editJoin", words[new.end():items[i+1].start()]):
+            adjacent = adjacent or matches("newList", gap)
+        if not (repair or adjacent):
+            continue
+        if matches("editQuestion", tail) or (i > 1 and len(items) == i+1 and matches("span", words[items[i-2].end():old.start()])):
+            raise BoardError("更正的步骤或范围尚不确定，请写出完整列表")
+        if adjacent and matches("draft", before):
+            return before + words[new.start():]
+        if i > 1 and len(items) == i + 1:
+            raise BoardError("请明确需要替换哪个步骤，或列出全部新编号")
+        if i == 1 and len(items) == 2 and not (repair and gap[:repair.start()].strip()):
+            return before + words[new.start():]
+        return words[new.start():]
+    return words
 
 
 def plan_subject(words, step_pattern):
@@ -188,8 +409,17 @@ def filter_kinds(words, doc, ids, *, broad=False):
     """
     from . import plan_query, row_scope
     words = re.sub(PATTERNS["retest"], " ", words, flags=FLAGS)
-    family_words = re.sub(plan_query._RULES["first"], " ", words, flags=FLAGS)
-    families = {"".join(m.groups("")).upper() for m in re.finditer(row_scope.RULES["prefix"], family_words, FLAGS)}
+    words = re.sub(plan_query._RULES["position"], " ", words, flags=FLAGS)
+    families, omitted = set(), set()
+    for m in re.finditer(row_scope.RULES["prefix"], words, FLAGS):
+        both = row_scope._has("sharedPrefix", words[:m.start()])
+        group = {"".join(m.groups("")).upper()}
+        if both:
+            group.add(both[1].upper())
+        negative = row_scope._has("noFamily", words[:both.start() if both else m.start()])
+        (omitted if negative or row_scope._has("familySuffix", words[m.end():]) else families).update(group)
+    if omitted & families:
+        raise BoardError("同一组步骤同时被指定和排除，请核对计划范围")
     join, isolate = matches("joinRows", words), matches("isolation", words)
     include = matches("extras", words) or matches("bothFamilies", words)
     exclude = matches("noExtras", words)
@@ -197,17 +427,17 @@ def filter_kinds(words, doc, ids, *, broad=False):
     regular = exclude or matches("regular", words) and not matches("bothFamilies", words)
     if join and isolate or extra and regular or matches("kindList", words):
         raise BoardError("请分别指定各类检查的步骤或点对，避免混用不同的读数")
-    if not (join or isolate or extra or regular or families):
+    if not (join or isolate or extra or regular or families or omitted):
         return ids
-    if broad and isolate and not (include or extra):
+    if broad and isolate and not (include or extra or families or omitted):
         regular = True
-    net = _row_net(words, doc) if broad and not ids else None
+    net = _row_net(re.sub(row_scope.RULES["prefix"], " ", words, flags=FLAGS), doc) if broad and not ids else None
     bank = {row["id"]: row for row in doc["plan"]["steps"]}
     result = []
     candidates = bank if broad and not ids else ids
     for ident in candidates:
         row = bank[ident]
-        if ((families and ident[0] not in families) or (net and net not in row["nets"]) or
+        if ((families and ident[0] not in families) or ident[0] in omitted or (net and net not in row["nets"]) or
                 (join and row["kind"] != "join") or
                 (isolate and row["kind"] != "isolate") or
                 (regular and row.get("supplemental")) or (extra and not row.get("supplemental"))):
@@ -223,6 +453,8 @@ def filter_kinds(words, doc, ids, *, broad=False):
 def complete_list(text, tokens, pads):
     """Inherit a family only in a contiguous list of unambiguous step IDs."""
     if not tokens:
+        if not pads and matches("unanchored", text):
+            raise BoardError("步骤序号缺少所属系列，请写出带 P 或 W 的编号")
         return text
     families = {m[0][0].upper() for m in tokens}
 
@@ -232,8 +464,19 @@ def complete_list(text, tokens, pads):
         return m[1] + re.sub(r"(?:# *)?[0-9]+", lambda n: m[1][0]+n[0], m[2])
 
     result = re.sub(PATTERNS["abbreviated"], expand, text, flags=FLAGS)
-    compact = re.sub(CODE, "P0", result, flags=FLAGS)
-    if (matches("relative", result) or matches("partial", compact) or
+    # A position labeling a full ID can be checked against the list. Never
+    # convert a relative position by itself to a row of the plan.
+    def checked_label(m):
+        pos = len(re.findall(CODE, result[:m.start()], FLAGS)) + 1
+        if _rank(m[1], len(tokens)) != pos or len(tokens) < 2 or len(tokens) != len(re.findall(CODE, result, FLAGS)):
+            raise BoardError("步骤顺序与编号列表不符，请逐项列出需要检查的完整编号")
+        return " "
+
+    checked = re.sub(PATTERNS["ordinalLabel"], checked_label, result, flags=FLAGS)
+    if len(tokens) > 1 and matches("stationary", checked):
+        checked = re.sub(PATTERNS["wholeRun"], " ", checked, flags=FLAGS)
+    compact = re.sub(CODE, "P0", checked, flags=FLAGS)
+    if (matches("relative", checked) or matches("partial", compact) or
             not pads and (matches("bareBefore", compact) or matches("loosePin", compact))):
         raise BoardError("步骤位置或编号不明确，请逐个写出带 P 或 W 的完整步骤编号")
     return result
@@ -250,7 +493,9 @@ def exclusions(text):
         return " "
 
     rest = re.sub(PATTERNS["exclude"], take, text, flags=FLAGS)
-    if matches("badExclude", rest):
+    from . import row_scope
+    checked = re.sub(row_scope.RULES["prefix"], "family", rest, flags=FLAGS)
+    if matches("badExclude", re.sub(PATTERNS["stateTail"], " ", checked, flags=FLAGS)):
         raise BoardError("排除条件缺少完整的步骤编号，请核对范围")
     return rest, excluded
 
@@ -267,7 +512,8 @@ def expand_ranges(text, tokens, limit):
             gap = text[before.end():match.start()]
             prefix = text[:before.start()]
             transition = matches("switch",prefix) or (
-                start[0] != ident[0] and matches("go",prefix) and matches("stationary",text))
+                start[0] != ident[0] and matches("go",prefix) and matches("stationary",text)
+                and not matches("interval", text))
             if matches("span", gap) and not (matches("transit",gap) and transition):
                 if start[0] != ident[0] or max(len(start), len(ident)) > 16:
                     raise BoardError("步骤范围需要同一组中的两个有效编号，请逐项核对")
@@ -279,7 +525,30 @@ def expand_ranges(text, tokens, limit):
                     result[f"{start[0]}{n:03d}"] = None
         result[ident] = None
         previous = match, ident
+    if result and matches("stationary", text):
+        from .plan_query import _number
+        for count in re.finditer(PATTERNS["runCount"], text, FLAGS):
+            if _number(next(t for t in count.groups() if t)) != str(len(result)):
+                raise BoardError("共用表笔的步骤数与所列编号不符，请核对步骤范围")
     return list(result)
+
+
+def replaced_range(words):
+    """Only a complete old interval can be superseded by another interval.
+
+    An individual withdrawn row or any explicit exclusion remains binding,
+    even when a later range would otherwise pick it up as an interior row.
+    """
+    from . import lookup
+    items = list(lookup.STEP_WORD.finditer(words))
+    if len(items) != 4 or matches("exclude", words) or matches("omitClause", words):
+        return 0
+    a, b, c, d = items
+    if (matches("span", words[a.end():b.start()]) and matches("span", words[c.end():d.start()])
+            and matches("restart", words[b.end():c.start()]) and
+            not any(matches("omit", words[:m.start()]) for m in (a, b))):
+        return b.end()
+    return 0
 
 
 def checks_both(words, spoken):

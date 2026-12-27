@@ -38,7 +38,9 @@ function makeSelector(spec) {
     if (pattern.CONDITION_NOTE.test(text)) {
       const parts=text.split(/[。;；,，]|[.](?=\s)/);
       const last=parts.pop(), context=parts.join(" ");
-      if (context && pattern.CODE.test(last) && !pattern.CODE.test(context) &&
+      const hasTask=pattern.CODE.test(last) || (pattern.NOTE_REQUEST.test(last) &&
+                    new RegExp(spec.roles.contactTest).test(last));
+      if (context && hasTask && !pattern.CODE.test(context) &&
           !address.test(context) && !pattern.NOTE_REQUEST.test(context))
         text=last;
     }

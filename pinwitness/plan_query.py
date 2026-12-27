@@ -24,6 +24,19 @@ _PAIR = r"([0-9]+) *号?脚? *(?:对|到|↔|to|vs\.?) *([0-9]+) *号?脚?"
 _CLAIM = r"([a-z0-9_+]{2,64}|接地|地线|地网|地)"
 _CHANNELS = {"驱动": "drive", "采样": "sense", "感测": "sense", "使能": "enable"}
 _ERROR = "当前计划没有唯一符合全部条件的检查，请核对网名、位号和脚号，或逐项列出步骤编号"
+# A position is anchored to an explicitly named series of the verified plan.
+# Preserve plan order within a suffix. "Last three" does not mean reverse order.
+_CARDINAL = r"(?:两|" + lookup._NUMBER[1:-1] + ")"
+_FAMILY_EN = r"(?:[pw](?:[- ](?:series|group))?|regular|ordinary|normal|standard|" + check_selection._EXTRA_EN + ")"
+_FAMILY_ZH = r"(?:(?<![a-z0-9_])[pw](?![a-z0-9_]| *#? *[0-9])|常规|普通|标准|基本|" + check_selection._EXTRA + r") *(?:组|类|系列|区)?"
+_ROW_ZH = r"(?:个|条|项|步|行|笔|次)"
+_LABEL_ZH = r"(?:步骤|检查项?|测项|记录|行|项|条|步)"
+_POSITION_ZH = r"(?:(?:倒数)?第 *" + _CARDINAL + r"|(?:最后|前|后) *" + _CARDINAL + r"|首|末)"
+_POSITION = (
+    r"\b(?:(?:first|last) +" + _CARDINAL + r" +" + _FAMILY_EN + r"[- ](?:rows|checks|tests|steps|entries|readings)|"
+    r"(?:" + lookup._ORD + r"|last) +" + _FAMILY_EN + r"[- ](?:row|check|test|step|entry|reading))\b|"
+    + _POSITION_ZH + r" *" + _ROW_ZH + r"? *" + _FAMILY_ZH + r" *" + _LABEL_ZH + r"?|"
+    + _FAMILY_ZH + r" *" + _LABEL_ZH + r"? *(?:中|里)?的? *" + _POSITION_ZH + r" *" + _ROW_ZH)
 _RULES = dict(
     route=_NET + r" +(?:(?:same[- ]net|continuity) +)?" + _ROWS + r" +(?:from|between) +" + _R + _REL + _R,
     routeZh=_NET + r" *(?:从|由) *" + _R + r" *(?:到|至|→) *" + _R +
@@ -67,8 +80,15 @@ _RULES = dict(
             _CLAIM + r"(?![a-z0-9_+.@/-]) *(?:的)?(?:隔离|isolation\b)",
     place=r"(?:\b(?:on|at|in|within) +|(?:在|位于) *)" + _R + r"(?: *内部)?",
     internal=r"内部|同一(?:个)?(?:位号|接口|插座)|\bwithin\b",
-    first=r"\bfirst +" + _COUNT + r" +([pw]) +(?:steps|checks|rows|entries)\b",
-    firstZh=r"前 *" + _COUNT + r" *(?:个|条|项|步)? *([pw]) *(?:组|类)?(?:步骤|检查|行|项)",
+    position=_POSITION,
+    size=r"\b(?:first|last) +(" + _CARDINAL + r")\b|(?:最?后|前) *(" + _CARDINAL + ")",
+    rank=r"\b(" + lookup._ORD + r"|last)\b|第 *(" + _CARDINAL + r")|([首末])",
+    tail=r"\blast\b|倒数|末|后",
+    family=r"(?<![a-z0-9_])([pw])(?![a-z0-9_])",
+    added=r"\b(?:" + check_selection._EXTRA_EN + r")\b|" + check_selection._EXTRA,
+    unresolvedFamily=r"\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|"
+                     r"[0-9]+(?:st|nd|rd|th)) +(?:[a-z0-9]+ +)?" + _FAMILY_EN + r"[- ](?:rows?|checks?|steps?|entries|tests?)\b|"
+                     + _FAMILY_ZH + r" *" + _LABEL_ZH + r"? *(?:中|里)?的? *(?:第|前|后|倒数|最后) *(?:几|[0-9一二三四五六七八九十])",
     outside=r"[0-9_@#]|(?<![a-z])(?:[A-Z]{2,}|[A-Z][0-9]+)(?![a-z])|"
             r"(?:[一二三四五六七八九十] *号?(?:脚|针|焊盘))",
     unresolved=r"\b(?:" + lookup._EN_PIN + r" +(?:number +)?" + lookup._N + r"|" + lookup._N +
@@ -90,7 +110,7 @@ _RULES = dict(
 )
 
 
-_SELECTORS = ("first", "firstZh", "bothEnds", "bothEndsEn", "numbered", "equalFamily",
+_SELECTORS = ("position", "bothEnds", "bothEndsEn", "numbered", "equalFamily",
              "grouped", "toFamily", "across", "toPads", "twoPins", "channel", "isolate",
              "fan", "fanEn", "owner", "joins", "joinsEn", "joinsOf")
 
@@ -113,6 +133,28 @@ def _one(items):
 
 def _number(raw):
     return "2" if raw.lower() in ("两", "both") else lookup._number(raw)
+
+
+def _position(label, rows):
+    """Read a rank or a bounded prefix/suffix from the actual filtered rows."""
+    def get(key):
+        return re.search(_RULES[key], label, lookup._FLAGS)
+
+    family = get("family")
+    if family:
+        eligible = [r for r in rows if r["id"].startswith(family[1].upper())]
+    else:
+        added = bool(get("added"))
+        eligible = [r for r in rows if bool(r.get("supplemental")) == added]
+    size, rank = get("size"), get("rank")
+    _require(size or rank)
+    raw = next(t for t in (size or rank).groups() if t)
+    count = "1" if raw.lower() in ("last", "首", "末") else _number(raw)
+    _require(len(count) < 8 and count.isascii() and count.isdigit() and 0 < int(count) <= len(eligible))
+    n = int(count)
+    if size:
+        return eligible[-n:] if get("tail") else eligible[:n]
+    return [eligible[-n if get("tail") else n-1]]
 
 
 def _path(rows, start, end):
@@ -140,12 +182,15 @@ def _path(rows, start, end):
 
 def resolve(source, doc, original):
     """Return IDs for a complete expression, or defer to the regular address parser."""
+    positional = re.search(_RULES["position"], source, lookup._FLAGS)
+    _require(positional or not re.search(_RULES["unresolvedFamily"], source, lookup._FLAGS))
     if (re.search(lookup.PRIOR + "|" + lookup.REVISION, source, lookup._FLAGS) or
             check_selection.matches("reference", source, lookup.SPOKEN)):
+        _require(not positional)
         return None
     explicit = list(lookup.STEP_WORD.finditer(source))
     if explicit and not any(re.search(_RULES[k], source, lookup._FLAGS) for k in
-                            ("first", "firstZh", "joins", "joinsEn", "joinsOf", "bothEnds", "bothEndsEn", "owner")):
+                            ("position", "joins", "joinsEn", "joinsOf", "bothEnds", "bothEndsEn", "owner")):
         return None
     words = lookup._expanded(source)
 
@@ -167,7 +212,7 @@ def resolve(source, doc, original):
         if not kind:
             return None
     used = routes or [match]
-    if explicit and kind not in ("first", "firstZh"):
+    if explicit and kind != "position":
         # Existing literal steps take precedence. A second independent row
         # selection must not silently disappear behind a single identifier.
         _require(not any(re.search(_RULES[k], source, lookup._FLAGS) for k in
@@ -227,8 +272,8 @@ def resolve(source, doc, original):
         for a, b in zip(routes, routes[1:]):
             _require(find("joiner", words[a.end():b.start()]))
         result = [between(net(m[1]), m[2], m[3]) for m in routes]
-    elif kind in ("first", "firstZh"):
-        used = sorted(matches("first") + matches("firstZh") + list(lookup.STEP_WORD.finditer(words)),
+    elif kind == "position":
+        used = sorted(matches("position") + list(lookup.STEP_WORD.finditer(words)),
                       key=lambda m: m.start())
         result = []
         for i, item in enumerate(used):
@@ -239,10 +284,7 @@ def resolve(source, doc, original):
                 _require(item[0].upper() not in {r.upper() for r in owners} and item[0].lower() not in aliases)
                 result.append(_one([row for row in rows if row["id"] == code]))
             else:
-                count = _number(item[1])
-                eligible = [row for row in rows if row["id"].startswith(item[2].upper())]
-                _require(len(count) < 8 and 0 < int(count) <= len(eligible))
-                result.extend(eligible[:int(count)])
+                result.extend(_position(item[0], rows))
     elif kind in ("bothEnds", "bothEndsEn"):
         num = _number(match[1])
         result = [_one([r for r in rows if r.get("supplemental") and
@@ -313,7 +355,10 @@ def resolve(source, doc, original):
     rest = words
     for m in used:
         rest = rest[:m.start()] + " " * len(m[0]) + rest[m.end():]
+    _require(not find("unresolvedFamily", rest) and not find("position", rest))
     for count in matches("count"):
+        if kind == "position" and any(m.start() <= count.start() < m.end() for m in used):
+            continue
         _require(_number(count[1] or count[2]) == str(len(result)))
         rest = rest[:count.start()] + " " * len(count[0]) + rest[count.end():]
     _require(not re.search(_RULES["outside"], rest, re.ASCII) and not find("alternative", rest))

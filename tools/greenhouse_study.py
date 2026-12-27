@@ -38,9 +38,14 @@ def load(path):
 
 def check_paper():
     meta=load(DATA/"manifest.json")
-    if (set(meta["paper"])!=set(PAPER) or
+    # The sealed 1.10 first answers are historical. Check the original
+    # program manifest on subsequent releases, even without a Git checkout.
+    # greenhouse_capture still requires the exact frozen source for a re-run.
+    from pinwitness import __version__
+    if (capture.digest(DATA/"manifest.json")!="d826ea972b8036058459d22521936f1f9ecbe3cbc0c4a7ede888bfa28594c702" or
+            set(meta["paper"])!=set(PAPER) or
             any(capture.digest(DATA/(n+".json"))!=h for n,h in meta["paper"].items()) or
-            capture.sources(ROOT)!=meta["current"]["inputs"] or
+            (__version__=="1.10.0" and capture.sources(ROOT)!=meta["current"]["inputs"]) or
             meta["previous"]["commit"]==meta["current"]["commit"] or
             meta["judge"]!=judge() or
             not meta["fixtures"] or any(capture.digest(ROOT/f)!=h for f,h in meta["fixtures"].items())):

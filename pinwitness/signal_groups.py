@@ -7,6 +7,7 @@ lookups. A general mention of two revisions does not imply either operation.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from .native import BoardError
 
@@ -63,12 +64,22 @@ BOTH = re.compile(r"新旧|旧新|前后两版|两[个张]?版|各版|每一?版
 PAIR = re.compile(r"\b(?:revs?|revisions?|versions?)\.? +([a-z0-9-]+) *(?:and|/|&) *"
                   r"(?:rev(?:ision)?\.? +|version +)?([a-z0-9-]+)\b|"
                   r"\b(?:on|in|for) +([a-z]) *(?:and|/|&) *([a-z])\b", FLAGS)
-SHORT = re.compile(r"(?<![a-z0-9_-])([a-z])(?= +(?:drawing|pinout|schematic)\b|'s +)|"
-                   r"\b(?:on|in|from|to|for) +([a-z])(?= *[,.)]|$| +(?:and|then|before|back|with)\b)", FLAGS)
+SHORT = re.compile(r"(?<![a-z0-9_-])([a-z])(?= +(?:drawing|pinout|schematic|wiring +(?:diagram|list))\b|'s +)|"
+                   r"\b(?:on|in|from|to|for|compared +(?:with|to)|replacement *,) +"
+                   r"([a-z])(?= *[,.)]|$| +(?:and|then|before|back|with|compared)\b)", FLAGS)
 DRAWINGS = re.compile(
     r"(?<![a-z0-9_-])([a-z]) +and +([a-z])(?= +(?:columns|drawings|revisions|versions|pinouts)\b)|"
-    r"\b(?:between +|(?:each|both) +(?:versions?|drawings?|revisions?|pinouts?) *, +)([a-z]) +and +([a-z])\b|"
+    r"\b(?:(?:between|across) +|(?:each|both) +(?:versions?|drawings?|revisions?|pinouts?) *, +)([a-z]) +and +([a-z])\b|"
     r"从 *([a-z]) *(?:换到|改到|切换到|变到|升级到|改为|变成) *([a-z])(?![a-z0-9_-])", FLAGS)
+# A tag such as R12 also looks like a component. Only a documented drawing
+# name with a revision cue can occupy that role. Never hide a real owner.
+_ID = r"(?:[a-z0-9]+-)*[a-z][0-9]+(?![a-z0-9_-]|\.[a-z0-9])"
+TAGGED = re.compile(
+    r"(?<![a-z0-9_.-])(?:(?:rev(?:ision)?s?\.?|versions?|on|in|from|to|between|across|"
+    r"old|prior|previous|new|current|compared +(?:with|to)) +|(?:从|换到|切换到|到|至|版本|[新旧]图|[新旧]版|基准版|当前版) *)(" + _ID + r")"
+    r"(?: *(?:and +|to +|versus +|vs\.? +|[/&和与、至]|换到|到) *(?:rev(?:ision)?\.? +|version +)?(" + _ID + r"))?|"
+    r"(?<![a-z0-9_.-])(" + _ID + r")(?: *(?:[/&和与、]|and +) *(" + _ID +
+    r"))? *(?=(?:两[张个]?)?[版图]|(?:revisions?|versions?|drawings?)\b)", FLAGS)
 QUALIFIED = (r"旧版|旧图|基准版|\b(?:old|prior|previous) +(?:(?:rev\.?|revision|version) +)?",
              r"新版|新图|当前版|\b(?:new|current) +(?:(?:rev\.?|revision|version) +)?")
 ALTERNATIVE = re.compile(r"(?:或者?|还是|\bor\b) *(?!(?:not|is|are|was|were|do|does|did|can|will|have|has)\b)"
@@ -105,12 +116,52 @@ def grammar():
                 locate=LOCATE.pattern, trace=TRACE.pattern, perRevision=PER_REVISION.pattern, retain=RETAIN.pattern,
                 assignment=ASSIGNMENT.pattern, motion=MOTION.pattern,
                 historical=HISTORICAL.pattern, physical=PHYSICAL.pattern, drawings=DRAWINGS.pattern,
+                tagged=TAGGED.pattern, drawingId=_ID,
                 family=FAMILY.pattern, familyAlias=FAMILY_ALIAS, complements=COMPLEMENTS,
                 serialStem=SERIAL_STEM, serialLabel=SERIAL_LABEL,
                 member=MEMBER, pairError=PAIR_ERROR, outcomes=OUTCOMES,
                 both=BOTH.pattern, pair=PAIR.pattern, short=SHORT.pattern, qualified=QUALIFIED,
                 alternative=ALTERNATIVE.pattern, direction=DIRECTION, prefix=PREFIX.pattern,
                 suffix=SUFFIX.pattern, mixed=MIXED, unbound=UNBOUND)
+
+
+def contact_versions(text, pool, prior, current):
+    """Represent confirmed designator-shaped drawing names by their role.
+
+    Keep the original question for routing. Numeric slot binding must not
+    mistake a revision tag for another possible antecedent.
+    """
+    text = unicodedata.normalize("NFKC",text)
+    labels = {}
+    for side,name in (("旧版",(prior or {}).get("name")),("新版",current)):
+        if name and re.fullmatch(_ID,name,FLAGS):
+            for tag in (name.lower(),name.lower().rsplit("-",1)[-1]):
+                labels.setdefault(tag,set()).add(side)
+    if not labels or not TAGGED.search(text):
+        return text
+    tables = (pool,(prior or {}).get("pins",{}))
+    reserved = {key.split(".")[0].lower() for table in tables for key in table}
+    reserved.update((fact.get("net") or "").lower() for table in tables if isinstance(table,dict)
+                    for fact in table.values() if isinstance(fact,dict))
+    for expected,pattern in zip(("旧版","新版"),QUALIFIED):
+        for claim in re.finditer(r"(?:"+pattern+r") *("+_ID+r")",text,FLAGS):
+            tag = claim[1].lower()
+            if tag in labels and tag not in reserved and expected not in labels[tag]:
+                raise BoardError("指定版本与所给图纸不符，请核对基准版和当前版")
+    def replace(m):
+        tags = [tag.lower() for tag in m.groups() if tag]
+        if not any(tag in labels for tag in tags):
+            return m[0]
+        if any(tag in reserved for tag in tags):
+            return m[0]  # The ordinary parser retains explicit revision syntax.
+        out = m[0]
+        for tag in tags:
+            sides = labels.get(tag,set())
+            if len(sides)!=1:
+                raise BoardError("指定版本不能唯一标识所给图纸，请核对基准版和当前版")
+            out = re.sub(r"(?<![a-z0-9_-])"+re.escape(tag)+r"(?![a-z0-9_-])",next(iter(sides)),out,flags=FLAGS)
+        return out
+    return TAGGED.sub(replace,text)
 
 
 def _markers(words, prior, current, patterns):

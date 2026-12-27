@@ -6,7 +6,7 @@ import unicodedata
 
 from .intent import CODE
 from .lookup import _FLAGS, _N, _ORD, _EN_PIN, _ZH_PIN, _R, _number
-from .pin_groups import GRAMMAR
+from .pin_groups import GRAMMAR, restated_pair
 from .native import BoardError
 
 # One expression, including the owner, is a possible antecedent. The two
@@ -451,6 +451,12 @@ def _scope(text):
             owners = {s.split(".")[0].lower(): s.split(".")[0] for s in names if _kind(s) != "step"}
             if not owners and not relative:
                 continue
+            # "Both ends at pin N" may confirm the spelled-out pair.
+            # Do not borrow a single owner's number if the ends disagree.
+            if not relative and len(names)==len(owners)==2:
+                lead = _has("focus",rest) or _has("identify",rest)
+                if restated_pair(before,rest[lead.end():] if lead else rest):
+                    return text
             if len(owners) != 1 or _has("name", rest) or not _has("pin", rest):
                 raise BoardError("更正后的脚号缺少唯一位号，请写出完整焊盘号")
             return next(iter(owners.values())) + ", " + rest
