@@ -1,0 +1,1442 @@
+[
+ [
+  "ribbon",
+  "en",
+  "Please check K11 position 6 against position 6 on K22. For each one, does the selected side block access, is there a manual exclusion, or do both apply?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm updating the bench card for CN3, position 2. Counting the extra checks too, how often does a probe land there in one complete run?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "My harness drawing has a pencilled note at CN4 pin 5. What net name belongs there on R, and what does S call it?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "P010 和 W002 在我的随工单上挨着写。这两项连做的话，哪只脚可以一直压住一支表笔？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "在给 K33 的 11 号位做工位标记，把它和 K44 的 11 号位配一对时，新旧图纸对通断各怎么要求？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "我想把 P005 和 P006 合在一张工位卡上。照回填单，两项各自做到什么程度了，有读数的报一下。",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "The traveler puts P015 next to W001. The supply is off but the external harness is still plugged in. How do I run those continuity checks as it sits?",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "Night shift needs an update on the E board. Can you identify who took the readings and when they clocked out from these results alone?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "我手头有块 G 版，想从 K44 上的 ARM 查到 TRIG。空板的检查单把两支笔安排在哪儿，设计要求通不通？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排线板的检查单要给领班报个数，做隔离时有多少种网对是受落针条件限制、这次根本够不着的？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "For the run from CN2 pin five to the same pin on CN3, what's the line number on the bare board sheet and what's the intended result?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Before I release the worksheet for the ribbon job, ignoring the drawing, does the log show any open bridged by a chain of closed readings?",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "J5 第 4 位那组新旧参照让我有点拿不准。这台还接着外面的线束，能给我一套不拔线就能量这组通断的顺序吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Before I release the worksheet for the ribbon job, how many pads in the design are available on both faces, counting each pad just once?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "这轮审查专门看 WAKE 与 AUX 之间有没有串线的风险。从文件能看出它俩在板子内层具体哪一段平行走线最长吗？",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "下午要把这一批的检查单交给下一班，能按整张回填表汇总一下有读数的、主动略过的和完全空着的各有多少吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "I have J1 pin 4 and pin 3 on a single line of my worksheet. Can you check each assignment against the previous release before I reuse those labels?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "准备做一张 3V3 和 SCL 之间的隔离检查卡。这两条网的组合在现有任务里有留位置吗？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "手写卡片把 P003 和 P004 连了个括号。板子现在没断电，想按括号里的顺序直接查导通，表笔该怎么落？",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm updating the fixture notes for the second pad of J4. Is there a net change on that pad between the two exports?",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "For the two checks marked P003 and W001, is there a common point I can keep clipped on a bare board while moving the other lead? Which one?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "这块多芯排线板的地线还得再核一下。GND 跟 SHIELD 之间是安排了隔离、可以量但没排，还是条件不允许？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "交接单上用铅笔圈了 J4 和 J5 各自的 4 号位。帮我翻下前后两份设计，这两个位置各自还接原来那条网吗？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "There are two lines on my work card for the ARM chain, P001 and P002. Looking beyond those lines, is there any isolation coverage between ARM and TRIG?",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Next on my bench is the return path between K33 and K44. With nothing fitted or connected, what's the scheduled probe pair and target reading for that span?",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "X4 三号位对新旧两个参照的那两行，我想单独拎出来。现在是元器件都装齐的板，能照这两行给我写个在板通断测量流程吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "我抄了一组点，X3 的二脚配 X4 的三脚。同一对位置套在 D 和 E 两版图上，预期的通断分别怎么判？",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm double-checking the handover notes for the serial adapter. How many distinct net pairs could be checked for isolation but weren't put on the schedule?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "准备做一张 3V3 和 SCL 之间的隔离检查卡。能从这两份接口表算出这两条线之间最窄的铜皮间距吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "We're looking at the ribbon connector's clock line. How fast can we clock this cable before the receiver starts missing edges?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "The ribbon adapter drawing on my desk is revision F. Focus on K44 pin 11. How does the G pinout compare at this position?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "返工单写的是 J2，不对，是 J3 那排的三脚和四脚。旧图里的网名还能照抄到新图上吗？麻烦逐脚对一下。",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Next on my bench is the return path between K33 and K44. There's still charge on the supply rail. How should I check continuity between those connectors right now?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排线板 K44 靠尾部那两个同步脚，具体说是 10 和 11，F 版和 G 版各把什么信号放在这两个位置？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "For the extra check marked W002, did the technician actually get what the G print calls for? Quote the entry.",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm reviewing the sign-off sheet for revision E as a whole. Taking just the logged readings, is any open bridged by a path of connections on other lines?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm double-checking the handover notes for the serial adapter. Ignoring the design, does any open entry contradict a chain of closed readings elsewhere on the sheet?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "Our jig comes down on the component side of the serial board. Can it reach pad 4 on CN2 and pad 1 on CN1 under the current exclusions?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm tracing the labels for X4's bus pair, positions 2 and 3. How did those two labels read in D, and how should they read now in E?",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "Our breakout legend has a single entry for X4 contact 3. Which reference checks does the plan give me to distinguish the two revisions at that pin?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "CN3 的 4、5 两脚离得近，我有点担心连锡。这两脚之间工位上实际登记的是什么，符合 S 版吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我只负责 J5 这个插座，别把旁边那排算进来。把补充项也算进去，单看它的三号焊盘，计划里有几笔要用到它？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "On CN4 I need to sort out the S revision's transmit contact. Which signal was assigned to that same slot on R, compared with S?",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "I wrote down X2 and X3, fourth position on each, for the handoff. What did the technician put down for that pair? Was there a reading or a skip mark?",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm worried about BUS_L shorting to ground. The supply lead hasn't been disconnected. Walk me through checking continuity with it still hooked up.",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "Look at pin 3 and pin 2 on CN4, in that order. Could you give me the before and after assignments for those positions from the two CAD exports?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm handing over responsibility for the 3V3 run between J2 and J3. Counting the whole plan, how many times is the 3V3 pad at J3 used?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "Look at pin 3 and pin 2 on CN4, in that order. What, if anything, did the operator put down for continuity between them?",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "这次只追 K22 的第 4 针。F 图到 G 图这一针有被挪作别用吗？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "我在补串口板的收发线说明，UART_RX 和 UART_TX 之间的隔离有没有纳入计划，补充项也算？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我在给 J1 第三焊盘那几项排顺序。只算计划的用量，这个点总共要出场几回？按检查用途拆开数。",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'm chasing the path from K33 pin 11 over to K44 pin 10. What does the bench log say about that pair compared with the G spec?",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "我负责补齐 X3 和 X4 之间那段 AUX 的检验卡。看整个计划，X3 端这个 AUX 焊盘会用到几回？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "The wake-up line has its own section in my connector notes. Does the chosen probe face give access to contact 6 on X2 and on X3? Explain any exclusions.",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "这次复盘 X4 接口，有人说要重新统计。麻烦查查它第 6 脚在这次选的面上能不能碰到，有没有被人手工屏蔽？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "线束表里 X1 的五、六、七号挨在一起，我老看串。这三个点在当前检查面上各是什么情况？有没排进来的，能分清是没分网、手动排除还是面选得不对吗？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "工艺那边单独问了 DATA 和 RETURN 的事。就 DATA 和 RETURN 之间防短路的检查，咱的计划覆盖到没？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "表格里 J1 的头两脚挤在一起了。我想分开看，按现在选的探测面，1 号和 2 号各自都能下针吗？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "先别管 F 和 G 谁对，我只想确认现场这块板的情况。通断表自身能不能说得通，有没有间接量着通、直接却记成断的点对？",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "先别管通断记录，回到总线板的接口资料。麻烦把整块板由 D 版改成 E 版时要重标网名的脚都找出来。",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "台上那块 S 版串口板，我准备从 CN1 的 2 脚开始。手里是没贴件的空板，照计划另一支笔去哪儿，预期什么反应？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "表格里 J1 的头两脚挤在一起了。我想分开看，A 版和 B 版的引脚定义在这两格有什么出入？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "返工单写的是 J2，不对，是 J3 那排的三脚和四脚。插针和上拉电阻都焊上去了，能把这块成板上量这两脚通断的步骤列给我吗？",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "交班条上写的是 CN3 跟 CN4 各自的 1 号脚。只对照 R、S 两版文件，这俩脚的网络归属动过吗？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "请只看 CN2 和 CN3 的 3 脚，其他插座不用管。上个版本和这版的接口清单对这两个位置是怎么标的？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "这块转接板的通断结果我越看越迷糊。先撇开图纸，表里有没有某两点填了断，顺着别的实测通路却又能绕回去的？",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "I'd like to cut down on probe moves at the X1 end. For P005, P019 and P020, what single contact do the three steps have in common?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "下午要把这一批的检查单交给下一班，想确认一下，3V3 对 GND 这组隔离在本次范围里吗？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Please check K11 position 6 against position 6 on K22. What's the revision history of the net name on each, from F to G?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "师傅让我留意 CN1 的四号焊盘。P001 和 P016 对它安排的搭档分别是谁，各自要求蜂鸣还是静音？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我只负责 J5 这个插座，别把旁边那排算进来。能按脚序把整个座子的旧定义和新定义并排写出来吗？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm looking at the line between J4 pin 3 and J5 pin 4. What reading did we get there, and did it meet the current spec?",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "这轮审查专门看 WAKE 与 AUX 之间有没有串线的风险。现有计划对这对网有没有安排隔离检查？没安排的话，是落针条件不够还是没选中？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "下班前得给总线板这批单子填个数。就隔离这部分，有几对网明明都够得着，这一轮却没安排？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "夹具那边说 X2 的第 1 脚可能要留一根固定针。先帮我列出计划中跟这根针搭对的所有另一端和相应步骤。",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "返工单上只标了 K44 的第十脚。沿计划分别对照新旧两个参照点，哪两处要落另一根笔，按 G 图各该是什么结果？",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "I wrote down X2 and X3, fourth position on each, for the handoff. Should I keep their old pin descriptions on the E sheet? Please compare each with D.",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm budgeting time for the second contact on CN4. How many times does it come up in the plan, including any reference work?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "zh",
+  "想查一下 CN2 到 CN3 的那段地线，按裸板计划两头具体碰哪两针？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "While sketching a jig for this LineCheck layout, can you tell me the hole diameter and pitch I should specify for J1 from these connection lists?",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "For the run from CN2 pin five to the same pin on CN3, how do I ring it out with the supply still switched on?",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "线束表里 X1 的五、六、七号挨在一起，我老看串。请分三行写下 D 版和 E 版各给它们分的网，空着的也标一下。",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排线板的检查单要给领班报个数，整张表实测了几笔、明写跳过的几笔、没动过的又有几笔？",
+  "log"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'm following VREF from K22 across to K33. With the external reference source still plugged in, how do I run a continuity check along that leg?",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm sizing a clip for pad 1 of J2. How many times does that pad figure in the whole schedule, broken down by type of check?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "夹具那边说 X2 的第 1 脚可能要留一根固定针。按全部工序累计，这个脚参与几回导通、几回隔离，另有多少补项？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "I have J1 pin 4 and pin 3 on a single line of my worksheet. Did anyone enter a reading between those two, or is the box still empty?",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "同事让我盯着 X3、X4 两排的第 3 脚。单看图纸，这两个脚各自在 D 到 E 的时候有没有改接别的网？",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "Next up is the ENABLE run from X3 to X4. Nothing has been fitted to this board. What are the planned endpoints and expected indication for that leg?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "J2 pins 1 and 4 have separate callouts. Do the callouts need different net names for rev B than they had on A? Check both.",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm updating the bench card for CN3, position 2. Was this contact reassigned when we went from R to S?",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "On CN4 I need to sort out the S revision's transmit contact. What's the complete two-reference check for it on CN3, including what each probe pair should read?",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "我想把 P008 和 P009 放在一起做，少换一次手。外接电源还没关，能不能直接给我这两步的通断档接法？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "工艺那边单独问了 DATA 和 RETURN 的事。K33 上第八、第九脚之间实际填了通还是断，跟设计相符吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm sizing a clip for pad 1 of J2. Which other pins does the plan pair it with for continuity?",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "X4 三号位对新旧两个参照的那两行，我想单独拎出来。请按行念一遍回填值，哪些跟这次图纸要求对不上？",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "串口小板要从 R 切到 S，我在核对 CN4 的第 2 脚。它在两份接口图里各挂什么信号？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "台上那块 S 版串口板，我准备从 CN1 的 2 脚开始。板上收发芯片已经焊好了，给我排一下现在怎么用蜂鸣档查这一路？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "There are two lines on my work card for the ARM chain, P001 and P002. Where does the clip stay put when moving on to the second line?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "The cable drawing calls out contact 4 on J5. For the two revision checks here, which pads are the old and new references? What should each read on B?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "请只看 CN2 和 CN3 的 3 脚，其他插座不用管。现场量这两脚之间的结果，跟本版要求对得上吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "交接单上用铅笔圈了 J4 和 J5 各自的 4 号位。这两个圈之间那一笔，现场填的通断跟本版要求合得上吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我在整理从 J2 的第 4 个孔到 J3 同号孔的工序。两端都没接外设，空板按本版计划，这段对应哪一项，预期通不通？",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "Someone highlighted P004 and W002 together on the return slip. Which highlighted entries disagreed with the specified state, if any? Include the actual readings.",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "图框里标的是 E，旁边另放着一张 D 版。请看 X4 的 2 号位。写接头对照表时，这一格在两张图里分别填什么信号？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "My copy of the LineCheck harness drawing stops at rev A. Can you identify the mating plug manufacturer's part number from the board's pin list?",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "My harness drawing has a pencilled note at CN4 pin 5. For the check against pin 5 of CN3, would I expect a beep on R and on S?",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "The note in the margin reads 'X3-5 across to X4-5'. Were either of those positions reassigned in E? I'd like the net names from both drawings.",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "My copy of the LineCheck harness drawing stops at rev A. Across all connectors, which contacts need new signal labels to bring it up to B?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'd like to use a clip on pin 12 of K33. For P014, P015 and P032, where does the free lead go each time and what should I see?",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "About P008 and P009 on the RX run, which end do they have in common for a clip lead?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "这次只追 K22 的第 4 针。这块已经贴完元件，电源倒是拔了，保留贴件怎么测这一路通断？",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "我想先弄清楚复位线的情况。单凭这两份接口文件能定下来上电后复位脉冲有多宽吗？",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "I need to finish the isolation section for SDA versus SCL. Does the plan cover that particular net pair, including any supplemental checks?",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "The row marked P004 on the ribbon sheet is hard to read. On a unit that's already had all the components installed, how do I carry out this check without removing them?",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "I've got a printout with P005 and P006 circled in blue. Did both get a reading in the shop copy, or is either one still outstanding?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "Back to the power rail on this little serial adapter. Which contacts does P002 call out, and what should the meter say between them?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "I copied the third contact from every J header into a column. With the bench supply still driving the board, how should I check continuity down that column?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'd like to use a clip on pin 12 of K33. Over the full plan, how many checks use that pad?",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排查插座漏脚时，我注意到 K22 的 8 号位。这个位置在两次导出的设计里各有没有分配信号？",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "I circled pin 5 of X2 and pin 7 of X1 on my sketch. Can you compare D with E for each circled assignment?",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "下班前得给总线板这批单子填个数。按收回来的结果汇总，实测过的有几项，明确跳过的和空着的各有几项？",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm handing over responsibility for the 3V3 run between J2 and J3. Has the corresponding continuity line been filled in, skipped or left for the next shift?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "The bit I'm tracing is from CN3 contact 2 to CN4 contact 2. The power is off but the ICs are fitted. Can you walk me through checking that link with a meter as it sits?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我得把 LineCheck-B 这轮的工作量报给晚班。按回收表清点一下，有读数、划了跳过、还没填的各多少？",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm chasing W002. Sorry, make that W001. Was the corrected entry a pass, a miss or still awaiting a reading? Show me what was entered.",
+  "log"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Take contacts 1 and 12 on K44. What did the designers assign to each in F versus G?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "有人把 J4.4 和 J5.3 抄在同一行，我要核实一下。从 A 图到 B 图，各自的网络归属是怎么写的？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm updating the fixture notes for the second pad of J4. Can a probe reach it from the face picked for this run, and what side is the pad on?",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "我负责 K11 那端的屏蔽，重点是第六脚。想核实一下，这脚接的网在 F 版和 G 版有区别吗？",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "这次复盘 X4 接口，有人说要重新统计。先看跟它第 2 脚直接相关的所有行，现场逐条有没有照 E 版量出预期结果？",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "同步那页我只翻到 P022、W001 这两行。顺着做时有一支表笔可以不挪，压的具体是哪儿？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我得把 LineCheck-B 这轮的工作量报给晚班。若只算同一网内的导通检查，现有方案比所有点两两配对少做几次？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "zh",
+  "小夹具只留了正面的窗口，CN1 的 1 脚这边，这会儿样板还在供电，想查这一脚到地的连续性，表笔落哪？",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "The note in the margin reads 'X3-5 across to X4-5'. Did the operator log an open or a connection for that span, and does it agree with the drawing?",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "There's a faint pencil mark beside P020 on the shop copy. What's that row supposed to check? I need the two pin references and the nominal result.",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "同步那页我只翻到 P022、W001 这两行。两条实测记录分别跟本版预期相符吗？",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "Our breakout legend has a single entry for X4 contact 3. If I keep the contact number fixed, what goes in the D and E signal columns?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "The traveler puts P015 next to W001. On a loose bare board, which contact could I leave one lead on through both checks?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm chasing W002. Sorry, make that W001. Which two pads does the corrected row call for, and should they ring out under the current design?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "I'm looking at the line between J4 pin 3 and J5 pin 4. The headers are soldered on already. Where do I put the probes to check that run on this assembly?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "这份 LineCheck 的实测表要拿去开异常会。先不管图纸，有没有哪项填了断开，沿其他已填的导通项绕一圈反倒能连上？请指出相关行。",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "P010 和 W002 在我的随工单上挨着写。帮我把现场表里这两栏的原始填写情况念一下。",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排线板 K44 靠尾部那两个同步脚，具体说是 10 和 11，按 G 版的同网通路检查，各该配 K33 上哪只脚？暂不看隔离项。",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "先别管通断记录，回到总线板的接口资料。光靠这两套引脚资料，能推算这块板支持的最高通信速率吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "同事让我盯着 X3、X4 两排的第 3 脚。把这俩直接对量的那条找出来，实际怎么填的，跟 E 的要求对得上吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "I copied the third contact from every J header into a column. Going from J1 to J5, could you fill in the old and new net names for each entry in that column?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "我手头有块 G 版，想从 K44 上的 ARM 查到 TRIG。现在它是成品板，器件一个都没拆，能直接告诉我这种状态的测量步骤吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "We're planning a single pass from the top of the ribbon board. Is a short between SHIELD and VREF covered, omitted by choice, or out of reach?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "准备给 X2 标号，先从 5 号焊盘入手。上一版这里叫什么网，这一版还是那个名字吗？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "J5 第 4 位那组新旧参照让我有点拿不准。对着 J4 那两笔实测各记了什么，逐笔跟 B 版核一下好吗？",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "I've got the work card for P007 but no drawing at my bench. Could you read back the value submitted for it and tell me whether the inspector hit the E target?",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "I'd like to cut down on probe moves at the X1 end. Across the full schedule, how often is the BUS_L pad there used for each kind of check?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "I'd like to sign off the serial board paperwork today. Compared with checking every pair within each net, how many continuity checks does this plan save?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "工位上把 P017、P019 和 P001 夹在一页了。这页先放一边，从整份方案看，地跟 SDA 之间的隔离有没有排进去？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm trying to reuse a lead that mates with CN1. Can you tell me the manufacturer's part number for the mating housing?",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "For the two checks marked P003 and W001, how would I run both with the transceiver already soldered to the board?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "在给 K33 的 11 号位做工位标记，想把整轮需要落在这里的次数标上，含补充步骤一共几次？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "我想把 P008 和 P009 放在一起做，少换一次手。没装件的空板上，这两步有没有一端可以一直按住？报一下脚位。",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "做转接线的同事把 CN2 第四脚圈出来了，咱们这次从上面能不能碰这个点，有什么限制？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'm following VREF from K22 across to K33. On the bare board checklist, which numbered pads do I use for this leg and what result is specified?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "J4 的 3 脚跟 J5 的 3 脚，我只关心它俩之间这一项。把表上填的值遮住，单按 A、B 两版图纸，这对点各应该响还是不响？",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "I'd like to sign off the serial board paperwork today. Across the whole log, how many rows have readings, how many were skipped and how many are untouched?",
+  "log"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Take contacts 1 and 12 on K44. Has anyone entered a result between those two contacts yet?",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm checking how much of the ground run we can do around X3. On the step straight across pins 1 and 7 there, what is the step number and the expected meter state?",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "P017 和 W002 在我手上的工单里隔了好几行。帮忙把这两条的实测和应测并排抄出来，我好查哪条报了异常。",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我在整理从 J2 的第 4 个孔到 J3 同号孔的工序。板上已经贴好了芯片，电源是断的，这时量这一段具体怎么接表？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "For the extra check marked W002, which two terminals are involved, and how should they behave according to G?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排查插座漏脚时，我注意到 K22 的 8 号位。按现在这份点检计划，它在哪个面，为什么没给它排落针？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "做上压式针床时，有人建议把 K33 第三脚和第六脚都去掉。照已有计划，这两只分别受手工排除还是板面限制？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "Ignore the signal pins for a moment. I'm interested in CN4.4 alone. What was it tied to before the revision, and what is it tied to now?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我在重画 J5 第三脚那张接线小图，从 LineCheck-A 改到 B，这一脚标的信号要跟着换吗？两版各叫什么？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "CN3 上我说的是五脚，刚才报成四脚了。它跟 CN4 的二脚这一路，按 R 图、S 图分别应该通还是断？",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "师傅让我留意 CN1 的四号焊盘。我得估算接触磨损，按单子完整跑一次它会被点到几回？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "做上压式针床时，有人建议把 K33 第三脚和第六脚都去掉。能根据接口表给出这两根针相距多少毫米吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "Next up is the ENABLE run from X3 to X4. The ICs are already fitted, although the board is unplugged. How do I perform that check with the parts in place?",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "The last shift asked me to reconcile the LineCheck-B paperwork. How many pads in this job are listed as probeable from either side of the board?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "我负责补齐 X3 和 X4 之间那段 AUX 的检验卡。外部线缆一根也没拔，能给我这状态下测那一段导通的操作顺序吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "We're looking at the ribbon connector's clock line. Compare the two pin lists for position 7 on K11, K22 and K33. Did any change function?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "先别管 F 和 G 谁对，我只想确认现场这块板的情况。电源灯还亮着，板也没断电，现在怎么打蜂鸣档查同步线？",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm budgeting time for the second contact on CN4. This one already has the transceiver soldered in. Which meter checks should I perform on that contact with it fitted?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "For the fault line I only care about position 5 on K22 and K33. Could you put the F and G net assignments side by side for those contacts?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "我在补串口板的收发线说明，CN4 第 2 和第 5 脚在 R、S 两版中分别是什么用途？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "J2 pins 1 and 4 have separate callouts. On the bare board, which steps connect each of those pins to its same-numbered mate at J1, and what should I expect?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "工位上把 P017、P019 和 P001 夹在一页了。要是想少挪一支表笔，三项里哪个落点是共用的？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "返工单上只标了 K44 的第十脚。我得给线束组讲清楚，改版前后这个端子各是什么信号？",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "I circled pin 5 of X2 and pin 7 of X1 on my sketch. Is either pad inaccessible because of the chosen side or a manual exclusion? Check each separately.",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "I've got the work card for P007 but no drawing at my bench. Using the same two probe locations, what should I read by design on D and on E?",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "Our jig comes down on the component side of the serial board. How much spring force per needle can the laminate take?",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "CN3 上我说的是五脚，刚才报成四脚了。整张计划从头做到底，一共会几次落针到它上面？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "我抄了一组点，X3 的二脚配 X4 的三脚。验收员量这对点时填的是通还是断？跟 E 版预期一致吗？",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "想查一下 CN2 到 CN3 的那段地线，已经断电但所有器件都贴齐了，这种状态用通断档怎么量这段？",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm checking how much of the ground run we can do around X3. Are pads 1 and 7 there reachable from the selected face? Which sides are they on?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "这份 LineCheck 的实测表要拿去开异常会。能光凭表里的勾选断定是哪一道生产工序把板子弄坏的吗？",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "The cable drawing calls out contact 4 on J5. What signal name belongs next to that callout on the A print and on the B print?",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "X2 上标了两个孔，一个是 1，另一个是 7。我想复用 D 版的标注，按 E 版逐个核实，这俩孔的信号名动过没有？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "有人把 J4.4 和 J5.3 抄在同一行，我要核实一下。这行两端互量的结果交回来了吗？填的是什么？",
+  "log"
+ ],
+ [
+  "ribbon",
+  "en",
+  "The ribbon adapter drawing on my desk is revision F. Focus on K44 pin 11. With the other lead on K33 pin 10, what continuity would each revision call for?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "I need to finish the isolation section for SDA versus SCL. What leakage current will I get between those lines at operating voltage?",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "CN3 的 4、5 两脚离得近，我有点担心连锡。从现有资料能看出这两块铜皮最窄处隔了几毫米吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "For the fault line I only care about position 5 on K22 and K33. Did the reading between those two make it into the log, and if so was it as expected?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "Back to the power rail on this little serial adapter. Is there a check in scope for a short between 3V3 and RESET?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "About P008 and P009 on the RX run, what values were entered for those two and did either miss its target?",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "小夹具只留了正面的窗口，CN1 的 1 脚这边，名单里没找到它，是检查面不对还是有人手工划掉了？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "Ignore the signal pins for a moment. I'm interested in CN4.4 alone. The external harness is still attached. How do I check continuity from there in place?",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm reviewing the sign-off sheet for revision E as a whole. How many potential net pairs for isolation are inaccessible with the present probe setup?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "zh",
+  "交班条上写的是 CN3 跟 CN4 各自的 1 号脚。师傅在这两个点之间填了通断结果，还是留着没做？",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "我想先弄清楚复位线的情况。R 版和 S 版的 CN1、CN2 两个插座，3 脚的分配各有何不同？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "这块多芯排线板的地线还得再核一下。外部转接盒还插着没取下来，这样怎么拿万用表去查地线是否连通？",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我在重画 J5 第三脚那张接线小图，裸板核对新旧接法时，这一脚要分别跟 J4 的哪两个位置比，按 B 版各该是什么通断？",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "Night shift needs an update on the E board. Can you total up the entries with readings, the ones explicitly skipped and the ones nobody filled out?",
+  "log"
+ ],
+ [
+  "serial",
+  "zh",
+  "串口小板要从 R 切到 S，我在核对 CN4 的第 2 脚。按新检查单，拿它分别和 CN3 的 2、5 脚对照，哪组应响，哪组不该响？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "工单上写的起点 K33 第十脚，终点 K44 第十一脚。工人填的这段通断和 G 版规定差在哪儿，还是说一致？",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "我想把 P005 和 P006 合在一张工位卡上。两步之间哪一个接触点可以沿用？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I misread the connector code. It's K44, pin 7. Can I carry the old net label forward from F to G for that pad?",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "The row marked P004 on the ribbon sheet is hard to read. Was it intentionally passed over, left empty or filled in with a reading?",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "手写卡片把 P003 和 P004 连了个括号。空板上做完前一个转下一个，哪一脚是两次都要碰的？",
+  "probes"
+ ],
+ [
+  "serial",
+  "en",
+  "The bit I'm tracing is from CN3 contact 2 to CN4 contact 2. Does the recorded reading there agree with the S drawing?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "I've got a printout with P005 and P006 circled in blue. Where can I leave the stationary clip for both checks?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "这块转接板的通断结果我越看越迷糊。外接的串口线还连着上位机，要复查通断的话具体从哪两脚下笔？",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "准备给 X2 标号，先从 5 号焊盘入手。针座已经焊好了，我想带着针座量这脚到 X3 的通断，具体怎么量？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "We're planning a single pass from the top of the ribbon board. Can we work out the exact drill size for the mounting holes from the available files?",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "P017 和 W002 在我手上的工单里隔了好几行。若挪到一起，哪一支探针能不动？告诉我共同压着的具体焊盘。",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm tracing the labels for X4's bus pair, positions 2 and 3. The controller is powering the board. Which pins should I probe right now for continuity on the pair?",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm worried about BUS_L shorting to ground. Is that pair included in the isolation plan, left out by choice or impossible to reach with this setup?",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm trying to reuse a lead that mates with CN1. Did any of the five contact assignments change between the two revisions? Show the mapping for each.",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'm chasing the path from K33 pin 11 over to K44 pin 10. The board isn't live but it is fully populated. What continuity procedure should I use on this path as built?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "我在给 J1 第三焊盘那几项排顺序。先把所有一头搭在它上面的步骤挑出来，另一头分别去哪儿？",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "做转接线的同事把 CN2 第四脚圈出来了，能帮我查查从 R 版到 S 版这里有没有改定义吗？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I misread the connector code. It's K44, pin 7. Is that a valid landing spot from the chosen side, or have we ruled it out for some reason?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "X2 上标了两个孔，一个是 1，另一个是 7。计划里直接跨这俩孔的是哪一行？照 E 版，表该响吗？",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "The wake-up line has its own section in my connector notes. Looking at contact 6 on X1 through X4, did any of those four assignments change since D? Show each one.",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "图框里标的是 E，旁边另放着一张 D 版。请看 X4 的 2 号位。计划里拿这一脚跟 X3 上的两个参照分别核对，具体是哪两步？按 E 图哪边应通、哪边应断？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "J4 的 3 脚跟 J5 的 3 脚，我只关心它俩之间这一项。师傅在结果栏到底勾了什么，按这次的标准算过了吗？",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "The last shift asked me to reconcile the LineCheck-B paperwork. Setting the design aside, does any reported open contradict a chain of reported connections?",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "工单上写的起点 K33 第十脚，终点 K44 第十一脚。这两个位置的网络名从 F 到 G 分别有没有变？",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "Someone highlighted P004 and W002 together on the return slip. Can those marks alone tell me exactly where along the copper a manufacturing defect occurred?",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "While sketching a jig for this LineCheck layout, are there any pairs of nets that can't be checked for isolation because a side is out of reach? Give me the count.",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "我负责 K11 那端的屏蔽，重点是第六脚。排线还接在外部设备上，不拔的情况下怎么量这脚到机壳通不通？",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "There's a faint pencil mark beside P020 on the shop copy. Does the returned sheet actually contain a result for that row or a skip mark?",
+  "log"
+ ]
+]

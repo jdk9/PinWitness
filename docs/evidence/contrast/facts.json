@@ -1,0 +1,541 @@
+[
+ null,
+ {
+  "extra": 1,
+  "isolate": 0,
+  "join": 2
+ },
+ null,
+ null,
+ {
+  "current": "open",
+  "keys": [
+   "K33.11",
+   "K44.11"
+  ],
+  "prior": "closed"
+ },
+ null,
+ null,
+ null,
+ null,
+ 10,
+ null,
+ false,
+ null,
+ 12,
+ null,
+ {
+  "blank": [
+   "P005",
+   "P012",
+   "P015"
+  ],
+  "matched": 13,
+  "skipped": [
+   "P004",
+   "P010"
+  ],
+  "tested": 13,
+  "total": 18
+ },
+ null,
+ {
+  "nets": [
+   "3V3",
+   "SCL"
+  ],
+  "state": "planned",
+  "steps": [
+   "P020"
+  ],
+  "unreachable": []
+ },
+ null,
+ null,
+ null,
+ {
+  "nets": [
+   "GND",
+   "SHIELD"
+  ],
+  "state": "unreachable",
+  "steps": [],
+  "unreachable": [
+   "SHIELD"
+  ]
+ },
+ null,
+ {
+  "nets": [
+   "ARM",
+   "TRIG"
+  ],
+  "state": "planned",
+  "steps": [
+   "P035"
+  ],
+  "unreachable": []
+ },
+ null,
+ null,
+ {
+  "current": "closed",
+  "keys": [
+   "X3.2",
+   "X4.3"
+  ],
+  "prior": "open"
+ },
+ 6,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ false,
+ false,
+ null,
+ null,
+ null,
+ null,
+ {
+  "extra": 1,
+  "isolate": 2,
+  "join": 1
+ },
+ null,
+ null,
+ null,
+ null,
+ {
+  "extra": 0,
+  "isolate": 0,
+  "join": 2
+ },
+ null,
+ null,
+ {
+  "nets": [
+   "UART_RX",
+   "UART_TX"
+  ],
+  "state": "planned",
+  "steps": [
+   "W001",
+   "W002"
+  ],
+  "unreachable": []
+ },
+ {
+  "extra": 0,
+  "isolate": 3,
+  "join": 1
+ },
+ null,
+ {
+  "extra": 0,
+  "isolate": 0,
+  "join": 1
+ },
+ null,
+ null,
+ null,
+ {
+  "nets": [
+   "DATA",
+   "RETURN"
+  ],
+  "state": "planned",
+  "steps": [
+   "P033"
+  ],
+  "unreachable": []
+ },
+ null,
+ false,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ false,
+ null,
+ {
+  "nets": [
+   "3V3",
+   "GND"
+  ],
+  "state": "unplanned",
+  "steps": [],
+  "unreachable": []
+ },
+ null,
+ null,
+ null,
+ null,
+ {
+  "nets": [
+   "AUX",
+   "WAKE"
+  ],
+  "state": "unreachable",
+  "steps": [],
+  "unreachable": [
+   "WAKE"
+  ]
+ },
+ 6,
+ null,
+ null,
+ null,
+ {
+  "extra": 1,
+  "isolate": 1,
+  "join": 1
+ },
+ null,
+ null,
+ null,
+ null,
+ {
+  "blank": [
+   "P006",
+   "P016",
+   "P029",
+   "P035"
+  ],
+  "matched": 28,
+  "skipped": [
+   "P004",
+   "P032"
+  ],
+  "tested": 32,
+  "total": 38
+ },
+ null,
+ {
+  "extra": 0,
+  "isolate": 0,
+  "join": 2
+ },
+ {
+  "extra": 0,
+  "isolate": 1,
+  "join": 2
+ },
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ {
+  "current": "open",
+  "keys": [
+   "CN3.5",
+   "CN4.5"
+  ],
+  "prior": "closed"
+ },
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ {
+  "nets": [
+   "SCL",
+   "SDA"
+  ],
+  "state": "planned",
+  "steps": [
+   "P018",
+   "W001",
+   "W002"
+  ],
+  "unreachable": []
+ },
+ null,
+ null,
+ null,
+ null,
+ {
+  "extra": 0,
+  "isolate": 1,
+  "join": 2
+ },
+ null,
+ null,
+ {
+  "blank": [],
+  "matched": 20,
+  "skipped": [],
+  "tested": 22,
+  "total": 22
+ },
+ null,
+ null,
+ {
+  "blank": [
+   "P001",
+   "P002",
+   "P003",
+   "P004",
+   "P005",
+   "P006",
+   "P007",
+   "P008",
+   "P009",
+   "P010",
+   "P011",
+   "P013",
+   "P014",
+   "P015",
+   "P017",
+   "P018",
+   "P019",
+   "P020",
+   "P021",
+   "P022"
+  ],
+  "matched": 3,
+  "skipped": [],
+  "tested": 4,
+  "total": 24
+ },
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ 24,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ true,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ {
+  "nets": [
+   "SHIELD",
+   "VREF"
+  ],
+  "state": "unreachable",
+  "steps": [],
+  "unreachable": [
+   "SHIELD"
+  ]
+ },
+ null,
+ null,
+ null,
+ {
+  "extra": 0,
+  "isolate": 2,
+  "join": 1
+ },
+ 11,
+ {
+  "nets": [
+   "GND",
+   "SDA"
+  ],
+  "state": "planned",
+  "steps": [
+   "P021"
+  ],
+  "unreachable": []
+ },
+ null,
+ null,
+ {
+  "extra": 1,
+  "isolate": 1,
+  "join": 2
+ },
+ null,
+ null,
+ null,
+ {
+  "current": "open",
+  "keys": [
+   "J4.3",
+   "J5.3"
+  ],
+  "prior": "closed"
+ },
+ {
+  "blank": [
+   "P005",
+   "P012",
+   "P015"
+  ],
+  "matched": 13,
+  "skipped": [
+   "P004",
+   "P010"
+  ],
+  "tested": 13,
+  "total": 18
+ },
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ {
+  "current": "closed",
+  "keys": [
+   "CN3.5",
+   "CN4.2"
+  ],
+  "prior": "open"
+ },
+ {
+  "extra": 0,
+  "isolate": 1,
+  "join": 1
+ },
+ null,
+ null,
+ 20,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ {
+  "current": "closed",
+  "keys": [
+   "X3.3",
+   "X4.2"
+  ],
+  "prior": "open"
+ },
+ null,
+ {
+  "extra": 1,
+  "isolate": 1,
+  "join": 2
+ },
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ {
+  "current": "closed",
+  "keys": [
+   "K33.10",
+   "K44.11"
+  ],
+  "prior": "open"
+ },
+ null,
+ null,
+ null,
+ {
+  "nets": [
+   "3V3",
+   "RESET"
+  ],
+  "state": "planned",
+  "steps": [
+   "P016"
+  ],
+  "unreachable": []
+ },
+ null,
+ null,
+ null,
+ 5,
+ null,
+ null,
+ null,
+ null,
+ {
+  "blank": [],
+  "matched": 20,
+  "skipped": [],
+  "tested": 22,
+  "total": 22
+ },
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ {
+  "nets": [
+   "BUS_L",
+   "GND"
+  ],
+  "state": "unplanned",
+  "steps": [],
+  "unreachable": []
+ },
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ null,
+ true,
+ null,
+ null,
+ 0,
+ null,
+ null
+]

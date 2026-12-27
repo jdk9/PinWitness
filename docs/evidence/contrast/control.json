@@ -1,0 +1,502 @@
+[
+ [
+  "coverage",
+  "zh",
+  "脚踏那组把壳地滤掉后，计划里还剩几对不同的网能查短？"
+ ],
+ [
+  "coverage",
+  "en",
+  "With shield ground filtered out of the pedal group, how many distinct net pairs remain eligible for short checks?"
+ ],
+ [
+  "log",
+  "zh",
+  "验收员在脚踏那组写了“两次无声”，按他填的值哪一触没达标？"
+ ],
+ [
+  "log",
+  "en",
+  "The inspector wrote “quiet twice” for the pedal checks. Which of those entries fell short of its target?"
+ ],
+ [
+  "probes",
+  "zh",
+  "脚踏线整根取掉了，没装件也没上电。脚踏口哪边该响才算符合老接法？"
+ ],
+ [
+  "probes",
+  "en",
+  "Pedal loom fully removed, no parts or power. Which side of that port should ring for the original wiring?"
+ ],
+ [
+  "changes",
+  "zh",
+  "脚踏开关要沿用，踏下和松开两根信号在这次改图里有没有互换出线端？"
+ ],
+ [
+  "changes",
+  "en",
+  "We're carrying the foot pedal over. Did the pressed and released signals swap terminals in this revision?"
+ ],
+ [
+  "other",
+  "zh",
+  "脚踏线的快插还没分开，踏板也没人踩，这样下表该听什么？"
+ ],
+ [
+  "other",
+  "en",
+  "The pedal loom is still coupled and nobody's on the pedal. What should I hear if I buzz it out like this?"
+ ],
+ [
+  "log",
+  "zh",
+  "别拿 Z71.9 去别处的实测回答，Z73.5 跟它互测那回留底了没？"
+ ],
+ [
+  "log",
+  "en",
+  "Any result on file for Z73.5 straight to Z71.9? Readings to other destinations won't do."
+ ],
+ [
+  "changes",
+  "zh",
+  "前头念的坐标是旧稿上的。看新稿，Z71.9 和 Z73.5 连的东西变了还是只搬了位置？"
+ ],
+ [
+  "changes",
+  "en",
+  "Those coordinates were from the draft. Did Z71.9 and Z73.5 change connections or just move on the final layout?"
+ ],
+ [
+  "other",
+  "zh",
+  "Z71.9 焊着一根临时引线，远端悬空，教我照空板流程测到 Z73.5 行不行？"
+ ],
+ [
+  "other",
+  "en",
+  "A temporary wire is soldered to Z71.9 and loose at the other end. Can you walk me through a bare-board check over to Z73.5 as it is?"
+ ],
+ [
+  "probes",
+  "zh",
+  "我问 Z71.9 和 Z73.5 间的通断指图上该怎样，没让你找步骤。"
+ ],
+ [
+  "probes",
+  "en",
+  "By continuity across Z71.9 and Z73.5 I mean design intent, even if the pair has no step."
+ ],
+ [
+  "coverage",
+  "zh",
+  "Z71.9 和 Z73.5 的孔还在，治具换向以后哪几个能算背面可测点？"
+ ],
+ [
+  "coverage",
+  "en",
+  "Z71.9 and Z73.5 are still drilled. With the fixture turned over, which qualify as underside probe sites?"
+ ],
+ [
+  "other",
+  "zh",
+  "蜂鸣器装好以后响得太轻，从那两条通断帮我算一下声压级。"
+ ],
+ [
+  "other",
+  "en",
+  "The fitted buzzer's too quiet. Work out the sound pressure level from those two continuity results."
+ ],
+ [
+  "coverage",
+  "zh",
+  "孔边那一圈全划成禁测区了，哪些网因此连一个候选点都没了？"
+ ],
+ [
+  "coverage",
+  "en",
+  "We excluded the ring around the opening. Which nets have lost every candidate site as a result?"
+ ],
+ [
+  "changes",
+  "zh",
+  "有人说删了蜂鸣器那条支路，比较归档版和送审版，有少挂任何焊盘吗？"
+ ],
+ [
+  "changes",
+  "en",
+  "They say the buzzer branch got cut. Did any pads drop off that net between the archive and the review copy?"
+ ],
+ [
+  "log",
+  "zh",
+  "翻下回单，写“没叫”的那笔跟设计要求的隔离相符吗？"
+ ],
+ [
+  "log",
+  "en",
+  "On the returned slip, did that “no tone” entry match the isolation target?"
+ ],
+ [
+  "probes",
+  "zh",
+  "容易误会，我说的蜂鸣是万用表。靠近声孔那俩点照版图该不该响？标一下源行。"
+ ],
+ [
+  "probes",
+  "en",
+  "To clarify, I mean the meter’s beeper. Which source lines say whether to expect a tone across the pads by the sound port?"
+ ],
+ [
+  "probes",
+  "zh",
+  "暂时忘掉试改稿，我填空白作业指导书要用量产稿的预期，哪头通哪头断？"
+ ],
+ [
+  "probes",
+  "en",
+  "Put the trial print aside. For the blank work instruction, which side is meant to ring on the production drawing?"
+ ],
+ [
+  "other",
+  "zh",
+  "台面两张实物都没标签也还没量，直接按放的位置给我认出量产板。"
+ ],
+ [
+  "other",
+  "en",
+  "Neither physical board is labelled or tested yet. Identify the production one from where it's lying on the bench."
+ ],
+ [
+  "log",
+  "zh",
+  "先前说结果反了是我猜的。对照实际录的内容，有几笔跟量产稿预期相反？"
+ ],
+ [
+  "log",
+  "en",
+  "I was guessing about the mix-up. Going by what went on the sheet, how many misses against the production spec?"
+ ],
+ [
+  "coverage",
+  "zh",
+  "别给我返工量，我在排班，试改稿从头到尾一轮安排了多少次点对？"
+ ],
+ [
+  "coverage",
+  "en",
+  "I need staffing figures, not rework. How many pair checks are scheduled for one complete run on the trial design?"
+ ],
+ [
+  "changes",
+  "zh",
+  "早会上把两张图顺序讲反了。以量产稿为老版、试改稿为新版，哪根线改道到别的端子？"
+ ],
+ [
+  "changes",
+  "en",
+  "We had the drawings reversed at stand-up. From production to trial, which conductor moved to another terminal?"
+ ],
+ [
+  "changes",
+  "zh",
+  "我找 W157 和 P166 这组背后的换脚原因，直接指出哪一脚从哪个网挪到了哪个网。"
+ ],
+ [
+  "changes",
+  "en",
+  "Which pin change led to the W157 and P166 checks? Give me the contact and the two assignments."
+ ],
+ [
+  "probes",
+  "zh",
+  "W157 暂时划掉，我念错卡了。P166 的两点按计划是一路吗？"
+ ],
+ [
+  "probes",
+  "en",
+  "Strike W157 for the moment, wrong card. Are the endpoints for P166 supposed to be tied?"
+ ],
+ [
+  "coverage",
+  "zh",
+  "抛开 W157 和 P166 各自的读数，像这种一组里复用几步、另加几步，计划有统计吗？"
+ ],
+ [
+  "coverage",
+  "en",
+  "Leave the readings for W157 and P166 aside. Does the schedule break out reused and extra steps in the pinout groups?"
+ ],
+ [
+  "other",
+  "zh",
+  "一头还连着示波器探头，示波器已经关机。先做 P166 再做 W157 怎么下表？"
+ ],
+ [
+  "other",
+  "en",
+  "An oscilloscope probe is still attached with the scope switched off. Talk me through checking P166 and then W157."
+ ],
+ [
+  "log",
+  "zh",
+  "说的是 W157 那个勾有没有勾错，P166 的目标我清楚。"
+ ],
+ [
+  "log",
+  "en",
+  "I know the target for P166. Did we tick the right box for W157?"
+ ],
+ [
+  "probes",
+  "zh",
+  "DOOR 跟 TAMPER 没排隔离也无妨，按图这两个端子之间要不要有通路？"
+ ],
+ [
+  "probes",
+  "en",
+  "Set the missing isolation step aside. Should there be a path from the DOOR terminal to TAMPER on paper?"
+ ],
+ [
+  "changes",
+  "zh",
+  "门磁那对线一直叫 DOOR，比一下这两稿，新稿有没有在这网上多并个插口？"
+ ],
+ [
+  "changes",
+  "en",
+  "Both prints call it DOOR. Was an extra socket tied onto that net in the second one?"
+ ],
+ [
+  "coverage",
+  "zh",
+  "DOOR 和 TAMPER 各自都有连通项，彼此之间有排查短这一项么？"
+ ],
+ [
+  "coverage",
+  "en",
+  "DOOR and TAMPER each have tree checks. Is a check between the two nets on the schedule as well?"
+ ],
+ [
+  "other",
+  "zh",
+  "门磁触点现在闭合，线还压在端子上，DOOR 对 TAMPER 我能现在量吗？"
+ ],
+ [
+  "other",
+  "en",
+  "Door contact's closed with its wires still clamped in. Can I test DOOR against TAMPER right away?"
+ ],
+ [
+  "log",
+  "zh",
+  "别从相邻两项推，DOOR 和 TAMPER 之间能找到真正在表上填过的状态吗？"
+ ],
+ [
+  "log",
+  "en",
+  "Can you find an entered state directly between DOOR and TAMPER without inferring it from neighbouring entries?"
+ ],
+ [
+  "other",
+  "zh",
+  "图里有落针坐标就够了吧，帮我确定用多大弹力能压穿氧化层。"
+ ],
+ [
+  "other",
+  "en",
+  "Can you choose the spring force needed to break through oxide from the landing coordinates alone?"
+ ],
+ [
+  "log",
+  "zh",
+  "小票上的“通”被打了问号，它跟哪条填成 open 的记录冲突？"
+ ],
+ [
+  "log",
+  "en",
+  "There's a query mark by a closed result on the slip. Which recorded open is it in conflict with?"
+ ],
+ [
+  "probes",
+  "zh",
+  "活儿还没开，我只要对照点的 XY，单位 mm，旧接法和新接法各取哪个点？"
+ ],
+ [
+  "probes",
+  "en",
+  "We haven't started. Give me XY in mm for the witness for each wiring option, original and revised."
+ ],
+ [
+  "changes",
+  "zh",
+  "钣金那边没动孔，我只复核插座相对留档平移了几毫米，有没有网跟着改。"
+ ],
+ [
+  "changes",
+  "en",
+  "The panel holes stayed put. How many millimetres did the socket move from the archived position and did its assignments change?"
+ ],
+ [
+  "coverage",
+  "zh",
+  "这次只在外圈取点，计划拿来连同一网的那些线段加起来多少 mm？"
+ ],
+ [
+  "coverage",
+  "en",
+  "With only perimeter sites selected, how many mm of within-net links are in the plan altogether?"
+ ],
+ [
+  "changes",
+  "zh",
+  "你听成“重测”了，我说重画过的那排焊盘。按老端子表接，会有几个位置对不上？"
+ ],
+ [
+  "changes",
+  "en",
+  "I meant the redrawn row, not a rerun. How many positions would disagree with the old termination chart?"
+ ],
+ [
+  "coverage",
+  "zh",
+  "回单上漏签的先放放，排程那会儿没分到任何一对的网络有哪些？"
+ ],
+ [
+  "coverage",
+  "en",
+  "Leave the unsigned results for later. Did any nets get left entirely out of the original pairing schedule?"
+ ],
+ [
+  "other",
+  "zh",
+  "说回那排啊，就按昨天讲的办吧。"
+ ],
+ [
+  "other",
+  "en",
+  "Back to that row then. Do what we talked about yesterday."
+ ],
+ [
+  "log",
+  "zh",
+  "原始回单没找着，你这能看出来之前到底有没有人在反向核对那步填过值吗？"
+ ],
+ [
+  "log",
+  "en",
+  "We've lost the original slip. Can you tell whether anyone ever entered a value for the reverse check?"
+ ],
+ [
+  "probes",
+  "zh",
+  "刚才说拿回单是多余的。我在写空卡，辨线的反向核对该固定哪只脚？"
+ ],
+ [
+  "probes",
+  "en",
+  "Forget my request for the returned slip. I'm drafting a blank card. Which pin stays put in the reverse cross-check?"
+ ],
+ [
+  "log",
+  "zh",
+  "TV8.2 到 Q9.3 这格手填 open，复核时算实测符合还是报异常？"
+ ],
+ [
+  "log",
+  "en",
+  "The operator wrote open for TV8.2 to Q9.3. Did that count as a match on review?"
+ ],
+ [
+  "probes",
+  "zh",
+  "没有器件的裸板，TV8.2 对 Q9.3 若按网表算应该听见表响吗？"
+ ],
+ [
+  "probes",
+  "en",
+  "On the unpopulated board, would the netlist predict a tone between TV8.2 and Q9.3?"
+ ],
+ [
+  "changes",
+  "zh",
+  "ESD 排列调过，TV8.2 和 Q9.3 是跟原来的整张网一起换名还是改接了？"
+ ],
+ [
+  "changes",
+  "en",
+  "The ESD array was shuffled. Were TV8.2 and Q9.3 relabelled along with their whole net or wired somewhere else?"
+ ],
+ [
+  "coverage",
+  "zh",
+  "我在选点时屏蔽了 TV8.2，Q9.3 有没有也一并被剔出候选？"
+ ],
+ [
+  "coverage",
+  "en",
+  "I masked TV8.2 during site selection. Was Q9.3 dropped from the candidate list too?"
+ ],
+ [
+  "other",
+  "zh",
+  "保护管已经贴在 TV8.2 那儿了，其余没装，我还是想照空板单测到 Q9.3 怎么操作？"
+ ],
+ [
+  "other",
+  "en",
+  "The suppressor at TV8.2 is fitted and everything else is empty. How do I follow the bare-board sheet across to Q9.3 now?"
+ ],
+ [
+  "coverage",
+  "zh",
+  "串接那路首尾没排直测，我想确认中间安排的点对是不是把所有能碰的点都串起来了。"
+ ],
+ [
+  "coverage",
+  "en",
+  "No end-to-end step on the daisy chain. Do the scheduled links in between span all the reachable contacts?"
+ ],
+ [
+  "other",
+  "zh",
+  "串接线还通着下一台，整排插座都关了。把这件事放一边，先教我怎么打表。"
+ ],
+ [
+  "other",
+  "en",
+  "The chain still runs into the next unit with the whole power strip off. Set that aside and tell me how to buzz it out."
+ ],
+ [
+  "log",
+  "zh",
+  "串接那组看着全绿，实填通的几段能不能绕到一对标了断的两端？"
+ ],
+ [
+  "log",
+  "en",
+  "The daisy-chain group looks green. Do its logged closed links connect the endpoints of an entry marked open?"
+ ],
+ [
+  "probes",
+  "zh",
+  "只看串接那路的辨线图，换第二支笔时哪边对应老网，哪边对应现网？"
+ ],
+ [
+  "probes",
+  "en",
+  "On the daisy-chain check drawing, which landing is the original net and which is the current one for the moving tip?"
+ ],
+ [
+  "changes",
+  "zh",
+  "原线束串到下一块的那几芯，有没有哪芯在这次改版失去原来的出口？给两版行号。"
+ ],
+ [
+  "changes",
+  "en",
+  "Did any daisy-chain conductor lose its original exit pin in this respin? Cite the line numbers from both revisions."
+ ]
+]
