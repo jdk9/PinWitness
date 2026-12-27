@@ -14,7 +14,7 @@ if not __package__:
 from tools import shift_capture as capture, shift_truth as truth, shift_scores as scores
 from tools.shift_capture import DATA, digest, load
 
-RECORDS = None
+RECORDS = "23769557ca2ac8f24154bdac40589c258f4ac1ed52fb75a75405865791283377"
 PAPER = ("questions","styles","targets","facts")
 FILES = ("previous.jsonl","current.jsonl","offline.jsonl")
 
