@@ -189,6 +189,16 @@ def trace(edition,name,record,reference,output):
     return note,rest
 
 
+def resolved(selected, options):
+    """Use the applicable locator, including the separate log scope since 1.8."""
+    if selected=="probes" and "drawing" in options:
+        return True
+    if selected=="log" and "log_details" in options:
+        return options["log_details"] is not None
+    source={"log":"details","probes":"details","coverage":"cover_pins","changes":"pins"}[selected]
+    return options[source] is not None
+
+
 def grade(name,edition,doc,manifest,cases,goals,refs,contexts,*,models=None):
     version="before" if edition==BASE else "after"
     local = None if edition==BASE else [r["index"] for r in refs]
@@ -214,8 +224,7 @@ def grade(name,edition,doc,manifest,cases,goals,refs,contexts,*,models=None):
                 (not record["exit"] and err)):
             raise ValueError("Invalid timing, exit or diagnostics")
         if edition!=BASE and result.selected and result.selected!="other":
-            source={"log":"details","probes":"details","coverage":"cover_pins","changes":"pins"}[result.selected]
-            if opts[source] is None and not (result.selected=="probes" and "drawing" in opts):
+            if not resolved(result.selected,opts):
                 raise ValueError("Returned evidence for an unresolved reference")
         good=result.passed
         if good and edition!=BASE:

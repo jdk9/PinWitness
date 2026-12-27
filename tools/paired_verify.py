@@ -89,6 +89,29 @@ def current_extras(question, report, base, audit, recorded, binding=None):
     return expected
 
 
+def checked_list(kind, report, audit, recorded):
+    """Recompute a filtered list directly from step kinds and the original record."""
+    from pinwitness import lookup
+    if kind not in ("mismatch","skip","pending"):
+        raise ValueError("Unsupported list type")
+    matches = []
+    for step in report["plan"]["steps"]:
+        key = step["id"]
+        actual = recorded.get(key)
+        if key not in recorded:
+            state = "pending"
+        elif actual == "skip":
+            state = "skip"
+        elif actual in ("closed","open"):
+            state = "match" if (step["kind"]=="join") == (actual=="closed") else "mismatch"
+        else:
+            raise ValueError("Invalid original log")
+        if state == kind:
+            matches.append(key)
+    return dict(log_details=lookup.cards(report,matches,audit,recorded),
+                list_filter=dict(state=kind,count=len(matches),label=query.LOG_LABELS[kind]))
+
+
 def augment(cases, contexts, boards, world, bindings=None):
     """Add current-version checks without changing any archived grading inputs."""
     from pinwitness import native,analysis,lookup
@@ -107,6 +130,23 @@ def augment(cases, contexts, boards, world, bindings=None):
         report,base,_,_ = cache[scene]
         binding = None if bindings is None else bindings[len(result)]
         extra = dict(options, extras=current_extras(question,*cache[scene],binding=binding))
+        if binding is not None and "logSteps" in binding:
+            _,_,audit,recorded = cache[scene]
+            ids,kind = binding["logSteps"],binding["listKind"]
+            if ids is not None and (not isinstance(ids,list) or len(ids)!=len(set(ids))):
+                raise ValueError("Invalid log row selection")
+            if kind is not None:
+                if ids != []:
+                    raise ValueError("A whole-record filter cannot replace a row selection")
+                extra.update(checked_list(kind,report,audit,recorded))
+            else:
+                # [] is a valid whole-log request. None means the named row
+                # could not be resolved, even if the probe locator succeeded.
+                extra["log_details"] = None if ids is None else [world[scene][3][i] for i in ids]
+            if binding["pairedLabels"]:
+                if len(binding["changePins"])!=2:
+                    raise ValueError("Require a unique pair of complementary net labels")
+                extra["candidate_note"] = lookup.DIRECTION_LIMIT
         try:
             keys = (lookup.unplanned_design(question,report,base) if binding is None else binding["drawing"])
         except native.BoardError:
@@ -130,7 +170,8 @@ def augment(cases, contexts, boards, world, bindings=None):
 
 def verify_answer(who, expected, row, output, views, local=None, builtin=False, *,
                   validate=fixtures.valid, guide_fn=query.guide, details=None, progress=None, pins=(), scope=None,
-                  cover_pins=(), joint=None, access_groups=None, extras=None, drawing=None):
+                  cover_pins=(), joint=None, access_groups=None, extras=None, drawing=None,
+                  log_details=None, list_filter=None, candidate_note=None):
     """Grade the literal selection. Never credit a wrong raw answer caught by the guard."""
     error = row["error"]
     if error:
@@ -166,6 +207,8 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
             raise ValueError(f"{who}: incorrect disagreement")
         if selected != "other":
             guide = guide_fn(selected, views[selected][1]["evidence"])
+            if selected=="log" and log_details is not None:
+                details = log_details
             if progress is not None and selected == "log":
                 from pinwitness import lookup
                 if reply.pop("progress", None) != progress:
@@ -200,6 +243,14 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
                         raise ValueError(f"{who}: wrong shared contact")
                     guide.insert(0,lookup.describe_shared(joint))
                 guide = [lookup.LIMIT, *map(lookup.describe, details), *guide]
+            if selected=="log" and list_filter is not None:
+                if reply.pop("logFilter",None) != list_filter:
+                    raise ValueError(f"{who}: incorrect list type or count")
+                guide.insert(0, f"整份记录中{list_filter['label']}的有 {list_filter['count']} 步。")
+            if selected=="changes" and candidate_note is not None:
+                if reply.pop("candidateNote",None) != candidate_note:
+                    raise ValueError(f"{who}: missing qualifications for a pair of net labels")
+                guide.insert(0,candidate_note)
             if conflict:
                 guide.insert(0, f"选题有分歧。模型选择 {chosen}，内置分类器建议 {local}。请核对主题。")
             if guide and reply.pop("guide", None) != guide:

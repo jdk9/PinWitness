@@ -57,7 +57,10 @@ def current_options(views):
                     extras=paired_verify.current_extras(question,report,base,audit,log["results"]),
                     scope=lookup.coverage(report),access_groups=lookup.access_groups(report))
         if selected in ("probes","log"):
-            ids = lookup.requested(question, report, prior=base)
+            subject = query.log_request(question) if selected=="log" else question
+            ids = lookup.requested(subject, report, prior=base)
+            if selected=="log" and not ids and query.list_kind(subject):
+                opts.update(paired_verify.checked_list(query.list_kind(subject),report,audit,log["results"]))
             details = lookup.cards(report,ids,audit,log["results"])
             opts.update(details=details,joint=lookup.shared_contact(details))
         elif selected in ("coverage","changes"):

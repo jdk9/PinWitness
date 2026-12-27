@@ -55,6 +55,24 @@ def main():
             reference["drawing"] = resolve(lookup.unplanned_design,q,doc,lock) or []
             reference["isolation"] = pair["nets"] if pair else []
             reference["warning"] = None if pair else lookup.pair_issue(q,data)
+            if hasattr(query, "log_request"):
+                # This checkout distinguishes the subject of a reading from
+                # the endpoints of a planned check. Save the locator's intent,
+                # never the answer rows or the number of qualifying readings.
+                subject = query.log_request(q)
+                step_ids = resolve(lookup.requested,subject,doc,prior=lock)
+                reference["logSteps"] = step_ids
+                reference["listKind"] = query.list_kind(subject) if step_ids == [] else None
+                reference["pairedLabels"] = False
+                if reference["changePins"] is None:
+                    try:
+                        lookup.mentioned(q,doc["pads"],networks=True,prior=lock,current=doc["name"],include_removed=True)
+                    except lookup.DirectionRequest:
+                        candidates = resolve(lookup.paired_labels,q,doc["pads"],lock,doc["name"])
+                        if candidates:
+                            reference.update(changePins=candidates,pairedLabels=True)
+                    except native.BoardError:
+                        pass
         output.append(reference)
     print(json.dumps(output))
 
