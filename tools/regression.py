@@ -40,8 +40,11 @@ def archived():
             or len(doc["suggestions"]["twenty"]) != len(cases)):
         raise ValueError("Wrong regression questions or count")
     for path, digest in doc["inputs"].items():
-        if path.startswith(("examples/", "tools/")) and model_check.sha(ROOT / path) != digest:
-            raise ValueError("A regression fixture changed")
+        # Keep verifying the original runner after adding historical source
+        # checks to the live copy. The recorded digest remains unchanged.
+        source = DATA / "model_check.py.txt" if path == "tools/model_check.py" else ROOT / path
+        if path.startswith(("examples/", "tools/")) and model_check.sha(source) != digest:
+            raise ValueError(f"A regression fixture changed: {path}")
     return doc
 
 

@@ -88,7 +88,8 @@ def _valid_lock(lock):
                        for f in ("mapping","component","pad","designator","footprint"))
                 or not all(type(v.get(f)) in (int,float) and -1e8 < v[f] < 1e8
                            for f in ("x", "y", "diameter", "hole"))
-                or v["diameter"] <= 0 or v["hole"] < 0):
+                or not 0 <= v["hole"] < v["diameter"]
+                or (v["face"] == "both") != (v["hole"] > 0)):
             raise BoardError(f"基准引脚 {k} 的数据不完整或不一致")
     if ((refs and set(refs) != {v["ref"] for v in pins.values()})
             or set(members) != {v["net"] for v in pins.values() if v["net"]}
@@ -120,9 +121,21 @@ def compare(board, lock, tolerance=0.05):
     _threshold(tolerance)
     refs = set(lock["refs"])
     before = lock["pins"]
-    for key, ref in lock.get("dottedPeerRefs", {}).items():
-        if key in board.pads and board.pads[key].ref != ref:
-            raise BoardError(f"{key} · 远端位号与脚号组合前后有歧义，不能按同一物理脚比较")
+    # Match identities before filtering by reference. A key that moved outside the
+    # scope could otherwise be reported as missing and reused as a stable anchor.
+    for key, prior in before.items():
+        current = board.pads.get(key)
+        if current and (prior["ref"] != current.ref or prior["num"] != current.num):
+            raise BoardError(f"{key} · 位号与脚号组合前后有歧义，不能按同一物理脚比较")
+    dotted = lock.get("dottedPeerRefs", {})
+    for group in lock["members"].values():
+        for key in group:
+            if key in before or key not in board.pads or key.count(".") < 2:
+                continue
+            if key not in dotted:
+                raise BoardError(f"{key} · 旧基准缺少远端位号，请用原工程重新生成局部锁")
+            if board.pads[key].ref != dotted[key]:
+                raise BoardError(f"{key} · 远端位号与脚号组合前后有歧义，不能按同一物理脚比较")
     now = {k:asdict(v) for k,v in board.pads.items() if not refs or v.ref in refs}
     groups = partition(board.pads)
     occupied = set(lock.get("netNameDigests", ()))
@@ -143,8 +156,6 @@ def compare(board, lock, tolerance=0.05):
         if not b:
             emit("missing", "block")
             continue
-        if a["ref"] != b["ref"] or a["num"] != b["num"]:
-            raise BoardError(f"{k} · 位号与脚号组合前后有歧义，不能按同一物理脚比较")
         old, new = a["net"], b["net"]
         if old != new:
             if not new:

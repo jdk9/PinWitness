@@ -47,9 +47,16 @@ def archive_inputs():
         if sha(root / path) != digest:
             raise ValueError(f"Changed historical archive: {path}")
     for path, digest in manifest["inputs"].items():
-        if path.startswith("examples/") or path in ("tools/models.json", "pinwitness/native.py", "pinwitness/analysis.py"):
-            if sha(ROOT / path) != digest:
-                raise ValueError(f"Historical input differs: {path}")
+        if path in ("pinwitness/native.py", "pinwitness/analysis.py"):
+            # Starting in 1.7 the parser and lock checks changed. Check the
+            # actual historical bytes, kept as inert text, against the original digest.
+            source = root / "v1.1-core" / (Path(path).name + ".txt")
+        elif path.startswith("examples/") or path == "tools/models.json":
+            source = ROOT / path
+        else:
+            continue
+        if sha(source) != digest:
+            raise ValueError(f"Historical input differs: {path}")
     return manifest["inputs"]
 
 

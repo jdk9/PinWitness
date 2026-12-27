@@ -244,6 +244,21 @@ def _drawing(doc, notes):
     return outlines, traces, holes
 
 
+def _check_sites(pads, filename):
+    """Compare final probe coordinates on each face. This is not a clearance check."""
+    occupied = {}
+    for pad in pads.values():
+        if not pad.net:
+            continue
+        faces = ("top", "bottom") if pad.face == "both" else (pad.face,)
+        for face in faces:
+            first = occupied.setdefault((face, pad.x, pad.y), pad)
+            if first.net != pad.net:
+                side = "顶面" if face == "top" else "底面"
+                raise BoardError(f"{filename}:{pad.evidence['mapping']} · {pad.key} 与 {first.key}"
+                                 f"（第 {first.evidence['mapping']} 行）分属不同网络，{side}中心重合，无法分别落针")
+
+
 def load(path, board=None):
     """Map component attributes and PAD_NET tuples irrespective of record order."""
     path = Path(path)
@@ -331,6 +346,8 @@ def load(path, board=None):
             if (_mm(diameter) <= 0 or hole < 0 or (face == "both" and _mm(hole) <= 0)
                     or (face != "both" and hole > 0)):
                 raise BoardError(f"{ploc} · {name} 焊盘尺寸或孔径无效")
+            if face == "both" and _mm(hole) >= _mm(diameter):
+                raise BoardError(f"{ploc} · {name} 孔宽不小于焊盘短边，无法按圆孔确认可接触的铜环")
             evidence = dict(component=c.line, designator=props["Designator"].line,
                             footprint=props["Footprint"].line, pad=p.line, mapping=a.line)
             pads[name] = Pad(name, ref, num, net, _mm(cx + co*x - si*y),
@@ -341,6 +358,7 @@ def load(path, board=None):
         raise BoardError(f"{filename} · 存在未关联的位号或封装")
     if not pads or not any(p.net for p in pads.values()):
         raise BoardError(f"{filename} · 不含有效电气网络，拒绝输出空白通过报告")
+    _check_sites(pads, filename)
     outlines, traces, holes = _drawing(doc, notes)
     digest = hashlib.sha256(blob + b"\x00" + uid.encode()).hexdigest()
     return Board(project, filename, digest, dict(sorted(pads.items(), key=lambda x:natural(x[0]))),
