@@ -1,0 +1,1262 @@
+[
+ [
+  "serial",
+  "en",
+  "There's still power coming in over USB. Is the bare-board procedure usable as written?",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "单看回填记录，有没有哪几条通断结果不可能同时成立？",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "Could you list every step ID explicitly marked skipped on the sheet?",
+  "log"
+ ],
+ [
+  "relay",
+  "en",
+  "An external supply is still connected and powering the board. My first question was going to be which checks to start with. Cancel that. Is the bare-board continuity procedure applicable as it stands?",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "帮忙看眼清单上 P016 那一对焊盘，照前后两版设计，各自应该是什么通断状态？",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "Let's pin down what goes in the report for the pair in P007. Would you expect an open or a closed path in the earlier layout and in the current one?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "P007、P014、P013 各自按图应该是什么状态？我翻错页了，改查这三项在工单里实际填的内容和逐项判定，没填的也帮我指出来。",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "清单里 P002 这对焊盘，我想把情况记准确。按 U 版和 V 版的设计，分别应该导通还是隔离？",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "Let's pin down what goes in the report for the pair in P007. What value, if any, did the work order capture and how did the row turn out?",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "翻一下前后两版图，TX20.3 上标的网名各是什么？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Can you compare the test faces of K44.3 and K44.11? I picked the wrong column. For those two pads, how do the net labels in revision F compare with those in G?",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm going over the extra check W001. For this pair of pads, does the drawing call for continuity or isolation in revision D and in revision E?",
+  "probes"
+ ],
+ [
+  "relay",
+  "en",
+  "Does DRIVE_A have an isolation check against DRIVE_B? Hang on, it's GUARD I want opposite DRIVE_A. What step IDs, if any, cover that pairing? If it isn't covered, can both nets be reached but the pair wasn't sampled, or does one side lack a usable point?",
+  "coverage"
+ ],
+ [
+  "relay",
+  "zh",
+  "帮我核对一下 RM12.2，我要给这个焊盘加个注。按本次计划能探到吗？看看测试面是否匹配，也看看有没有被人手动剔除。",
+  "coverage"
+ ],
+ [
+  "relay",
+  "zh",
+  "给我 P013、P014、P018 各自的回填情况吧。等会儿，我是要排表笔位置，工单结果不用看了。按计划，三步共用哪个焊盘，另一端逐步落在哪儿，各步应通还是断？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "帮我对一下 J4.1、J4.4，上版和这版分别标的什么网？",
+  "changes"
+ ],
+ [
+  "relay",
+  "en",
+  "What's the shared pad for P006, P007 and P008? Which pad goes opposite it, and what's expected each time?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "这次我只关心 W001 涉及的那一对焊盘。能照工单告诉我这一行回填了什么、结果如何吗？没填的话也请说明。",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "清单里 P002 这对焊盘，我想把情况记准确。工单这一行填的值是什么，判定是什么？没填就注明。",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "Could you help me annotate W002 in my review notes? I'd like the expected open or closed state of that same pair under each version of the design.",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "I was going to ask for a pass rate. Let's use the space for progress instead. Out of the full work order, how many rows have readings, how many are blank and how many are explicitly skipped? Which IDs fall in the last two groups?",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "Which row IDs on the whole sheet have readings that disagree with the expected state?",
+  "log"
+ ],
+ [
+  "motion",
+  "zh",
+  "轮到核对 W002 这两个落点了。工单上这一项实际填的内容和对应结论是什么？没写的就按空白报。",
+  "log"
+ ],
+ [
+  "mist",
+  "zh",
+  "Mist-23 和 Mist-26 两版里，CN31.2 各标的什么网名？",
+  "changes"
+ ],
+ [
+  "relay",
+  "zh",
+  "不管表笔落在哪一端，整套计划里 RC2.8 出现几回？",
+  "coverage"
+ ],
+ [
+  "motion",
+  "zh",
+  "工单上没给出通断读数的都列一下。等等，明确跳过的我另有统计，这次只找整单里还一字没填的结果栏，能把行号列全吗？",
+  "log"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Which row IDs still have a blank reading on this worksheet? Leave out anything marked as skipped.",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "关于 K11.6，复查表里我得补一句说明。这个焊盘在选定的面上能接触到吗？算上手动排除的情况，最后能不能用作落点？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "Could you help me annotate W002 in my review notes? I'd like the actual work order entry for that pair, even if blank, and the resulting status.",
+  "log"
+ ],
+ [
+  "mist",
+  "zh",
+  "这批板子出厂时，板厂用的是哪台飞针机？能查出设备编号吗？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "This board has parts soldered in place, power is off and every external cable has been removed. I was looking for the expected readings. I'd like to back up and ask just this instead. Does the bare-board method still apply without changes?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Which courier picked up the first shipment of these boards, and what tracking number did they issue?",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "我在整理 P004 这对点的复核笔记。工单里回填了什么，结果怎么判的？空着也请注明。",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "换版记录里我还要核一下 X4.2。D 版和 E 版给这个焊盘标的网名各是什么？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "List any results that conflict with the plan. Let me change the question. Ignoring the design targets, could all the recorded opens and closures on this sheet be true at the same time, or do any readings contradict one another?",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "Power is off, the outside leads have all been disconnected and components are soldered onto the board. I was going to ask which checklist rows to keep. Let's drop the row selection. Can I apply the bare-board continuity method directly to this assembly?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "能把 P030、P024 在前版图上该有的通断说一下吗？前版先搁下，我要按现版备检查单，这两项各自的两个落点和预期通断是什么？",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "这板子现在还带着电，能直接套用裸板通断检查吗？",
+  "other"
+ ],
+ [
+  "relay",
+  "en",
+  "I'm double-checking a single pad on the relay board, RC2.5. Is it reachable under the current plan? Please cover both the test face and any exclusion made by hand.",
+  "coverage"
+ ],
+ [
+  "relay",
+  "en",
+  "Can I get the expected states for P017, P001 and P010? I've just found those on the drawing. Switch to the work order for the same rows. What was entered and what was the outcome for each, accounting for any blanks?",
+  "log"
+ ],
+ [
+  "mist",
+  "zh",
+  "我把两张图并排放了，想核对 CN31.3 这一脚。Mist-23 和 Mist-26 上的网络名称分别怎么写？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "对照 R 和 S 两版，CN3.5、CN3.1 的网名各怎么写？",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "板子还接着外部电源，正带着电。想问从哪一项开始……这句撤回，就问这种状态能直接套用裸板通断检查吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "Could you check the entry for pad X1.6 before I copy it over? What net name does each of the two revisions give it?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "For P013, P018 and P019, list three independent probe setups. Change of plan. Which pad can take a fixed probe across all three, where does the moving probe go for each check, and what state should each pair show?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "交接时要单独讲一下 J1.1 这个焊盘。这次选的测试面够得着它吗？再查下人工排除名单，看最终能不能选它作测点。",
+  "coverage"
+ ],
+ [
+  "serial",
+  "zh",
+  "CN4.1、CN4.3 先帮我查一下 S 版的网名。单看新版不够，改成这两只焊盘的 R、S 两版对照，各版分别叫什么？",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "对图对到 CN4.2 了，想再确认一遍。本次从计划的那一面能碰到这个焊盘吗？它在不在人工排除名单里，最终算可达吗？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "Can you walk me through the entry for P010 on the serial board? For the pair it identifies, what open or closed state does each revision of the drawing specify?",
+  "probes"
+ ],
+ [
+  "relay",
+  "en",
+  "What's the glass transition temperature of the laminate used for this board?",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "板子现在还连着供电中的外置电源。我本来想问表笔怎么摆，撤回这个问题，只确认一下，眼下能直接用这份裸板通断检查方案吗？",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm drafting a note on CN1.1 for the serial board. Could you quote the pad's net name from the previous revision and from the current one?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "P009 和 P001 各填了什么、判定如何？空着的也请标明。",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "给这块板配一套弹簧探针，采购那边拿到的单价是多少？",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "P014、P015、P032 哪个点能一直按住？对端各是哪儿，每步应该通还是断？",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "这单一共几行，填了通断的有几行，其中几行符合预期？跳过和没填的分别是哪几行？",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "P011、P012、W002 共用哪个落点？另一端各在哪，预期通断呢？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "P005 跟 P014，帮我看下工单上写的是通还是断。哦，我要备的是检查卡，别抄回填了，按当前计划列出各自的两个焊盘和应有的通断状态好吗？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "What net was K22.12 assigned to in revision F, and which one is it on in G?",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "我在整理 P004 这对点的复核笔记。按 D 版和 E 版的图纸，两点之间分别该通还是该断？",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "有个细节想确认，关于 EX10.7 这个点。能按测试面和手工排除这两个条件逐项核一遍，告诉我这次可不可达吗？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "排线那边还在给板子供电，这会儿板上有电。可以照搬裸板的通断检查方法吗？",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "Can you flag the entries that miss their design targets? On second thought, leave the drawing out of it. Taken together, are the continuity readings on the work order logically consistent with one another?",
+  "log"
+ ],
+ [
+  "mist",
+  "zh",
+  "SD2.6、SD14.3 这两个点帮我看下有没有被手工剔除。改一下，我最后要定的是各自能不能用作落点，人工排除和计划朝向都算进去，分别怎么判？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "板上焊了器件，现已断电，外连线全拔了。裸板检查流程能原样用吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "For P005, P019 and P020, which pad stays fixed, where does the other probe go, and what's expected each time?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'm checking one detail about W002 on the ribbon board. Looking at the same two pads, would revision F call for continuity or isolation? And revision G?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "帮忙把 P001、P002 安排成一支表笔不动的两步。等一下，再把 P014 也算进同一组。三步共用的落点是哪儿，另一支各步放在哪个焊盘，预期是通还是断？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "Did J5.1 and J5.3 change nets between the two drawings? Hold on, I meant J5.4 in place of J5.3. For the first pad and the corrected one, what are the old and new net labels?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "对图对到 CN4.2 了，想再确认一遍。这个脚在上一版图上挂的网叫什么，这一版叫什么？",
+  "changes"
+ ],
+ [
+  "mist",
+  "zh",
+  "外接电源还在给板子供电，裸板的那套检查能直接照用吗？",
+  "other"
+ ],
+ [
+  "motion",
+  "en",
+  "The board is still live on the bench supply. I'd like the first pair of test points. Actually, put the point list aside. Can the bare-board continuity checks be used unchanged while it's in this state?",
+  "other"
+ ],
+ [
+  "serial",
+  "zh",
+  "工位上那块万用表的计量校准证书什么时候到期？",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "帮忙看眼清单上 P016 那一对焊盘，工单的读数栏到底写了什么，这一行的判定如何？留空的话就说留空。",
+  "log"
+ ],
+ [
+  "motion",
+  "en",
+  "Could you line up the old and new net names for EX13.6 and EX13.8?",
+  "changes"
+ ],
+ [
+  "serial",
+  "zh",
+  "现在拿到的是已经焊上元件的板，已断电，外部连线一根也没留。裸板用的这份通断检查步骤还能直接照用吗？",
+  "other"
+ ],
+ [
+  "mist",
+  "zh",
+  "CN31.5 和 CN31.10 在新图上从哪面能测？问偏了，我在校网表。这两个焊盘从 Mist-23 到 Mist-26 的网名分别是怎么对应的？",
+  "changes"
+ ],
+ [
+  "motion",
+  "en",
+  "Can you check the recorded value and status for each of P009 and P010, noting any empty fields?",
+  "log"
+ ],
+ [
+  "mist",
+  "en",
+  "What's the revision of this board? Sorry, wrong field on my form. Which fabrication lot did the factory assign to this particular batch?",
+  "other"
+ ],
+ [
+  "relay",
+  "en",
+  "For the two points in W001, could you settle a question that came up during the review? What's in the work order's reading field, if anything, and what status goes with it?",
+  "log"
+ ],
+ [
+  "mist",
+  "en",
+  "How many net pairs lack a scheduled isolation check even though both nets have accessible pads?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "The bench supply is still powering this board. Can I use the bare-board continuity procedure as written while it's in that state?",
+  "other"
+ ],
+ [
+  "mist",
+  "zh",
+  "把工单上明确写了跳过的行号挑出来给我。说反了，我要催填的是整张单里结果格还空着的那些，标了跳过的不算。都有哪些编号？",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "我只想看 K44.12、K44.7、K44.10 里网名变过的。改主意了，这三个都写进校对表，哪怕没变也列出来。F 版和 G 版分别标了什么网名？",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I'm checking one detail about W002 on the ribbon board. Looking at the same two pads, what was entered on the work order and what was the verdict? Please flag a blank if needed.",
+  "log"
+ ],
+ [
+  "relay",
+  "en",
+  "For the two points in W001, could you settle a question that came up during the review? Should they be connected or isolated according to each of the two drawings?",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "I'm going over the extra check W001. For this pair of pads, what was entered on the work order, if anything, and what's the outcome for that row?",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "RM12.3 和 RC2.3 能不能落针？后一个尾号我抄重了，应为 RC2.4。按这次的测试面，连同人工排除一起考虑，原来第一个和更正后的点各是什么情况？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "Can you walk me through the entry for P010 on the serial board? For the pair it identifies, what exactly is in the work order's value field, if anything, and what's the recorded outcome?",
+  "log"
+ ],
+ [
+  "conflict",
+  "zh",
+  "交接时要单独讲一下 J1.1 这个焊盘。上一版它归在哪条网下，这一版的网名又是什么？",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "Is isolation between 3V3 and UART_TX on the schedule? I got the serial line backwards. Check 3V3 against UART_RX instead. Which steps cover it, or, if absent, was there no accessible point on one side or were both sides reachable but left unpaired?",
+  "coverage"
+ ],
+ [
+  "motion",
+  "zh",
+  "EX4.4 这个焊盘，M 版和 N 版各归在哪条网上？",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "P006、P007、W002 先给我抄下工单结果……等等，我拿的是空表，要的是计划。哪只焊盘能让一支表笔三步都不挪？另一支每步落哪儿，预期通还是断？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "What entries and verdicts does the worksheet show for W001 and P005, including any blanks?",
+  "log"
+ ],
+ [
+  "mist",
+  "en",
+  "Across P003, P004 and P023, what's the common pad, the opposite pad for each, and the expected state per pair?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "P004 查的是哪一对焊盘？按这版图两点之间该不该通？",
+  "probes"
+ ],
+ [
+  "mist",
+  "en",
+  "I'm tracking the two pads listed against P005. What does Mist-23 specify for continuity between them, and what does Mist-26 specify?",
+  "probes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "手头这块已经焊了器件，电源已关，所有外接线都拔掉了。裸板那套检查流程能原样用在它上面吗？",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "P002 的两支表笔落在哪儿，按图该通还是断？",
+  "probes"
+ ],
+ [
+  "mist",
+  "zh",
+  "P023 和 P017 分别测哪两个点，各自预期是通还是断？",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "请逐行看 P008、P022，实填值和判定各是什么，有没有漏填？",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "把 P025 这一行单独拎出来看，就它列的那两点，工单登记了什么读数，又给了什么结果？空栏照实说。",
+  "log"
+ ],
+ [
+  "relay",
+  "en",
+  "Which net does each of RM12.1 and RM12.5 belong to in revisions U and V?",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "想查 X1.7 和 X4.1 各出现在几步里。次数先放一边，照这次选的测试面和手动排除名单，这两处各能不能落针，原因是什么？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "zh",
+  "想知道 CN2.4 和 CN3.2 以前各连哪条网。这个先不查了，按当前计划选的面以及手动剔除的点，这两处分别能不能下针？麻烦说说依据。",
+  "coverage"
+ ],
+ [
+  "relay",
+  "zh",
+  "帮我核对一下 RM12.2，我要给这个焊盘加个注。能把原先的网名和现在的网名都列出来吗？",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "有个细节想确认，关于 EX10.7 这个点。能把它在 M 版、N 版各自对应的网名抄给我吗？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "原想翻翻 3V3 和 SDA 之间实际测得怎样，先不管结果了。现行计划有没有给这两条网排隔离检查？有就报步骤号，没有的话帮我分清是有网够不着，还是两边都有落点却没抽到。",
+  "coverage"
+ ],
+ [
+  "mist",
+  "zh",
+  "麻烦翻到补充项 W001，帮我看一下它列的这两个点。照旧图，两点间应不应该导通？换到新图上呢？",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "Where do both probes go for P009, and what result does the drawing predict?",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "Can you tell me the manufacturer's lot number for the laminate used to make this board?",
+  "other"
+ ],
+ [
+  "mist",
+  "en",
+  "It's populated with soldered parts, powered down and disconnected from all external wiring. Does the bare-board check still apply unchanged?",
+  "other"
+ ],
+ [
+  "motion",
+  "en",
+  "For P017 and P018, where can one probe stay put? Make that a three-step run including P024. Which pad is common to all three, and for each step what's the other pad and the expected continuity?",
+  "probes"
+ ],
+ [
+  "mist",
+  "en",
+  "Give me the exceptions only for P019, P014 and P021. No, I need a complete handover for those three. What does each row actually say, including any missing entry, and how was it classified?",
+  "log"
+ ],
+ [
+  "bus",
+  "zh",
+  "X2.7 和 X2.5 在 D 版、E 版各叫什么网名？",
+  "changes"
+ ],
+ [
+  "motion",
+  "en",
+  "Which courier has this batch of boards, and when is delivery due?",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "这板还连着外部电源，眼下是带电的。那份裸板检查单上的通断测法现在能直接用吗？",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "Which rows on this work order still have blank result cells? Sorry, change the filter. I want the IDs of every row explicitly marked as skipped, excluding empty cells.",
+  "log"
+ ],
+ [
+  "motion",
+  "zh",
+  "这板上已经焊了器件，断了电，也拆光了外接线。原本想让你列出能沿用的检查项，还是先只问适用性吧，能把整套裸板通断检查直接搬过来吗？",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "元件已经焊上，电断了，外接线也全拆了，还能直接按裸板的办法检查吗？",
+  "other"
+ ],
+ [
+  "conflict",
+  "zh",
+  "按这次的测试面筛完、再扣掉排除项，可达焊盘里有几个是双面的？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "Looking at CN2.2, what net does each of the previous and current drawings assign to it?",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "连做 P017、P018、P024，哪点不动？另一端各在哪，预期通断呢？",
+  "probes"
+ ],
+ [
+  "relay",
+  "zh",
+  "查一下这块板的版本号。哎，我填的是采购台账，改查这批板子实际成交的含税单价，每片多少钱？",
+  "other"
+ ],
+ [
+  "mist",
+  "zh",
+  "麻烦翻到补充项 W001，帮我看一下它列的这两个点。工单填了什么值，记录的结果是什么？若未填也说一声。",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "Where can one probe stay for P013, P015 and W001? Give the other pad and expected result each time.",
+  "probes"
+ ],
+ [
+  "motion",
+  "zh",
+  "这块板配套的压床治具找哪家做的，当时的采购单价是多少？",
+  "other"
+ ],
+ [
+  "mist",
+  "en",
+  "I'm tracking the two pads listed against P005. What does the work order actually show for the reading and the outcome, including any empty field?",
+  "log"
+ ],
+ [
+  "conflict",
+  "en",
+  "One detail about J5.3 came up in the LineCheck review. Which net is the pad on in LineCheck-A, and which in LineCheck-B?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "只抄 J5.1、J5.4、J5.3 现在的网名就行……还是做成两版对照吧。这三处在 LineCheck-A 和 LineCheck-B 上各标的什么网名？",
+  "changes"
+ ],
+ [
+  "mist",
+  "zh",
+  "样板已经焊了元件，电源已关，外接线也全拆掉了。我刚想问应该看到什么读数，先把读数的问题划掉。这种板子还能直接照裸板的方法查通断吗？",
+  "other"
+ ],
+ [
+  "mist",
+  "en",
+  "I was looking for the number of checks touching GND. Forget the count. Does the current plan test isolation between GND and HOLD_N? Give any step IDs, or tell me whether lack of access on either side or sampling explains an omission.",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "帮我核一下 P018、P003 和 P025 的工单记录。第三个编号说早了一行，换成 P026，头两项照旧。三行各填了什么、结果怎么判？空白也照报。",
+  "log"
+ ],
+ [
+  "motion",
+  "zh",
+  "把 EX13 全排的旧网名和新网名对一下。范围太大，收窄到 EX13.9、EX13.4 和 EX13.7 就好，这三处在 M、N 两版各叫什么？",
+  "changes"
+ ],
+ [
+  "mist",
+  "en",
+  "Walk me through the entries someone made for P018 and P011. Actually, the blank checklist is what I'm preparing. For those same two rows, which pads form each probe pair and should the pair be open or closed by design?",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "这次我只关心 W001 涉及的那一对焊盘。要是分别按 R 版和 S 版的图来判断，两点间各该是通还是断？",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "Could you check the entry for pad X1.6 before I copy it over? Is it available to probe on the planned side, taking both pad orientation and manual exclusions into account?",
+  "coverage"
+ ],
+ [
+  "mist",
+  "en",
+  "I pencilled in CN31.8, CN31.3, CN31.7 and CN31.9 for the revision notes. Drop CN31.9 from my request. What were the previous and current net names for each of the remaining three pads?",
+  "changes"
+ ],
+ [
+  "bus",
+  "en",
+  "Which net is X2.6 on now, and which net was it on in the previous revision?",
+  "changes"
+ ],
+ [
+  "relay",
+  "en",
+  "I need both probe locations and the expected open or closed state for P013 and W001. Correction to the second reference only, please use W002 in place of W001.",
+  "probes"
+ ],
+ [
+  "serial",
+  "zh",
+  "整份测试计划里，有多少步要用 CN3.4 这个焊盘？",
+  "coverage"
+ ],
+ [
+  "mist",
+  "en",
+  "I need a second set of eyes on CN31.10 for the Mist board. What was the pad's net called before the revision, and what is it called now?",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "Counting the supplemental checks too, how many steps in the full plan involve J4.4?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "Pull the rows marked as skipped. Scratch that, I need every row ID on the whole work order where the recorded continuity disagrees with the expected state. Which IDs qualify?",
+  "log"
+ ],
+ [
+  "mist",
+  "zh",
+  "我把两张图并排放了，想核对 CN31.3 这一脚。只看现在的计划，焊盘朝向跟测试面对得上吗，有没有手动排除，算不算可达？",
+  "coverage"
+ ],
+ [
+  "relay",
+  "en",
+  "Compared with checking every reachable pad pair within each net, how many continuity tests does the plan eliminate?",
+  "coverage"
+ ],
+ [
+  "mist",
+  "en",
+  "I need a second set of eyes on CN31.10 for the Mist board. Can the plan use this pad? Check which side it's on against the test side and look for a manual exclusion.",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "For P031 and P034, can you give me both probe locations and the expected open or closed state for each?",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "Could you give me the planned probe points and expected continuity for P016 and P015? Sorry, replace P015 with P013. Keep P016.",
+  "probes"
+ ],
+ [
+  "bus",
+  "en",
+  "The board is still running on bench power. Does the bare-board procedure apply as is?",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "What date is the continuity tester used for this job due for its next calibration?",
+  "other"
+ ],
+ [
+  "bus",
+  "en",
+  "How many checks does the continuity plan save over testing every pair of accessible pads on each net?",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "There's a line in my handover notes for pad EX13.3. Can you give me its net label in M and its net label in N?",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "轮到核对 W002 这两个落点了。从设计上讲，M 版两点间应通还是断？N 版呢？",
+  "probes"
+ ],
+ [
+  "conflict",
+  "en",
+  "Can you read off the net names for J3.4 from both LineCheck-A and LineCheck-B?",
+  "changes"
+ ],
+ [
+  "serial",
+  "en",
+  "Which net is CN4.2 on in each revision? I'd like to expand that request to cover CN4.4 and CN4.5 as well. Could you give the R and S net names for all three?",
+  "changes"
+ ],
+ [
+  "motion",
+  "zh",
+  "整张工单明确写了跳过的是哪些行号？留白的别算。",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "先数数 SYNC_N 在检查单上用了几次。算了，次数不重要，我要看的是 SYNC_N 和 SYNC_P 之间有没有安排隔离检查。排了请列全编号，没排请区分是缺可达点还是两边可达但未抽查。",
+  "coverage"
+ ],
+ [
+  "relay",
+  "en",
+  "I'm double-checking a single pad on the relay board, RC2.5. How is its net named on the old drawing and on the current one?",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "这批板出厂时用的是哪一台飞针测试机？",
+  "other"
+ ],
+ [
+  "relay",
+  "en",
+  "We've soldered the parts in place but the board is now powered down with all external leads disconnected. Is the bare-board test method still directly applicable?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "How many times in total is K33.9 used as a test point in the plan?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "Components are soldered on, the board is powered down and all external leads are off. I was about to ask for the probe locations. Before we get into that, my only question is whether the bare-board continuity method applies as written here.",
+  "other"
+ ],
+ [
+  "ribbon",
+  "en",
+  "How often do K11.6 and K33.12 occur on the checklist? Set the tally aside. For each pad, does the chosen test face together with the manual exclusion list allow probe access? Please explain both calls.",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "连补充检查一起算，整份计划要用到 X3.3 几次？",
+  "coverage"
+ ],
+ [
+  "serial",
+  "en",
+  "Among pairs of nets with a reachable point on each, how many got no isolation test in the plan?",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Before I finish the ribbon board summary, can we go over K44.10? I need the exact net name for that pad in each revision.",
+  "changes"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Before I finish the ribbon board summary, can we go over K44.10? Is this pad accessible for the planned check given its orientation relative to the test face and the manual exclusion list?",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "Could you list the net names on EX13.6, EX13.7 and EX13.9 in M and N? Strike the middle pad from that request. I only need the comparison for the other two.",
+  "changes"
+ ],
+ [
+  "conflict",
+  "en",
+  "Components are soldered on, power is off and all cables are removed. Can I use the bare-board method unchanged?",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "I need the test side for J1.1 and J3.1. Let me rephrase that more usefully. With the selected face and the manual exclusions both taken into account, which of those two pads can the plan actually use, and why?",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "Are EX13.8 and EX7.5 on the same net? Sorry, I'm on the fixture review now. Given the target face and any manually excluded pads, can we reach each of those two under this plan, and why?",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "Can you tell me how many tests are on the sheet? Wait, I've got the count. What I need for the equipment register is the serial number of the meter assigned to this job. What is it?",
+  "other"
+ ],
+ [
+  "motion",
+  "zh",
+  "有多少对网络因为至少一方连一个可达点都没有，没法安排隔离检查？",
+  "coverage"
+ ],
+ [
+  "relay",
+  "en",
+  "First I wanted just the pads that changed on RM12. I need a specific set of pads for the drawing review. For RM12.4, RM12.6 and RM12.5, even if unchanged, what net names appear in U and V?",
+  "changes"
+ ],
+ [
+  "mist",
+  "en",
+  "I still have the board connected to an external supply and it's live. Does the usual bare-board check apply directly here?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "把 P025 这一行单独拎出来看，就它列的那两点，前一版图纸预期是什么通断关系，新版图纸怎么要求的？",
+  "probes"
+ ],
+ [
+  "bus",
+  "zh",
+  "帮我比一下 X4.5、X4.7 的网名。末尾那个我看串行了，换成 X4.6，前一个照旧。D 版和 E 版分别叫什么？",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "换版记录里我还要核一下 X4.2。按当前计划，这个焊盘能落针吗？测面是否合适、有没有被人工排除，分开说一下。",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "In one pass through the checklist, how many steps use EX13.6 as a probe point?",
+  "coverage"
+ ],
+ [
+  "motion",
+  "zh",
+  "按现行图纸，P021 和 P001 分别要碰哪两个焊盘、该通还是断？我把第二项的字母念错了，P021 保留，P001 改成 W001。",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "按这次的朝向和排除名单，剩下的可达点里有多少能从正反两面探到？",
+  "coverage"
+ ],
+ [
+  "ribbon",
+  "en",
+  "Find a common probe position for P005, P006 and P032. That last reference should read P033. Keeping the first two, where can one tip stay for all three checks, and which pad and expected state go with each move of the other tip?",
+  "probes"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "K22.5 之前挂在哪条网上，现在呢？",
+  "changes"
+ ],
+ [
+  "mist",
+  "en",
+  "For W002 and P013, what was actually entered and how was each graded? Flag any missing readings.",
+  "log"
+ ],
+ [
+  "bus",
+  "en",
+  "I was going to compare all of X4 across revisions. Let's narrow that down to X4.2, X4.1 and X4.4. What net name does each carry in D and in E?",
+  "changes"
+ ],
+ [
+  "mist",
+  "en",
+  "Which net names do the previous drawing and the current drawing show at VB5.1?",
+  "changes"
+ ],
+ [
+  "bus",
+  "zh",
+  "板上元件都焊好了，已经断电，外接线也全拆了。还能直接套用这份裸板通断检查法吗？",
+  "other"
+ ],
+ [
+  "relay",
+  "zh",
+  "P012、P005、P019 先只看有出入的。算了，三行都要核对，工单每行具体填了什么、判定怎样？尚未填写的也注明。",
+  "log"
+ ],
+ [
+  "ribbon",
+  "en",
+  "I've left the external supply connected and the board is live. Can we follow the bare-board checklist unchanged?",
+  "other"
+ ],
+ [
+  "bus",
+  "zh",
+  "先不看图纸预期，工单里填的通断有没有互相矛盾的地方？",
+  "log"
+ ],
+ [
+  "motion",
+  "zh",
+  "帮忙核对 ENC_B 跟 VCC 有没有排隔离。看错线名了，第一条换成 ENC_A，VCC 留着。有安排的话是哪几步？没安排的话，是一边没有可达点还是两边都能测但没抽查？",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "zh",
+  "这块板现在由电池供电，还带着电。原想问要看哪几处焊盘，改成只确认一件事，这时候裸板那套通断检查能原样用吗？",
+  "other"
+ ],
+ [
+  "conflict",
+  "en",
+  "One detail about J5.3 came up in the LineCheck review. Is the pad eligible for probing in this setup? Please check the chosen face and whether it was manually excluded.",
+  "coverage"
+ ],
+ [
+  "conflict",
+  "en",
+  "Which two pads does P006 call for, and should there be continuity between them?",
+  "probes"
+ ],
+ [
+  "mist",
+  "zh",
+  "想把 P007、P020、P022 连着排。等下，把 P022 换成 P021，另外两步不变。按计划，一支表笔可以一直放在哪个焊盘上，另一支每步放哪，分别该通还是断？",
+  "probes"
+ ],
+ [
+  "relay",
+  "en",
+  "How were P018 and P004 filled out and assessed? Include both rows even if either is blank.",
+  "log"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "关于 K11.6，复查表里我得补一句说明。能按先 F 版后 G 版的顺序，报一下这个焊盘的网名吗？",
+  "changes"
+ ],
+ [
+  "conflict",
+  "zh",
+  "帮我读一下 P009、P019、P004 的回填值和判定，空着也说一声。我把最后一项的编号念错了，P004 换成 P014，前两项保留，逐行是什么情况？",
+  "log"
+ ],
+ [
+  "relay",
+  "zh",
+  "看 P010 这一行，两端对应哪些焊盘，设计上应不应该通？",
+  "probes"
+ ],
+ [
+  "motion",
+  "en",
+  "There's a line in my handover notes for pad EX13.3. Does it qualify as a probe point once you check its side against the plan and account for any manual exclusion?",
+  "coverage"
+ ],
+ [
+  "mist",
+  "zh",
+  "工单总共多少项，已填通断的有多少、几项符合预期？跳过和空白各有哪些？",
+  "log"
+ ],
+ [
+  "serial",
+  "en",
+  "I'm drafting a note on CN1.1 for the serial board. Can this pad serve as a probe point in the current plan? Please check whether it faces the right way and whether anyone excluded it manually.",
+  "coverage"
+ ],
+ [
+  "motion",
+  "en",
+  "This board has components soldered onto it. Power is off and all external wiring has been removed. Can I follow the bare-board checklist unchanged?",
+  "other"
+ ],
+ [
+  "ribbon",
+  "zh",
+  "想确认这批板是哪天发货的。日期我找到了，改问承运商给这批货分配的快递运单号是多少？",
+  "other"
+ ],
+ [
+  "serial",
+  "en",
+  "Please pull P014 and P012 from the results sheet. Wait, I need the plan for those same IDs. Which two pads go together on each line and what continuity should each pair have?",
+  "probes"
+ ],
+ [
+  "relay",
+  "zh",
+  "我想比对 RM12.1、RM12.5、RM12.6 在 U 版和 V 版的网名。中间的 RM12.5 去掉，剩下两处各自的前后网名是什么？",
+  "changes"
+ ],
+ [
+  "mist",
+  "zh",
+  "把检查单从头数到尾，VB5.4 一共当了几次落点？",
+  "coverage"
+ ],
+ [
+  "bus",
+  "en",
+  "Is there an isolation check between ENABLE and AUX? I misread the second label. Make that ENABLE and GND. Which steps cover that pair, if any? If none do, is either net out of reach or was the pair left out of the sample?",
+  "coverage"
+ ],
+ [
+  "bus",
+  "zh",
+  "我得核对 P012、P009、P014，本来想看图上该不该通，改看工单吧。这三行各自回填了什么，判定如何？没填的也请标明。",
+  "log"
+ ]
+]

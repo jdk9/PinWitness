@@ -1,0 +1,409 @@
+{
+ "boards": {
+  "bus": [
+   "examples/bus-test/E.epcb2",
+   "--base",
+   "examples/bus-test/D.epcb2",
+   "--face",
+   "bottom",
+   "--skip",
+   "X2.5",
+   "--skip",
+   "X1.7",
+   "--isolation",
+   "4",
+   "--log",
+   "examples/bus-test/readings.json"
+  ],
+  "conflict": [
+   "examples/LineCheck-B",
+   "--base",
+   "examples/LineCheck-A",
+   "--log",
+   "examples/simulated-conflict.json"
+  ],
+  "mist": [
+   "examples/greenhouse-test/Mist-26",
+   "--base",
+   "examples/greenhouse-test/Mist-23",
+   "--face",
+   "bottom",
+   "--skip",
+   "KM8.3",
+   "--skip",
+   "VB5.3",
+   "--isolation",
+   "5",
+   "--log",
+   "examples/greenhouse-test/readings.json"
+  ],
+  "motion": [
+   "examples/motion-test/N.epcb2",
+   "--base",
+   "examples/motion-test/M.epcb2",
+   "--face",
+   "bottom",
+   "--skip",
+   "EX7.6",
+   "--skip",
+   "EX10.7",
+   "--skip",
+   "EX13.8",
+   "--isolation",
+   "4",
+   "--log",
+   "examples/motion-test/readings.json"
+  ],
+  "relay": [
+   "examples/relay-test/V.epcb2",
+   "--base",
+   "examples/relay-test/U.epcb2",
+   "--face",
+   "top",
+   "--skip",
+   "RM12.5",
+   "--isolation",
+   "4",
+   "--log",
+   "examples/relay-test/readings.json"
+  ],
+  "ribbon": [
+   "examples/ribbon-test/G.epcb2",
+   "--base",
+   "examples/ribbon-test/F.epcb2",
+   "--skip",
+   "K11.6",
+   "--skip",
+   "K33.3",
+   "--skip",
+   "K44.7",
+   "--isolation",
+   "5",
+   "--log",
+   "examples/ribbon-test/readings.json"
+  ],
+  "serial": [
+   "examples/serial-test/S.epcb2",
+   "--base",
+   "examples/serial-test/R.epcb2",
+   "--skip",
+   "CN1.1",
+   "--skip",
+   "CN2.4",
+   "--isolation",
+   "3",
+   "--log",
+   "examples/serial-test/readings.json"
+  ]
+ },
+ "current": {
+  "commit": "413cd6c1ff5186f7cbc1f57fb13fdb8c6492d31a",
+  "inputs": {
+   "pinwitness/__init__.py": "9da64f086ba40c5b4d4e35c07a5e0fff47f9a5de0c839239f448777acae66320",
+   "pinwitness/__main__.py": "6e1b43d29ac62093ad85a37da9c247999bd600f718e4ca177a9890180c744643",
+   "pinwitness/analysis.py": "e1e202300c81ad88db05bfab0d2f712961f72c2b813b70ad528dcb94dded3700",
+   "pinwitness/bench.py": "fde4c48fd3ca9d253ef0e99bf8e27b497c991ba99f91a84a0b9a39a281081dbf",
+   "pinwitness/change_scope.py": "fdbba7c59c6ea5d60eb4720ff0d771a1582f5a5324dffcff6b17845bb502e366",
+   "pinwitness/check_selection.py": "e708323ab73abb1cba176117fad65123513929c661f68faf3f37984e975021a4",
+   "pinwitness/desk.html": "032fe961042fe42e1c2d0f24d790863a2da0eba065c5589f1d2461a05d2cee67",
+   "pinwitness/desk.js": "9f2b5bbe968823197a2f5f600216ce1cf375854585bcb43837c49cdd62523dc7",
+   "pinwitness/desk.py": "804a6d19e82c497076d94bd18c97ae9ed79a7ce7ae94ce7538123492c7d9ed2f",
+   "pinwitness/intent.json": "b87541509b2ab7e074f49305d9ed171ed11e43df10427a9c83df63bcc322076b",
+   "pinwitness/intent.py": "dd00694b946c8fc21cff5f604d2e9e05d0b4e12dc31afc546049c34ba565d43f",
+   "pinwitness/lookup.py": "e308e92765fe4cd9c9ddd264ae07ff68196db41f824152c44267162e0801a75c",
+   "pinwitness/native.py": "563a68762af337767a4577dfbc429380a5083652afbf9daccef050cb25fe9a6f",
+   "pinwitness/pad_names.py": "c463ad57b6c2f762f4bca36c08620483c3ddbaee026c3a405000b25906f8e4d9",
+   "pinwitness/phrases.tsv": "664b3bbbaa8a5376e4bb7346151868c13cf1cfd37ac8741deb1b97c1493503b8",
+   "pinwitness/pin_groups.py": "293b474888a64f86ace7a846dea0a2d159337e3407a841583cf1ea50933f6c99",
+   "pinwitness/placement.py": "04fe3e6deabb6bda131e23380d7877c0872cccb958e78f2e20cd9c8e2913f376",
+   "pinwitness/plan_query.py": "ccf8790e4612fed13ba57da4bb3b64df662125deed2946a287c82e03e026fa0c",
+   "pinwitness/query.py": "885d2c27a517cdfdd6a9754a5240f4fac7f94dacf74b034be79ea54c4e8886dd",
+   "pinwitness/render.py": "48ac6eb29ac0bf5346392864a3f6c72f73625e67ccdc42e6f5895abae7cc8a4f",
+   "pinwitness/row_scope.py": "d0758733e6083d6c4198e0f8ebfed0a9b306479bf19e3fb301fdf61daad4120f",
+   "pinwitness/selector.js": "1e6567cd509a0dfbdabe4514fd3517cc31569156c1550d10c2d01fc1e68b4042",
+   "pinwitness/signal_groups.py": "8466b1f021e248acaede0258df788c8a418728c376611561ae5343c5a2006986",
+   "pinwitness/subject.py": "04020d0d0b048c68d656b83329101d92814b91b0c537882c42f81f0f88177777",
+   "pinwitness/terms.tsv": "a2a9f960179c5212ad1ca642a6ad280af1a2124fa8d7dabdc83cc02bea5043a6",
+   "pinwitness/view.html": "9591b6677bb8bab94967d7902b10898a35c97edb3fca03ed30b708358ebe3ca5"
+  },
+  "version": "1.11.0"
+ },
+ "fixtures": {
+  "examples/LineCheck-A/LineCheck-A.eprj3": "683441f23eab894ae1aa682428d7eae14bf10bf33c14b863df72297f16cfa797",
+  "examples/LineCheck-A/pcb/PCB1.epcb2": "cbc77c4f0ac675ec78ea369ec62d26edda9128ccc74fc1aa759e678f9bf98c99",
+  "examples/LineCheck-B/LineCheck-B.eprj3": "b1429dbea040a4fa7a06a01e2333dc3396ac03d03efa335d2e4547220316d410",
+  "examples/LineCheck-B/pcb/PCB1.epcb2": "4a66a69770b31621d2777c319622a8257562807720b28a739400c9dd6204aea5",
+  "examples/bus-test/D.epcb2": "f0cb905f9d1a5cf9458c683bd16e38c70ba721674f147b03ef9b23deac989ed0",
+  "examples/bus-test/E.epcb2": "7ad540607771d20e392db3ae39e7bc5572785a142c313ff15a6f8a16bb6e4490",
+  "examples/bus-test/readings.json": "045781b414356590bf87756e66cf1b2798d2a05dc7286e8b42f752778708043b",
+  "examples/greenhouse-test/Mist-23/Mist-23.eprj3": "a280b1bb5f2c25fbf657bb216f3b540585ee2723638a6a95c8f73e0991658da4",
+  "examples/greenhouse-test/Mist-23/pcb/Dewlink-23.epcb2": "3d3e0edfaaae089824ef650d7a33234074bb25b257fece603762165a38c0d41d",
+  "examples/greenhouse-test/Mist-26/Mist-26.eprj3": "c1f35f72f5555965255add075c0c4402e088456f12b3da1aa0d525170495a632",
+  "examples/greenhouse-test/Mist-26/pcb/Dewlink-26.epcb2": "b1900fb9d1e17f4d732a7869714b9ab3af91b276ee44dc71f1de4f771766f14a",
+  "examples/greenhouse-test/readings.json": "9e83cc16aa6dbc8fa0e434330fbc2e7c325fd98f2aa2f693388a481090fab4ab",
+  "examples/motion-test/M.epcb2": "c37c61339a95d71deaab63cf3d10125611bc65548b26a821307b4d98f364ede5",
+  "examples/motion-test/N.epcb2": "d5efa9e649f87cc378b3d4794bf874eedaae1a3cad0355a9d9f9c2a329bab7a7",
+  "examples/motion-test/readings.json": "0f22893fed739d99a62da1039c04268e377a7338342d2ad02ec1f2ef41f39777",
+  "examples/relay-test/U.epcb2": "0ee2cef1f1f5330625240d440139065c8de515ed161feab885f6f01712906167",
+  "examples/relay-test/V.epcb2": "e8a827584cb582999b789a5a7ec12093ec1ebda2d8a306f8f0f0370f2aafef31",
+  "examples/relay-test/readings.json": "8c26e2d9d0d92c8d8c78727d4ff8b3650ff20c6f54fda45b5f785eada1d62fd4",
+  "examples/ribbon-test/F.epcb2": "b217e68359292ab79da342cdd25664f50794787c5ba89448bb79b77af07f7a6b",
+  "examples/ribbon-test/G.epcb2": "4e5eb5c50758fc1bfcfdfdd9654280085c37d770eede3c6f8c0ff104dd773ae8",
+  "examples/ribbon-test/readings.json": "849e70c2149c0483e21f3f12d79cbb82d3e160d554c25bd3967b9186385f9a3e",
+  "examples/serial-test/R.epcb2": "e5292b3884cd12c9fe4a9d47266ef3dbbb14b45db57d1c3602e71c95f5cdc8a4",
+  "examples/serial-test/S.epcb2": "da3f7332b5e175223fa2fcb843857908bb58a26c0e0d51ca6c76e9b357883361",
+  "examples/serial-test/readings.json": "b9a273e24760977d0c6a468904825d08d08eccac15b9d986013aca8b6d3defd1",
+  "examples/simulated-conflict.json": "876185536d455509be1c03490d8896f1efb7391f41f5406b11403b05eca34764",
+  "examples/simulated-old.json": "fa810ab73227a02da2b47b3a56cd4136bd3622e53fec58ba143b35b1a8e12047",
+  "examples/simulated-return.json": "529fc45c35566aa62fbaeffb58098849013f12dcd2ba31f3a405440561463797"
+ },
+ "panel": {
+  "ids": [
+   2,
+   3,
+   5,
+   6,
+   8,
+   12,
+   17,
+   18,
+   22,
+   23,
+   28,
+   31,
+   33,
+   39,
+   40,
+   41,
+   42,
+   43,
+   49,
+   50,
+   51,
+   53,
+   55,
+   59,
+   63,
+   65,
+   68,
+   71,
+   78,
+   79,
+   81,
+   83,
+   85,
+   88,
+   91,
+   92,
+   93,
+   98,
+   100,
+   108,
+   111,
+   115,
+   117,
+   119,
+   128,
+   129,
+   130,
+   133,
+   135,
+   141,
+   145,
+   151,
+   156,
+   159,
+   162,
+   165,
+   169,
+   170,
+   172,
+   174,
+   181,
+   183,
+   186,
+   187,
+   194,
+   195,
+   198,
+   204,
+   207,
+   209
+  ],
+  "mode": "full",
+  "models": {
+   "distill": {
+    "file": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+    "revision": "e98af4b201848f8d674d4ae74eb199702d119e43",
+    "sha256": "f3bdf9cf31dee4b57ae4e455a1cb0d01b5c2c1b50d72d3112141c195506c2840"
+   },
+   "ernie": {
+    "file": "ERNIE-4.5-0.3B-Q8_0.gguf",
+    "repo": "lmstudio-community/ERNIE-4.5-0.3B-GGUF",
+    "revision": "300782a8e842ee204c0305dfc5e2588b9708b9a6",
+    "sha256": "7d492d453e980e6b30b7a3dfb6062a8cafdd90cf583a411135f6f298f2fe5623"
+   },
+   "granite": {
+    "file": "granite-4.0-350m-Q4_K_M.gguf",
+    "repo": "ibm-granite/granite-4.0-350m-GGUF",
+    "revision": "75119b68a6ed20831cffe953629acfad5944ca28",
+    "sha256": "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52"
+   },
+   "h2o": {
+    "file": "h2o-danube2-1.8b-chat-Q4_K_M.gguf",
+    "repo": "h2oai/h2o-danube2-1.8b-chat-GGUF",
+    "revision": "8683c1aff099497d64785336532113f61ddf161d",
+    "sha256": "6a303ee6b94a961aa43e48eb11629e933c4438fae5e6db336318a5d33fe57d79"
+   },
+   "mini": {
+    "file": "MiniCPM5-1B-Q4_K_M.gguf",
+    "repo": "openbmb/MiniCPM5-1B-GGUF",
+    "revision": "075694439cc4b49f0fdf565c7e99e72d8ef29379",
+    "sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa"
+   },
+   "mistral": {
+    "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+    "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+    "revision": "fc774f009f0c62a186f48e870fd6295b36f63779",
+    "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8"
+   },
+   "olmo": {
+    "file": "OLMo-2-0425-1B-Instruct-Q4_K_S.gguf",
+    "repo": "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+    "revision": "62f8c199538474c3e33ed5d7e0580abd66686a27",
+    "sha256": "343d0620aacc694fff753ac4298f330deb184b9755976d7b43737c9fd596c573"
+   },
+   "phi": {
+    "file": "Phi-3-mini-4k-instruct-q4.gguf",
+    "repo": "microsoft/Phi-3-mini-4k-instruct-gguf",
+    "revision": "c80d904a71b99a3eaeb8d3dbf164166384c09dc3",
+    "sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef"
+   },
+   "pleias": {
+    "file": "Baguettotron-Q8_0.gguf",
+    "repo": "PleIAs/Baguettotron-GGUF",
+    "revision": "eec49385061a422944d9c475db69fa54e895aec4",
+    "sha256": "ea9cb32db8fbfc173671980dbd06260fd1866eb5e2da09d5583e43b0aceab4b6"
+   },
+   "qwen3": {
+    "file": "Qwen3-0.6B-Q8_0.gguf",
+    "repo": "Qwen/Qwen3-0.6B-GGUF",
+    "revision": "1eaf4d9657fe65ad10a51eab76a8db5b363bddaa",
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+   },
+   "smol": {
+    "file": "smollm2-360m-instruct-q8_0.gguf",
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "revision": "2633adad3eb0aec759aec7f41db367d974571ecf",
+    "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201"
+   }
+  },
+  "rules": {
+   "capture": "099d3951bbfcaf18dabd8c157c8497ed4f750ab6601254ccd83f4500ee6bf21c",
+   "evaluate": "d7a6a98a4451ec8603fcedae81709f312650df828efaebbe5a0f19215909c239",
+   "indices": "cac624422b082f6fd1fa0127e3c87747a675dfdc2a8110cc68380defc2ecf8f4",
+   "runtime": "8b211e065f79dc20fa62b21d76fadd1a46861b4415645e0b8b7be605530399f0"
+  },
+  "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
+  "timeout": 110
+ },
+ "paper": {
+  "facts": "aa8b2c9205faf76969b5a0ad07e98c096f70f554e0f91e20aff71fba639d232c",
+  "questions": "7d5fd0417a37b4f25d78b365a0015eaa9daf849b2bbe1ff92f8e411fae71ca01",
+  "styles": "e249374115db181093d3613de3f55d61b96764b25cb09e31352276fbcecf9802",
+  "targets": "11f298f75c4eb6b403072a27d2115a9119485e42ef3f9e86a39da5e3061fe336"
+ },
+ "preset": {
+  "DOM": "013a005c611a270e1e2d75529bf71c2be360acff3c7ae13acd923a0eb0f6dd3d",
+  "found": "78a68501590e5d43eea798682fe0e2b5ace89b4977dcf9a9176bbb96f40d4fe7",
+  "invoke": "3f0e9ad6b897156af9d1a3e106b65272c1568f8da4242ff353b4472684901935",
+  "paired_results": "298e70e90eca907bf09a828b3e15053a13016c7535c2d5de10660b87b601921a",
+  "pairs": "6f0d0e0aba2c571a8d7b2477d476338ce72d3b0fcd5d359007cb82214d5a0d86",
+  "scene": "dcfc5643a9dfc7fd53c6e3fa0d4536dc7bd4657b26a3e4e6e8a259e8a1661316",
+  "summary": "4fb48ebeab02b0b1f6b4694d10fbb5b16580bb83076495a5bc7f30b2f9b14c75",
+  "tools.greenhouse_capture": "55835109ae377b4bd337577b877fccfddd56688f055e02bcf06ba5749a1a27fa",
+  "tools.greenhouse_scores": "79453087c4f3e9f9ba3aa58d5003a2257edd66c5897b72769782b98901e8d059",
+  "tools.shift_capture": "4260b311c319f0e283ab362be2ef6e26af39cb6927a2b9c8c4910450bae53f03",
+  "tools.shift_scores": "9cab47539a532c008bf034d5f25c53b1fba6c266ef5e055a8d6621f12f20bbd6",
+  "tools.shift_truth": "4c8eb03d0b9a232371c96b966a589e422023c9915979bd7ec37cf088836f8702",
+  "transcript": "729fcd798a143183e65b85d56f292f7d344c80734e454b47b01f7db1065d2ae8",
+  "verify": "564e2b7fe0695b3f65e46f93e2103f094d96b5a932359243539f468c4a84718a"
+ },
+ "previous": {
+  "commit": "36062e0e8bbc4fb8ffcb51b01ad8b435a8b2ae6a",
+  "inputs": {
+   "pinwitness/__init__.py": "a332009ab6a48559b921686bf30f4b0b7583974834d61d3f2b7d009b97c8e7ba",
+   "pinwitness/__main__.py": "6e1b43d29ac62093ad85a37da9c247999bd600f718e4ca177a9890180c744643",
+   "pinwitness/analysis.py": "e1e202300c81ad88db05bfab0d2f712961f72c2b813b70ad528dcb94dded3700",
+   "pinwitness/bench.py": "d577efd9567644af83658224ab71ae34a4488688ed37adfdf368f972b5014d72",
+   "pinwitness/change_scope.py": "85684a86b1264c6f2f9673689a598dfbde1a61b3830195dadb4c75c9faeda8ee",
+   "pinwitness/check_selection.py": "66b2aa584b981a705c7db0aa1df85d31924bfdddcd755e8cff17a4b73a17cceb",
+   "pinwitness/desk.html": "032fe961042fe42e1c2d0f24d790863a2da0eba065c5589f1d2461a05d2cee67",
+   "pinwitness/desk.js": "6503d21183844eb2837c77e0d3a3f5b6225b1c6a369613d3db2828bc7beeb993",
+   "pinwitness/desk.py": "9319d0e352a27f2f74283300519b51ea443f6ec3c3a416242228102c04f90d7b",
+   "pinwitness/intent.json": "c34190e304654d09fb4e3a9d99e5c96cca5f922eedec9ccf0864a96bb550c439",
+   "pinwitness/intent.py": "42a664b10630cd01829c91ea4cf7ea04be676519d37ea53ef47f1308578f295b",
+   "pinwitness/lookup.py": "80bbdebadbfb33104f4bdc6fbfaddd1724616c0e30b83633cb7c54b215fe503f",
+   "pinwitness/native.py": "563a68762af337767a4577dfbc429380a5083652afbf9daccef050cb25fe9a6f",
+   "pinwitness/pad_names.py": "c463ad57b6c2f762f4bca36c08620483c3ddbaee026c3a405000b25906f8e4d9",
+   "pinwitness/phrases.tsv": "11d0be2da152f971afda1d9c5e94d1dfcfb9bbb04ed37b2b9e5f5f8fa3afd3ea",
+   "pinwitness/pin_groups.py": "26ab64e0fa9b56ff54e55f9c036b2b40da8a6b293792b9bd923c14271eaa7e4e",
+   "pinwitness/placement.py": "04fe3e6deabb6bda131e23380d7877c0872cccb958e78f2e20cd9c8e2913f376",
+   "pinwitness/plan_query.py": "20fe6d48423c0cd3a3157361aefdcf9199798bd7c7698d985f07153a5153d1e2",
+   "pinwitness/query.py": "1ac0fc02dbda9b36d94da7384b068f1bed4fe5b8899eb49160786e0e787cf26a",
+   "pinwitness/render.py": "48ac6eb29ac0bf5346392864a3f6c72f73625e67ccdc42e6f5895abae7cc8a4f",
+   "pinwitness/row_scope.py": "544817286af7a1ac821b40713ef0db0c1370962d79d40caa261a37b944ffbdea",
+   "pinwitness/selector.js": "a599bee09e25413f6f9826851436d2a5e0c069043ae5b90670bc9e42dc2f842a",
+   "pinwitness/signal_groups.py": "812ff6e7f32a1e0dc137b73e7ffebf6706d4b03cd84a04467aa6d986e3555a90",
+   "pinwitness/subject.py": "9cfe5f6a899099af1904602c3cd79859f01e1156aee42455e5021e4b44fc4060",
+   "pinwitness/terms.tsv": "a2a9f960179c5212ad1ca642a6ad280af1a2124fa8d7dabdc83cc02bea5043a6",
+   "pinwitness/view.html": "9591b6677bb8bab94967d7902b10898a35c97edb3fca03ed30b708358ebe3ca5"
+  },
+  "version": "1.10.0"
+ },
+ "review": {
+  "brief": {
+   "edits": [
+    6,
+    21,
+    39,
+    46,
+    48,
+    64
+   ],
+   "final": "58b7ddbf978d7f1d632ece6f4f58e71e67fea7386a3f7542090fb277d591d5d0",
+   "initial": "8838372a2466099290bb9a531ad3766cff5d63f26567a83815c5bbd908e8b333"
+  },
+  "paired": {
+   "edits": [
+    56
+   ],
+   "final": "24c3d9dce86da7f435d405f95da33bac1a7341e6834e1db2bac472566e80a11c",
+   "initial": "eecfbcc936efd5e6cd15b2eda2af6d60a2608d8c92336d4fc90e2b8a4159d349"
+  },
+  "revision": {
+   "edits": [
+    13,
+    22
+   ],
+   "final": "079fdd4c85ed84d3844d0030448daf9886a00bbed68723327fcc37b2842e9df8",
+   "initial": "86725954f6c951f5d4b7def125c3e858c31e25b8de90b65f5e352c30987e9b6d"
+  }
+ },
+ "schema": "pinwitness/shift-1",
+ "screening": {
+  "normalized": 27103,
+  "shapes": 23150
+ },
+ "seed": "PinWitness/1.11/seven-boards/first",
+ "settings": {
+  "command": [
+   "ask",
+   "--question",
+   "--json",
+   "--trace-choice"
+  ],
+  "timeout": 110
+ }
+}
