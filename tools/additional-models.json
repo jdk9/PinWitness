@@ -1,0 +1,38 @@
+{
+  "pleias": {
+    "repo": "PleIAs/Baguettotron-GGUF",
+    "file": "Baguettotron-Q8_0.gguf",
+    "revision": "eec49385061a422944d9c475db69fa54e895aec4",
+    "sha256": "ea9cb32db8fbfc173671980dbd06260fd1866eb5e2da09d5583e43b0aceab4b6"
+  },
+  "ernie": {
+    "repo": "lmstudio-community/ERNIE-4.5-0.3B-GGUF",
+    "file": "ERNIE-4.5-0.3B-Q8_0.gguf",
+    "revision": "300782a8e842ee204c0305dfc5e2588b9708b9a6",
+    "sha256": "7d492d453e980e6b30b7a3dfb6062a8cafdd90cf583a411135f6f298f2fe5623"
+  },
+  "distill": {
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+    "file": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+    "revision": "e98af4b201848f8d674d4ae74eb199702d119e43",
+    "sha256": "f3bdf9cf31dee4b57ae4e455a1cb0d01b5c2c1b50d72d3112141c195506c2840"
+  },
+  "h2o": {
+    "repo": "h2oai/h2o-danube2-1.8b-chat-GGUF",
+    "file": "h2o-danube2-1.8b-chat-Q4_K_M.gguf",
+    "revision": "8683c1aff099497d64785336532113f61ddf161d",
+    "sha256": "6a303ee6b94a961aa43e48eb11629e933c4438fae5e6db336318a5d33fe57d79"
+  },
+  "mistral": {
+    "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+    "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+    "revision": "fc774f009f0c62a186f48e870fd6295b36f63779",
+    "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8"
+  },
+  "phi": {
+    "repo": "microsoft/Phi-3-mini-4k-instruct-gguf",
+    "file": "Phi-3-mini-4k-instruct-q4.gguf",
+    "revision": "c80d904a71b99a3eaeb8d3dbf164166384c09dc3",
+    "sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef"
+  }
+}

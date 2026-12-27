@@ -80,23 +80,23 @@ def inputs():
     return manifest, cases, goals
 
 
-def reference(root, edition, requests):
+def reference(root, edition, requests, *, boards=BOARDS):
     """Use that version's own deterministic selector and reference parser, without model calls."""
     script = ROOT/"tools/transfer_references.py"
-    payload = json.dumps([[s,list(BOARDS[s]),q] for s,q in requests],ensure_ascii=False)
+    payload = json.dumps([[s,list(boards[s]),q] for s,q in requests],ensure_ascii=False)
     proc = subprocess.run([sys.executable, "-B", "-I", "-X", "utf8", str(script),str(root),edition],
                           input=payload,capture_output=True,encoding="utf8",timeout=180,check=True)
     return json.loads(proc.stdout)
 
 
-def runtime(name, runner, model):
+def runtime(name, runner, model, *, models=run.MODELS):
     if name=="index":
         if runner or model:
             raise ValueError("Do not supply weights for the built-in selector")
         return None
     if (not runner or runner.name not in ("llama-completion","llama-completion.exe")
             or not model or model.suffix.lower()!=".gguf"
-            or run.digest(model) != run.MODELS[name]["sha256"]):
+            or run.digest(model) != models[name]["sha256"]):
         raise ValueError("Specify a trusted local runner and matching GGUF")
     proc = subprocess.run([str(runner),"--version"],timeout=15,check=True,capture_output=True)
     if verify.RUNTIME not in (proc.stdout+proc.stderr).decode().splitlines():
@@ -104,8 +104,8 @@ def runtime(name, runner, model):
     return verify.RUNTIME
 
 
-def invoke(root, edition, scene, question, runner, model):
-    argv = [sys.executable,"-B","-X","utf8","-m","pinwitness","ask",*BOARDS[scene],
+def invoke(root, edition, scene, question, runner, model, *, boards=BOARDS):
+    argv = [sys.executable,"-B","-X","utf8","-m","pinwitness","ask",*boards[scene],
             "--question",question,"--json"]
     if model:
         argv += ["--runner",str(runner),"--model",str(model)]
@@ -132,10 +132,11 @@ def invoke(root, edition, scene, question, runner, model):
     return result.returncode, out, err, error
 
 
-def capture(root, edition, name, runner, model, out, manifest, requests, resume=None):
+def capture(root, edition, name, runner, model, out, manifest, requests, resume=None, *,
+            boards=BOARDS, models=run.MODELS):
     from hashlib import sha256
     info = dict(commit=manifest[edition]["commit"],questions=manifest["questions"],edition=edition,
-                model=run.MODELS.get(name), runtime=runtime(name,runner,model),
+                model=models.get(name), runtime=runtime(name,runner,model,models=models),
                 python=platform.python_version(),system=platform.system(),machine=platform.machine(),
                 responses={},runs=[])
     if resume:
@@ -157,7 +158,7 @@ def capture(root, edition, name, runner, model, out, manifest, requests, resume=
         for i,(scene,question) in enumerate(requests[start:],start+1):
             t0 = time.perf_counter_ns()
             try:
-                code, stdout, stderr, error = invoke(root,edition,scene,question,runner,model)
+                code, stdout, stderr, error = invoke(root,edition,scene,question,runner,model,boards=boards)
             except KeyboardInterrupt:
                 code,stdout,stderr,error=None,"","","no output"
             elapsed = round((time.perf_counter_ns()-t0)/1e6,3)

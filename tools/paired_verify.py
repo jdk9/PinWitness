@@ -18,6 +18,24 @@ MANIFEST = "102ddc1eaf6404abf214d13ea6c8e7345ce8d9acf6869c55eada1fd17b947519"
 ARCHIVE = "a5e0682245f1fbbac29ebe935a536a3f305e3a570dd5b761d1c53461e15a8449"
 RUNTIME = "version: 1.2.0-dev (build 13723, commit a08d6ab72)"
 
+# Keep exact wording checks for the old snapshots, including the erroneous
+# suggestion about an unfinished plan. Current reports use a neutral reminder.
+OLD_GUIDE_COMMITS = {
+    "69825ca6f6f5b8dcd1f3b6a31155ad25aeff7696",
+    "1f92c433bb6bde916c4a65bc1148786817116d04",
+    "26a282d700e3a23ca5182256ed9166589e0aadcb",
+    "6dfc30df52ef85796e438e4d1bb1219339bc0326",
+}
+
+
+def archived_guide(fn):
+    def frozen(topic, evidence):
+        lines = fn(topic, evidence)
+        if topic == "coverage":
+            lines[0] = "计划步数含未测项目。要看还剩哪些，请用 --topic log 和同计划的 --log 文件。"
+        return lines
+    return frozen
+
 
 @dataclass(frozen=True)
 class Result:
@@ -52,9 +70,56 @@ def inputs():
     return manifest, cases
 
 
+def current_extras(question, report, base, audit, recorded):
+    """Compare complete structured summaries only for programs that produce them."""
+    def expected(topic, rows, pins):
+        return query.supplement(question, topic, report, audit, recorded, base,
+                                rows if topic in ("probes","log") and rows else [],
+                                pins if topic in ("coverage","changes") else None)
+    return expected
+
+
+def augment(cases, contexts, boards, world):
+    """Add current-version checks without changing any archived grading inputs."""
+    from pinwitness import native,analysis,lookup
+    from pinwitness.__main__ import audit_readings
+    if len(cases) != len(contexts):
+        raise ValueError("Missing question evidence")
+    cache, result = {}, []
+    for (scene,_,question,_), (view,options) in zip(cases,contexts):
+        if scene not in cache:
+            args = boards[scene]
+            report = world[scene][1]
+            base = analysis.freeze(native.load(ROOT/args[2]))
+            log = json.loads((ROOT/args[-1]).read_bytes())
+            audit = audit_readings(report["plan"],log,True)
+            cache[scene] = report,base,audit,log["results"]
+        report,base,_,_ = cache[scene]
+        extra = dict(options, extras=current_extras(question,*cache[scene]))
+        try:
+            keys = lookup.unplanned_design(question,report,base)
+        except native.BoardError:
+            keys = []
+        if keys:
+            drawing = query.design_answer(report,base,keys,unplanned=True)
+            # Recompute membership from the fixture's physical pin table. A
+            # missing or unnamed endpoint cannot imply either continuity state.
+            pins = world[scene][2]
+            for side in ("prior","current"):
+                points = [pins[k][side] for k in keys]
+                nets = [p and p["net"] for p in points]
+                wanted = None if not all(nets) else "closed" if nets[0]==nets[1] else "open"
+                group = drawing["evidence"][side]
+                if group["pins"]!=points or group["expected"]!=wanted:
+                    raise ValueError("Unplanned pair differs from the design evidence")
+            extra["drawing"] = drawing
+        result.append((view,extra))
+    return result
+
+
 def verify_answer(who, expected, row, output, views, local=None, builtin=False, *,
                   validate=fixtures.valid, guide_fn=query.guide, details=None, progress=None, pins=(), scope=None,
-                  cover_pins=(), joint=None, access_groups=None):
+                  cover_pins=(), joint=None, access_groups=None, extras=None, drawing=None):
     """Grade the literal selection. Never credit a wrong raw answer caught by the guard."""
     error = row["error"]
     if error:
@@ -80,6 +145,10 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
     if chosen not in views or (builtin and local is not None and chosen != local):
         raise ValueError(f"{who}: unknown or inconsistent selection")
     selected = "other" if local == "other" else chosen
+    if drawing is not None and local==chosen=="probes":
+        if row["exit"]!=0 or reply!=drawing or "recorded" in reply["evidence"]:
+            raise ValueError(f"{who}: changed design or invented reading for an unscheduled pair")
+        return Result(chosen,selected,expected==chosen)
     if local is not None or builtin:
         conflict = local is not None and chosen != local
         if conflict and reply.pop("disagreement", None) != dict(index=local, model=chosen):
@@ -100,8 +169,12 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
                     if reply.pop("accessGroups",None)!=access_groups:
                         raise ValueError(f"{who}: wrong exclusion reasons")
                     guide = lookup.describe_access(access_groups) + guide
-            if cover_pins and selected == "coverage":
+            if selected == "coverage" and (cover_pins or (extras is not None and cover_pins is not None)):
                 pins = cover_pins
+            if extras is not None:
+                for key,value in extras(selected,details,pins).items():
+                    if key not in reply or reply.pop(key) != value:
+                        raise ValueError(f"{who}: changed or missing {key}")
             if selected in ("changes", "coverage") and pins:
                 from pinwitness import lookup
                 if reply.pop("pins", None) != pins:
@@ -130,12 +203,13 @@ def verify_answer(who, expected, row, output, views, local=None, builtin=False, 
     return Result(chosen, selected, passed)
 
 
-def verify_document(name, version, doc, manifest, cases, views, local, contexts=None):
+def verify_document(name, version, doc, manifest, cases, views, local, contexts=None, *, models=None):
     who = f"{version}-{name}"
     rows, outputs = doc["runs"], doc["responses"]
     builtin = name == "index"
-    if (name not in run.MODELS and not builtin or builtin and version != "after"
-            or doc["model"] != run.MODELS.get(name) or doc["questions"] != manifest["questions"]
+    models = run.MODELS if models is None else models
+    if (name not in models and not builtin or builtin and version != "after"
+            or doc["model"] != models.get(name) or doc["questions"] != manifest["questions"]
             or doc["commit"] != manifest[version]["commit"] or len(rows) != len(cases)
             or doc["runtime"] != (None if builtin else RUNTIME)
             or [r["id"] for r in rows] != list(range(1, len(cases)+1))
@@ -148,6 +222,8 @@ def verify_document(name, version, doc, manifest, cases, views, local, contexts=
     for i, (row, (_, _, expected)) in enumerate(zip(rows, cases)):
         index = local[i] if version == "after" and local else None
         ref, options = contexts[i] if contexts else (views, {})
+        if version == "after" and doc["commit"] in OLD_GUIDE_COMMITS:
+            options = dict(options, guide_fn=archived_guide(options.get("guide_fn", query.guide)))
         results.append(verify_answer(f"{who} Q{i+1}", expected, row, outputs[row["sha256"]],
                                      ref, index, builtin, **options))
     return results

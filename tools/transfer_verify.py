@@ -189,13 +189,14 @@ def trace(edition,name,record,reference,output):
     return note,rest
 
 
-def grade(name,edition,doc,manifest,cases,goals,refs,contexts):
+def grade(name,edition,doc,manifest,cases,goals,refs,contexts,*,models=None):
     version="before" if edition==BASE else "after"
     local = None if edition==BASE else [r["index"] for r in refs]
     snapshot={version:manifest[edition],"questions":manifest["questions"]}
     if doc["edition"]!=edition:
         raise ValueError("Wrong prompt format or program")
-    rows=score.verify_document(name,version,doc,snapshot,[r[1:] for r in cases],None,local,contexts)
+    rows=score.verify_document(name,version,doc,snapshot,[r[1:] for r in cases],None,local,contexts,
+                               models=models)
     exact=[]
     for i,(result,record,(_,opts)) in enumerate(zip(rows,doc["runs"],contexts)):
         elapsed=record["elapsed_ms"]
@@ -214,7 +215,7 @@ def grade(name,edition,doc,manifest,cases,goals,refs,contexts):
             raise ValueError("Invalid timing, exit or diagnostics")
         if edition!=BASE and result.selected and result.selected!="other":
             source={"log":"details","probes":"details","coverage":"cover_pins","changes":"pins"}[result.selected]
-            if opts[source] is None:
+            if opts[source] is None and not (result.selected=="probes" and "drawing" in opts):
                 raise ValueError("Returned evidence for an unresolved reference")
         good=result.passed
         if good and edition!=BASE:

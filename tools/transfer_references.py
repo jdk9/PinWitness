@@ -26,18 +26,24 @@ def main():
                                   isolation=int(option("--isolation",12)))
             if doc["plan"]["id"] != json.loads((root/args[-1]).read_bytes())["plan"]:
                 raise ValueError("Unexpected reference plan")
-            cache[scene] = (doc,set(doc["pads"])|set(lock["pins"]))
-        doc, pool = cache[scene]
+            cache[scene] = (doc,lock,set(doc["pads"])|set(lock["pins"]))
+        doc, lock, pool = cache[scene]
         def resolve(fn, *args, **kwargs):
             try:
                 return fn(*args,**kwargs)
             except native.BoardError:
                 return None
         choice = intent.classify(q)
+        # Earlier checkouts only supported aliases against the current design.
+        historical = hasattr(lookup,"scope_for")
+        bindings = dict(networks=True) if new else {}
+        if historical:
+            bindings.update(prior=lock,current=doc["name"])
         reference = dict(index=choice.topic, reason=choice.reason, plan=doc["plan"]["id"],
-                         steps=resolve(lookup.requested,q,doc),
-                         changePins=resolve(lookup.mentioned,q,pool),
-                         coverPins=resolve(lookup.mentioned,q,doc["pads"],**({"networks":True} if new else {})),
+                         steps=resolve(lookup.requested,q,doc,**({"prior":lock} if historical else {})),
+                         changePins=(resolve(lookup.mentioned,q,doc["pads"],include_removed=True,**bindings)
+                                     if historical else resolve(lookup.mentioned,q,pool)),
+                         coverPins=resolve(lookup.mentioned,q,doc["pads"],**bindings),
                          prompt=query.prompt(q,choice))
         if new:
             reference["plain"] = query.prompt(q,choice,no_hint=True)

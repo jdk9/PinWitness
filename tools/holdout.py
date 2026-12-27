@@ -44,6 +44,7 @@ def current_options(views):
     """Provide fresh pin and step checks for a new run, independent of archived 1.3 outputs."""
     from pinwitness import analysis, native, lookup, query
     from pinwitness.__main__ import audit_readings
+    from tools import paired_verify
     board = native.load(ROOT / original.B)
     base = analysis.freeze(native.load(ROOT / original.A))
     report = analysis.report(board,base,diagnose=True)
@@ -53,6 +54,7 @@ def current_options(views):
         raise ValueError("The direct log differs from the supplied record")
     def options(question, selected):
         opts = dict(guide_fn=query.details,progress=lookup.progress(audit,log["results"]),
+                    extras=paired_verify.current_extras(question,report,base,audit,log["results"]),
                     scope=lookup.coverage(report),access_groups=lookup.access_groups(report))
         if selected in ("probes","log"):
             ids = lookup.requested(question, report)
@@ -61,6 +63,8 @@ def current_options(views):
         elif selected in ("coverage","changes"):
             keys = lookup.mentioned(question,report["pads"],networks=selected=="coverage")
             opts.update(pins=lookup.points(report,base,keys))
+            if selected == "coverage":
+                opts["cover_pins"] = opts["pins"]
         return opts
     return options
 
@@ -71,8 +75,8 @@ def verify(name, doc, cases, hashes, views, *, suggestions=None):
         if str(ROOT) not in sys.path:
             sys.path.insert(0, str(ROOT))
         from pinwitness import intent, query
+        from tools import paired_verify
         if suggestions is None:
-            from tools import paired_verify
             fresh = current_options(views)
     rows = doc["results"]
     if doc["inputs"] != hashes or doc["model"] != original.MODELS[name] or len(rows) != len(cases):
@@ -107,7 +111,7 @@ def verify(name, doc, cases, hashes, views, *, suggestions=None):
                 raise ValueError(f"{name} Q{i}: disagreement differs")
             expected_guide = None
             if selected != "other":
-                expected_guide = query.details(selected, views[selected][1]["evidence"])
+                expected_guide = paired_verify.archived_guide(query.details)(selected, views[selected][1]["evidence"])
                 if selected == "log":
                     from pinwitness import lookup
                     recorded = json.loads((ROOT/original.LOG).read_bytes())["results"]
