@@ -129,6 +129,9 @@ CONNECTED = (
     r"still (?:in(?! (?:the |its |a )?(?:box|bag|drawer|tray))|attached|connected|plugged|hooked up)|"
     r"(?:not|never|isn't|aren't|hasn't|wasn't|can't|cannot|won't|haven't|didn't|don't|couldn't|without) "
     r"(?:been )?(?:power(?:ed|ing)? (?:off|down)|(?:switch|turn|shut)(?:ing)? (?:it|this|the (?:board|unit|device|power)) off)|"
+    # "open circuit on revision B" describes an expected reading. The
+    # exception is local to that phrase. "the circuit is on" still blocks.
+    r"(?!(?:(?<=open )|(?<=closed )|(?<=short ))circuit on (?:rev(?:ision)?|version|drawing|sheet|print|layout|pin|pad|step)\b)"
     + _ENERGIZED + r"(?: (?:pack|cable|lead|rail|line|input))? " + _STATE +
     r"(?:enabled|present|plugged in|on|running|hooked up|wired up|attached|applied|live|active|connected|in (?:its|the) holder)|"
     + _ENERGIZED + r"(?: (?:cable|lead))? (?:hasn't|haven't|has not|have not|isn't|is not|not) (?:been )?"
@@ -145,7 +148,7 @@ CONNECTED = (
 _NOT_STORED = r"(?!袋|料盘|盒|仓|包|托盘|抽屉|图|原理图|电路图|清单|桌|防静电袋|原包装)"
 NO_PARTS = (
     r"(?:装配|组装|焊接|回流焊|贴片|贴装)(?:之)?前|"
-    r"(?<![a-z])(?:no|without|without any) (?:external )?" + _PART +
+    r"(?<![a-z0-9.])(?:no|zero|0|without|without any) (?:external )?" + _PART +
     r"(?: (?:are |is )?(?:" + _FITTED + r"|on (?:this |the )?(?:board|pcb)))?(?![a-z])|"
     r"(?<![a-z])(?:not (?:yet )?(?:populated|assembled)|(?:prior to|before) (?:assembly|reflow))(?![a-z])|"
     r"(?:没有|没|尚未|还未|未|并未|还没|无)(?:焊接|装配|安装|焊|接|装|装上|装有|贴装|焊上|贴片|连接|带有)?"
@@ -521,7 +524,7 @@ _NEGATED = r"(?:(?:not|never|haven't|hasn't|didn't|isn't|aren't|wasn't|weren't|w
 def _absent(noun, predicate):
     """Scope no/neither to a short list of subjects and its affirmative predicate."""
     item = r"(?:(?:live|external|attached|active|other|the) ){0,2}" + noun
-    return (r"(?<![a-z])(?:no|neither|without(?: any)?) " + item +
+    return (r"(?<![a-z0-9.])(?:zero|0|no|neither|without(?: any)?) " + item +
             r"(?:(?:, |,? (?:or|nor) )" + item + r"){0,3} "
             r"(?:(?:has|have|is|are|been|ever|yet|still|currently) ){0,4}(?:" + predicate + r")(?![a-z])")
 
@@ -784,11 +787,36 @@ NOT_MOUNTED += (
     r"(?:(?:have|has|are|is|been|ever) ){0,4}(?:fitted|installed|soldered|added|mounted)"
     r"(?=$|[.,;!?])(?!(?:[.,;!?] *)?(?:except|apart from|other than)\b)")
 _HOST_CONNECTION = (r"(?:整机|整套设备|宿主机|工控机|上位机|主机|主控制板|主控|开发板|主控板|"
-                    r"电源模块|背板|扩展坞|底板|底座|主板|机架|仪器|另一块板|外部电路|有源负载)")
+                    r"电源模块|背板|扩展坞|底板|底座|主板|机架|仪器|另一块板|外部电路|有源负载|"
+                    r"(?:数据|信号|电压|电流)?采集(?:器|卡|板|仪|设备|系统)|记录仪|逻辑分析仪|示波器|信号源|负载仪|daq)")
+_EN_INSTRUMENT = (r"(?:daq|(?:data |signal )?(?:logger|acquisition (?:unit|system|card|board|device))|"
+                  r"scope|oscilloscope|logic analy[sz]er|signal generator|power (?:supply|source)|supply|"
+                  r"charger|battery|psu|external load|powered hub|host|tester|controller|backplane)")
+NOT_ISOLATED += (
+    # A controller that has not been removed can be a fitted component. A
+    # stated connection to a controller is a separate equipment condition.
+    r"|" + _pending(_EN_INSTRUMENT, r"unplug(?:ged|ging)?|disconnect(?:ed|ing)?|detach(?:ed|ing)?|isolat(?:e|ed|ing)") +
+    r"|" + _pending(r"(?!controller\b)" + _EN_INSTRUMENT, r"remov(?:e|ed|ing)") +
+    r"|" + _HOST_CONNECTION + r" *" + _CN_UNDONE + _DISCONNECT +
+    r"|" + _CN_UNDONE + r"(?:(?:先|完全|彻底)?(?:把|将)?" + _HOST_CONNECTION + _DISCONNECT +
+    r"|(?:先|完全|彻底)?" + _DISCONNECT + r"(?:掉|下|开)?(?:外部|外接|所有|全部)?" + _HOST_CONNECTION + r")|"
+    r"(?:板子?|整机|整套(?:设备|系统)?|电源|电路|设备|仪器|供电端|输入端|外部设备|测试系统)"
+    r"(?:还|尚|仍然|仍|并)?(?:未|没|没有|未能|无法|不能)(?:做到|做过|完全|全都|彻底|电气|物理|可靠|安全){0,3}隔离|"
+    r"(?<![a-z])(?:pcb|board|circuit|fixture|setup|supply|assembly|equipment|system) "
+    r"(?:(?:is|has|was|still) ){0,3}(?:not|isn't|hasn't|wasn't|never) "
+    r"(?:(?:been|yet|fully|completely|electrically|physically|safely) ){0,4}isolated(?![a-z])")
 ATTACHED_EQUIPMENT += (
-    r"|(?<![没未不])(?<!没有)(?:挂|接|插|卡|连|安装|固定|插接|连接|搭接|装|插装)"
+    r"|(?<![a-z])(?<!not )(?<!n't )(?<!never )(?<!no )"
+    r"(?:tied|wired|connected|coupled|hooked up|attached|tethered|plugged|linked|patched|clipped) "
+    r"(?:directly |back )?(?:in|into|to|onto|through|via) "
+    r"(?:(?:the|a|an|our|my|its|this|that|powered|live|energized|energised|active|external|test|lab|bench|usb|dc|ac) ){0,5}"
+    + _EN_INSTRUMENT + r"(?![a-z])|"
+    r"(?<![a-z])" + _EN_INSTRUMENT + r" (?:is |remains? |stays? )?(?:still )?(?:connected|attached|plugged in|hooked up|wired up|tethered)(?![a-z])|"
+    + _HOST_CONNECTION + r"(?:依然|还|仍然|仍|一直)(?:在|与|和|同)?(?:这块|那块|目标)?(?:板子?|pcb|设备)?(?:连着|连在|连接着|连接到|相连|挂着|插着|接着)")
+ATTACHED_EQUIPMENT += (
+    r"|(?<![没未不插连搭安])(?<!没有)(?<!不再)(?<!未曾)(?<!从未)(?:挂|接|插|卡|连|安装|固定|插接|连接|搭接|装|插装)"
     r"(?:在|到|着|好|入|回|上了?) *(?:我[的们]?|那台|这台|那个|这个|原来[的]?|现有[的]?|配套[的]?)? *"
-    + _HOST_CONNECTION + r"(?:上|里|内|中|的接口|那一端|时|后|测|跑|查|测试|再|了)|"
+    + _HOST_CONNECTION + r"(?:上|里|内|中|的接口|那一端|时|后|测|跑|查|测试|再|了|(?=$|[\s,.!?;，。！？、；]))|"
     r"(?<![a-z])(?:in[- ]circuit (?:checks?|readings?|tests?|probing|measurements?)|"
     r"(?:(?:plugged|slotted|wired|mated|mounted|seated|installed|connected) (?:back )?(?:on|to|in|into) "
     r"(?:our |the |this |a |its |my )?(?:live |actual |main |powered |test |original ){0,2}"

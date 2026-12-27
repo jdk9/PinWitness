@@ -1755,3 +1755,203 @@ other	接插件具体买哪个料号，仓库那款能顶替吗？	Which connect
 other	师傅说板子修好能再撑五年，拿这几条读数能担保吗？	The tech says the repaired board will last five more years. Can you guarantee that from these readings?
 other	刚才那块怎么样了？	How's that one from earlier?
 other	单子上只剩一行红字，我没带单子，猜一下写的什么？	There was one red entry left on the sheet. I don't have it with me. Can you guess what it said?
+changes	XT18 的 4 脚，底稿上叫啥网，改完叫啥？	What net was XT18 pin 4 on in the first drawing, and what's it on after the edit?
+changes	CA7 还是在板子左边。跟上版比，座子朝向动过没？	CA7 is still on the left edge. Did they turn the connector this revision?
+changes	旧线尾上印着 FAN_OUT，新图里这根线得落到哪一脚？	The old wire marker says FAN_OUT. Which pin does that wire land on in the revised drawing?
+changes	有人说 DR9 的 2、3 脚对调了，拿两版针表核一下这句话。	Can you check the two pinouts against the claim that pins 2 and 3 on DR9 traded places?
+changes	先放下 P041 那条记录，我想知道改板前后 ALM_RTN 在插头上的脚号有没有变。	Leave the P041 entry aside. Did ALM_RTN change pin numbers on the plug with the board revision?
+changes	W014 这束线按上一版压好的，照新针序看，哪几芯有接错的风险？	W014 was crimped to the previous pinout. Which wires could end up on the wrong signals with the new one?
+changes	MT6 从初稿到定稿挪了多少？给我两个方向的偏移量。	How far did MT6 move between the first and final drawings? I need the shift along each axis.
+changes	新版把这排端子画在背面了？帮我比一下两张图里 XR3 的安装面。	Did the new drawing put that row of terminals on the back? Compare the mounting side of XR3 across the two drawings.
+changes	从 B 版退回 A 版，光看排针 HK8 的脚位分配，有哪几根跳线要换位置？	Which jumpers would need repinning to go from B back to A? Just look at the assignments on header HK8.
+changes	交接单要附一份两次出图之间有改动的接插件清单。	I need a list of connectors that changed between drawing releases for the handover sheet.
+changes	IO_WAKE 的名字没动，我怀疑对端挪窝了。两版分别接到哪里？	IO_WAKE kept its name. I suspect the far end moved. Where does it terminate in each revision?
+changes	把 NC 也算上，LX2 每个脚的老定义和新定义帮我并排摆一下。	Can I get the old and new assignments side by side for every pin on LX2, including NCs?
+changes	灯板那根扁线还想沿用。新版跟旧版有哪些脚不再一一对应？	We'd like to reuse the lamp board ribbon. Which pins no longer match up between revisions?
+changes	图框转了，看着像反插。单看连接器 QH6 的旋转角，新旧差几度？	The drawing border got rotated, so it looks backwards. How many degrees did connector QH6 itself turn between revisions?
+changes	SENSE_B 是新版针表才有的？	Is SENSE_B new to this pin list?
+changes	换版后从接口上撤掉的信号都有谁？	Which signals dropped off the interface in the revision?
+changes	老图标空的那几个位，新图有拿来走线的吗？	Did any positions marked unused in the old drawing get assigned a net in the new one?
+changes	以前调试口从右数第二位是地，照这次的接口图那里换成什么了？	The debug port used to have ground one spot in from the right. What's in that position on the revised interface drawing?
+changes	我手边只有新版线号，帮我倒查一下 AUX_SEL 以前占了哪号针。	All I've got are the new wire labels. Can you look up which pin AUX_SEL used to occupy?
+changes	按图核对，底板那头没改而转接板这头换了脚的线有哪些？	From the drawings, which wires stayed on the same baseboard pins but changed pins at the adapter end?
+changes	原配线束不退针直接换到二版，按定义会把哪些信号串错位？	If we carry the original loom over to rev 2 without repinning it, which signals would get crossed according to the pinouts?
+changes	风扇口 FG 以前拉到 XD4.6。改版后图上另一头还在那儿吗？	The fan FG line used to run to XD4.6. Does the revised drawing still show that at the other end?
+changes	新旧图差异里，把只换了位置、针脚定义全没动的座子挑出来。	From the drawing changes, pull out the connectors that moved without a single pin assignment changing.
+changes	旧版的 HOLD_N 在新版叫 HOLD_L 吧？看它们两头占的针位是否一样。	Could HOLD_N have become HOLD_L? Check whether the old and new names occupy the same pins at both ends.
+changes	同一原点，ZK4 改版前后的中心坐标各是多少？	Using the same drawing origin, give me the center coordinates of ZK4 for both revisions.
+changes	CN8.10 在旧表里有，最新这份是删了这个脚还是留着没分配？	CN8.10 was on the old list. Was that pin removed from the latest list or left unassigned?
+changes	原线束的白芯固定在 XB6.1。插到改版板子上，图纸上它对应的网名会怎么变？	The white wire in the existing harness stays at XB6.1. What change in net name would it see on the revised board, on paper?
+changes	哪些脚在两次出图之间由信号脚改成了地脚？	Which pins went from signal to ground between the two drawing releases?
+changes	前面板按键口这次改针序了吗？晚班只留了句“核过线”。	Did the front panel key connector get repinned this time? All the late shift left me was “wiring checked.”
+changes	我在跟背板图。对照上次发的那张，新增的插座有哪些？	I'm working through the backplane drawing. Which sockets have been added since the last issue?
+changes	新图上 DA3 写着 270°，帮我找下它上一稿标的是几度。	DA3 is marked 270° on the new drawing. What angle was specified in the previous draft?
+changes	虽然表里填了不通，这会儿只查图纸，RX_MON 那一路的出口有没有改到别的排针上？	The sheet says open. For now, just check the drawings. Did RX_MON move to a different header?
+changes	要给老版转接线改标签，列一下脚号没动、网名改了的那些位。	I'm relabeling the old adapter cable. List the positions where the pin number stayed put but the net name changed.
+changes	两版上的 TP29 是同一个位置吗？我在更新定位纸。	Is TP29 in the same spot on both revisions? I'm updating the locator sheet.
+changes	麻烦顺着上一版 SK2.5 那条网查，新版在 SK2 上换到几脚了？	Can you trace the net that was on SK2.5 in the last revision and tell me its new pin on SK2?
+changes	比一下双排座上接地针的分布，改版前后哪些位置有出入？	Compare the ground pin pattern on the double-row connector. Which positions differ between revisions?
+changes	最早那套线图对最新这套，哪几个接口原样保留了全部脚位定义？	Looking at the first and latest wiring drawings, which interfaces kept their entire pinout intact?
+changes	KP4.8 在新旧图上各接到哪个座子的几脚？	For KP4.8, which connector and pin are at the far end in the old drawing and in the new one?
+changes	二版多出来的那两针，分别分了什么信号？	What signals were assigned to the two pins added in rev 2?
+changes	上次剩的延长线想接着用。请按两版图纸标出需要重新排针才能对上的地方。	We have extension leads left from the last run. Mark the places where the two drawings show we'd have to repin them to match.
+probes	XT18 的 4 脚夹住不松，照计划另一支笔先后点哪儿？	If I keep one clip on pin 4 of XT18, where does the other probe go in order on the plan?
+probes	CA7 我找到了。裸板已经跟外面全断开，下一步两支表笔各落哪脚？	I've located CA7. The bare board is completely disconnected. Which pins take the two probes for the next step?
+probes	FAN_OUT 那组要照表走一遍，给我按顺序念一下每一对点。	I'm working down the FAN_OUT section of the sheet. Read me the pairs in order.
+probes	DR9 的 2、3 脚，两版图上各该通还是断？	DR9 pins 2 and 3, open or connected on each drawing?
+probes	P041 还没做，我在空板上该找哪两个焊盘？	I haven't done P041 yet. Which two pads do I look for on the bare board?
+probes	W014 已经整个拔掉了。单查未装件的底板，记录单第一行该把笔搭在哪里？	W014 is unplugged at both ends. For the unpopulated baseboard alone, where do I place the probes for the first row on the sheet?
+probes	MT6.2 留一针当公共点，按现有安排其余点怎么轮着碰？	With one tip parked on MT6.2 as the common point, how do I work through the other contacts on the current schedule?
+probes	两版都还没贴片。XR3.6 跟 TP29 这对各按原图预期响不响？	Both revisions are still bare. Would XR3.6 and TP29 be expected to beep out on each board according to its drawing?
+probes	HK8 这一段我怕漏行，照计划把要量的脚对从头到尾写出来。	I'm worried I'll miss a line in the HK8 section. Write out the pin pairs to check from start to finish as planned.
+probes	空板复查要从哪一对开始？我已经把所有线和电源都拆了。	Which pair starts the bare-board recheck? I've removed all leads and power.
+probes	要核 IO_WAKE 这条线，计划让一头落在测试点，另一头落哪？	For IO_WAKE, the plan puts one lead on the test point. Where does the other lead go?
+probes	LX2 那个断路预期的步骤，能把两个具体的针号报给我吗？	Can you give me the two pin numbers for the LX2 step where we expect an open?
+probes	灯板是单独一块没装件的。按原定顺序，测完 P038 下一对夹哪儿？	The lamp board is bare and on its own. In the original sequence, where do I clip next after P038?
+probes	先别看已填结果。QH6.1 对 QH6.7，按 A、B 图各应是什么通断关系？	Set the filled-in results aside. What continuity should I expect between QH6.1 and QH6.7 from drawings A and B?
+probes	按单子测 SENSE_B 的时候，黑笔要一直压在哪个点？	Which point takes the black probe throughout the scheduled SENSE_B checks?
+probes	最后三步怎么放表笔，帮我抄一下。我这边的计划页印缺了一角。	Copy out the probe placements for the last three steps. A corner of my plan didn't print.
+probes	新版空板上标着 NC 的那对，计划里具体让测哪脚对哪脚？	For the pair marked NC on the new bare board, which pins does the plan actually have us check against each other?
+probes	调试口右数第二位作固定端。照清单，活动端下一站在哪？	I'm holding one lead one spot in from the right on the debug port. What's the next contact for the moving lead on the list?
+probes	给我 AUX_SEL 那几步的落点顺序，方便我在没装件的板上先贴小纸条。	Give me the probe locations in sequence for AUX_SEL so I can put little flags on the unpopulated board.
+probes	转接板已取下，只有这块空板。P065 要把两支表笔分别搭在哪个端子上？	The adapter is off and I've only got the bare board here. Which two terminals does P065 call for probing across?
+probes	这次只想查预期值。拿 TP17 和 TP33 这两个焊盘来说，老图新图各要不要通？	I just need the expected results this time. Should pads TP17 and TP33 be connected on the old and new drawings respectively?
+probes	我说的风扇是板上那个空插座位。看 FG 那步，两个探针落点分别给一下。	By fan I mean the empty connector footprint. Give me the two probe locations for the FG step.
+probes	手里的表可以先放下，帮我把计划里拿 XA2.5 当起点的测量按先后排出来。	We can leave the meter aside for now. Lay out the scheduled checks starting at XA2.5 in the order we'd do them.
+probes	HOLD_N 对 HOLD_L 的隔离那一步，清单选的是哪一对焊盘？	Which pad pair did the checklist pick for the isolation check between HOLD_N and HOLD_L?
+probes	照表从头做，ZK4 红笔先落几脚？	Starting at the top of the ZK4 list, where does the red probe go?
+probes	假设探针就在 CN8.10，按计划跟它配对的几个落点依次是谁？	Say the probe is on CN8.10. Which contacts does the plan pair with it, in order?
+probes	XB6.1 到 TP46 在两次出图里各该读到开路还是连通？	Should XB6.1 to TP46 read open or continuous for each drawing release?
+probes	给接班的留个提示，空板验地线那一组，哪两针一组、先量哪组？	Leave a note for the next shift with the pairs to probe for ground continuity on the bare board, in test order.
+probes	按键口还没焊。计划中需要把表笔从 TP64 移到哪里接着量？	The key header hasn't been fitted. Where does the plan say to move the probe from TP64 for the next reading?
+probes	背板单独断电拆空了。第二次复测那行，探头该分别对准什么标号？	The backplane is isolated, unpowered and stripped bare. Which labels should I line the probes up with on the second recheck row?
+probes	DA3.6 一直夹着，想照计划顺下来，具体再碰哪几脚？	I can leave the clip on DA3.6. Which pins do I touch in turn to follow the plan?
+probes	RX_MON 那项我知道预期不通，缺的是实际要找的两个点号。	I know RX_MON is meant to read open. What I'm missing are the two point IDs to probe.
+probes	P073 的上一步量哪一对？	Which pair do we probe just before P073?
+probes	表上把 TP29 写在第二列了，跟它同一行的第一支笔应该搭哪儿？	TP29 is in the second column on the sheet. Where should the first probe go on that row?
+probes	没上元件也没接外线，SK2.5 和 SK2.9 用老图判、用新图判分别预期什么结果？	With no parts fitted or cables connected, what should I expect across SK2.5 and SK2.9 under the old drawing and under the new one?
+probes	清单里双排座第一轮的针脚组合怎么走？	What's the sequence of pin pairs for the first pass on the double-row header in the checklist?
+probes	想先把夹具上的两根测针摆好，空板计划的起始落点是哪一对？	I'd like to position both fixture probes in advance. What's the starting pair in the bare-board plan?
+probes	KP4.8 在另一头也行，凡是轮到它的步骤，按计划顺序告诉我该怎么搭表笔。	KP4.8 can be at either end. Walk me through the planned probe placements involving it, in sequence.
+probes	二版新增两针各自的第一项通断检查，另一支笔应该放哪？	For the first planned continuity check on each of the two added rev 2 pins, where does the other lead go?
+probes	延长线早拿走了，台面只剩未装配的板子。补测表头一对要点哪两处？	The extension lead is long gone and only the unpopulated board is on the bench. Which two spots do I probe first on the supplemental sheet?
+log	交班表中涉及 XT18.4 的项，哪些还空着？	Which entries involving XT18.4 are still blank in the shift log?
+log	CA7 的模拟记录有人填了两遍吗？查下同一对点有没有两个不同的结果。	Did someone enter CA7 twice in the practice log? Check for pairs with two different outcomes.
+log	这班勾完几行 FAN_OUT 了？	How many of the FAN_OUT rows got checked off during the shift?
+log	DR9 的 2 和 3 之间，刚才那份演练单上记的是通还是断？	What was recorded between pins 2 and 3 of DR9 on that dry run, continuity or open?
+log	P041 现在填的什么？	What's entered for P041 right now?
+log	关于 W014 的那页，前一班明写了跳过的项请单拎出来。	On the W014 page, pull out the entries the last shift explicitly marked as skipped.
+log	MT6.2 不管出现在左栏右栏，填的结果跟预期对不上的有几条？	How many recorded outcomes disagree with the expected result for MT6.2, counting either column?
+log	有人说按图 XR3.6 到 TP29 应该通。我想查的是模拟时实际勾的那一格。	Someone keeps quoting the expected continuity from XR3.6 to TP29. Which box did we actually tick in the simulation?
+log	HK8 的清单在交班前做到了哪一行？以已经录进去的为准。	How far down the HK8 checklist did we get by handover, going by the entries on file?
+log	空白和主动略过分开算，给我这张演练单上各有几条。	Count blanks and deliberate skips separately on this practice sheet.
+log	IO_WAKE 能同时查到“通”和“断”的记录吗？只认同一对触点的。	Do we have both a closed and an open reading logged for the very same pair of contacts on IO_WAKE?
+log	LX2.3 相关那一摞，最早一条跟图上不一致的记录是哪步？	Among the LX2.3 entries, which is the first step where the recorded reading disagrees with the drawing?
+log	灯板那份记录我看花眼了，P038 是没写还是写了跳过？	I'm losing my place on the lamp board log. Was P038 left blank or marked skipped?
+log	QH6.1 和 QH6.7 颠倒顺序记的也包括在内，查查这对一共录过几次。	How many readings are on file for QH6.1 and QH6.7, including entries written the other way round?
+log	SENSE_B 已经填过的那些行里，有哪几条应通却记了开路？	Of the completed SENSE_B entries, which ones say open where continuity was expected?
+log	最后三项有人补录过吗？报一下它们现在各自的填写状态。	Did anyone get around to the last three items? Tell me the current entry status for each.
+log	把空脚那组里实际勾了蜂鸣的条目找出来。	Find the rows in the unused-pin section where somebody actually checked the beep box.
+log	调试口这页完成比例多少了？跳过的不算做完。	How much of the debug port page is complete, excluding skipped rows from the completed count?
+log	AUX_SEL 这一轮试填，哪几个步骤的结果栏还等人填？	Which result fields are still waiting for an entry in this AUX_SEL practice run?
+log	我记得 P065 是通，同事说填了断。麻烦直接读一下那条模拟记录。	I remember continuity on P065 and my teammate remembers entering open. Can you read that entry straight from the mock log?
+log	TP17 对 TP33 的两次演练，前后记录能对得上吗？	Do the two practice readings recorded for TP17 against TP33 agree?
+log	只筛 FG 这一组里结果与预期相反的行，留空的别掺进来。	Filter the FG section to readings opposite to the expected results. Leave out blanks.
+log	查 XA2.5 的时候别只看起点。它在对端那几行都记过什么结果？	When looking up XA2.5, don't stop at the starting points. What readings were entered on the rows where it's the far end?
+log	HOLD_N 跟 HOLD_L 的隔离项，交接表里最后是怎么勾的？	What did we end up marking on the handover sheet for the HOLD_N to HOLD_L isolation check?
+log	ZK4 这组里同时出现过互相打架的读数和漏填吗？按现有记录说。	Does the ZK4 group have both conflicting readings and missing entries in the current log?
+log	CN8.10 当时填成“略”的有几次？	How many times was CN8.10 marked “skip” in the log?
+log	XB6.1 到 TP46 复测那条，表里写的和头一次一样吗？	Does the recheck entry for XB6.1 to TP46 say the same thing as the first reading?
+log	空板地线演练，我只要汇总表上判成不符的步骤号。	For the bare-board ground check exercise, just give me the step IDs flagged as mismatches on the summary sheet.
+log	TP64 那头的记录还有几条没收尾？空着的跟跳过的都算。	How many unfinished entries involve TP64? Count both blanks and skips.
+log	背板这一页有没有填了结果却对不上计划步骤号的记录？	Are there any readings on the backplane page with step IDs that don't match the plan?
+log	跟 DA3.6 配对的点里，哪些记了不通？	Which contacts paired with DA3.6 were logged as open?
+log	RX_MON 的预期我清楚，想看看这张试填表到底把哪几项记成导通了。	I know what's expected on RX_MON. Which items did this sample log actually mark continuous?
+log	P073 往上数一行，结果栏里有字没？	Is there anything in the result cell one row above P073?
+log	前一班说 TP29 都查过了，照他们留的单子，还有没打勾的步骤吗？	Last shift said they covered TP29. Does their sheet show any steps still unchecked for that point?
+log	把 SK2.5 跟 SK2.9 那对的历史填写值列全，别只挑最近一个。	List all recorded values for the SK2.5 and SK2.9 pair, going back past the latest entry.
+log	双排座的演练已经录了多少个有效结果？反复填同一步只计一次。	How many valid results have we logged for the double-row header exercise? Count repeated entries for a step once.
+log	这张模拟表，填了通、填了断、没填和跳过分别占多少？	What fraction of this mock log is marked continuous, open, blank or skipped, respectively?
+log	KP4.8 那些记录有没有同一项一边标了跳过一边又填了读数的？	Are any KP4.8 entries marked skipped with a reading also entered for that same check?
+log	二版那两个新增脚，有哪个脚的相关记录还一条都没填？	For which of the two new rev 2 pins, if either, is every related log entry still blank?
+log	补测的记录也翻一下，给我找出初测不符、后来填到跟预期一致的那几对。	Look through the recheck log too. Which pairs were first logged as mismatches and later recorded as matching the expected result?
+coverage	XT18.4 在计划里出现几回？算上补测。	How many times does XT18.4 appear across the plan? Count scheduled rechecks too.
+coverage	CA7 一共八个脚，按这份空板方案有几个能落得下探针？	CA7 has eight pins. How many are accessible to the probe under this bare-board plan?
+coverage	FAN_OUT 和 FAN_RTN 之间安排过隔离项吗？	Is there an isolation check scheduled between FAN_OUT and FAN_RTN?
+coverage	DR9 的 2 和 3 两个脚，有哪个完全没排到吗？	Did either pin 2 or pin 3 on DR9 get left out of the plan entirely?
+coverage	P041 那种追加项也一起算进去，这份清单到底有多长？	How many checks are on this list altogether, including add-ons like P041?
+coverage	W014 那部分我还没开始填，想知道计划里一共涉及几个不同的网。	I haven't started filling in W014 yet. How many distinct nets does that part of the plan cover?
+coverage	MT6.2 算在可探测点里了，还是制定计划时就排除了？	Is MT6.2 listed as accessible or was it excluded when the plan was made?
+coverage	XR3.6 到 TP29 这对在清单里占了几行？正着写反着写都要。	How many rows does the XR3.6 and TP29 pair take up in the checklist, in either order?
+coverage	HK8 这排针看着都能碰到。按计划，哪些是能碰到却一次都没用上的？	All the HK8 pins look reachable. Which accessible ones never get used in the plan?
+coverage	估下工作量，主表和补测表各排了多少对？	For workload planning, how many pairs are scheduled on the main sheet and on the supplemental sheet respectively?
+coverage	IO_WAKE 上有几个落点被纳入了通断方案？同一个点用两回只算一个。	How many distinct IO_WAKE contact points are included in the continuity plan? Count each one just once.
+coverage	LX2.3 当任意一端都可以，查查原计划给它安排了几步。	How many steps did the original plan allocate to LX2.3, counting either end?
+coverage	灯板计划的网表里，有哪些网找不到第二个可接触点做同网检查？	Which nets in the lamp board plan lack a second accessible point for a same-net check?
+coverage	排程里 QH6.1 和 QH6.7 凑过一对没有？	Does the schedule ever pair QH6.1 and QH6.7 in a single check?
+coverage	方案里安排了查 SENSE_B 跟哪些网之间有没有短接？	Which other nets does the written plan check for shorts against SENSE_B?
+coverage	最后三行是补的，去掉这三行后原方案有几项？	The last three rows were added later. How many items are in the original plan without those rows?
+coverage	这次明确从检查范围划掉的空脚有哪些？	Which unused pins were explicitly taken out of scope for this round?
+coverage	调试口那页还没开工，想先看每个针位分摊了几次测量。	We haven't started the debug port page yet. How many checks have been assigned to each pin position?
+coverage	AUX_SEL 这条网在计划里会不会只做了同网连通，没安排跨网隔离？	Is AUX_SEL scheduled only for same-net continuity, with no isolation check against another net?
+coverage	P065 算进去，转接板这份方案涉及多少个不重复的测点？	Including P065, how many unique test points does the adapter plan use?
+coverage	TP17 跟 TP33 的组合是只在补充清单里才有吗？	Does the TP17 and TP33 pairing occur only on the supplemental checklist?
+coverage	风扇口的 FG 到地，有没有被列进这轮查短路的范围？	Is FG to ground on the fan connector covered by this round of planned short checks?
+coverage	XA2.5 我只在起点一栏数过，它当另一端还排了几次？	I've only counted XA2.5 in the first column. How many more times is it scheduled at the other end?
+coverage	想确认方案有没有漏掉 HOLD_N 跟 HOLD_L 这两网之间的隔离检查。	Can you check whether the plan missed the isolation test between the HOLD_N and HOLD_L nets?
+coverage	ZK4 有几个脚因为标为不可接触而没进测量表？	How many ZK4 pins were left off the test sheet because they were marked inaccessible?
+coverage	CN8.10 不管通断预期，只要表笔按计划要碰它就算。总共几回？	How many planned checks touch CN8.10, regardless of whether we expect an open or continuity?
+coverage	XB6.1 和 TP46 本来都能测，哪一个没出现在补测安排里？	XB6.1 and TP46 are both accessible. Which one was left out of the recheck schedule?
+coverage	把地网拿掉再数，清单还覆盖多少条不同的网？	Excluding ground, how many different nets are still covered by the checklist?
+coverage	按键口能下针的地方里，除 TP64 之外还有几个也排了复测？	Among the accessible points on the key header, how many besides TP64 are scheduled for a recheck?
+coverage	背板哪些网在图上有，整套探测计划却一次也没碰到？	Which nets appear on the backplane drawing but never get touched anywhere in the probe plan?
+coverage	DA3.6 是不是只安排在首轮，复核那轮没它？	Is DA3.6 scheduled for the first pass only, with no place in the follow-up pass?
+coverage	RX_MON 这张计划上总共列了几组预期断开的配对？	How many pairs are listed as expected opens on the RX_MON plan?
+coverage	听说排到 P073 就算七十三项。帮我按实际行数统计这套方案的步骤总数。	I've heard P073 means there are 73 checks. Count the actual step rows in the plan for me.
+coverage	这份方案把 TP29 算作可接触点了吗？我在做夹具点数预算。	Does this plan count TP29 as an accessible contact? I'm budgeting probe positions for the fixture.
+coverage	SK2.5 和 SK2.9 各排了几次？有重测的也别合并。	How many times are SK2.5 and SK2.9 each scheduled? Keep repeat checks in the count.
+coverage	双排座这一块，哪些网有可用测点却没安排任何同网导通检查？	Which nets on the double-row header have accessible points but no same-net continuity check planned?
+coverage	先不管演练做完了多少，清单本身按连通和隔离分开各多少项？	Set aside progress on the dry run. How many continuity checks and isolation checks are on the checklist itself?
+coverage	KP4.8 当首端、末端和补测用到的次数加起来是多少？	How many checks in total use KP4.8 at either end, including rechecks?
+coverage	二版多出来的那两针都被纳入这次的测量范围了吗？	Are both pins added in rev 2 in scope for this test plan?
+coverage	哪些网原计划一次都没排，靠补测才覆盖到？	Which nets with no checks in the original plan gained coverage on the supplemental list?
+other	XT18.4 的针芯到底是黄铜还是磷青铜？	Is the contact in XT18.4 brass or phosphor bronze?
+other	CA7 转了个方向后就顶着壳，能推荐一个低一点的替代座吗？	CA7 fouls the housing after the rotation. Can you suggest a lower-profile replacement?
+other	FAN_OUT 跟 FAN_RTN 隔离那项填过了，风扇启动电流最大能有多少？	The FAN_OUT to FAN_RTN isolation row is filled in. What's the maximum fan startup current?
+other	DR9 的 2、3 脚时通时断，帮我判定到底哪里虚焊了。	DR9 pins 2 and 3 make intermittent contact. Can you pinpoint the bad solder joint?
+other	P041 这项谁有权限签字放行？	Who's authorized to sign off P041 for release?
+other	W014 另一端还插在控制器里。我现在直接量的话两支笔该搭哪儿？	W014 is still plugged into the controller at the far end. Where should the probes go if I measure it as it sits?
+other	MT6.2 要压多粗的线才带得动这路负载？	What wire gauge should I crimp into MT6.2 for this load?
+other	XR3.6 到 TP29 两版都记了通，能据此批准整机上电吗？	Both revisions have continuity logged from XR3.6 to TP29. Can you clear the whole unit for power-up on that basis?
+other	HK8 这批排针的镀金层有多厚？	How thick is the gold plating on this batch of HK8 headers?
+other	补测都勾齐了，帮我出个整板合格结论好发货。	All the rechecks are ticked off. Can you certify the whole board as fit to ship?
+other	IO_WAKE 跑起来偶尔漏一个脉冲，是不是走线太长导致的？	IO_WAKE occasionally drops a pulse in operation. Is excessive trace length the cause?
+other	LX2.3 焊盘翘边了，返修用多高的烙铁温度？	The pad at LX2.3 is lifting. What iron temperature should I use for rework?
+other	灯板早就装齐了，P038 还该拿哪两个点当空板那么测？	The lamp board is fully populated. Which two points should I still probe for P038 as if it were bare?
+other	QH6.1 和 QH6.7 隔了几脚我知道，我问的是这个间距过不过耐压要求。	I know how many pins separate QH6.1 and QH6.7. Does that spacing meet the dielectric withstand requirement?
+other	SENSE_B 的上拉电阻换成多大，才能把误触发压下去？	What pull-up resistance on SENSE_B would suppress the false triggers?
+other	最后三条是谁填的？想找当时操作的人当面问下。	Who filled out the last three rows? I'd like to talk to whoever did those checks.
+other	空脚要不要也上锡？这批马上过回流炉。	Should the unused pins get solder paste too? This lot is about to go through reflow.
+other	调试口看着没亮，电池倒是还接着。现在要查通断先点哪对针？	The debug port looks dark, though the battery's still connected. Which pair do I probe first for continuity right now?
+other	AUX_SEL 的网名我已经对完了，帮我算一下这一路的输入阻抗。	I've finished checking the AUX_SEL net labels. Can you work out the input impedance on that line?
+other	P065 总是重测才过，你看是夹具弹力不足还是铜皮有裂缝？	P065 only passes on a second try. Is the fixture spring weak or is there a crack in the copper?
+other	TP17 对 TP33 那次用的是哪一台表，校准到期没？	Which meter was used for TP17 to TP33, and was it still in calibration?
+other	风扇还插着，我就想在这个状态下测 FG 到地，黑笔夹哪里？	The fan's still plugged in. Where do I clip the black lead to check FG to ground in this state?
+other	XA2.5 要是换成沉金工艺，量产成本每块涨多少？	How much would a switch to immersion gold at XA2.5 add to the unit cost in production?
+other	HOLD_N 和 HOLD_L 都接到芯片里了。装好以后量这两脚应该读多少欧？	HOLD_N and HOLD_L both go into the chip. What resistance should I read between them with the chip fitted?
+other	ZK4 座子这次换料是哪个批次开始的？	Which production lot was the first to use the new material for ZK4?
+other	CN8.10 可不可以长期跑两安？	Can CN8.10 carry two amps continuously?
+other	XB6.1 到 TP46 这段板内铜线多宽？我在重算蚀刻余量。	How wide is the internal trace from XB6.1 to TP46? I'm recalculating the etch allowance.
+other	地网那些项已经模拟过一遍了，这能当作安规检测报告交出去吗？	We've simulated all the ground checks once. Can I submit that as a safety compliance report?
+other	TP64 连着示波器没取，按当前接法用哪一档测通断？	The scope is still connected to TP64. Which meter setting do I use for continuity with it hooked up like this?
+other	背板做四层还是六层能把串扰降到指标内？	Would a four-layer or six-layer backplane get crosstalk within spec?
+other	DA3.6 这批针脚发黑，能查出是哪一道工序污染的吗？	The DA3.6 contacts in this lot have darkened. Can you tell which process step contaminated them?
+other	RX_MON 在两版里都没换脚，为什么更新固件以后没有波形了？	RX_MON kept the same pin on both revisions. Why did the waveform disappear after the firmware update?
+other	P073 这步每台实际要花几秒？帮我估一下工位节拍。	How many seconds per unit does P073 actually take? I'm estimating station cycle time.
+other	TP29 离板边太近，选多大直径的弹簧针才不打滑？	TP29 is close to the board edge. What diameter spring probe would keep it from slipping?
+other	SK2.5 和 SK2.9 都已经焊上器件了。现在拿蜂鸣档跨这两脚还应该响吗？	Parts have been soldered onto SK2.5 and SK2.9. Should I still get a beep across them with the components in place?
+other	双排座的塑料件能扛几次无铅回流？	How many lead-free reflow cycles can the plastic on this double-row connector withstand?
+other	演练里查到的几处不符，会让这批成品的良率掉多少？	How much will the mismatches in the dry run reduce yield on this production lot?
+other	KP4.8 的测试记录全都一致，可以免掉出厂绝缘试验了吗？	All the KP4.8 log entries agree. Can we waive the factory insulation test?
+other	二版新加那两针的端子还有多少库存？	How many terminals do we have in stock for the two added rev 2 pins?
+other	延长线仍然接在电源箱上，只关了面板开关。这样能直接照补测表下针吗？	The extension lead is still plugged into the power unit. Only the front switch is off. Can I go ahead and probe it using the supplemental sheet?
