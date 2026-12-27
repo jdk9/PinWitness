@@ -26,7 +26,7 @@ PAPERS = ("questions","targets","known","facts","lanes","sample")
 RECORDS = None
 
 
-def sample_ids(cases, lanes):
+def sample_ids(cases, lanes, *, seed=SEED, styles=LANES):
     """One question per board/language/topic, without seeing wording, targets or answers.
 
     For each language/topic, order the six scene names by the seeded digest.
@@ -38,12 +38,12 @@ def sample_ids(cases, lanes):
     order = {}
     for lang in ("zh","en"):
         for topic in LABELS:
-            prefix = f"{SEED}/{lang}/{topic}/"
+            prefix = f"{seed}/{lang}/{topic}/"
             scenes = sorted(BOARDS,key=lambda s:hashlib.sha256((prefix+s).encode()).digest())
             for i,scene in enumerate(scenes):
-                order[scene,lang,topic] = LANES[i%len(LANES)]
+                order[scene,lang,topic] = styles[i%len(styles)]
     keys = [(scene,lang,topic) for scene,lang,_,topic in cases]
-    if Counter(zip(keys,lanes)) != Counter((k,lane) for k in order for lane in LANES):
+    if Counter(zip(keys,lanes)) != Counter((k,lane) for k in order for lane in styles):
         raise ValueError("Each of the three groups must cover every cell exactly once")
     return [i for i,(key,lane) in enumerate(zip(keys,lanes),1) if lane==order[key]]
 
@@ -137,17 +137,21 @@ def grade(stage,mode,name,doc,context):
 
 
 def replay(folder=DATA):
-    spec,cases,goals=manifest()
+    return replay_records(folder,DATA,RECORDS,manifest)
+
+
+def replay_records(folder,data,records,read_manifest):
+    spec,cases,goals=read_manifest()
     root=Path(folder)
-    if root.resolve()==DATA.resolve():
-        if not RECORDS or DIGEST(root/"records.json")!=RECORDS:
+    if root.resolve()==data.resolve():
+        if not records or DIGEST(root/"records.json")!=records:
             raise ValueError("No verified response archive or changed record list")
         sums=load(root/"records.json")
         if set(sums)!=set(paths()) or any(DIGEST(root/f)!=h for f,h in sums.items()):
             raise ValueError("Changed response archive")
-    sample = load(DATA/"sample.json")
+    sample = load(data/"sample.json")
     world = fixtures()
-    if load(DATA/"facts.json")!=cross_verify.ground_truth(cases,goals,world):
+    if load(data/"facts.json")!=cross_verify.ground_truth(cases,goals,world):
         raise ValueError("Independent evidence differs from the original drawings or log")
     results={}
     for stage in STAGES:
@@ -161,11 +165,11 @@ def replay(folder=DATA):
     return results
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
+def study_cli(description, data, read_manifest, reader):
+    p=argparse.ArgumentParser(description=description)
     actions=p.add_subparsers(dest="action")
     verify=actions.add_parser("verify")
-    verify.add_argument("--folder",type=Path,default=DATA)
+    verify.add_argument("--folder",type=Path,default=data)
     run=actions.add_parser("run")
     run.add_argument("--source",type=Path,required=True)
     run.add_argument("--stage",choices=STAGES,required=True)
@@ -178,13 +182,17 @@ def main():
     args=p.parse_args()
     if args.action=="run":
         args.out.parent.mkdir(parents=True,exist_ok=True)
-        spec,cases,goals=manifest()
+        spec,cases,goals=read_manifest()
         capture(args.source,args.stage,args.mode,args.name,args.runner,args.model,args.out,
-                spec,cases,goals,load(DATA/"sample.json"),args.resume_sha256)
+                spec,cases,goals,load(data/"sample.json"),args.resume_sha256)
     else:
-        result=replay(getattr(args,"folder",DATA))
+        result=reader(getattr(args,"folder",data))
         for k,row in result.items():
             print(*k,"complete",sum(complete(row)),"/",len(row[0]),"errors",sum(bool(s.error) for s in row[0]))
+
+
+def main():
+    study_cli(__doc__, DATA, manifest, replay)
 
 
 if __name__=="__main__":

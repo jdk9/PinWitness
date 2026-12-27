@@ -59,8 +59,8 @@ def current_options(views):
         if selected in ("probes","log"):
             subject = query.log_request(question) if selected=="log" else question
             ids = lookup.requested(subject, report, prior=base)
-            if selected=="log" and not ids and query.list_kind(subject):
-                opts.update(paired_verify.checked_list(query.list_kind(subject),report,audit,log["results"]))
+            if selected=="log" and query.list_kind(subject):
+                opts.update(paired_verify.checked_list(query.list_kind(subject),report,audit,log["results"],ids))
             details = lookup.cards(report,ids,audit,log["results"])
             opts.update(details=details,joint=lookup.shared_contact(details))
         elif selected in ("coverage","changes"):
