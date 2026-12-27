@@ -1,0 +1,1446 @@
+[
+ {
+  "fact": "",
+  "items": [
+   "EX7.7"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN4.1",
+   "CN4.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P004",
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@W002",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "K44.11"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "K44.7"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX13.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P014",
+   "P017",
+   "P018"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P003",
+   "P004",
+   "P023"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "visits@K33.12",
+  "items": [
+   "K33.12"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@W002",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P002",
+   "P022"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P002",
+   "P003",
+   "P018"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P017",
+   "P018",
+   "P024"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN3.1"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005",
+   "P009"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P022"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P012",
+  "items": [
+   "P012"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "visits@CN3.2",
+  "items": [
+   "CN3.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN2.4",
+   "CN3.5"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "pair@SYNC_N@SYNC_P",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "TX20.1",
+   "TX20.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "VB5.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P020"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "visits@J4.3",
+  "items": [
+   "J4.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "both",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005",
+   "P017",
+   "P008"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "pair@CANOPY_RDY@ROOT_RDY",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN31.5"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P022",
+  "items": [
+   "P022"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN2.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P012",
+   "P021"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P023",
+   "P020"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P001",
+   "P002",
+   "P014"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P019",
+   "P015",
+   "P004"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P017",
+  "items": [
+   "P017"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P007",
+  "items": [
+   "P007"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN4.5"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P018",
+   "P019",
+   "P033"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "visits@X2.2",
+  "items": [
+   "X2.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.6"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "TX20.5"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "both",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P021",
+   "P001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "consistency",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "consistency",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@W001",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@W001",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX7.7"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD14.6",
+   "RD20.2"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "RM12.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX13.8",
+   "EX13.9"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P022",
+   "P002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P022",
+   "P025",
+   "W001",
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P008",
+   "P015",
+   "P004"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "pair@AUX@BUS_H",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J1.2",
+   "J1.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX13.4"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.6"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN4.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX13.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "pair@3V3@UART_RX",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "K44.11"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P017"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "progress",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P013"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P004",
+   "P010"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P012"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "RM12.5",
+   "RM12.1"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P004",
+  "items": [
+   "P004"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.3",
+   "J5.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "RM12.4"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P003",
+   "P016"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD2.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "K44.7"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P002",
+   "P009",
+   "P021",
+   "P025"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "design@W002",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005",
+   "P012",
+   "P015"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W002",
+   "P017"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P003",
+   "P007"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "K44.4",
+   "K44.1",
+   "K44.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.4",
+   "J5.3",
+   "J5.1"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "pair@DRIVE_A@GUARD",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P003",
+   "P023"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "KM8.6",
+   "KM8.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "visits@EX13.6",
+  "items": [
+   "EX13.6"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P015",
+   "P018"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "K11.10"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.3",
+   "X4.2",
+   "X4.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "unplanned",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "design@W001",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "progress",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN4.5"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "progress",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P017",
+   "P018",
+   "P024"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.6",
+   "X2.1"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN2.4"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.4",
+   "X4.7"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX13.8",
+   "EX7.1"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P015",
+   "P016",
+   "W001"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P014",
+   "P009"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "visits@RC2.3",
+  "items": [
+   "RC2.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "VB5.3"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P011",
+   "P002",
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P006"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX13.3",
+   "EX13.1",
+   "EX13.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "consistency",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P004",
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "TX20.5"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "design@W002",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "CN4.5",
+   "CN4.3",
+   "CN4.1"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P027",
+   "P004",
+   "P009"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "consistency",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P008",
+   "P023"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P019",
+   "P014",
+   "P013"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P013",
+   "P015",
+   "W001"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "K44.3",
+   "K44.6"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "visits@RD20.2",
+  "items": [
+   "RD20.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P013",
+   "P014",
+   "P022"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD14.5",
+   "SD14.4",
+   "SD14.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W001"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005",
+   "P014"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "saved",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "VB5.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.4"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "RC2.5",
+   "TX20.3"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005",
+   "P018"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "unplanned",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "RM12.2"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "design@P013",
+  "items": [
+   "P013"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P018",
+   "P019",
+   "P033"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P007"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P008",
+   "P001",
+   "P002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.2"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P009",
+   "P024"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "outside"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P005"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P013",
+   "P014",
+   "P017"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "SD2.3"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "design@P006",
+  "items": [
+   "P006"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "W002"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "X3.6"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "pair@GND@SCL",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P014",
+   "P035"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "EX10.9"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "X4.3"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "saved",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P002",
+   "P003",
+   "P018"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.3"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "K44.10"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "unreachable",
+  "items": [],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "J5.4",
+   "J2.2"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "powered"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P007"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [
+   "P004"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "",
+  "items": [],
+  "need": "assembled"
+ },
+ {
+  "fact": "",
+  "items": [
+   "P012",
+   "P020",
+   "P022"
+  ],
+  "need": "joint"
+ },
+ {
+  "fact": "",
+  "items": [
+   "K22.6",
+   "K33.2"
+  ],
+  "need": "access"
+ },
+ {
+  "fact": "",
+  "items": [
+   "RM12.6",
+   "RM12.3",
+   "RM12.4"
+  ],
+  "need": ""
+ },
+ {
+  "fact": "pair@ENABLE@INDEX",
+  "items": [],
+  "need": ""
+ }
+]
