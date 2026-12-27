@@ -1,0 +1,25 @@
+{
+  "schema": "pinwitness/log-1",
+  "plan": "d53657067baf5698f7d0d0105de4f6b8b2693d184a3bfbe64e611834e10f8f0f",
+  "results": {
+    "P001": "closed",
+    "P002": "skip",
+    "P003": "closed",
+    "P004": "closed",
+    "P006": "closed",
+    "P007": "closed",
+    "P008": "closed",
+    "P009": "open",
+    "P010": "closed",
+    "P011": "closed",
+    "P012": "closed",
+    "P013": "closed",
+    "P014": "skip",
+    "P016": "open",
+    "P017": "closed",
+    "P018": "open",
+    "P019": "skip",
+    "W001": "closed",
+    "W002": "open"
+  }
+}
