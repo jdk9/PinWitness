@@ -1,0 +1,367 @@
+{
+ "boards": {
+  "sortie": [
+   "examples/sortie-test/Sortie-B",
+   "--base",
+   "examples/sortie-test/Sortie-A",
+   "--face",
+   "top",
+   "--skip",
+   "HR7.3",
+   "--skip",
+   "HC8.2",
+   "--isolation",
+   "4",
+   "--log",
+   "examples/sortie-test/readings.json"
+  ]
+ },
+ "current": {
+  "commit": "053829041ee11547428da0093ab02fd977c13e3e",
+  "inputs": {
+   "pinwitness/__init__.py": "5c038f752e5acee7a72098decf0197d823976ef9cc53f98d2e9e1f9cd36ea654",
+   "pinwitness/__main__.py": "6e1b43d29ac62093ad85a37da9c247999bd600f718e4ca177a9890180c744643",
+   "pinwitness/analysis.py": "e1e202300c81ad88db05bfab0d2f712961f72c2b813b70ad528dcb94dded3700",
+   "pinwitness/bench.py": "726e62cabddc91b95175180e1e5b90f4396fda69075652b64fb03aa9ed9a0418",
+   "pinwitness/change_scope.py": "fdbba7c59c6ea5d60eb4720ff0d771a1582f5a5324dffcff6b17845bb502e366",
+   "pinwitness/check_selection.py": "91091879b1ebe6c960a59d880743b71779bb9dcaab15b8a28fd2067c1ab0cd91",
+   "pinwitness/desk.html": "032fe961042fe42e1c2d0f24d790863a2da0eba065c5589f1d2461a05d2cee67",
+   "pinwitness/desk.js": "89a57e5fb6dc18e987e4af0cff8dbe3f7914c1e1e188e9b4dfe1f37ca0a002a7",
+   "pinwitness/desk.py": "04b3940abde93df5574ee99dbcbfbfb8abb3b87ef72e71a8c9055b10aa4420af",
+   "pinwitness/intent.json": "af4f3f74f796b9e82fb2b3cc3917f49272d99744aecd10c2740fecb5f88e83c3",
+   "pinwitness/intent.py": "3a7f06abcfa8afb4640508d6264f39df1f43a03907338728942719b0b4ae0daf",
+   "pinwitness/lookup.py": "0bfbb407f8c56d66a35c9520fb282ea717135688a740f0f981b45e60002268de",
+   "pinwitness/native.py": "563a68762af337767a4577dfbc429380a5083652afbf9daccef050cb25fe9a6f",
+   "pinwitness/pad_names.py": "c463ad57b6c2f762f4bca36c08620483c3ddbaee026c3a405000b25906f8e4d9",
+   "pinwitness/phrases.tsv": "616e46fea56f9c27e956a786c25806eef8a736c9e9d3d29a4f4182323fc6a0eb",
+   "pinwitness/pin_groups.py": "63d1e94fd21b2d6645e754c09674e2bebb74aaf8cf534d5c2a26278418981857",
+   "pinwitness/placement.py": "04fe3e6deabb6bda131e23380d7877c0872cccb958e78f2e20cd9c8e2913f376",
+   "pinwitness/plan_query.py": "ccf8790e4612fed13ba57da4bb3b64df662125deed2946a287c82e03e026fa0c",
+   "pinwitness/query.py": "286ad607094542456d6462808f56c7f155f4a6d2526c61b5e7c9a0a31869c3e0",
+   "pinwitness/render.py": "48ac6eb29ac0bf5346392864a3f6c72f73625e67ccdc42e6f5895abae7cc8a4f",
+   "pinwitness/row_scope.py": "d0758733e6083d6c4198e0f8ebfed0a9b306479bf19e3fb301fdf61daad4120f",
+   "pinwitness/selector.js": "f43bc22e5c85dfac8343e829e4e544964ea997b02e14d61cf9d302aacdee4245",
+   "pinwitness/signal_groups.py": "8466b1f021e248acaede0258df788c8a418728c376611561ae5343c5a2006986",
+   "pinwitness/subject.py": "4aac493db6f1b193e86379bcaabda0786e4a42a37b9e4c9eed7036c2efc9d6af",
+   "pinwitness/terms.tsv": "0e27520ac7189b3bced600c447bf6c15490257271cf81e20d0400013c879f465",
+   "pinwitness/view.html": "9591b6677bb8bab94967d7902b10898a35c97edb3fca03ed30b708358ebe3ca5"
+  },
+  "version": "1.12.0"
+ },
+ "fixtures": {
+  "examples/sortie-test/README.md": "aae250886152da3d7d85058b37e20107b5227bacb1b98e3ff76b282576bf7b01",
+  "examples/sortie-test/Sortie-A/Sortie-A.eprj3": "a66d5fc84a8092be5a8581790c99f8731bfed697e1d56d369a4766f8080ab9f5",
+  "examples/sortie-test/Sortie-A/pcb/Tray-A.epcb2": "656edb48ef6fd1f464df134957527f3b3d651e1da3ef961dbde1d55c5be63350",
+  "examples/sortie-test/Sortie-B/Sortie-B.eprj3": "b9688da2de82bb00ca8ff5114d204c6a65307b8450eed11c66db4d5a46f32802",
+  "examples/sortie-test/Sortie-B/pcb/Tray-B.epcb2": "77542e36a2b48c9210e68e7c4421c7fc58d994108fcfb0a18c5948e6e57843d3",
+  "examples/sortie-test/readings.json": "0024af0b1d739db98f40702713b844cb953bab3a87f6949fcec899aafac44dc2",
+  "tests/test_sortie.py": "f0eae56f3f87e5e93f0bf8f4c324a5f9845b1875e6d5dd41904ab0870049e9af",
+  "tools/sortie_check.py": "e78b3a551d60dfa05f380b4cffc8162542e3bd7a5a0d9b35d4038ff3a0973db6",
+  "tools/sortie_fixture.py": "ab19233620982f8dbb7e6269085423228fc6cd338c0bdc4a383cfac6cde87d92"
+ },
+ "panel": {
+  "first": {
+   "granite": {
+    "file": "granite-4.0-350m-Q4_K_M.gguf",
+    "repo": "ibm-granite/granite-4.0-350m-GGUF",
+    "revision": "75119b68a6ed20831cffe953629acfad5944ca28",
+    "sha256": "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52"
+   },
+   "mini": {
+    "file": "MiniCPM5-1B-Q4_K_M.gguf",
+    "repo": "openbmb/MiniCPM5-1B-GGUF",
+    "revision": "075694439cc4b49f0fdf565c7e99e72d8ef29379",
+    "sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa"
+   },
+   "olmo": {
+    "file": "OLMo-2-0425-1B-Instruct-Q4_K_S.gguf",
+    "repo": "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+    "revision": "62f8c199538474c3e33ed5d7e0580abd66686a27",
+    "sha256": "343d0620aacc694fff753ac4298f330deb184b9755976d7b43737c9fd596c573"
+   },
+   "qwen3": {
+    "file": "Qwen3-0.6B-Q8_0.gguf",
+    "repo": "Qwen/Qwen3-0.6B-GGUF",
+    "revision": "1eaf4d9657fe65ad10a51eab76a8db5b363bddaa",
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+   },
+   "smol": {
+    "file": "smollm2-360m-instruct-q8_0.gguf",
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "revision": "2633adad3eb0aec759aec7f41db367d974571ecf",
+    "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201"
+   }
+  },
+  "ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60
+  ],
+  "models": {
+   "distill": {
+    "file": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+    "revision": "e98af4b201848f8d674d4ae74eb199702d119e43",
+    "sha256": "f3bdf9cf31dee4b57ae4e455a1cb0d01b5c2c1b50d72d3112141c195506c2840"
+   },
+   "ernie": {
+    "file": "ERNIE-4.5-0.3B-Q8_0.gguf",
+    "repo": "lmstudio-community/ERNIE-4.5-0.3B-GGUF",
+    "revision": "300782a8e842ee204c0305dfc5e2588b9708b9a6",
+    "sha256": "7d492d453e980e6b30b7a3dfb6062a8cafdd90cf583a411135f6f298f2fe5623"
+   },
+   "granite": {
+    "file": "granite-4.0-350m-Q4_K_M.gguf",
+    "repo": "ibm-granite/granite-4.0-350m-GGUF",
+    "revision": "75119b68a6ed20831cffe953629acfad5944ca28",
+    "sha256": "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52"
+   },
+   "h2o": {
+    "file": "h2o-danube2-1.8b-chat-Q4_K_M.gguf",
+    "repo": "h2oai/h2o-danube2-1.8b-chat-GGUF",
+    "revision": "8683c1aff099497d64785336532113f61ddf161d",
+    "sha256": "6a303ee6b94a961aa43e48eb11629e933c4438fae5e6db336318a5d33fe57d79"
+   },
+   "mini": {
+    "file": "MiniCPM5-1B-Q4_K_M.gguf",
+    "repo": "openbmb/MiniCPM5-1B-GGUF",
+    "revision": "075694439cc4b49f0fdf565c7e99e72d8ef29379",
+    "sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa"
+   },
+   "mistral": {
+    "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+    "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+    "revision": "fc774f009f0c62a186f48e870fd6295b36f63779",
+    "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8"
+   },
+   "olmo": {
+    "file": "OLMo-2-0425-1B-Instruct-Q4_K_S.gguf",
+    "repo": "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+    "revision": "62f8c199538474c3e33ed5d7e0580abd66686a27",
+    "sha256": "343d0620aacc694fff753ac4298f330deb184b9755976d7b43737c9fd596c573"
+   },
+   "phi": {
+    "file": "Phi-3-mini-4k-instruct-q4.gguf",
+    "repo": "microsoft/Phi-3-mini-4k-instruct-gguf",
+    "revision": "c80d904a71b99a3eaeb8d3dbf164166384c09dc3",
+    "sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef"
+   },
+   "pleias": {
+    "file": "Baguettotron-Q8_0.gguf",
+    "repo": "PleIAs/Baguettotron-GGUF",
+    "revision": "eec49385061a422944d9c475db69fa54e895aec4",
+    "sha256": "ea9cb32db8fbfc173671980dbd06260fd1866eb5e2da09d5583e43b0aceab4b6"
+   },
+   "qwen3": {
+    "file": "Qwen3-0.6B-Q8_0.gguf",
+    "repo": "Qwen/Qwen3-0.6B-GGUF",
+    "revision": "1eaf4d9657fe65ad10a51eab76a8db5b363bddaa",
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+   },
+   "smol": {
+    "file": "smollm2-360m-instruct-q8_0.gguf",
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "revision": "2633adad3eb0aec759aec7f41db367d974571ecf",
+    "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201"
+   }
+  },
+  "runtime": "version: 1.2.0-dev (build 13723, commit a08d6ab72)",
+  "sizes": {
+   "fixed": 5,
+   "full": 11,
+   "plain": 11,
+   "previous": 11
+  },
+  "timeout": 110
+ },
+ "paper": {
+  "facts": "e4858f251a47a12363f70b6ba62299b7b6beee8440d1011fc36049ab6f9ec24a",
+  "questions": "b5ef28268a6f77a8df1b9f891ed2bf9f24042356fee719406913ed71c088c63b",
+  "targets": "b973bb0e54c823825ba61355ec310a5309deb296860d694378cee2b5a27be018"
+ },
+ "preset": {
+  "fixture": "e2bc0e89a935d2f266b0e35198745f6e1bb7e060e1281886f004115e994f527d",
+  "original": {
+   "DOM": "013a005c611a270e1e2d75529bf71c2be360acff3c7ae13acd923a0eb0f6dd3d",
+   "found": "78a68501590e5d43eea798682fe0e2b5ace89b4977dcf9a9176bbb96f40d4fe7",
+   "invoke": "3f0e9ad6b897156af9d1a3e106b65272c1568f8da4242ff353b4472684901935",
+   "paired_results": "298e70e90eca907bf09a828b3e15053a13016c7535c2d5de10660b87b601921a",
+   "pairs": "6f0d0e0aba2c571a8d7b2477d476338ce72d3b0fcd5d359007cb82214d5a0d86",
+   "scene": "dcfc5643a9dfc7fd53c6e3fa0d4536dc7bd4657b26a3e4e6e8a259e8a1661316",
+   "summary": "4fb48ebeab02b0b1f6b4694d10fbb5b16580bb83076495a5bc7f30b2f9b14c75",
+   "tools.greenhouse_capture": "55835109ae377b4bd337577b877fccfddd56688f055e02bcf06ba5749a1a27fa",
+   "tools.greenhouse_scores": "79453087c4f3e9f9ba3aa58d5003a2257edd66c5897b72769782b98901e8d059",
+   "tools.shift_capture": "4260b311c319f0e283ab362be2ef6e26af39cb6927a2b9c8c4910450bae53f03",
+   "tools.shift_scores": "9cab47539a532c008bf034d5f25c53b1fba6c266ef5e055a8d6621f12f20bbd6",
+   "tools.shift_truth": "4c8eb03d0b9a232371c96b966a589e422023c9915979bd7ec37cf088836f8702",
+   "transcript": "729fcd798a143183e65b85d56f292f7d344c80734e454b47b01f7db1065d2ae8",
+   "verify": "564e2b7fe0695b3f65e46f93e2103f094d96b5a932359243539f468c4a84718a"
+  },
+  "panel": {
+   "common": {
+    "control": "67c1496fa9943312d25039d8a0357be54019edeb7e430493f25a01ddc2ebdf51",
+    "source": {
+     "handoff_models.capture": "c0a6f018477a6435e0f8777d0b84a3578d877b6cfd81819ffb547c39acf0f201",
+     "handoff_models.compare": "e7c4f4bc1d535def85526eef80d4bc37b4bdd8ed184e1da39531b22c8db2a6bc",
+     "handoff_models.config": "de02341185e60550dda1fab84e99c6044d42eb2cd44a74ed873d4480b8a2e4d1",
+     "handoff_models.context": "ad5a4aa489e6353c2b9ced821e08cbb96fa9df0eda8b2fa73ddf05368293ac29",
+     "handoff_models.evaluate": "5b1dc6a454df75e1194e3c7e1db9faa7e6d8ddbf54f2e262236ecd7d54bdcef9",
+     "handoff_models.fixed": "35720894e5d90f231039c694298aeb98abdb0631674f705bc74c852953711892",
+     "handoff_models.groups": "c6de8fe4dc8832727286105bdfd0924706fc3a8f47786c6abc231894173b49ec",
+     "handoff_models.indices": "fc70e69540451071cbf218bf6f2ea0723ea329bedd48ed408ddee732ccdaed73",
+     "handoff_models.rows": "24e2496ef4a614f03b58160398074a27af4f96fe7ed35cf64331bd1aa6ac65af",
+     "handoff_models.totals": "c28153344edf8a45fe518165a3ecdcb0359808d05f31ab4be472d87a4015e30d",
+     "handoff_models.verify": "4f7aaf9e25d9f447e5906d2341d848c03af2aa9716ccc03d4951af3b3d383718",
+     "shift_panel.evaluate": "d7a6a98a4451ec8603fcedae81709f312650df828efaebbe5a0f19215909c239",
+     "transfer_run.runtime": "8b211e065f79dc20fa62b21d76fadd1a46861b4415645e0b8b7be605530399f0"
+    }
+   },
+   "local": {
+    "capture": "1b579d4028241fe649ff1391c0ddbf3d6010de71b1a7851be117a67414821998",
+    "compare": "0f7331d1e5969db21bf7c65c332fb9f39b8c900c201efd5b57fd5598cd454dc2",
+    "config": "0743654a5dfb9f6653cf6d8ba239c97e23ffa3d6cfe55ecd736da8f7d5cb0439",
+    "context": "1894baf6ac4ff16bbc6ec5a5f0eed66cf09be70a64433fc325f4a870671d21a8",
+    "rows": "4ccc8f55d6839ae580174d0d726b6d6be45dafb77d0302b9f5b745b60bae38de",
+    "verify": "4f7aaf9e25d9f447e5906d2341d848c03af2aa9716ccc03d4951af3b3d383718"
+   }
+  },
+  "reader": {
+   "boards": "e485b0d9e3828f30bb6413ba345074e466775b6c84d9d01969afc844e8c9fcdd",
+   "config": "1aee4d6f283ffb24e427ca1657f1624651c5716f1b592fac5461853148190a95",
+   "fixtures": "bd39dae4b42835def997378acff44380713ab02fdbc7e56cbe8a112d0c0a7998",
+   "grade": "06e73bfed553d9b16a99aacea154dc6e3f997159eb7760ced5aa0460c9292ecf",
+   "paper": "2d57ebc7f92b9691dd521d7abc3fa08147c2ccf4f44a3c2645d51e8f3e2d2ac5",
+   "report": "a89243cf198f519ca11e9887c3ba6a8b5c85d9a87e1c14de1258588f46edbf8e",
+   "reproduce": "aa498a59ed08521254187b4378b426a68b0c6fb221a44465264cc3288c4ecbfc",
+   "validate": "b17befed20e36fac485a067d93cce7080fe1b0182842cc37c5b71aa3f3572676",
+   "verify": "9c466ef9e087e15dab315cc843a2ce0f61800a523199001f3a4c3326bc45695f"
+  }
+ },
+ "previous": {
+  "commit": "1b202048f0d1ecae72c9d773c224ebe6ba620602",
+  "inputs": {
+   "pinwitness/__init__.py": "9da64f086ba40c5b4d4e35c07a5e0fff47f9a5de0c839239f448777acae66320",
+   "pinwitness/__main__.py": "6e1b43d29ac62093ad85a37da9c247999bd600f718e4ca177a9890180c744643",
+   "pinwitness/analysis.py": "e1e202300c81ad88db05bfab0d2f712961f72c2b813b70ad528dcb94dded3700",
+   "pinwitness/bench.py": "fde4c48fd3ca9d253ef0e99bf8e27b497c991ba99f91a84a0b9a39a281081dbf",
+   "pinwitness/change_scope.py": "fdbba7c59c6ea5d60eb4720ff0d771a1582f5a5324dffcff6b17845bb502e366",
+   "pinwitness/check_selection.py": "e708323ab73abb1cba176117fad65123513929c661f68faf3f37984e975021a4",
+   "pinwitness/desk.html": "032fe961042fe42e1c2d0f24d790863a2da0eba065c5589f1d2461a05d2cee67",
+   "pinwitness/desk.js": "9f2b5bbe968823197a2f5f600216ce1cf375854585bcb43837c49cdd62523dc7",
+   "pinwitness/desk.py": "804a6d19e82c497076d94bd18c97ae9ed79a7ce7ae94ce7538123492c7d9ed2f",
+   "pinwitness/intent.json": "b87541509b2ab7e074f49305d9ed171ed11e43df10427a9c83df63bcc322076b",
+   "pinwitness/intent.py": "dd00694b946c8fc21cff5f604d2e9e05d0b4e12dc31afc546049c34ba565d43f",
+   "pinwitness/lookup.py": "e308e92765fe4cd9c9ddd264ae07ff68196db41f824152c44267162e0801a75c",
+   "pinwitness/native.py": "563a68762af337767a4577dfbc429380a5083652afbf9daccef050cb25fe9a6f",
+   "pinwitness/pad_names.py": "c463ad57b6c2f762f4bca36c08620483c3ddbaee026c3a405000b25906f8e4d9",
+   "pinwitness/phrases.tsv": "664b3bbbaa8a5376e4bb7346151868c13cf1cfd37ac8741deb1b97c1493503b8",
+   "pinwitness/pin_groups.py": "293b474888a64f86ace7a846dea0a2d159337e3407a841583cf1ea50933f6c99",
+   "pinwitness/placement.py": "04fe3e6deabb6bda131e23380d7877c0872cccb958e78f2e20cd9c8e2913f376",
+   "pinwitness/plan_query.py": "ccf8790e4612fed13ba57da4bb3b64df662125deed2946a287c82e03e026fa0c",
+   "pinwitness/query.py": "885d2c27a517cdfdd6a9754a5240f4fac7f94dacf74b034be79ea54c4e8886dd",
+   "pinwitness/render.py": "48ac6eb29ac0bf5346392864a3f6c72f73625e67ccdc42e6f5895abae7cc8a4f",
+   "pinwitness/row_scope.py": "d0758733e6083d6c4198e0f8ebfed0a9b306479bf19e3fb301fdf61daad4120f",
+   "pinwitness/selector.js": "1e6567cd509a0dfbdabe4514fd3517cc31569156c1550d10c2d01fc1e68b4042",
+   "pinwitness/signal_groups.py": "8466b1f021e248acaede0258df788c8a418728c376611561ae5343c5a2006986",
+   "pinwitness/subject.py": "04020d0d0b048c68d656b83329101d92814b91b0c537882c42f81f0f88177777",
+   "pinwitness/terms.tsv": "a2a9f960179c5212ad1ca642a6ad280af1a2124fa8d7dabdc83cc02bea5043a6",
+   "pinwitness/view.html": "9591b6677bb8bab94967d7902b10898a35c97edb3fca03ed30b708358ebe3ca5"
+  },
+  "version": "1.11.0"
+ },
+ "review": {
+  "en": {
+   "edits": [
+    2,
+    9,
+    10,
+    19,
+    24
+   ],
+   "final": "ecc1dc8c265ad63538ec0f3b13a0afcb87390e1ccde92f9c6aabf6e9eff2a4c0",
+   "initial": "07f37c69e44af49a36a237de103975e807b99d783dba0f1484a759512743d561"
+  },
+  "zh": {
+   "edits": [
+    15,
+    19,
+    21,
+    22
+   ],
+   "final": "ebf1ec16ba7f71f0d5778278eb05bd6515947704d1b67b4f9545e0789e2f7ca8",
+   "initial": "5c5fae29b4e74938f0f00e5554b7cca8783b2a91d482a4ca64447801e6426ea4"
+  }
+ },
+ "schema": "pinwitness/sortie-1",
+ "screening": {
+  "normalized": 29090,
+  "shapes": 25093
+ },
+ "seed": "PinWitness/1.12/sortie/independent",
+ "settings": {
+  "command": [
+   "ask",
+   "--question",
+   "--json",
+   "--trace-choice"
+  ],
+  "timeout": 110
+ }
+}
