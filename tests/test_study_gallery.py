@@ -18,7 +18,7 @@ def unpack(final):
 
 class StudyGalleryTest(unittest.TestCase):
     def test_totals_come_from_resolved_original_bytes(self):
-        for final in (False,True):
+        for final in (False,True,"field"):
             raw, data, _ = unpack(final)
             n = 100 if final else 50
             self.assertEqual(len(data["questions"]),n)
@@ -28,6 +28,14 @@ class StudyGalleryTest(unittest.TestCase):
             for digest, text in data["responses"].items():
                 self.assertEqual(hashlib.sha256(text.encode()).hexdigest(),digest)
             stats = data["summary"]["all"]
+            if final=="field":
+                self.assertEqual(data["marked"],64)
+                self.assertTrue(data["questions"][39]["answers"]["smol"][0]["interrupted"])
+                for name in data["names"]:
+                    self.assertEqual(data["strict"][name],sum(row["answers"][name][1]["strict"]
+                                                                for row in data["questions"]))
+                    self.assertEqual(data["comparison"][name]["before"],
+                                     sum(row["middle"][name]["ok"] for row in data["questions"]))
             self.assertEqual(stats["n"],n*5)
             before, after = 0, 0
             for i,q in enumerate(data["questions"],1):
@@ -45,7 +53,7 @@ class StudyGalleryTest(unittest.TestCase):
 
     @unittest.skipUnless(NODE, "Optional offline browser logic checks need Node.js")
     def test_replay_navigation_subgroups_search_and_empty_results(self):
-        for final in (False,True):
+        for final in (False,True,"field"):
             raw, data, script = unpack(final)
             header = raw.split('<script id="records"')[0]
             keys = re.findall(r'\bid="([^"]+)"',header) + ["records"]
@@ -85,13 +93,19 @@ assert.equal($("results").children.length,0);
 $("reset").onclick();
 assert.equal($("deck").hidden,false);
 assert.equal($("question").textContent,a.questions[0].text);
-select("goal","probes");select("language","zh");select("scene",a.final?"return":"forward");
+const targetScene=a.field?"serial":a.final?"return":"forward";
+select("goal","probes");select("language","zh");select("scene",targetScene);
 assert.equal($("questions").children.length,5);
-assert.equal($("try").href.startsWith("../ask/index.html#"+(a.final?"return":"forward")+"?"),true);
+assert.equal($("try").href.startsWith("../ask/index.html#"+targetScene+"?"),true);
 $("reset").onclick();
 for (const name of Object.keys(a.names)) {
  select("model",name);
  const stats=a.summary[name];
+ if (a.field) {
+   select("transition","strict");assert.equal($("questions").children.length,100-a.strict[name]);
+   select("transition","location");assert.equal($("questions").children.length,stats.after-a.strict[name]);
+   select("transition","marked");assert.equal($("questions").children.length,64);
+ }
  for (const key of ["lost","fixed","neither","stopped","miss","allpass"]) {
     select("transition",key);
     const expected=key==="allpass"?stats.after:key==="miss"?stats.n-stats.after:

@@ -20,6 +20,9 @@ SCENES = {"forward":"B 对 A · 顶面全板", "return":"A 对 B · 底面两网
 
 
 def payload(final):
+    if final == "field":
+        from tools.field_gallery import field_payload
+        return dict(field_payload(), names=NAMES, models=run.MODELS, labels=TOPICS, languages=LANG)
     if final:
         cases, index, paired, _, _ = challenge.check()
         folder = challenge.DATA
@@ -56,11 +59,20 @@ def payload(final):
 
 def build_study(final=True):
     data = payload(final)
+    field = final == "field"
     stats = data["summary"]
     total = stats["all"]
     length = len(data["questions"])
     title = "第二轮 · 两种换版场景" if final else "第一轮 · 检索方案初测"
     name = "1.2.0" if final else "首版检索"
+    additional, filters = "", ""
+    if field:
+        from tools.field_gallery import field_section
+        title, name = "第三轮 · 指定焊盘和步骤", "1.3"
+        additional = field_section(data)
+        filters = ('<option value="marked">指定目标</option><option value="location">定位有误</option>'
+                   '<option value="strict">严格未通过</option><option value="index">内置未通过</option>'
+                   '<option value="different">与内置有分歧</option>')
     def row(key, label):
         r = stats[key]
         cols = ["before","after","fixed","lost"]
@@ -78,19 +90,25 @@ def build_study(final=True):
         "BOTH": str(total["both"]), "NEITHER": str(total["neither"]),
         "ERRORS": str(total["after_error"]+total["before_error"]),
         "BLOCKED": str(total["blocked"]), "BUILTIN": str(data["builtin"]),
-        "ROUND": "paired.html" if final else "challenge.html",
-        "OTHER": "第一轮 50 题" if final else "第二轮 100 题",
+        "ROUND": "paired.html" if final is True else "challenge.html",
+        "OTHER": "第一轮 50 题" if final is True else "第二轮 100 题",
+        "MORE": ('<a href="paired.html">第一轮 50 题</a>' if field else
+                 '<a href="field.html">第三轮 100 题</a>'),
+        "ADDITIONAL": additional, "FILTERS": filters,
+        "HINT": ("1.3 还附上内置分类器预测的证据提示，帮助可能很大，错误提示也可能带偏回答。"
+                 if field else "这组题已经公开，后续可用于回归测试。"),
         "ROWS": rows, "SPLITS": splits,
-        "NOTE": ("本轮两组各 50 题，第二组将换版方向倒过来，底面只查两条网，并换用另一份记录。"
+        "NOTE": ("本轮各有 50 题来自矛盾读数和合成串口场景。下方同时展示 1.2 的同题表现，以及对 1.3 的更严格定位检查。"
+                 if field else "本轮两组各 50 题，第二组将换版方向倒过来，底面只查两条网，并换用另一份记录。"
                  if final else "本轮用 720 条例句训练的首版检索方案。结果公开后，这组问题已用于调试。"),
-        "CHECK": "challenge.py --verify" if final else "paired_verify.py",
+        "CHECK": "field_verify.py" if field else "challenge.py --verify" if final else "paired_verify.py",
         "DATA": json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c"),
         "SCRIPT": (ROOT/"lab/study.js").read_text("utf-8"),
     }
     html = (ROOT/"lab/study.html").read_text("utf-8")
-    for key, value in labels.items():
-        token = "@@"+key+"@@"
-        if token not in html:
-            raise ValueError("Missing " + token)
-        html = html.replace(token,value)
+    import re
+    slots = r"@@([A-Z_]+)@@"
+    if set(re.findall(slots, html)) != set(labels):
+        raise ValueError("Study template and data have different fields")
+    html = re.sub(slots, lambda match: labels[match[1]], html)
     return html.encode("utf-8")

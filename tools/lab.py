@@ -34,11 +34,25 @@ class Links(HTMLParser):
     def __init__(self, names):
         super().__init__()
         self.names = names
+        self.ids = set()
+        self.fragments = set()
 
     def handle_starttag(self, tag, attrs):
         for arg, path in attrs:
-            if arg in ("href", "src") and path not in self.names:
+            if arg == "id" and path:
+                self.ids.add(path)
+            if arg not in ("href", "src"):
+                continue
+            if arg == "href" and path and path.startswith("#"):
+                self.fragments.add(path[1:])
+            elif not path or path.split("#", 1)[0] not in self.names:
                 raise ValueError("Offline link is missing: " + str(path))
+
+    def validate(self, page):
+        self.feed(page)
+        self.close()
+        if self.fragments - self.ids:
+            raise ValueError("Unknown section: " + str(sorted(self.fragments - self.ids)))
 
 
 def replay(plan, log):
@@ -153,12 +167,13 @@ def main():
         data["ask/index.html"] = build_ask()
         data["models/paired.html"] = build_study(False)
         data["models/challenge.html"] = build_study(True)
-        Links(data).feed(page)
+        data["models/field.html"] = build_study("field")
+        Links(data).validate(page)
         data["index.html"] = page.encode("utf-8")
-        for path in ("ask/index.html","models/paired.html","models/challenge.html"):
+        for path in ("ask/index.html","models/paired.html","models/challenge.html","models/field.html"):
             links = {"../"+key for key in data}
             links.update(key.split("/",1)[1] for key in data if key.startswith(path.split("/",1)[0]+"/"))
-            Links(links).feed(data[path].decode("utf-8"))
+            Links(links).validate(data[path].decode("utf-8"))
         target = OUT / "PinWitness-lab.zip"
         pack(target, data)
         test = Path(tmp)/"二次解压"

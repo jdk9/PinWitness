@@ -36,7 +36,7 @@
 
 另有三份硬件设计参与对照，详见[方法、数据与局限](method.md)。
 
-## 1.1 增量验收
+## 1.1 以来的增量验收
 
 以上 88 项与演示片对应 1.0 的历史版本。以下验证保留原立项目标及比重。所有命令都从源码根目录运行。
 
@@ -47,8 +47,9 @@
 | C | `python3 -B -m unittest tests.test_connectivity_accuracy.ProbeCoverage` | 五端子两种可达范围，各验证 2,704 组连通划分。六网反例展示默认 12/15 抽查的盲区 |
 | D | `python3 -B -m unittest tests.test_connectivity_accuracy.ContinuityEvidence tests.test_lab_view` | 4,096 种四端子日志对照全部 15 种连通划分。相同日志再核对网页与 Python 的矛盾结果、最短路径和顺序 |
 | 可选查询 | `python3 -B -m unittest tests.test_query tests.test_model_runs tests.test_gallery` | 原始工程重算四类答案，与模型选中的主题逐条对照，包含选错和拒答。[本地模型实测](models.md)单独记分 |
+| 新问法 | `python3 -B -I tools/field_verify.py --misses` | 三版共 1,500 次外部尝试、200 次内置查询。核对[新题和指定目标](field.md)，与[旧题回归](regression.md)分开记分 |
 
-完整运行 `python3 -B -m unittest discover -s tests -q`，包含 124 项。有 Node.js 时运行其中 7 项网页脚本测试，缺少 Node.js 会跳过这 7 项。测试使用模拟 DOM，不需要第三方包。GBK、CP1252 是重定向编码测试，没有在 Windows 真机上运行。
+完整运行 `python3 -B -m unittest discover -s tests -q`。安装 Node.js 才会运行网页脚本测试，缺少时会报告跳过数量。脚本使用模拟 DOM，不需要第三方包。GBK、CP1252 是重定向编码测试，没有在 Windows 真机上运行。
 
 ### 不安装软件的复核路径
 

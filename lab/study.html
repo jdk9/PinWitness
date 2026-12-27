@@ -50,8 +50,14 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:12px;padding:12px;backgr
 [hidden]{display:none!important}.foot{margin-top:17px;padding:15px 0;border-top:1px solid var(--line);font-size:14px}
 @media(max-width:870px){.panel{grid-template-columns:1fr}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.deck{grid-template-columns:1fr}#questions{display:grid;grid-template-columns:1fr 1fr;max-height:170px}.hero{grid-template-columns:1fr 1fr}.stats{grid-column:1/-1;padding:12px 0 0;border-left:0;border-top:1px solid #446d65}}
 @media(max-width:530px){.box,.hero{padding:14px}.navlinks{font-size:13px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.model{font-size:13px;grid-template-columns:1.4fr 1fr 1fr .7fr;gap:5px}.model b{font-size:12px}.model span{line-height:1.35}td,th{padding:8px 2px;font-size:12px}thead th{font-size:11px}.search{flex-wrap:wrap}#questions{grid-template-columns:1fr;max-height:140px}.deck{gap:12px}.stats{gap:5px 12px}.stats span{font-size:13px}.hero small{font-size:13px}.between h2{font-size:21px}.note{font-size:13px}.model details{grid-column:1/-1}.model>*{min-width:0}#questions button .q{-webkit-line-clamp:1}}
+.compare{margin:16px 0}.compareGrid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;margin:15px 0}
+.compareGrid>*{min-width:0}.compareGrid .big{font-size:clamp(28px,4vw,40px);color:var(--green)}
+.compareGrid p{font-size:15px;line-height:1.7;margin-top:8px}
+.markedTarget{display:block;background:#f1f6ee;border-radius:9px;padding:10px 12px;margin:9px 0 15px;font-weight:600}
+.model .exact{grid-column:1/-1;font-size:13px;font-weight:500}
+@media(max-width:830px){.compareGrid{grid-template-columns:1fr;gap:12px}}
 </style>
-<nav><a class="brand" href="../index.html">板证 PinWitness</a><div class="navlinks"><a href="../ask/index.html">自己问一句</a><a href="@@ROUND@@">@@OTHER@@</a><a href="index.html">早期 10 题</a></div></nav>
+<nav><a class="brand" href="../index.html">板证 PinWitness</a><div class="navlinks"><a href="../ask/index.html">自己问一句</a>@@MORE@@<a href="@@ROUND@@">@@OTHER@@</a><a href="index.html">早期 10 题</a></div></nav>
 <main>
 <header><p class="cap">@@TITLE@@　/　中英文各半</p><h1>换个问法，还能查对吗？</h1>
 <p class="sub">同样的 @@COUNT@@ 道新问题，同样的五款本地模型。每个版本各回答 @@SAMPLES@@ 次。模型要选对主题，程序也要返回正确证据。@@NOTE@@</p></header>
@@ -60,10 +66,11 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:12px;padding:12px;backgr
 <div class="new"><small>@@VERSION@@ · 检索辅助</small><strong class="big">@@AFTER_RATE@@</strong><div class="rail"><span style="width:@@AFTER_RATE@@"></span></div><small>通过 @@AFTER@@ / @@SAMPLES@@</small></div>
 <div class="stats"><span><b>@@FIXED@@</b> 次　错 → 对</span><span><b class="bad">@@LOST@@</b> 次　对 → 错</span><span><b>@@BOTH@@</b> 次　两版都对</span><span><b class="bad">@@NEITHER@@</b> 次　两版都错</span></div>
 </div>
+@@ADDITIONAL@@
 <div class="panel">
 <section class="box"><h3>按模型查看</h3>
 <table aria-label="按模型统计"><thead><tr><th>本地模型</th><th>1.1.0</th><th>检索版</th><th>错转对</th><th>对转错</th></tr></thead><tbody>@@ROWS@@</tbody></table>
-<p class="hint">只用内置分类器，通过 <b>@@BUILTIN@@ / @@COUNT@@</b>。这一组单独统计。检索版用内置分类器找相似例句，五款模型的权重都没有修改。</p>
+<p class="hint">只用内置分类器，通过 <b>@@BUILTIN@@ / @@COUNT@@</b>。这一组单独统计。检索版用内置分类器找相似例句，五款模型的权重都没有修改。@@HINT@@</p>
 <p class="note">旧版和检索版合计有 @@ERRORS@@ 次运行异常。检索版拦截了 @@BLOCKED@@ 次模型给出的无关选题，仍计为失败。</p>
 <details><summary>评判标准与复核</summary><p class="note">每次使用一份公开设计和模拟记录。外部模型的原始选择、最终选择和预期必须一致。正文、证据、适用的补充信息及退出码均须通过复核。范围外必须拒答且不给证据。新题由独立的 AI 助手编写，测试选题和证据查询，不能推算实际用户满意度或实物质量。</p>
 <p class="note">在对应源码的根目录执行 <code>python3 -B -I tools/@@CHECK@@</code>。复核已有记录不需要模型。推理采用 llama.cpp b13723、双线程 CPU 和温度 0。</p></details>
@@ -79,7 +86,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:12px;padding:12px;backgr
 <label>主题<select id="goal"><option value="">所有主题</option></select></label>
 <label>语言<select id="language"><option value="">中英文</option></select></label>
 <label>工程<select id="scene"><option value="">全部场景</option></select></label>
-<label>变化<select id="transition"><option value="">全部回答</option><option value="fixed">从错到对</option><option value="lost">从对到错</option><option value="neither">两版都错</option><option value="miss">新版有误</option><option value="stopped">被拦截</option><option value="allpass">新版全对</option></select></label>
+<label>变化<select id="transition"><option value="">全部回答</option>@@FILTERS@@<option value="fixed">从错到对</option><option value="lost">从对到错</option><option value="neither">两版都错</option><option value="miss">新版有误</option><option value="stopped">被拦截</option><option value="allpass">新版全对</option></select></label>
 </div>
 <div class="search"><label>按题号或关键词搜索<input id="search" type="search" placeholder="例如 W001 或 第 9 题" autocomplete="off" spellcheck="false"></label><button id="reset">重置</button></div>
 <p id="count" role="status" class="note"></p>
