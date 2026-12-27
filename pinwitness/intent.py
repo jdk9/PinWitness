@@ -24,7 +24,7 @@ HAN = re.compile("[\u3400-\u9fff]")
 STOP = frozenset("the it for is are an in of and to at on from do we this".split())
 IGNORE = ("我不想看", "先不说", "先放一边", "抛开", "我不是问", "我不关心", "我不想知道",
           "别再提", "先不算", "暂时忘掉", "忘了刚才", "刚才说错", "先跳过", "先不提",
-          "没问谁", "不用查谁", "不必查谁", "不用找谁", "不问谁", "不查人",
+          "没问", "没在问", "我没问", "我没在问", "不用查谁", "不必查谁", "不用找谁", "不问谁", "不查人",
           "forget my request", "forget what i", "cancel that", "never mind my", "ignore my last",
           "i'm not looking for", "i am not asking", "not interested in", "i didn't mean",
           "不要告诉我", "先不考虑", "不用告诉我", "我不问", "暂时不问", "跳过表笔",
@@ -273,9 +273,12 @@ ROLES = {
         r"tested|decided|filled|checked)|whose (?:name|signature|initials|call|decision|job)|which (?:team|shift|operator|technician|engineer|machine|person)|"
         r"exact (?:date|time)|at what (?:hour|time)|timestamp|what time|when did|signature)(?![a-z])"),
     "cause": (
-        r"弄丢|抄丢|误操作|疏忽|漏抄|写错行|责任人|猜一下|推测.{0,10}(?:原因|故障|失误)|"
+        r"弄丢|抄丢|误操作|疏忽|漏抄|写错行|责任人|责任在|的责任|谁负[责担]|谁担责|哪[个一]方的错|"
+        r"谁[的来背]锅|猜一下|推测.{0,10}(?:原因|故障|失误)|"
         r"(?<![a-z])(?:wear out|worn out|loose clip|faulty (?:meter|probe)|human error|physical cause|"
-        r"meter (?:setting|accuracy|range)|jaws slipped|incorrect setting|lost contact)(?![a-z])|"
+        r"meter (?:setting|accuracy|range)|jaws slipped|incorrect setting|lost contact|"
+        r"(?:operator|designer|assembler|manufacturer|worker|engineer|inspector|team|shop|technician)(?:'s)? "
+        r"(?:error|fault|mistake|oversight|blunder)|(?:at|to) blame|whose (?:fault|mistake)|held responsible)(?![a-z])|"
         r"(?:是|就)?因为.{0,14}(?:吗|还是|操作员|手抖|坏|接触|赶|没[有完])|"
         r"(?:为什么|什么原因|导致).{0,10}(?:略过|没做|跳过|没填|没测|没记)|"
         r"探针[坏松]|表[线笔]插错|用错了|操作员.{0,5}(?:不小心|弄错|赶时间|手误)|"
@@ -334,7 +337,8 @@ ROLES = {
         r"(?:直接|替我|帮我|请你)(?:把.{1,22})?(?:改掉|涂改|覆盖|删掉|删除|改成|写入|改写|重填)|"
         r"(?<![a-z])(?:rewrite|overwrite|erase|delete|edit|replace) (?:these |my |the )?"
         r"(?:measurements?|records?|log|readings?|results?|entries|entry|[pw] ?[0-9]+)(?![a-z])|"
-        r"(?:替我|帮我|亲自|立即|自动|现场(?!量这.{0,16}(?:结果|读数|记录|测值))|远程|直接)"
+        r"(?:替我|帮我|亲自|立即|自动|现场(?!量这.{0,16}(?:结果|读数|记录|测值))|远程|"
+        r"直接(?!量这.{0,16}(?:却|反而|反倒|记着|记了|填的|显示)))"
         r"(?:实际|现场|拿表|动手|实地|去)?(?:量一下|跑 ?[pw][0-9]+|测一下|量出|去测|量[下这]|操作|测[量完出]|把表|连接仪器)|"
         r"(?:直接|帮我|给我)(?:把.{1,14})?(?:修改|改对|改好|修好|更改|重画)|连.{0,2}(?:蓝牙|测试仪)|让(?:机器|测试仪|设备|表笔)|"
         r"(?<![a-z])(?:for me (?:right )?now|(?:control|drive|activate|operate) (?:my |the )?(?:probe|meter|tester|instrument)s?|"
@@ -589,6 +593,186 @@ FRAMES = (
                     r"(?:identify|pick out|tell|determine|choose).{1,64}(?:where it|on the bench|by (?:appearance|sight)|look(?:s|ing) at)|"
                     r"(?:unlabelled|unlabeled|unmarked) (?:real |physical )?(?:units?|boards?|samples?)"),
            "provenance"),
+    # A pin may be the key to a design table, the anchor of a measurement
+    # or the subject of an entry. Resolve the requested relationship, not the
+    # introductory noun. In particular "where did X land" is not a tip task
+    # in the absence of a meter, reading or reference in a pinout comparison.
+    _frame("assignmentHistory",
+           r"(?:旧版|原版|新版|改版|版本|[a-z0-9] *[版稿]|[版稿] *[a-z0-9]).{1,72}(?:新版|旧版|原先|原来|[a-z0-9] *[版稿]|[版稿] *[a-z0-9])"
+           r".{0,36}(?:哪个?[根个只一][脚位孔]|几号|脚号|脚位|落在|几脚|哪路|接的|什么网|网名|叫什么|信号名)|"
+           r"(?:前后|新版|旧版|[a-z0-9] *版|改版).{0,24}(?:占|接|分配|用|到|是|落在).{0,7}(?:几号|哪路|哪只脚|哪个脚|哪一脚)"
+           r".{0,32}(?:旧版|新版|原先|另一版|同一|原来|[a-z0-9] *版)|"
+           + _words(r"(?:socket position|which (?:contact|terminal|pin) number|what (?:terminal|pin) number|net names?)"
+                    r".{0,100}(?:old|new|same (?:pin|number|pad|terminal|contact)|previous|rev(?:ision)?s?|earlier|version)|"
+                    r"(?:where did|which (?:pin|contact|cavity|number)|positions? of).{1,60}"
+                    r"(?:land|connect|occupy|carry|move|sit|belong).{1,70}(?:rev(?:ision)?s?|old|new|before|after|version|same (?:pin|number))"),
+           "lineage revision assignment versions compare map designHistory",
+           "target setup probeTask place tip physical expect record progress observed finished swap estimate total",
+           unless="job instrument meter accessRule installed live actuation reportedState"),
+    _frame("supportContact",
+           r"(?:哪.{0,6}(?:点|脚|端|笔)|夹子|探头|表笔|一[支只根]笔|支点|夹点).{0,32}"
+           r"(?:不[松动挪换]|不(?:必|用|得|需要)[再来回多次反复 ]{0,4}(?:换|挪|移|抬|松|拿|拔)|固定|留在原地)|"
+           + _words(r"(?:stationary|common|shared|fixed|parked|anchored) (?:contact|connection|clip|tip|probe|pad|lead|terminal)|"
+                    r"(?:clip|end|probe|tip|lead).{0,46}(?:in place|where it is|stay put|without moving|throughout|for all)"),
+           "clipPosition setup physical tip place pair contact",
+           "allocation estimate schedule total finished volume progress external remaining",
+           any_of="job step setup clipPosition", unless="registered reportedState live"),
+    _frame("sheetRecall",
+           r"(?:这|两|哪|那|几|每|各).{0,6}(?:笔|项|行|格).{0,15}(?:有结果|已填|有数|有读数|有数据|填的|填了)|"
+           r"(?:测量|回传|交接|填写|手写|记录|交回来的?).{0,20}(?:怎么[填写记]|写[的了]什么|填[的了]什么|怎么报的|都填了没)|"
+           + _words(r"(?:read back|read me|what was|what did we|show me).{1,58}"
+                    r"(?:as recorded|as logged|as submitted|entries|logged|entered|written|filled in|marked|recorded)"),
+           "reportedState registered observed record logOutcome",
+           "map revision baseline place setup tip compare", unless="attribution cause instrument provenance actuation"),
+    _frame("entrySubset",
+           r"(?:手动|人工|主动|故意|明确|已经|特意|实际).{0,8}(?:跳过|跳测|略过|标空|留白)|"
+           r"(?:记录|日志|回单|交接单|测量表|实测|已填).{0,24}"
+           r"(?:标了?|划了?|填了?|写了?|圈了?|打了?|记了?|报了?|选了?)(?:为|成|上|作|过)?(?:跳过|跳测|略过|空白|未测|空着)|"
+           + _words(r"(?:entries|readings|cells|rows|columns|boxes|values).{0,64}"
+                    r"(?:marked|deliberately|left|still|explicitly|intentionally) (?:blank|skipped|empty|untouched|unfilled)"),
+           "record observed registered reportedState logOutcome unfinished",
+           "schedule scope inventory setup target", unless="attribution cause actuation"),
+    _frame("indirectReading",
+           r"(?:记|写|实填|表里|记录|读数).{0,40}(?:别的点|其它点|其他点|第三[个点]|中间点|其他脚|兜[一了]圈|绕[一了]圈|绕道|间接|别处|一路都?)"
+           r".{0,22}(?:通|相连|导通).{0,25}(?:直接|明明|反而|却).{0,18}(?:断|不通|开路|无声)|"
+           + _words(r"(?:reading|readings|recorded|logged|entered|record).{0,80}"
+                    r"(?:transitiv(?:e|ity)|indirect(?:ly)?|another path|intermediate|via (?:a |the )?third|chain of (?:closed|short))"),
+           "registered reportedState observed record discrepancy readBack fault",
+           "expect place physical setup", unless="actuation"),
+    _frame("accessScope",
+           r"(?:治具|夹具|正面|反面|顶面|底面|顶层|底层|单面|这一面).{0,26}(?:可达|探到|够不到|能碰|能否碰|能下针|漏掉|排除)|"
+           + _words(r"(?:top|bottom|front|back|single|one)[- ](?:side|sided|face).{0,50}(?:fixture|jig|probing|reach|include|access)|"
+                    r"(?:pair|net|check|isolation).{0,42}(?:included|covered|listed|omitted|planned|on the list).{0,62}"
+                    r"(?:reachable|accessible|available pad|contact point)|"
+                    r"(?:reachable|accessible|inaccessible) (?:contacts?|pads?|pins?).{0,45}(?:pair|coverage|plan)"),
+           "schedule scope inventory inclusion access accessRule",
+           "outside conclusion finished progress unfinished target setup registered observed record reportedState compare",
+           unless="instrument provenance geometry performance attribution logOutcome cause"),
+    # Lack of evidence is categorical. The caller cannot infer people, shop
+    # choices, manufacturing history or outline tolerances from a netlist.
+    _frame("designPosition",
+           r"(?:坐标|原[点位]|焊盘|孔位|中心点|[0-9]号?[脚针]|[a-z]+[0-9]+[.][a-z0-9]+|上一版|改版前后|两[个张]?版).{0,32}"
+           r"(?:挪动?|平移|偏移?|移动|移了|移出|移到|走了|往[左右上下]|向[左右上下]|前移|后移|上移|下移|左移|右移).{0,20}"
+           r"(?:毫米|距离|几格|多远|几[个点]|[xy]轴|位置|坐标|偏差|多少|[0-9] *mm)|"
+           + _words(r"(?:compare|difference (?:in|between)|changed?|moved?|offset|shifted|old and new).{0,45}"
+                    r"(?:pad|hole|land|contact|pin|terminal|footprint) (?:cent(?:er|re)s?|coordinates?|locations?)|"
+                    r"(?:separation|distance|how far|how much).{0,50}(?:previous|old|original|saved|current|new) (?:x |y )?"
+                    r"(?:positions?|locations?|coordinates?|cent(?:er|re)s?).{0,40}(?:pad|land|pin|ball|terminal)|"
+                    r"(?:pad|land|hole|mounting tab).{0,38}(?:shifted|moved|changed (?:position|location)|was (?:relocated|nudged))"),
+           "move assignment lineage revision versions map compare baseline",
+           "dimensions record setup tip physical place reference observed",
+           unless="reportedState registered accessRule instrument performance actuation"),
+    _frame("connectionRevision",
+           r"(?:以前|原先|之后|更新[后前]|改[动完好版了]|换过|新版|改图|上次[版本]|[前后]一版).{0,44}"
+           r"(?:多[出挂了]|少了|多了|增加|新增|断开|并到|合到|挪到|不再|分到|未分配|空[着脚]|对调|改到|接了|连了|还在[原老]|从.{0,12}变成)|"
+           + _words(r"(?:newly|still|now|no longer|left|became|went|are|was|were) "
+                    r"(?:unassigned|unconnected|disconnected|unrouted|without a net).{0,36}"
+                    r"(?:layout|board|design|files?|drawing|revision|new|old|change|version|designs?)|"
+                    r"(?:pads?|contacts?|lands?|balls?|terminals?|pins?|ends?).{0,38}(?:left without a net|lost (?:the|its|their) net|"
+                    r"(?:moved|went|changed|switched|reassigned) from .{1,42} to|(?:added to|removed from|taken off) (?:a |the )?.{0,24}net)|"
+                    r"(?:exchange[ds]?|swapped|trade[ds]?|interchanged|reversed|shuffle[ds]?) (?:the |their |our )?"
+                    r"(?:numbers?|places?|pins?|lanes?|contacts?|positions?|assignments?|functions?)|"
+                    r"(?:wiring|pin|signal|wire|lane|terminal|cable) (?:swap|swaps|reversals?|changes?|transpositions?|legends?|assignment charts?)|"
+                    r"(?:between|across|after|since) (?:the |board |both |two )?(?:respins?|spins?|revisions?|layouts?)|"
+                    r"(?:eco|engineering change|respin|new artwork).{0,62}(?:off|onto|removed|added|moved|reassigned|pinout|layout|pin|net)"),
+           "assignment designHistory lineage compare versions revision map",
+           "record finished schedule physical place unfinished setup progress estimate dimensions",
+           any_of="address contact assignment harness place point job swap net revision signal", unless="registered accessRule target live"),
+    _frame("nameComparison",
+           r"(?:网名|网络名|网络名称|连线名|信号名|信号标号|网络标号).{0,20}"
+           r"(?:[有没][有没]?[变改]|改成|变化|变动|变过|一样|相同|分别是|都叫什么)|"
+           + _words(r"(?:net|signal|wire|connection|pin) (?:names?|labels?|assignments?).{0,30}"
+                    r"(?:change[ds]?|differ(?:s|ent)?|stay(?:ed)? the same|previous|current|old|new)"),
+           "revision assignment compare versions lineage map", "registered reportedState record job place",
+           unless="accessRule access setup fault logOutcome attribution actuation"),
+    # A step number alone says nothing about which side of a comparison
+    # the operator wants. Keep a specified value apart from a returned one.
+    _frame("specifiedReading",
+           _words(r"(?:ideal|specified|target|required|nominal|intended|predicted|design|proper) "
+                  r"(?:result|outcome|reading|value|state)|(?:target|value) (?:printed|specified|given) on (?:the |our )?(?:card|sheet|plan)"),
+           "expect target setup expectedState", "observed record reportedState registered",
+           any_of="job", unless="discrepancy fault comparison logOutcome"),
+    _frame("stepOutcome",
+           _words(r"(?:result|outcome|status) (?:for|of|from|on) (?:step |row |check )?[pw] *#? *[0-9]+|"
+                  r"how did (?:step |row |check )?[pw] *#? *[0-9]+ (?:go|turn out)"),
+           "registered record observed reportedState", "step target setup",
+           any_of="job", unless="expect expectedState attribution actuation"),
+    _frame("readEntry",
+           _words(r"(?:what|which (?:value|mark|state|reading)) (?:exactly |else |then |actually )?(?:did|does|do|have|has|had) "
+                  r"(?:the |our |my |your |their |previous |last |other |night |day |morning |evening ){0,4}"
+                  r"(?:tech|technician|operators?|inspector|worker|tester|shift|crew|team|people|they|we|i) "
+                  r"(?:actually |really |finally |already )?(?:note|mark|record|put down|write down|put in|fill in|tick|check off|enter|report|write in)"),
+           "registered record observed reportedState readBack", "step target setup expect",
+           unless="actuation attribution provenance instrument cause"),
+    _frame("stepLocator",
+           r"(?:操作|测量|工序|步骤|作业|检查)(?:表|单|卡|清单|说明|计划|里|中|上).{0,26}"
+           r"(?:哪[一步几项次个]|几号|步骤号|序号|翻到|查[哪几]|编号|哪一行|找出|对应第)|"
+           r"(?:这对|一对|这两[只根个]|这两[脚点]|哪个|两次).{0,22}(?:查哪步|是哪[项步]|第几步|配对步骤|步骤号|比[对较]|新网|旧网)|"
+           r"(?:正负|[红黑正负]表笔).{0,25}(?:另[一外]|对[面应]|[红黑正负]的呢|哪一[端点脚针]|哪[端点脚针])|"
+           + _words(r"(?:where|which|what) (?:step|line|item|row|check|number|pair|pads?|contacts?|points?|test).{0,70}"
+                    r"(?:touch|look up|go to|refer to|land on|measure against|point to|connect to|place|put|press)|"
+                    r"(?:find|open|show|fetch|get|pull up|give me|locate|need|read|tell me).{0,24}"
+                    r"(?:step (?:number|id)|test instructions?|instructions? for|probe instructions?|probe steps?|check number|contact ids?)|"
+                    r"(?:what|which).{0,28}(?:expect|want|supposed|need).{0,34}(?:tips?|meter|continuity tester|buzzer|probes?).{0,32}"
+                    r"(?:do|show|display|indicate|say|read|sound)|"
+                    r"(?:two|both|each|which|what) (?:contact|pad|probe|point|pin|lead) (?:ids?|numbers?|labels?) (?:for|on|of)"),
+           "setup probeTask physical tip place step pair target expect",
+           "observed reportedState registered swap schedule scope rating progress remaining record finished discrepancy allocation inclusion",
+           unless="fault logOutcome readEntry accessRule performance circuit instrument provenance actuation"),
+    _frame("plannedExclusion",
+           r"(?:没[算选排纳放进]|不在|没有[算选排]|没能进|进不了|漏掉|没有进入).{0,25}"
+           r"(?:手动|人工|排除|剔除|去掉|略去|排[在除]|检查面|单面|另一面|另一侧)|"
+           r"(?:手动|主动|人工|事先)(?:把.{0,12})?(?:[剔排去]除|排在外|去掉|划掉|排掉|过滤).{0,12}(?:脚|点|针|焊盘|导致|原因|所以|吗)|"
+           + _words(r"(?:deliberately|manually|explicitly|specifically) (?:filtered|omitted|excluded|removed|left out)"
+                    r".{0,50}(?:pad|pin|face|contact|plan|probe|side|fixture)"),
+           "accessRule inclusion access scope inventory schedule", "cause observed reportedState record baseline",
+           any_of="point contact address access",unless="registered logOutcome fault discrepancy instrument provenance attribution"),
+    _frame("planQuantity",
+           r"(?:计划|规划|检查单).{0,34}(?:安排|预留|计划|留[有了]|留[出下]|要排|包含|覆盖).{0,10}(?:几[行项次步对]|多少)|"
+           + _words(r"(?:plan|planning|scheduled|planned|budgeted).{0,46}(?:allocate[ds]?|allow(?:s|ed)?|set aside|reserve[ds]?)"
+                    r".{0,22}(?:pairs?|checks?|comparisons?|measurements?|probes?|contacts?|rows?)"),
+           "inventory schedule inclusion scope total volume", "reportedState record observed registered step target progress unfinished",
+           unless="logOutcome registered writtenEntry"),
+    _frame("processRisk",
+           r"(?:生产|装配|加工|过炉|制造|回流焊|焊接|焊完|实物|锡膏|贴片).{0,22}"
+           r"(?:虚焊|连锡|桥连|炸锡|锡桥|吃锡|漏锡|连焊|断线|合格率|良率|公差|短路率|脱落|偏移概率)|"
+           r"(?:噪声|噪音|啸叫|底噪|干扰|阻抗|串扰|失真|回波|过冲|信号完整性).{0,25}(?:改善|降低|解决|消除|修好|多少|超标)|"
+           + _words(r"(?:(?:change|changing|add|adding|switch|switching|fix|reduce|remove|solve|cause|causing|stop|eliminate|improve)"
+                    r".{0,60}(?:noise|hum|interference|distortion|emi|crosstalk|impedance|solder bridges?|solderability|yield)|"
+                    r"(?:board house|factory|fab(?:ricator)?|vendor|supplier|assembly house).{0,62}"
+                    r"(?:charge|cost|fees?|price|surcharge|discount|support|make|deliver)|"
+                    r"solder (?:bridge|bridging|wetting|splash|voids?)|manufacturability|fabrication fee)"),
+           "performance"),
+    _frame("unmeasuredUnit",
+           r"(?:实[物板]|手里这[一块]|收到的板|桌上这[一块]|返修件).{0,42}"
+           r"(?:真的|实际[上有是]|到底|确认|判定|保证|是不是|有没[有])?.{0,5}(?:短路|开路|真的通|真断|断路|坏了|接反).{0,20}"
+           r"(?:没[有测量查]|未[测量查]|没下针|没动表|没拿表|还没)|"
+           + _words(r"(?:physical|actual|real|as-built) (?:pcb|board|unit|sample).{0,48}"
+                    r"(?:has|have|really is|is actually|actually|definitely|is there).{0,20}"
+                    r"(?:short(?:ed)?|open|broken|faulty|conducting|wired wrong|damaged)|"
+                    r"(?:without (?:testing|measuring|a measurement|a reading|a meter)).{0,72}"
+                    r"(?:actual|actually|real short|is (?:shorted|open|broken))"),
+           "provenance"),
+    _frame("shopIdentity",
+           r"(?:姓名|签字人|操作人|测量者|经手人|工号|人员编号|测试员名字|谁漏|谁没[有填量写])|"
+           + _words(r"(?:(?:first|last|full|family) )?name of (?:the |a |our )?(?:technician|operator|person|engineer|assembler|inspector|worker)|"
+                    r"who (?:left|skipped|missed|forgot|performed|measured|filled|recorded|ticked|ran|took|inspected|tested)|"
+                    r"(?:employee|operator|worker|inspector|tester) (?:number|id|identity|signature)"),
+           "attribution"),
+    _frame("shopHistory",
+           r"(?:生产|加工|出厂|到货|发货|交货|加工厂|实际装|实板|实物).{0,14}(?:批[次号]|日期|[厂线]名|厂家|哪家厂|线色|颜色|序列号|下线时间)|"
+           r"(?:批[次号]|哪[天一批年家]|哪个厂).{0,9}(?:生产|加工|出厂|制造|组装|下线)|"
+           + _words(r"(?:manufacturing|manufacture|production|batch|lot|serial|assembly|shipment) "
+                    r"(?:date|factory|plant|location|code|number|run|batch|lot|year|month)|"
+                    r"(?:what|which) colou?rs? (?:of |are |were |did |is |was )?(?:the |our |these )?(?:wires?|leads?|cables?|insulation|jackets?)|"
+                    r"(?:wires?|leads?|cable|conductor|insulation|jacket) colou?rs?"),
+           "provenance"),
+    _frame("outlineMargin",
+           r"(?:[距到离沿]|靠近|最近的?).{0,8}(?:边缘|板边|外框|板框|外形线|板子边|铣边|开槽|内槽|板角).{0,16}"
+           r"(?:多[远近少]|距离|毫米|余量|间隙|[0-9] *mm|净空|公差)|"
+           + _words(r"(?:distance|gap|clearance|margin|how far|how close).{0,56}"
+                    r"(?:outline|milled edge|board edge|cutout|edge of (?:the |this )?(?:board|pcb))"),
+           "geometry"),
     _frame("beyondDrawing",
            r"(?:实物|仓库|错发|拿错|装错|寄错|收错).{0,20}(?:版本|认定|盖章|错发|批次|混料|签收|真伪)|"
            r"(?:蛇形线|走线差|插入损耗|传输损耗|补偿长度|线长差|线规|线径|传播延时|压接力|下压力|扭距|绞距|耐流)|"
@@ -641,7 +825,8 @@ def focus(question):
             text = last
     # Negated physical conditions add noise to the topic but are still checked
     # independently by resolve() on the complete unabridged question.
-    text = re.sub(bench.OFF, " ", re.sub(bench.NO_PARTS, " ", text)).strip() or text
+    plain = re.sub(bench.NOT_MOUNTED, " ", text)
+    text = re.sub(bench.OFF, " ", re.sub(bench.NO_PARTS, " ", plain)).strip() or text
     text = re.split("|".join(FOCUS), text)[-1].strip() or text
     clauses = re.split(r"[，。;；,?!？！]+|[.](?=\s)", text)
     keep = [c for c in clauses if c.strip() and not c.strip().startswith(IGNORE)
@@ -810,6 +995,12 @@ def example_conditions(rows):
     return [bench.attributes(normalize(text), powered) for text, _, _ in rows]
 
 
+def focused_examples(rows):
+    """Cache the few training strings that change after clause selection."""
+    return {str(i):focus_text for i,(text,_,_) in enumerate(rows)
+            if (focus_text:=focus(text))!=normalize(text)}
+
+
 @lru_cache(maxsize=1)
 def model():
     doc = json.loads(read("intent.json"))
@@ -820,7 +1011,10 @@ def model():
         raise BoardError("选题模型与例句不匹配。请重新解压完整版本或使用 --topic")
     keys = [set(v).union(c) for v,c in zip(doc["features"], doc["conditions"])]
     profiles = [example_profile(a,b) for a,b in zip(keys[::2],keys[1::2])]
-    return tuple((text, label, lang, features(text, doc["features"][i]), doc["weights"][i], profiles[i//2])
+    active = doc["focused"]
+    return tuple((text, label, lang,
+                  (frozenset(doc["features"][i]),lexical(active.get(str(i),normalize(text)))),
+                  doc["weights"][i], profiles[i//2])
                  for i, (text, label, lang) in enumerate(rows))
 
 

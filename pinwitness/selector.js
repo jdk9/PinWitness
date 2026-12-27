@@ -35,7 +35,7 @@ function makeSelector(spec) {
           !address.test(context) && !pattern.NOTE_REQUEST.test(context))
         text=last;
     }
-    text = text.replace(pattern.NO_PARTS, " ").replace(pattern.OFF, " ").trim() || text;
+    text = text.replace(pattern.NOT_MOUNTED, " ").replace(pattern.NO_PARTS, " ").replace(pattern.OFF, " ").trim() || text;
     text = text.split(focusOn).pop().trim() || text;
     const keep = text.split(/[，。;；,?!？！]+|[.](?=\s)/)
       .filter(x => x.trim() && !spec.ignore.some(w => x.trim().startsWith(w)) && !pattern.DEFERRED.test(x.trim()));
@@ -167,7 +167,7 @@ function makeSelector(spec) {
     profiles.push({mass,norm});
   }
   const data = samples.map(([q, label, lang], i) => ({
-    q, label, lang, keys: new Set(features[i]), lex:lexical(focus(q)), alpha:weights[i], profile:profiles[i>>1]
+    q, label, lang, keys: new Set(features[i]), lex:lexical(spec.focused[i] ?? normalize(q)), alpha:weights[i], profile:profiles[i>>1]
   }));
   const descending = (a,b) => b[0]-a[0] || (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0);
   function classify(raw) {

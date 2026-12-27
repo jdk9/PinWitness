@@ -79,6 +79,9 @@ class IntentTests(unittest.TestCase):
     def test_elliptical_questions_and_non_requests(self):
         for wanted, text in (("log","How many checks left?"), ("log","接着测哪一步？"),
                              ("log","What is the result of W004?"),("probes","P010 量出来应该通吗？"),
+                             ("log","How did step P087 turn out?"), ("log","Outcome for row W004?"),
+                             ("probes","What is the expected result of W004?"),
+                             ("probes","Ideal outcome for W004?"),("probes","What is the target result for row W004?"),
                              ("probes","What is the expected result for P087?"), ("other","SDA SCL"),
                              ("other","J4"), ("other","Which pins?")):
             with self.subTest(text=text):

@@ -54,7 +54,13 @@ ASSEMBLY = (r"成品板|装配好|焊接好|(?<![不没未])带(?:元件|器件)
 # ignore a clause. These checks can veto a choice, never supply a probe pair.
 _SUPPLY = r"(?:电源|电池|电瓶|适配器|充电器|电容|外接线|电源线|usb(?:[- ]?c)?(?:线)?)"
 _VOLTS = r"[0-9]+(?:[.][0-9]+)? *(?:v(?:olts?)?|伏(?:特)?)"
-_ENERGIZED = r"(?:power|supply|psu|unit|device|circuit|board|pcb|equipment|adapter|charger|cell|battery|usb|mains)"
+# A cell "on my log sheet" is a table position. Preserve indications of a cell
+# on the board, in a holder or connected elsewhere in the same question.
+_SHEET = (r"(?:on|in) (?:the |a |our |my |this )?(?:(?:test|inspection|data|results?|"
+          r"measurement|handover|log|record|check|work|bench|reading|spread) ){0,3}"
+          r"(?:sheet|table|worksheet|spreadsheet|form|logbook|ledger|csv|checklist)(?![a-z])")
+_ENERGIZED = (r"(?:power|supply|psu|unit|device|circuit|board|pcb|equipment|adapter|charger|"
+              r"cell(?! " + _SHEET + r")|battery|usb|mains)")
 _COMPONENT = (r"(?:芯片|元器件|器件|元件|零件|电阻|电容|电感|二极管|三极管|负载|模块|外设|线束|"
               r"跳线|排针|排母|连接座|连接器|接插件|插座|开关|单片机|led|mcu|ic)")
 _PART = (r"(?:components?|parts?|chips?|ics?|connectors?|loads?|harness|resistors?|capacitors?|"
@@ -185,7 +191,7 @@ INSTALLED = (
 _CN_LEAD = (r"(?:蓄?电池(?:包|组|盒)?|纽扣电池|电源(?:线|适配器)?|充电(?:头|器|线|宝)|"
             r"(?:数据|信号|调试|编程|串口|电源|供电|地|接地|网|转接|外接|测试|连接|通讯|通信|跳|排)线|线束|线缆|插头|适配器|"
             r"usb(?:[- ]?[ca])?(?: *[线缆]+)?|type[- ]?c(?:线)?|fpc(?:排线)?|调试器|下载器|编程器|烧录器|转接器|转接盒|转换盒|供电盒|测试盒|(?:测试)?夹具|测试箱|测试器|外联线|外引线|仪表线)")
-_CN_HOST = (r"(?:电脑|笔记本(?:电脑)?|主机|控制器|控制板|主控(?:板)?|单片机|上位机|电源模块|"
+_CN_HOST = (r"(?:电脑|笔记本(?:电脑)?|主机|整机|控制器|控制板|主控(?:板)?|单片机|上位机|电源模块|"
             r"另一块板|外设|主板|母板|开发板|驱动板|底板|板卡|板子?|工装|测试板|示波器|仪器|测试仪|设备|pcb|充电口|电池座)")
 _CN_ENDPOINT = r"(?:" + _CN_LEAD + r"|" + _CN_HOST + r")"
 _CN_STATE = r" *(?:这边|的一端|那头|一头|另一端|两头|两端|上|这头|端)? *(?:都|也|就)?(?:依旧|依然|目前|继续|尚|正|现在|始终|一直|仍然|仍|还|保持|已|已经)?(?:在|是|保持着?)? *"
@@ -220,8 +226,11 @@ ATTACHED = (
     r"(?:plugged in|wired up|connected|clipped on|attached|hooked up) at (?:one|both|either) ends?|"
     r"(?:tethered|attached|connected|plugged|clipped|wired) (?:together|to it (?:by|through|with|via))|"
     r"(?:drawing|getting|taking|receiving) (?:its |some |all )?(?:power|current) from|"
-    r"(?:still |residual |leftover )(?:voltage|charge) (?:on|across|in) (?:a |the |my )?"
-    r"(?:storage |filter |reservoir |large )?(?:capacitors?|caps?|board|supply|rails?)|"
+    r"(?:still |residual |leftover |remaining |retained |stored |trapped )"
+    r"(?:(?:a |some |a bit of |a little |measurable |a small |non[- ]?zero |residual )){0,2}"
+    r"(?:voltage|charge|energy) (?:on|across|in) (?:a |the |my |its |our |this )?"
+    r"(?:storage |filter |reservoir |smoothing |large |bulk |bypass |supply |power |input |output |dc[- ]link ){0,2}"
+    r"(?:capacitors?|caps?|board|supply|rails?|terminals?)|"
     + _EN_LEAD + r" (?:is |are )?(?:still |currently )?(?:in (?:place|use)|feeding|running|plugged in|"
     r"seated|inserted|powering|hanging off|attached|left in|in (?:its|the) (?:socket|holder|port))|"
     r"(?:still|currently) (?:plugged in|wired up|tethered|cabled up|hooked up|attached by cable)|"
@@ -301,7 +310,13 @@ NOT_ISOLATED = (
 # Ordered states. These are bounded noun/action relations, independent of a
 # particular signal, board, step or declared intention to ignore the hazard.
 _EN_CORD = r"(?:cables?|ribbon|wires?|leads?|loom|jumper|cord|wiring|tether|harness|usb(?:-c)?|plug)"
-_CN_CORD = r"(?:线缆|外接线|排线|地线|飞线|跳线|导线|线束|连线|电缆|插头|排插|夹子|接线|数据线|插接线)"
+# Distinguish planning a fixed probe contact from reporting a connected
+# fixture. Only bracket an unqualified question about a future position.
+_CLIP = (r"(?:(?<![地源池])(?<!已经)(?<!现在)(?<!外接)夹子"
+         r"(?!(?:扣|夹|卡|放)在哪(?:一|个|只|根|枚|一只|一个|号){0,2}(?:脚|针|焊盘|测点|接点|端子)"
+         r"(?:才|就|上)?(?:可以|能|比较|最|方便|合适))|(?<=[地源池])夹子|(?<=已经)夹子|(?<=现在)夹子|(?<=外接)夹子)")
+_CN_CORD = (r"(?:线缆|外接线|排线|地线|飞线|跳线|导线|线束|连线|电缆|插头|排插|" + _CLIP +
+            r"|接线|数据线|插接线)")
 ENERGIZED_PATH = (
     _CN_CORD+r"(?:我|的一端|的另一端|另一头|一端|两头|那头|这头|一头|那端|也|都|却|仍然|依然|还|仍|一直|在|是|也还){0,4}"
     r"(?:夹|挂|插|接|连|留|焊|装|搭|卡|扣)(?:着|在|通|好|到|上了)|"
@@ -333,7 +348,8 @@ _PART_CLASS = (
     r"transistors?|modules?|processors?|microcontrollers?|diodes?|resistors?|capacitors?|"
     r"thermistors?|amplifiers?|level shifters?|coils?|power devices?|jacks?|terminal blocks?|"
     r"pin headers?|temperature sensors?|memory chips?|driver ics?|"
-    r"controllers?|detectors?|encoders?|faders?|onboard probes?)"
+    r"controllers?|detectors?|encoders?|faders?|onboard probes?|buffers?|inverters?|isolators?|"
+    r"comparators?|multiplexers?|pull[- ]?(?:up|down)s?|terminators?|shunts?|bus switches?)"
 )
 _CHIP_CLASS = (
     r"(?:继电器|稳压器|晶体管|晶振|整流桥|收发器|收发芯片|模块|电阻阵列|排阻|运放|芯片|"
@@ -341,7 +357,8 @@ _CHIP_CLASS = (
     r"插件|开关|二极管|按键|喇叭|蜂鸣器|接收器|编码器|传感器|散热片|电容|电阻|三极管|"
     r"单片机|桥堆|变压器|保护管|晶体|接插件|排母|连接器|电位器|led|mcu|ic|"
     r"针座|插片|小灯|阻容件|排线座|端子座|保险座|弹簧座|灯座|网口座|线圈|放大器|功率管|转换器|弹片|"
-    r"温度探头|探头|数码管|检测器|推子|保险管|元件|零件)"
+    r"温度探头|探头|数码管|检测器|推子|保险管|元件|零件|缓冲器|缓冲芯片|比较器|隔离器|"
+    r"反相器|逻辑门|驱动器|分流器|收发模块|多路选择器|终端电阻|逻辑芯片)"
 )
 NOT_MOUNTED = (
     r"(?:" + _CHIP_CLASS + r"|" + _PART_ID + r"|" + _COMPONENT + r") *(?:都|也|还|尚)?(?:没有|没|未)"
@@ -353,13 +370,14 @@ NOT_MOUNTED = (
     r"(?:(?:has|have|is|are|been|ever|yet) ){0,4}(?:soldered|fitted|populated|mounted|installed|in place|on (?:this |the )?(?:board|pcb))"
 )
 MOUNTED = (
-    _CHIP_CLASS+r"(?:我|都|也|已|已经|先|早|还|仍然|仍|全部|全|刚刚|才|只){0,3}"
-    r"(?:装上|装好|焊完|装完|贴好|在板上|焊上|装到|插装|已焊|贴上|在位|焊好|"
+    r"(?<![未没不非])(?<!没有)(?<!还没)(?<!不是)(?:贴|装|焊)(?:完|好|上|齐)(?:了)?(?:元器件|元件|器件|零件|件)(?!号)|"
+    + _CHIP_CLASS+r"(?:我|都|也|已|已经|先|早|还|仍然|仍|全部|全|刚刚|才|只){0,3}"
+    r"(?:装上|装好|焊完|装完|贴好|在板上|焊上|焊在|焊到|焊着|装到|插装|已焊|贴上|在位|焊好|"
     r"(?:没|未|没有)(?:卸下|拆|取下|拔|移除|去掉))|"
     r"(?:焊完|焊好|装好|贴好|焊了|装了|安装了|装上|焊上|焊着|贴着|贴装了?|插装了?|安装好|贴上|装有)"
     r"的?(?:那|这|一)?(?:[几一两三四五六七八九十0-9]+)?(?:个|只|枚|颗|组|排|片)?"
     r"(?:上拉|下拉|贴片|防护|保护|滤波|限流|直插|表贴|零欧|电解|外接)?" + _CHIP_CLASS + r"|"
-    r"(?<![a-z])(?:" + _PART_CLASS + r" (?:(?:has|are|is|have|was|were|been|remains|still|already|now|in fact|currently) ){0,5}"
+    r"(?<![a-z])(?:" + _PART_CLASS + r" (?:(?:has|are|is|have|was|were|been|remains?|still|already|now|in fact|currently) ){0,5}"
     r"(?:soldered|mounted|fitted|installed|in place|on (?:the |my |this )?(?:board|pcb)|populated|went in)|"
     r"(?:soldered|installed|mounted|added|populated|fitted) (?:the |is the |my |a |an |some |only |one |both |the two )?"
     + _PART_CLASS + r"|"
@@ -388,7 +406,7 @@ NOTE_REQUEST = (
 # Require an attachment, a live state or an unfinished disconnection.
 _FIXTURE = (
     r"(?:电池(?:线|扣|卡扣|排扣|排线|夹|座)?|供电线|外接板|外设|转接板|小板|电机|机箱|上位机|主机|"
-    r"地夹|夹钳|夹子|鳄鱼夹|仪器|表线|主控板|母板|控制板|调试器|编程器|下载器|适配器|传感器|"
+    r"地夹|夹钳|" + _CLIP + r"|鳄鱼夹|仪器|表线|主控板|母板|控制板|调试器|编程器|下载器|适配器|传感器|"
     r"电源夹|电源线|电源连接器|电源接头|插头|接口线|线束|接插件|飞线|排线|电缆|线缆|软排|端子线|导线|线|usb|fpc|"
     r"对插头|快插|插扣|线尾|夹线端|压线端|脚踏板|端子头|脚踏开关|门磁|尾纤|屏蔽层|快接头|插接头|"
     r"转接盒|测试盒|供电盒|控制盒|接口盒|转换盒|充电座|测试箱|仪表箱|弹针|顶针|滑环|治具|测试架|夹具|夹线)"
@@ -563,8 +581,8 @@ CLEARED += (
     r"(?:(?:is|was|has|been|now|all|already|fully|entirely|completely) ){0,5}"
     r"(?:gone|zero|absent|discharged|dissipated|bled off|released|removed|drained|cleared|dropped to zero|fallen to zero)(?![a-z])|"
     r"(?<![a-z])" + _NEGATED + r"(?:turned|switched) (?:the |its )?(?:power|supply|board) on(?![a-z])|"
-    r"(?:电池|电源线|外接线|线束|插头|转接盒|调试器|下载器|测试盒|充电器)(?:还|仍|都|依然)?在"
-    r"(?:原)?(?:包装|袋|料盘|收纳盒|抽屉|仓库|工作台|工位|桌)(?:里|上|内|中)?(?=$|[。,.?!;])|"
+    r"(?:电池|电源线|外接线|跳线|线束|插头|转接盒|调试器|下载器|测试盒|充电器)(?:还|仍|都|依然)?在"
+    r"(?:原)?(?:包装|防静电袋|袋子?|料盘|收纳盒|抽屉|仓库|工作台|工位|桌)(?:里|上|内|中)?(?=$|[。,.?!;])|"
     r"(?:外接|外部|备用|外置)?(?:电源线?|电池|充电器|插头)(?:都|也|均)?(?:已|已经|早已)(?:彻底|完全|全部)?"
     r"(?:移除|拆下|断开|拔掉|取下|关掉|拔出|切断)|"
     r"(?:并非|不是|不再是)(?:带电|通电)的|"
@@ -623,7 +641,9 @@ _CN_LOCATION = r"(?:卡上|板子?(?:上|面|背面?|边|端|底|角)|正面|反
 _CN_UNIT = r"(?:[一二三四五六七八九十两几数0-9]+[排个只颗组枚片套对块]?)?"
 _CN_TYPE = (r"(?:小|总线|数字|模拟|贴片|直插|芯片|功率|驱动|时钟|基准|温度|霍尔|射频|控制|防护|"
             r"保护|电平|采样|电机|指示|上拉|下拉|限流|电解|陶瓷|滤波|整流|光电|零欧|表贴)")
-_CN_MATERIAL = _CN_UNIT + _CN_TYPE + r"{0,2}(?:" + _CHIP_CLASS + r"|" + _PART_ID + r"|控制器)"
+_LINK_PART = r"(?:(?:0|零) *(?:欧姆?|ω|ohms?|r)(?: *的? *(?:跳线|电阻|跨接件|短接片))?|短接帽|焊桥|跨接片|焊锡桥|跳线电阻)"
+_CN_MATERIAL = (_CN_UNIT + r" *" + _CN_TYPE + r"{0,2}(?:" + _CHIP_CLASS + r"|" +
+                _PART_ID + r"|" + _LINK_PART + r"|控制器)")
 _EN_ITEM = r"(?:" + _PART_CLASS + r"|" + _PART + r")"
 _EN_STOCK = r" (?:in|on|at) (?:the |a |my |this )?(?:drawing|schematic|design|diagram|layout|tray|bag|reel|bin|desk|table|box|packaging)"
 FIXED_PARTS += (
@@ -759,6 +779,29 @@ def _exception(cn, action, en):
 
 NOT_ISOLATED += "|" + _exception(_CN_POWER, _DISCONNECT, _LEAD_NAME)
 LEFT_INSTALLED += "|" + _exception(_CN_DEVICE, _REMOVE, _PART_NAME)
+NOT_MOUNTED += (
+    r"|(?<![a-z])(?:no|without any) (?:(?:0|zero)[ -]?(?:r|ω|ohm) )?(?:links?|jumpers?|solder bridges?) "
+    r"(?:(?:have|has|are|is|been|ever) ){0,4}(?:fitted|installed|soldered|added|mounted)"
+    r"(?=$|[.,;!?])(?!(?:[.,;!?] *)?(?:except|apart from|other than)\b)")
+_HOST_CONNECTION = (r"(?:整机|整套设备|宿主机|工控机|上位机|主机|主控制板|主控|开发板|主控板|"
+                    r"电源模块|背板|扩展坞|底板|底座|主板|机架|仪器|另一块板|外部电路|有源负载)")
+ATTACHED_EQUIPMENT += (
+    r"|(?<![没未不])(?<!没有)(?:挂|接|插|卡|连|安装|固定|插接|连接|搭接|装|插装)"
+    r"(?:在|到|着|好|入|回|上了?) *(?:我[的们]?|那台|这台|那个|这个|原来[的]?|现有[的]?|配套[的]?)? *"
+    + _HOST_CONNECTION + r"(?:上|里|内|中|的接口|那一端|时|后|测|跑|查|测试|再|了)|"
+    r"(?<![a-z])(?:in[- ]circuit (?:checks?|readings?|tests?|probing|measurements?)|"
+    r"(?:(?:plugged|slotted|wired|mated|mounted|seated|installed|connected) (?:back )?(?:on|to|in|into) "
+    r"(?:our |the |this |a |its |my )?(?:live |actual |main |powered |test |original ){0,2}"
+    r"(?:host|backplane|system|baseboard|motherboard|chassis|controller|machine|appliance|assembly)))"
+    r"(?![a-z])")
+FIXED_PARTS += (
+    r"|(?<![未没不])(?<!没有)(?:装|贴|焊|焊接|焊上|装上|安上|贴上|留|接入|加|补焊)"
+    r"(?:好|完|着|上|入|了|有|过){0,2} *" + _CN_UNIT + r" *(?:小|一颗|贴片|直插|表贴)?" + _LINK_PART +
+    r"|" + _LINK_PART + r"(?:都|也|还|仍|已经|已|刚){0,3}(?:装好|焊好|焊上|焊着|插上|焊在|在板上|安装到位)|"
+    r"(?<![a-z])(?:(?:soldered|fitted|populated|installed|mounted|attached|bridged) (?:only |just )?"
+    r"(?:the |one |an? |some )?(?:(?:zero|0)[ -]?(?:ohm|Ω|ω|r)(?: links?| resistors?| jumpers?)?|solder bridges?)|"
+    r"(?:(?:zero|0)[ -]?(?:ohm|ω|r) )?(?:links?|jumpers?|shunts?|solder bridges?) "
+    r"(?:are |is |were |was |already |still |now ){0,3}(?:fitted|bridged|mounted|soldered|installed|populated|in place))(?![a-z])")
 LEFT_INSTALLED += r"|(?<![a-z])(?:pcb|board) (?:is )?(?:not (?:entirely |fully )?|no longer )bare(?![a-z])"
 
 # Only for matching descriptions. Never remove these words from the question

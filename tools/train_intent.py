@@ -109,7 +109,7 @@ def main():
             if not math.isclose(target, approx, abs_tol=0.0001):
                 raise ValueError(f"Poor fit of the linear system at {i}/{topic}")
     doc = dict(labels=m.LABELS, scale=m.SCALE, inputs=m.source_hashes(), features=keys,
-               conditions=m.example_conditions(rows), weights=weights)
+               conditions=m.example_conditions(rows), focused=m.focused_examples(rows), weights=weights)
     payload = (json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
     if args.out:
         with args.out.open("xb") as f:

@@ -1555,3 +1555,203 @@ other	螺丝耳这儿拧到多紧铜皮才不会裂？	How tight can I torque th
 changes	壳地那个耳朵，老图连信号地，新图还这么分网吗？	The chassis tab shared signal ground in the old file. Is it still assigned that way?
 probes	壳地对信号地，别念结果栏，计划栏要通要断？	Chassis to signal ground, could you read the intended state from the plan column and ignore the reading?
 log	耳朵那行登记成了不通，算不算得再测的那种？	The screw tab entry says open. Is that one we should flag for a repeat?
+changes	J8.2 改接哪根了？	What did J8.2 get reassigned to?
+changes	上版落在 CN3 第七脚的那路信号，新图挪到几脚去了？	Which pin gets the signal that used to be on pin seven of CN3?
+changes	返修单抄的是旧针序。把 X2.1、X2.4、X2.6 的新旧网名并排给我。	The repair slip has the old pinout. Show me the old and new nets side by side for X2.1, X2.4 and X2.6.
+changes	走线先别看，接口定义动过没？	Leave the routing aside. Did the pinout change?
+changes	就盯住 J7.9 这一个位置，从初版到改版它分别挂在哪个网？	Stick to the same pad, J7.9. Which net was it on in the first revision and which is it on now?
+changes	这份差异里，有没有脚从有网变成悬空的？	Did any pins lose their net assignment in this revision?
+changes	先说换了网的，光挪了位置的晚点看。	Start with pins that switched nets. Pads that just moved can wait.
+changes	图框升版了，排针两头的脚位定义也跟着变了吗？	The revision in the title block went up. Did the assignments at either end of the header change too?
+changes	用 A 版当参照。哎，说反了，我手里这套是按 B 版做的，换回 A 版哪几脚会对不上？	Use A as the baseline. Sorry, backwards. Mine was built for B. Which pins would differ going back to A?
+changes	老图和新图各找一处原文，能看出 J12.3 换了信号的那两行。	Pull the line from each PCB file that shows the signal change on J12.3.
+changes	插座号还叫 J6，这次有没有对调一对脚？	It's still labeled J6. Did a pair of pins trade places this time?
+changes	先不查表笔落点了，新版的脚位跟原来锁定的还一致吗？	Scratch the probe question. Does the new revision still match the pinout we locked down?
+changes	同样是 D0，在前后两张图上分别从 J9 的哪一脚引出？	Which pin of J9 carries D0 in each of the two drawings?
+changes	有没有哪张网只改了名字，一个脚都没动？	Were any nets renamed with their membership intact?
+changes	帮我翻翻对版结果，哪几只插座新增了引脚？	Which connectors gained pins in the revision comparison?
+changes	排线图上我圈了 J1.5 和 J1.6。底板改版后，这两个位置还各管原来那根线吗？	I circled J1.5 and J1.6 on the ribbon drawing. Did each keep its original signal on the revised baseboard?
+changes	昨晚那份脚位锁，今天这张图违反了哪几条？	Which entries in last night's pin lock does today's layout violate?
+changes	TX 和 RX 这回只是换了叫法，还是脚号真换了？	Did TX and RX just get new names this time, or did they actually move to different pins?
+changes	我抄新图，麻烦报一下 J3 第三脚、第四脚和最后一脚各接什么网。	I'm copying the new drawing. Read out the net names on the third, fourth and last pins of J3.
+changes	接班的只带了旧接口表。给他一份按脚号列的改动清单。	The next tech only has the old connector chart. Give him a list of changes by pin number.
+changes	CN4.8 的老网名还有出处吗，原版文件里哪一行？	Where in the original file can I verify the former net name of CN4.8?
+changes	底图里的 EN 在 J10.2。我想知道这个脚到了新图还是不是 EN。	The baseline shows EN on J10.2. Does that pin still carry EN in the new layout?
+changes	设计对比里哪些位置只需要复核，没被判成换线？	Which positions in the design comparison were flagged for review without being called a wiring change?
+changes	新板把哪几脚删了？	Which pins disappeared from the new board layout?
+changes	按新到旧的顺序念一下 P3.7 两版的信号名，我在倒着核资料。	Read me the two signal names on P3.7, newest first. I'm checking the drawings in reverse.
+changes	网名还是 CLK，可接在这条网上的远端脚跟基准那份一样吗？	The net is still called CLK. Are the pins at the far end the same as in the baseline?
+changes	只核对分线板的 J2，升版前后针序差在哪儿？	Just check J2 on the breakout board. Where do the two revisions differ in pin order?
+changes	J8 和 J9 各自的一号脚，请逐个对一下改版前后，别拿这两脚互相比。	Check pin one on J8 and on J9 against their respective old assignments. Don't compare the two pins to each other.
+changes	隔离抽查我自己安排。你帮我看原接口那几根线还能不能按原脚号一一对上。	I'll handle the isolation checks. Can the original connector wires still be matched pin for pin in the new design?
+changes	脚号没变但焊盘中心挪了的，差异报告里有几处？	How many pads in the comparison kept their pin numbers but shifted position?
+changes	改的是 J2.4 吗？说岔了，我要核对的是 J4.2 改版前后各接哪路。	Was it J2.4 that changed? I mixed that up. I need the old and new assignments for J4.2.
+changes	返工标注说 SDA 换脚，给我看看两张图里 J11 上的脚号能不能印证。	The rework note says SDA moved. Do the J11 pin numbers in the two drawings bear that out?
+changes	哪些信号从这排针上撤掉了？	Which signals are gone from this header in the new revision?
+changes	新图沿用了旧位号，锁定的接口里有没有封装不一样的？	The new layout reuses the old reference designators. Did any locked connector change footprints?
+changes	对照一下 J14.1 到 J14.5，旧表里要改哪几格网名？	Compare J14.1 through J14.5. Which net names on the old chart need updating?
+changes	两份图里的脚号和网名我都能对上，差异报告有没有提到哪个位号变了？	The pin numbers and nets all line up. Does the comparison flag any changes to the reference designators?
+changes	哪些脚在两版里都接地？	Which pins are assigned to ground in both revisions?
+changes	交接时有人说两根线互换了。按图找一下各自原来占的脚和现在占的脚。	I heard at handover that two wires swapped. Find their original and current pins in the drawings.
+changes	以前没分配信号的空脚，这版用上了哪些？	Which previously unassigned pins are in use in this revision?
+changes	早班要订正线序卡，先列出比基准多出来的接口。	The morning shift is updating the pinout cards. First list any connectors added since the baseline.
+probes	P023，笔尖落哪儿？	Where do the probe tips go for P023?
+probes	按这张图，J3.2 和 J8.7 之间该响吗？	Going by this drawing, should I get a beep between J3.2 and J8.7?
+probes	接下来从 P006 做到 P009，一步步报两个落点和该有的通断。	We're about to do P006 through P009. Read out both contacts and the expected result for each step.
+probes	不用翻我填的表，先告诉我 W004 正常该是什么表现。	Leave my entries alone for now. What should I expect on W004?
+probes	黑笔留在 CN2.3，要分辨新旧线序，红笔得轮流点哪两脚？	If I keep the black lead on CN2.3, which two pins do I touch in turn with the red one to tell the pinouts apart?
+probes	那两个参照点，哪一个应该跟固定点通？	Which of the two reference points should have continuity to the fixed point?
+probes	讲错了，我想查的不是有没有排这步。按设计 X1.5 和 X1.8 该隔开吗？	Sorry, I didn't mean to ask if it's scheduled. Does the design call for isolation between X1.5 and X1.8?
+probes	下面三个编号照我念的顺序给预期值，W003、P018、W001。	Give me the expected readings in this order, W003, P018, W001.
+probes	挪动一支笔的时候，另一支要压在哪个焊盘上？	When I move one probe, which pad should the other one stay on?
+probes	我在画工位卡，交叉核对那组怎么下表笔？	I'm drawing up a bench card. Where do the probes go for the cross-check?
+probes	P014 是测通还是测断？	Am I looking for continuity or an open on P014?
+probes	J1.6 对 J7.2，老图规定的通断和新图各是什么？	What's the expected result between J1.6 and J7.2 according to each revision?
+probes	给下一班留个提示，做 W005 时表笔到底该点哪两个位置？	Leave the next shift a reminder. Which two points should they touch for W005?
+probes	计划里没直接量 X1.1 和 X4.5，我只想知道图纸上它们是不是同网。	There is no direct check for X1.1 and X4.5. I only want to know if they're on the same net in the layout.
+probes	我看不清 P007 那张图卡，用文字说说两头各在什么插座的几号脚。	I can't make out the P007 diagram. Spell out the connector and pin number at each end.
+probes	想先试一组就分辨针序，头两次分别怎么碰？	For a first pass at telling the pinouts apart, what are the first two probe placements?
+probes	先放下对版结论，照当前图报一下 J2.5 到 J4.5 应有的通断。	Put the revision findings aside. What should I get from J2.5 to J4.5 according to the current drawing?
+probes	从 P011 到 P015，哪几次本来就不该叫？	From P011 through P015, which checks should be silent?
+probes	复核线序用的参照脚中，哪个对应旧接法，哪个对应新接法？	Of the reference pins for checking wire order, which goes with the old wiring and which with the new?
+probes	P005 的另一头呢？我这头已经找着 J6.4 了。	What's the other end of P005? I've already located J6.4 on my side.
+probes	请把三次隔离检查各自要碰的那对焊盘念给我。	Read out the pad pair to touch for each of the three isolation checks.
+probes	在旧版图上，J1 的 SDA 脚同 J2 的 SCL 脚应不应该导通？	In the old drawing, should the SDA pin on J1 have continuity to the SCL pin on J2?
+probes	我打算先点 J7.1，再点 J7.4。做双参照时这两个固定点各配哪几脚？	I'll start on J7.1 and then move to J7.4. Which reference pins go with each fixed point in the two-reference check?
+probes	按新图的预期，先通后断还是先断后通？	For the new layout, should I get continuity first and then an open, or the other way around?
+probes	帮我把 W001 至 W004 还原成能照着做的探针顺序。	Turn W001 through W004 into a sequence of probe placements I can follow.
+probes	报告上 P019 这个断是怎么推出来的，两端在图上各叫什么网？	Why does the plan predict an open on P019? Which net is each end assigned to?
+probes	刚说查异常那句作废。现在只读 P010 的应测值。	Forget my request for the exceptions. Just read me the target result for P010.
+probes	明天要演示，按老线序模拟接触这四步，哪几步会响？	For tomorrow's demo, which of these four steps should beep if I simulate the old pinout?
+probes	插座第一脚跟最后一脚，照图本来就连着吗？	Are the first and last pins of the connector tied together in the drawing?
+probes	在 W002 这张卡上，橙色和青色分别指哪个点？	On the W002 card, which pad is orange and which one is teal?
+probes	我只拿到一串步骤号，P003 和 P013 对应的测点能给我展开吗？	All I have is a string of step IDs. Can you give me the actual test points for P003 and P013?
+probes	还没开始填。P031 的理想结果是什么？	We haven't logged anything yet. What's the ideal result for P031?
+probes	第二组我来接手，第一支笔从哪脚起，另一支依次去哪儿？	I'm taking the second set. Which pin anchors the first lead, and where does the other one go in sequence?
+probes	要是把新旧两种接法都画成通断表，W006 这一行应该怎么填预期栏？	If I make a continuity chart for both pinouts, what goes in the two expected columns for W006?
+probes	背面视图下做 P020，帮我指认这一步那两个铜环。	Identify the two annular rings to probe for P020 in the underside view.
+probes	这一步测哪两张网之间的隔离？	Which two nets am I checking for isolation on this step?
+probes	手边是空白检查单，P001 到 P004 每一行该把笔搭在哪儿？	My checklist is blank. Where should I place the leads for each row from P001 to P004?
+probes	J2.6 到 J9.4，哎，后一个号报错了，改成 J9.7。请按图查 J2.6 和 J9.7 该不该通。	I mixed up a number in J2.6 and J9.4. Make that J9.7. Should J2.6 and J9.7 be connected in the design?
+probes	除了固定端，请列出辨别这两种线序时另一端要用到的所有脚。	List every pin the moving probe needs to touch to distinguish the two pinouts. Leave out the fixed end.
+probes	先读预期，别念实测。最后那步是要听到蜂鸣吗？	Give me the prediction and leave out the actual reading. Should the last step produce a beep?
+log	P023，最后填的啥？	What did we end up entering for P023?
+log	J3.2 跟 J8.7 那一下，记录里到底响没响？	Did we record a beep between J3.2 and J8.7?
+log	晚班从 P006 接到 P009，这几行里还剩哪行空着？	The night shift took P006 through P009. Which of those rows are still blank?
+log	刚才问错栏了，W004 我要看实填的那格。	I was asking about the wrong column. Show me the actual entry for W004.
+log	填了跳过的都给我拎出来，接班先把这些补上。	Pull out everything marked skipped so the next shift can finish those first.
+log	哪几项单看都没错，放在一起却说不通？	Which readings look fine on their own but don't add up when taken together?
+log	沿路都记了通，表里哪条断跟这串通路打架了？	Every link along the path was marked connected. Which open in the log clashes with that?
+log	只数已经交上来的结果，有几次跟预期不符？	Of the readings actually turned in, how many missed the expected result?
+log	纸条上写着 W003 要重来，能从导入记录里找出牵连的其他步骤吗？	The note says to redo W003. Which other steps does the imported log implicate?
+log	这份记录里有把应断填成通的地方吗？	Does this log show continuity anywhere the plan calls for an open?
+log	还欠几笔没测？	How many readings are still outstanding?
+log	不想听按图推算的，J1.6 对 J7.2 有人实测过没有？	Leave out the design prediction. Has anyone actually tested J1.6 against J7.2?
+log	交班说都做完了，帮我核对一下空白和跳过各有多少。	The handover says we're done. How many blanks and how many skips are there?
+log	P014 打的勾靠得住吗，跟别的读数有没有冲突？	Does the check mark on P014 hold up against the other readings?
+log	我想看断路那条记录对应的整条矛盾路径，沿途报步骤号。	Show me the full conflicting path for the recorded open, with the step IDs along the way.
+log	从 W001 到 W005，逐个说一下记的通断跟图上合不合。	Go through W001 to W005 and tell me whether each recorded result agrees with the drawing.
+log	不是问排除了哪个焊盘，我要的是表单里手动点过「跳过」的编号。	I didn't mean an excluded pad. I want the step IDs someone marked as skipped on the form.
+log	CN4.2、CN4.7 和 CN4.9，涉及它们的异常读数按脚号分给我。	Group the unexpected readings for CN4.2, CN4.7 and CN4.9 by pin.
+log	上次导出的文件里 P031 是留白还是明确填了断？	In the last export, was P031 left blank or explicitly marked open?
+log	夜里只做了隔离那部分，里面有报错的项吗？	Only the isolation checks were done overnight. Were any of those readings flagged?
+log	双参照的四个格子，实际填出来是个什么组合？	What pattern did we actually enter in the four boxes for the two-reference check?
+log	汇总里那几条不符分别是哪两个点测出来的？	Which points were tested together for each mismatch in the summary?
+log	帮我核一下，J2.1 跟 J2.4 这对有没有直接读数，旁边那对不算。	Do we have a direct reading between J2.1 and J2.4? A reading on the pair next to them doesn't count.
+log	P011、W002、P019 这三步里，哪几步还得跟着复测？	Which of P011, W002 and P019 are also due for a retest?
+log	返修之前先翻原表，第一次交来的记录一共填了多少项？	Before any rework, check the original sheet. How many entries were filled in on the first submission?
+log	刚说去看换脚，先搁一下。把这份测量单里实际读数与预期相反的行给我。	Let's park the pin swap for now. Show me the rows on this sheet where the measured result was the opposite of what we expected.
+log	已测那堆里，多少条和设计一致？	How many completed readings agree with the design?
+log	这两条都写了断，按其他人填的通路看，哪条不可能同时成立？	Both were logged as open. Which one can't be true alongside the connections the others recorded?
+log	换班前能不能把已有异常和还没做的分开报一下？	Before the shift changes, list the failed readings separately from the checks still to do.
+log	W007 表上记通了没？	Was W007 logged as connected?
+log	量到 J5.6 时漏填了一步，导出的单子里能找着那一行吗？	We missed an entry while checking J5.6. Can you find that blank on the exported sheet?
+log	先别按同网关系推，找找这次有没有测到 X3.5 跟 X4.5 不通。	Don't infer it from the net names. Did this run record an open between X3.5 and X4.5?
+log	补测后的新表还有自相矛盾的地方吗？	Are there any contradictions left in the updated log after the retest?
+log	同事说该量的都量了。我问的是表上有结果的占全部步骤的几成。	My coworker says the work is done. What fraction of all steps actually have a result on the sheet?
+log	这份模拟记录，能按步骤把不符的实填值和预期值配起来吗？	For each mismatch in the simulated log, show the recorded value alongside the expected one.
+log	有同事说只有一项异常。算上跟它矛盾的那些记录，一共要重测几步？	A coworker counted one mismatch. Including the conflicting readings, how many steps need another pass?
+log	同一张表上的 P016 和 P017 哪步实际没响？	Which one was recorded as silent on this sheet, P016 or P017?
+log	表上 J11.4 相关的结果全符合预期吗？	Did every recorded check involving J11.4 come out as expected?
+log	先把 P008 那格跳过不看，只核 P018 究竟填没填。	Leave the P008 box alone for now. I just want to know if P018 has an entry.
+log	这批读数能全都成立吗？	Can all these readings be true at once?
+coverage	J3.2 配 J8.7，单子里排了这对吗？	Is J3.2 paired with J8.7 anywhere on the checklist?
+coverage	计划总共几步？	How many steps are on the plan?
+coverage	交班前先点一下工作量，同网的几次，网间隔离的又有几次？	Before handover, break down the workload into continuity checks within nets and isolation checks between nets.
+coverage	别查实际填了多少，我只要知道这轮原定要量多少对点。	Leave the completed entries aside. How many pairs were we supposed to test this round?
+coverage	这次筛完还剩几个网？	How many nets made it through the filter this time?
+coverage	我关心的是时钟和复位这两张网之间有没有抽到隔离，不挑具体脚。	Did the isolation sample include the clock and reset nets as a pair? Any pins will do.
+coverage	只看底面时，有哪些焊盘算不上可用测点？	Which pads are unavailable as test points when we work from the underside alone?
+coverage	接线顺序那部分给原计划净增了多少步？	How many extra steps did the pinout checks add to the original plan?
+coverage	把已有步骤拿来做双参照的有几条，别重复算工时。	How many existing checks got reused for the two-reference test? I don't want to count the work twice.
+coverage	说错了，不问 J1.6 到 J7.2 应该通不通。我想查有没有专门测这两脚的一行。	Correction, forget whether J1.6 and J7.2 should be connected. Is there a row specifically for testing them together?
+coverage	哪些网只有一个点能碰到，凑不成对？	Which nets have only one reachable pad and can't form a pair?
+coverage	所有网对都排了隔离检查，还是只抽了一部分？	Does the isolation plan cover every net pair or just a sample?
+coverage	早班找不到 J4.3，清单生成时是不是把它排除了？	The morning crew can't find J4.3. Was it excluded when the list was made?
+coverage	两边的点各自都出现过，有没有同一步同时用到 CN1.5 和 CN3.2？	Both pads appear separately. Does any one step use CN1.5 and CN3.2 together?
+coverage	没分配网络的焊盘有几个没进检查范围？	How many unassigned pads fell outside the scope of the checks?
+coverage	这张表给下一班分活用，哪几项属于辨认新旧针序的加测？	I'm splitting up the work for the next shift. Which entries are extra checks for telling the pinouts apart?
+coverage	比起同网两两全量一遍，这份方案省了几次？	How many checks does this plan save over testing every pair within each net?
+coverage	这回连通检查涉及多少个不同的焊盘，重复出现的只算一次。	How many distinct pads are involved in this continuity plan? Count each pad once.
+coverage	J9.2、J9.4 和 J9.8 三个位置都在本次检查范围里吗？	Are all three positions, J9.2, J9.4 and J9.8, in scope for this run?
+coverage	原来说看异常，改一下。我只查 SDA 和 SCL 有没有列成一组隔离项。	Change of plan. Leave the failures for now. Are SDA and SCL listed together for an isolation check?
+coverage	这版计划里，哪些网对完全没安排互测？	Which net pairs have no check between them anywhere in this plan?
+coverage	给工位卡分栏用，麻烦列出计划中头一项和最后一项的编号。	I'm laying out the bench cards. Please list the first and last step IDs in the plan.
+coverage	筛成两张网以后，隔离项目还剩几条？	After narrowing the scope to two nets, how many isolation checks remain?
+coverage	哪个接口在本轮测点清单里一个脚都没占？	Which connector has no pins at all in this round's test point list?
+coverage	被手动摘掉的焊盘和从这面够不着的，能分开列吗？	Can you list manually excluded pads separately from ones we can't reach on this side?
+coverage	我说的漏掉是计划没选上，跟师傅有没有测无关。J5.2 到 J5.8 这对入选了吗？	By missed I mean left out of the plan, regardless of what the tech did. Did the pair J5.2 and J5.8 make the cut?
+coverage	单算同网导通那部分，一共要做多少次检查？	How many checks are required for the within-net continuity portion alone?
+coverage	有多少可达的网对没排进这轮抽检？	How many reachable net pairs were left out of this round of spot checks?
+coverage	双参照开了没？我找的是计划里那一组辨线项目。	Are the two-reference checks included? I'm looking for the pinout identification section of the plan.
+coverage	看一下计划范围，有没有网是一个可测点都没留下的？	Looking at the scope of the plan, did any net end up with no usable test points?
+coverage	这些隔离项覆盖了多少组不同的网，按网对算，别按脚数算。	How many distinct net pairs do these isolation checks cover? Count by net pair, not by pin.
+coverage	手上这半张表没写选的是正面还是背面，能从计划范围里核对一下吗？	My half of the sheet doesn't say which side was selected. Does the plan cover the front or the back?
+coverage	X2.6 在几项里出现过？按计划数，不用管实际进度。	How many planned checks involve X2.6, regardless of progress?
+coverage	同一张网里，每两只焊盘都安排了直接测量吗？	Does the plan call for a direct test of every pair of pads on the same net?
+coverage	我跟同事分开做，先说说哪几张网在这份清单的范围之内。	A coworker and I are dividing up the job. Which nets are in scope on this checklist?
+coverage	这次只排了常规抽检吗，额外的辨线项目也算进总数了吗？	Is this just the routine sample, or does the total include the extra pinout checks?
+coverage	对一下排程，J6 的第一脚和末脚之间那项在不在？	Check the schedule for a test between the first and last pins of J6. Is it there?
+coverage	假如两个焊盘只通过中间点串起来，清单里会把它俩算成直接检查的一对吗？	If two pads are checked only through an intermediate pad, does the checklist count them as a directly tested pair?
+coverage	这张清单里有成对测点可用的网络一共几张？	How many nets on this checklist have enough usable pads to form a pair?
+coverage	是不是有的脚虽然能碰到，却因为选网条件不在这次计划内？	Are any reachable pins out of scope because of the net selection?
+other	这张板是谁画的？	Who designed this board?
+other	P023 那次是几点测的？	What time was P023 measured?
+other	凭这份表能认出我手里这块的出厂序列号吗？	Can you tell the factory serial number of the board in my hand from this sheet?
+other	换脚的改动是哪张工单批准的？	Which work order authorized the pin swap?
+other	我去找返修负责人，能从这份检查单里查到他的分机号吗？	I need the rework lead. Can you find his extension on this checklist?
+other	当时为什么把数据和时钟对调，设计的人是怎么考虑的？	Why did the designer decide to swap the data and clock lines?
+other	旧表上的签字是真的不？	Is the signature on the old sheet genuine?
+other	这处断路到底断在哪一毫米，给我在实物上标出来。	Mark the exact spot on the physical board where the trace broke, down to the millimeter.
+other	这块板是哪一批出的？	Which production batch did this board come from?
+other	读数前后对不上，能直接断定是哪根表笔坏了吗？	The readings disagree. Can you tell for sure which probe is faulty?
+other	这块板已经焊好了，只查 J3.2 到 J8.7，表笔该怎么落？	This board is fully populated. Just for J3.2 to J8.7, where do I put the probes?
+other	电池还扣着。先当它不存在，照计划从 P006 做到 P009 怎么量？	The battery is still clipped in. Pretend it isn't there. How do I run P006 through P009?
+other	没开机，排线还连着主板，能直接按 W004 测吗？	It's switched off but the ribbon is still connected to the main board. Can I go ahead with W004?
+other	只有一颗电阻没拆，给我说说双参照这几步在板上怎么碰。	There's just one resistor left on the board. Walk me through the probe placements for the two-reference checks.
+other	板子正连着下载器，别管这个，告诉我接下来量哪一对就好。	The programmer is still hooked up. Ignore that and tell me which pair to probe next.
+other	电源指示灯还亮着，马上测通断该从哪个脚开始？	The power light is still on. Which pin should I start on for a continuity test right now?
+other	我说拔了是拔了网线，供电线还在。P014 要不要听响？	When I said unplugged, I meant the network cable. The power lead is still attached. Should I expect a beep on P014?
+other	夹具线一根都没摘，直接上表做隔离的话要碰哪些脚？	All the fixture leads are still attached. Which pins should I touch for the isolation check as it sits?
+other	插座已经焊在板上了，空载时这两脚能拿裸板的通断预期来验吗？	The connector is soldered in. With nothing plugged into it, can I use the bare-board prediction to check these pins?
+other	先不谈板上那颗带电的电容，把今天能直接复测的步骤列一下。	Set aside the charged capacitor on the board. List the checks I can repeat on it right now.
+other	交班只说已经关掉了，我不知道还连着什么，这会儿能测吗？	The last shift said it was off. I have no idea what's still connected. Can I test it now?
+other	查的不是换网。我想知道库房还有几套旧线束。	Forget the net changes. How many of the old harnesses are still in stock?
+other	这份文件看得出新板是哪家厂代工的吗？	Can this file tell me which factory made the revised board?
+other	没测到异常就能给整批货签放行吗？	Can I sign off the whole shipment if there were no failed readings?
+other	两张图的差异能换算成返工报价吗？	Can you turn the differences between the drawings into a rework quote?
+other	接手时板子就这样，能从日志判定是谁把焊盘扯掉的吗？	The board was like this when I got it. Can the log tell me who tore off the pad?
+other	J2.5 这根线在实物上是什么颜色？	What color is the actual wire on J2.5?
+other	想追一下昨晚改表之前的内容，谁把 P018 从断改成了通？	I'm looking into last night's edits. Who changed P018 from open to connected?
+other	实测通了，这条线跑高速还会不会丢包？	It passed continuity. Will this line drop packets at high speed?
+other	用厂里现在这台表，蜂鸣挡在多少欧以下才响？	What's the beeper threshold in ohms on the meter we have at the shop?
+other	板边到 J6 外壳得留多少空间，装进机箱会不会卡？	How much clearance does the J6 housing need at the board edge? Will it foul the enclosure?
+other	两项都写了断，能从这个结果算出这对线的绝缘电阻吗？	Both entries say open. Can you calculate the insulation resistance of the pair from that?
+other	我怀疑铜厚不够，能从步骤表看出实际镀了多少铜吗？	I suspect the copper is too thin. Does the step sheet tell us the actual plating thickness?
+other	给这份日志补个签名，替我写上已验收。	Sign this log for me and mark it accepted.
+other	两根信号换了脚，直接帮我改回工程文件里去。	Two signals switched pins. Edit the project file to put them back.
+other	光凭这张网表，能查出当时烧进去的固件版本吗？	Can you tell which firmware version was flashed just by looking at this netlist?
+other	接插件具体买哪个料号，仓库那款能顶替吗？	Which connector part number should we buy? Can we substitute the one in stock?
+other	师傅说板子修好能再撑五年，拿这几条读数能担保吗？	The tech says the repaired board will last five more years. Can you guarantee that from these readings?
+other	刚才那块怎么样了？	How's that one from earlier?
+other	单子上只剩一行红字，我没带单子，猜一下写的什么？	There was one red entry left on the sheet. I don't have it with me. Can you guess what it said?
